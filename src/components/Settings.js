@@ -59,7 +59,8 @@ export default function Settings() {
 
   return (
     <div className="space-y-6">
-      <PageHeader icon={Settings2} eyebrow="Assistant" title="Settings" subtitle="API keys are saved only on this computer in .assistant/settings.json (git-ignored) and are never sent to the browser in full." />
+      <PageHeader icon={Settings2} eyebrow="Assistant" title="Settings" subtitle="Keys come from environment variables (GEMINI_API_KEY_1, _2 …) or are saved on this computer in .assistant/settings.json (git-ignored). They are never sent to the browser in full." />
+      {s.onVercel && <p className="rounded-xl bg-orange-50 px-4 py-2.5 text-sm text-orange-900 ring-1 ring-orange-200">Running on Vercel: changes made on this page (active account, model, prompts, added accounts) are temporary and can reset at any time. For lasting changes, edit the environment variables in Vercel (GEMINI_ACTIVE, GEMINI_MODEL_n) and redeploy, or change them on your computer.</p>}
       {err && <p className="rounded-xl bg-rose-50 px-4 py-2.5 text-sm text-rose-800 ring-1 ring-rose-200">{err}</p>}
       {msg && <p className="animate-scale flex items-center gap-2 rounded-xl bg-emerald-50 px-4 py-2.5 text-sm text-emerald-800 ring-1 ring-emerald-200"><CheckCircle2 size={16} /> {msg}</p>}
 
@@ -72,18 +73,19 @@ export default function Settings() {
                 <div className="flex flex-wrap items-center gap-2">
                   <input aria-label="Account name" className="min-w-0 flex-1 bg-transparent font-semibold text-slate-900 outline-none" defaultValue={p.label} onBlur={(e) => e.target.value !== p.label && act({ action: "updateProfile", id: p.id, label: e.target.value }, "Name saved.")} />
                   <Badge>{p.keyPreview}</Badge>
+                  {p.fromEnv && <Badge tone="indigo">env</Badge>}
                   {p.id === s.activeId ? <Badge tone="amber">Active</Badge> : <button onClick={() => act({ action: "setActive", id: p.id }, `Switched to ${p.label}.`)} className="min-h-8 cursor-pointer rounded-lg px-2.5 text-xs font-semibold text-navy-700 ring-1 ring-slate-200 hover:ring-orange-300">Use this</button>}
-                  <button onClick={() => confirm(`Delete ${p.label}?`) && act({ action: "deleteProfile", id: p.id }, "Account removed.")} aria-label={`Delete ${p.label}`} className="grid h-8 w-8 cursor-pointer place-items-center rounded-lg text-slate-500 hover:bg-rose-50 hover:text-rose-700"><Trash2 size={15} /></button>
+                  {!p.fromEnv && <button onClick={() => confirm(`Delete ${p.label}?`) && act({ action: "deleteProfile", id: p.id }, "Account removed.")} aria-label={`Delete ${p.label}`} className="grid h-8 w-8 cursor-pointer place-items-center rounded-lg text-slate-500 hover:bg-rose-50 hover:text-rose-700"><Trash2 size={15} /></button>}
                 </div>
                 <label className="mt-3 block text-xs font-semibold text-slate-600" htmlFor={`m-${p.id}`}>Model</label>
                 <ModelSelect id={`m-${p.id}`} value={p.model} models={models[p.id] || []} loading={loadingModels === p.id} onLoad={() => loadModels(p.id)} onChange={(v) => act({ action: "updateProfile", id: p.id, model: v }, `Model set to ${v}.`)} />
-                <details className="mt-2 text-xs">
+                {p.fromEnv ? <p className="mt-2 text-xs text-slate-500">Key from environment variables; change it there.</p> : <details className="mt-2 text-xs">
                   <summary className="cursor-pointer font-semibold text-slate-600">Replace API key</summary>
                   <form className="mt-2 flex gap-2" onSubmit={(e) => { e.preventDefault(); const k = e.target.key.value; if (k) act({ action: "updateProfile", id: p.id, apiKey: k }, "Key replaced."); e.target.reset(); }}>
                     <input name="key" type="password" autoComplete="off" placeholder="New API key" className={`${inputCls} flex-1`} />
                     <button className="min-h-10 cursor-pointer rounded-xl px-3 text-xs font-semibold text-white brand-gradient">Save</button>
                   </form>
-                </details>
+                </details>}
               </li>
             ))}
           </ul>

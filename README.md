@@ -45,3 +45,25 @@ Keys, pending proposals and backups live in `.assistant/` (git-ignored). The API
 ### Prompts
 
 The default prompts are in `src/lib/assistant/prompts.js`. You can edit them on the Settings page; the edited text is saved in `.assistant/settings.json`, and **Reset to default** restores the original.
+
+## Deploy on Vercel (use it from anywhere)
+
+1. Push this repository to GitHub.
+2. On [vercel.com](https://vercel.com) choose **Add New → Project**, import the repository and keep the defaults (Next.js is detected).
+3. Before pressing **Deploy**, open **Environment Variables** and add (see `.env.example`):
+
+   | Name | Value |
+   |---|---|
+   | `GEMINI_API_KEY_1`, `GEMINI_API_KEY_2` | your Gemini keys (copy from `.env.local`) |
+   | `GEMINI_MODEL_1`, `GEMINI_MODEL_2` | e.g. `gemini-flash-lite-latest` |
+   | `GEMINI_LABEL_1`, `GEMINI_LABEL_2` | names shown in Settings |
+   | `GEMINI_ACTIVE` | `1` or `2`: the default account |
+   | `ASSISTANT_PASSWORD` | a long password (the one in `.env.local` works) |
+
+4. Deploy. Every later `git push` redeploys automatically. After changing a variable, use **Deployments → Redeploy**.
+
+How it behaves once deployed:
+
+- All pages are public. **AI Assistant** and **Settings** ask for `ASSISTANT_PASSWORD` once per browser (a signed, http-only cookie lasts 30 days; **Lock assistant** signs out). Without the variable the assistant stays off remotely. On your own computer (`npm run dev`) no password is asked.
+- Keys stay on the server and are never sent to the browser.
+- Vercel's disk is read-only, so changes made on the Settings page there are temporary, and **Apply** for data updates is refused. Run updates on your computer, apply them, then push; Vercel redeploys with the new data.

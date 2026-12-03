@@ -1,11 +1,11 @@
 import { generate } from "@/lib/assistant/gemini";
-import { activeProfile, isLocal } from "@/lib/assistant/store";
+import { activeProfile, guard } from "@/lib/assistant/store";
 import { promptText, siteContext, today } from "@/lib/assistant/tasks";
 import { fill } from "@/lib/assistant/prompts";
 import { retrieve } from "@/lib/assistant/retrieve";
 
 export async function POST(request) {
-  if (!isLocal(request)) return Response.json({ error: "Local only." }, { status: 403 });
+  { const denied = guard(request); if (denied) return denied; }
   const profile = await activeProfile();
   if (!profile) return Response.json({ error: "Add a Gemini API key on the Settings page first." }, { status: 400 });
   const { messages = [], search = true } = await request.json();

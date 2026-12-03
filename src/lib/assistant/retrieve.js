@@ -127,11 +127,11 @@ function buildDocs(d) {
 let cache = { stamp: "", index: null };
 
 async function loadIndex() {
-  const stats = await Promise.all(FILES.map((f) => fs.stat(path.join(DATA_DIR, f)).then((s) => s.mtimeMs).catch(() => 0)));
+  const stats = await Promise.all(FILES.map((f) => fs.stat(/*turbopackIgnore: true*/ path.join(/*turbopackIgnore: true*/ DATA_DIR, f)).then((s) => s.mtimeMs).catch(() => 0)));
   const stamp = stats.join("|");
   if (cache.stamp === stamp && cache.index) return cache.index;
   const data = {};
-  await Promise.all(FILES.map(async (f) => { try { data[f] = JSON.parse(await fs.readFile(path.join(DATA_DIR, f), "utf8")); } catch {} }));
+  await Promise.all(FILES.map(async (f) => { try { data[f] = JSON.parse(await fs.readFile(/*turbopackIgnore: true*/ path.join(/*turbopackIgnore: true*/ DATA_DIR, f), "utf8")); } catch {} }));
   const docs = buildDocs(data).map((doc) => {
     const toks = tokenize(`${doc.title} ${doc.text} ${doc.boost}`);
     const tf = new Map();

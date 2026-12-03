@@ -1,8 +1,8 @@
-import { addLog, clearPending, isLocal, readPending, writeDataWithBackup } from "@/lib/assistant/store";
+import { addLog, clearPending, guard, readPending, writeDataWithBackup } from "@/lib/assistant/store";
 
 // Writes a reviewed proposal into src/data (a backup of the old file goes to .assistant/backups).
 export async function POST(request) {
-  if (!isLocal(request)) return Response.json({ error: "Local only." }, { status: 403 });
+  { const denied = guard(request); if (denied) return denied; }
   const { task } = await request.json();
   const p = await readPending(task);
   if (!p) return Response.json({ error: "Nothing to apply. Run the update first." }, { status: 404 });
