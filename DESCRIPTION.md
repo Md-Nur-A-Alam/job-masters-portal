@@ -28,7 +28,7 @@ A personal decision-and-preparation site for a CSE graduate moving into teaching
 | **Topic list** (`/topics`) | Full lecturer-test topic list built from your handwritten list and the BAUST CSE OBE syllabus 2021. Each topic has priority (must / should / good to know), question type (theory, math, code, diagram, viva) and source. A decision helper picks the next topics to study and ranks subjects by their share of a typical test. Filters, tick-off progress and print to PDF. |
 | **My fit** (`/fit`) | Transparent fit score per tier (CGPA, publications, teaching, competitive programming, masters, public-university degree). Highlights to stress, gaps with fixes, a CV checklist, courses you can teach today, and good first targets. |
 | **Topic subject pages** (`/topics/[subject]`) | One page per subject: tickable subtopics, priority and question-type filters, practice questions, deep links from search, previous/next navigation. |
-| **AI Assistant** (`/assistant`) | Chat with Gemini using Google Search grounding, and one-click web-search updates for jobs, M.Sc. windows and career pages, which you review and then apply. |
+| **AI Assistant** (`/assistant`) | Chat with Gemini that first retrieves matching records from your own data files (RAG: jobs, universities, masters, topics, profile) and cites them, optionally plus Google Search, and one-click web-search updates for jobs, M.Sc. windows and career pages, which you review and then apply. |
 | **Settings** (`/settings`) | Several Gemini accounts and keys, model picker, editable prompts, activity log. |
 | **Guide** (`/guide`) | FAQ for lecturer candidates, masters candidates and how to use the site. |
 

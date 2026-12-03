@@ -2,11 +2,31 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Bot, Check, ExternalLink, Globe, Loader2, RefreshCw, Send, Settings2, Sparkles, Trash2, User, X } from "lucide-react";
+import { Bot, Check, Database, ExternalLink, Globe, Loader2, RefreshCw, Send, Settings2, Sparkles, Trash2, User, X } from "lucide-react";
 import { useLang } from "./LangProvider";
 import { Badge, Card, PageHeader } from "./ui";
 import Markdown from "./Markdown";
 import { useLocal } from "@/lib/useLocal";
+import { slug } from "@/lib/slug";
+
+// Where each retrieved database record lives on the site.
+function recordHref({ ref, title }) {
+  const [file, id = ""] = ref.split("#");
+  if (file === "universities.json") return id.includes("-ranking") || id === "tier-list" ? "/universities" : `/universities?q=${encodeURIComponent(title.replace(/\s*\(.*$/, ""))}`;
+  if (file === "jobs.json") return "/jobs";
+  if (file === "masters.json") return "/masters";
+  if (file === "topic-list.json") { const [subj, topic] = id.split("/"); return topic ? `/topics/${subj}#${slug(topic)}` : `/topics/${subj}`; }
+  if (file.startsWith("prep-")) return "/prep";
+  if (file === "profile.json") return "/fit";
+  return "/";
+}
+
+// Records the answer cites, else the best few that were retrieved.
+function shownRecords(m) {
+  const recs = m.records || [];
+  const cited = recs.filter((r) => m.content?.includes(r.ref));
+  return (cited.length ? cited : recs.slice(0, 4)).slice(0, 8);
+}
 
 const TASKS = [
   { id: "jobs", title: "Open lecturer jobs", desc: "Searches university career pages, bdjobs and notices for open CSE lecturer circulars, refreshes deadlines and moves closed posts to history.", file: "jobs.json" },
@@ -50,7 +70,7 @@ function Chat({ ready }) {
     setBusy(true);
     try {
       const r = await api("/api/assistant/chat", { messages: next, search });
-      setMessages([...next, { role: "assistant", content: r.text, sources: r.sources, model: r.model, notice: r.notice }]);
+      setMessages([...next, { role: "assistant", content: r.text, sources: r.sources, records: r.records, model: r.model, notice: r.notice }]);
     } catch (e) {
       setErr(e.message);
     } finally {
@@ -72,7 +92,7 @@ function Chat({ ready }) {
           <div className="py-6 text-center">
             <span className="brand-gradient mx-auto grid h-14 w-14 place-items-center rounded-2xl text-white shadow-lg"><Sparkles size={26} aria-hidden /></span>
             <p className="mt-3 font-semibold text-slate-900">Ask about jobs, deadlines, admissions or your preparation</p>
-            <p className="text-sm text-slate-500">Answers use Gemini with Google Search and cite their sources. English or বাংলা.</p>
+            <p className="text-sm text-slate-500">Answers draw on your own database (jobs, universities, masters, topics, profile) plus Google Search, and cite both. English or বাংলা.</p>
             <div className="mt-4 flex flex-wrap justify-center gap-2">
               {QUICK.map((q) => (
                 <button key={q} disabled={!ready} onClick={() => send(q)} className="cursor-pointer rounded-xl bg-surface/60 px-3 py-2 text-left text-xs font-medium text-slate-700 ring-1 ring-slate-200 transition hover:ring-orange-300 disabled:cursor-not-allowed disabled:opacity-50">{q}</button>
@@ -86,6 +106,16 @@ function Chat({ ready }) {
             <div className={`max-w-[85%] rounded-2xl px-4 py-3 ${m.role === "user" ? "bg-orange-50 text-slate-900 ring-1 ring-orange-200" : "bg-surface/70 text-slate-800 ring-1 ring-slate-200"}`}>
               {m.notice && <p className="mb-2 rounded-lg bg-orange-50 px-2.5 py-1.5 text-xs font-medium text-orange-800 ring-1 ring-orange-200">{m.notice}</p>}
               {m.role === "user" ? <p className="whitespace-pre-wrap text-sm">{m.content}</p> : <Markdown text={m.content} />}
+              {m.records?.length > 0 && (
+                <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-slate-200 pt-2">
+                  <span className="mr-1 inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500"><Database size={11} aria-hidden /> From your database</span>
+                  {shownRecords(m).map((r) => (
+                    <Link key={r.ref} href={recordHref(r)} title={r.ref} className="inline-flex max-w-[220px] items-center gap-1 rounded-full bg-orange-50 px-2 py-0.5 text-[11px] font-medium text-orange-800 ring-1 ring-orange-200 hover:ring-navy-300">
+                      <span className="truncate">{r.title}</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
               {m.sources?.length > 0 && (
                 <div className="mt-3 flex flex-wrap gap-1.5 border-t border-slate-200 pt-2">
                   {m.sources.slice(0, 8).map((s, j) => (

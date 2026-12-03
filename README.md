@@ -28,7 +28,10 @@ Salaries without a source are estimates and masters dates marked "expected" are 
 
 Open **AI Assistant** in the sidebar.
 
-- **Chat**: ask about circulars, deadlines, salaries, admissions or study plans. Answers use Google Search grounding and list their sources. Works in English and Bangla.
+- **Chat**: ask about circulars, deadlines, salaries, admissions or study plans. Works in English and Bangla.
+  - **Your database (RAG)**: every question is first matched against all JSON files in `src/data` (universities, jobs, masters, topics, prep maps, profile) with a BM25 keyword index (`src/lib/assistant/retrieve.js`). The best records go into the prompt, the answer cites them as `[file#id]`, and the chat shows them as **From your database** chips that open the matching page. A small Bangla→English word list lets Bangla questions match English data. The index rebuilds itself when a data file changes, so applied updates are searchable at once. No extra API calls or embeddings are used.
+  - **Web search**: with the toggle on, Gemini also uses Google Search grounding and lists its web sources (needs billing on the key's Google project; without it, chat falls back to the database only and says so).
+  - To see what would be retrieved for a question without calling Gemini, open `http://localhost:3100/api/assistant/search?q=your+question`.
 - **Update data**: three one-click tasks search the web and propose changes to `jobs.json`, `masters.json` and `universities.json` (15 universities per run). You review every change before pressing **Apply**; the old file is backed up to `.assistant/backups/`.
 
 ### Setup
