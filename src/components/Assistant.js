@@ -50,7 +50,7 @@ function Chat({ ready }) {
     setBusy(true);
     try {
       const r = await api("/api/assistant/chat", { messages: next, search });
-      setMessages([...next, { role: "assistant", content: r.text, sources: r.sources, model: r.model }]);
+      setMessages([...next, { role: "assistant", content: r.text, sources: r.sources, model: r.model, notice: r.notice }]);
     } catch (e) {
       setErr(e.message);
     } finally {
@@ -84,6 +84,7 @@ function Chat({ ready }) {
           <div key={i} className={`flex gap-3 ${m.role === "user" ? "flex-row-reverse" : ""}`}>
             <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl ${m.role === "user" ? "accent-gradient text-white" : "brand-gradient text-white"}`}>{m.role === "user" ? <User size={15} /> : <Bot size={15} />}</span>
             <div className={`max-w-[85%] rounded-2xl px-4 py-3 ${m.role === "user" ? "bg-orange-50 text-slate-900 ring-1 ring-orange-200" : "bg-surface/70 text-slate-800 ring-1 ring-slate-200"}`}>
+              {m.notice && <p className="mb-2 rounded-lg bg-orange-50 px-2.5 py-1.5 text-xs font-medium text-orange-800 ring-1 ring-orange-200">{m.notice}</p>}
               {m.role === "user" ? <p className="whitespace-pre-wrap text-sm">{m.content}</p> : <Markdown text={m.content} />}
               {m.sources?.length > 0 && (
                 <div className="mt-3 flex flex-wrap gap-1.5 border-t border-slate-200 pt-2">

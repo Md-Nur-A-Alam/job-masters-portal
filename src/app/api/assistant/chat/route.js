@@ -15,6 +15,15 @@ export async function POST(request) {
     const res = await generate({ apiKey: profile.apiKey, model: profile.model, system, contents, search });
     return Response.json({ ...res, model: profile.model });
   } catch (e) {
+    // Web search not allowed on this key: answer without it and say so.
+    if (e.code === "search-quota") {
+      try {
+        const res = await generate({ apiKey: profile.apiKey, model: profile.model, system, contents, search: false });
+        return Response.json({ ...res, model: profile.model, notice: "Web search is not available on this API key (free projects usually need billing for Google Search), so this answer was not checked against the web. Verify dates on the official site." });
+      } catch (e2) {
+        return Response.json({ error: e2.message }, { status: 502 });
+      }
+    }
     return Response.json({ error: e.message }, { status: 502 });
   }
 }

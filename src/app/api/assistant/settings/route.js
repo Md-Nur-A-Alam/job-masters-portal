@@ -19,7 +19,7 @@ export async function POST(request) {
     case "addProfile": {
       const { label, apiKey, model } = body;
       if (!apiKey?.trim()) return Response.json({ error: "API key is required." }, { status: 400 });
-      const p = { id: newId(), label: label?.trim() || `Account ${s.profiles.length + 1}`, apiKey: apiKey.trim(), model: model || "gemini-2.5-flash" };
+      const p = { id: newId(), label: label?.trim() || `Account ${s.profiles.length + 1}`, apiKey: apiKey.trim(), model: model || "gemini-flash-lite-latest" };
       s.profiles.push(p);
       if (!s.activeId) s.activeId = p.id;
       break;

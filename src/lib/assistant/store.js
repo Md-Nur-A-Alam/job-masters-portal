@@ -21,7 +21,7 @@ export async function getSettings() {
   const s = { ...EMPTY, ...(await readJson(SETTINGS, EMPTY)) };
   // Allow a key from .env.local as a fallback profile.
   if (!s.profiles.length && process.env.GEMINI_API_KEY) {
-    s.profiles = [{ id: "env", label: "From .env.local", apiKey: process.env.GEMINI_API_KEY, model: process.env.GEMINI_MODEL || "gemini-2.5-flash" }];
+    s.profiles = [{ id: "env", label: "From .env.local", apiKey: process.env.GEMINI_API_KEY, model: process.env.GEMINI_MODEL || "gemini-flash-lite-latest" }];
     s.activeId = "env";
   }
   return s;

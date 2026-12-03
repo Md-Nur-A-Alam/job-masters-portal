@@ -31,7 +31,7 @@ export default function Settings() {
   const [msg, setMsg] = useState("");
   const [models, setModels] = useState({});
   const [loadingModels, setLoadingModels] = useState(null);
-  const [form, setForm] = useState({ label: "", apiKey: "", model: "gemini-2.5-flash" });
+  const [form, setForm] = useState({ label: "", apiKey: "", model: "gemini-flash-lite-latest" });
   const [newModels, setNewModels] = useState([]);
   const [promptTab, setPromptTab] = useState("chat");
   const [draft, setDraft] = useState({});
