@@ -1,4 +1,4 @@
-# Job & Masters Portal: Overview
+# CSE Pathway: Overview
 
 ## 1. Purpose
 A personal decision-and-preparation site for a CSE graduate moving into teaching in Bangladesh. It answers four questions in one place: where to apply for a lecturer post, when to apply for a masters at BUET, KUET, CUET or RUET, what to study for each, and how competitive the profile is.
@@ -27,10 +27,15 @@ A personal decision-and-preparation site for a CSE graduate moving into teaching
 | **Prep** (`/prep`) | Three tabs: Lecturer map, Masters map, Study plan. Segment, subject, topic, atomic subtopics, with written, viva, demo and MCQ questions. Search, segment and question-type filters, tick-off progress bars. The study plan has weekly tasks, exam formats and resources. |
 | **Topic list** (`/topics`) | Full lecturer-test topic list built from your handwritten list and the BAUST CSE OBE syllabus 2021. Each topic has priority (must / should / good to know), question type (theory, math, code, diagram, viva) and source. A decision helper picks the next topics to study and ranks subjects by their share of a typical test. Filters, tick-off progress and print to PDF. |
 | **My fit** (`/fit`) | Transparent fit score per tier (CGPA, publications, teaching, competitive programming, masters, public-university degree). Highlights to stress, gaps with fixes, a CV checklist, courses you can teach today, and good first targets. |
+| **Topic subject pages** (`/topics/[subject]`) | One page per subject: tickable subtopics, priority and question-type filters, practice questions, deep links from search, previous/next navigation. |
+| **AI Assistant** (`/assistant`) | Chat with Gemini using Google Search grounding, and one-click web-search updates for jobs, M.Sc. windows and career pages, which you review and then apply. |
+| **Settings** (`/settings`) | Several Gemini accounts and keys, model picker, editable prompts, activity log. |
 | **Guide** (`/guide`) | FAQ for lecturer candidates, masters candidates and how to use the site. |
 
 ## 4. Cross-cutting functions
-- **Bilingual:** English and Bangla toggle in the navigation bar.
+- **Bilingual:** English and Bangla toggle in the top bar.
+- **Light and dark themes**, glass sidebar (collapsible) and mobile drawer, Ctrl+K command palette, scroll progress, back-to-top.
+- **Brand:** CSE Pathway logo and its navy/orange palette.
 - **JSON database:** all content lives in `src/data/*.json`, with no backend or login.
 - **Saved progress:** topic ticks, plan weeks, CV checklist, watchlist and language are stored in the browser (localStorage).
 - **Date logic:** countdowns, "days left" and upcoming-event filtering are calculated from today's date in the browser.

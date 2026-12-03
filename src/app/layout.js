@@ -22,7 +22,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${hind.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" className={`${jakarta.variable} ${hind.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="min-h-full font-sans text-slate-900">
         <Script id="theme-init" strategy="beforeInteractive">{themeScript}</Script>
         <ThemeProvider>
