@@ -7,9 +7,11 @@ import jobsData from "@/data/jobs.json";
 import masters from "@/data/masters.json";
 import { useLang } from "./LangProvider";
 import { Badge, Card, ExtLink, Kpi } from "./ui";
+import Image from "next/image";
+import { ArrowRight, Briefcase, Building2, CalendarClock, GraduationCap, ListChecks, Wallet } from "lucide-react";
 import { MONTH_LABELS, daysBetween, fmt, parseWindow, taka, toDate, useToday, windowMonths } from "@/lib/dates";
 
-const COLORS = ["#4f46e5", "#0ea5e9", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6", "#14b8a6", "#64748b"];
+const COLORS = ["#134a8c", "#ff6a00", "#1f5aa3", "#ff9a52", "#4a7cbd", "#c64600", "#7fa6d6", "#0a2d5c"];
 
 function median(a) {
   if (!a.length) return 0;
@@ -67,24 +69,44 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold">{t("dashboard")}</h1>
-        <p className="text-sm text-slate-600">
-          {jobsData.note}
-        </p>
-      </div>
+      <section className="brand-gradient glossy relative overflow-hidden rounded-[2rem] p-6 text-white shadow-2xl shadow-navy-900/30 sm:p-10">
+        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-orange-500/35 blur-3xl" aria-hidden />
+        <div className="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-sky-400/20 blur-3xl" aria-hidden />
+        <div className="relative grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-widest text-orange-200 ring-1 ring-white/20">{t("tagline")}</span>
+            <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{t("heroTitle")}</h1>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">{t("heroSub")}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/topics" className="accent-gradient inline-flex min-h-11 items-center gap-2 rounded-xl px-5 text-sm font-bold text-white shadow-lg shadow-orange-600/30 transition hover:-translate-y-0.5">
+                <ListChecks size={18} aria-hidden /> {t("getStarted")}
+              </Link>
+              <Link href="/jobs" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white/15 px-5 text-sm font-bold ring-1 ring-white/30 backdrop-blur transition hover:bg-white/25">
+                {t("seeJobs")} <ArrowRight size={16} aria-hidden />
+              </Link>
+            </div>
+            <p className="mt-5 text-xs text-white/60">{jobsData.note}</p>
+          </div>
+          <div className="hidden justify-center lg:flex">
+            <div className="rounded-[2rem] bg-white/95 p-6 shadow-2xl ring-1 ring-white/40 [animation:fade-up_700ms_ease-out_both]">
+              <Image src="/brand/mark.png" alt="" width={480} height={288} className="h-auto w-72" priority />
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
-        <Kpi label="Private universities with CSE" value={cse.length} sub={`of ${universities.length} listed`} />
-        <Kpi label="With a careers page" value={withPortal.length} tone="emerald" sub="portals to bookmark" />
-        <Kpi label={t("openJobs")} value={openCount} tone="amber" sub="CSE / related, today" />
+      <div className="stagger grid grid-cols-2 gap-3 md:grid-cols-5">
+        <Kpi icon={Building2} label="Private universities with CSE" value={cse.length} sub={`of ${universities.length} listed`} />
+        <Kpi icon={Briefcase} label="With a careers page" value={withPortal.length} tone="emerald" sub="portals to bookmark" />
+        <Kpi icon={CalendarClock} label={t("openJobs")} value={openCount} tone="amber" sub="CSE / related, today" />
         <Kpi
+          icon={GraduationCap}
           label="Next M.Sc. window"
           value={nextMasters ? nextMasters.label.split(" ")[0] : "—"}
           tone="rose"
           sub={nextMasters ? `${fmt(nextMasters.date, lang)}${today ? ` · in ${daysBetween(today, nextMasters.date)}d` : ""}` : ""}
         />
-        <Kpi label="Salary reports" value={cse.filter((u) => u.salary?.reported).length} tone="sky" sub="others estimated" />
+        <Kpi icon={Wallet} label="Salary reports" value={cse.filter((u) => u.salary?.reported).length} tone="sky" sub="others estimated" />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-5">
@@ -123,8 +145,8 @@ export default function Dashboard() {
             {monthCounts.map((c, m) => (
               <div
                 key={m}
-                className={`rounded-lg p-2 text-center ${m === nowMonth ? "ring-2 ring-indigo-600" : ""}`}
-                style={{ background: `rgba(79,70,229,${0.08 + (c / maxMonth) * 0.8})`, color: c / maxMonth > 0.5 ? "white" : "#1e293b" }}
+                className={`rounded-lg p-2 text-center ${m === nowMonth ? "ring-2 ring-orange-500" : ""}`}
+                style={{ background: `rgba(19,74,140,${0.1 + (c / maxMonth) * 0.8})`, color: c / maxMonth > 0.5 ? "white" : "var(--color-slate-800)" }}
               >
                 <div className="text-xs">{MONTH_LABELS[m]}</div>
                 <div className="text-lg font-bold">{c}</div>
@@ -178,9 +200,9 @@ export default function Dashboard() {
 
       <Card title="Start here">
         <div className="grid gap-3 text-sm md:grid-cols-3">
-          <Link href="/jobs" className="rounded-xl bg-amber-50 p-4 hover:bg-amber-100"><b>Jobs</b><br />Open posts with countdowns and a weekly check list.</Link>
-          <Link href="/masters" className="rounded-xl bg-indigo-50 p-4 hover:bg-indigo-100"><b>Masters</b><br />BUET, KUET, CUET, RUET dates, cost and eligibility.</Link>
-          <Link href="/prep" className="rounded-xl bg-emerald-50 p-4 hover:bg-emerald-100"><b>Prep</b><br />Atomic topic maps, questions and a study plan.</Link>
+          <Link href="/jobs" className="lift rounded-2xl bg-orange-50 p-4 ring-1 ring-orange-200"><b>Jobs</b><br />Open posts with countdowns and a weekly check list.</Link>
+          <Link href="/masters" className="lift rounded-2xl bg-navy-50 p-4 ring-1 ring-navy-200"><b>Masters</b><br />BUET, KUET, CUET, RUET dates, cost and eligibility.</Link>
+          <Link href="/prep" className="lift rounded-2xl bg-emerald-50 p-4 ring-1 ring-emerald-200"><b>Prep</b><br />Atomic topic maps, questions and a study plan.</Link>
         </div>
       </Card>
     </div>

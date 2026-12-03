@@ -1,23 +1,35 @@
+import { Hind_Siliguri, Plus_Jakarta_Sans } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { LangProvider } from "@/components/LangProvider";
-import Nav from "@/components/Nav";
+import { ThemeProvider, themeScript } from "@/components/ThemeProvider";
+import AppShell from "@/components/AppShell";
+
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
+const hind = Hind_Siliguri({ subsets: ["bengali", "latin"], weight: ["400", "500", "600", "700"], variable: "--font-hind", display: "swap" });
 
 export const metadata = {
-  title: "CSE Teaching Career Hub",
-  description: "Lecturer jobs at Bangladeshi private universities and M.Sc. admission at BUET, KUET, CUET and RUET",
+  title: { default: "CSE Pathway · Learn, Prepare, Grow", template: "%s · CSE Pathway" },
+  description: "CSE lecturer jobs at Bangladeshi private universities, M.Sc. admission at BUET, KUET, CUET and RUET, and a syllabus-mapped preparation topic list.",
+};
+
+export const viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#eef4fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#060d1c" },
+  ],
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="flex min-h-full flex-col bg-slate-50 text-slate-900">
-        <LangProvider>
-          <Nav />
-          <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">{children}</main>
-          <footer className="py-6 text-center text-xs text-slate-500">
-            Data lives in src/data/*.json. Salaries without a source are estimates. Verify every deadline on the official portal.
-          </footer>
-        </LangProvider>
+    <html lang="en" className={`${jakarta.variable} ${hind.variable} h-full antialiased`} suppressHydrationWarning>
+      <body className="min-h-full font-sans text-slate-900">
+        <Script id="theme-init" strategy="beforeInteractive">{themeScript}</Script>
+        <ThemeProvider>
+          <LangProvider>
+            <AppShell>{children}</AppShell>
+          </LangProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

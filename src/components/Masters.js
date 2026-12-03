@@ -33,7 +33,7 @@ export default function Masters() {
           const w = parseWindow(next.window);
           const d = today ? daysBetween(today, w.start) : null;
           return (
-            <button key={m.id} onClick={() => setSel(m.id)} className={`rounded-2xl bg-white p-4 text-left shadow-sm ring-1 transition ${sel === m.id ? "ring-2 ring-indigo-600" : "ring-slate-200 hover:ring-indigo-300"}`}>
+            <button key={m.id} onClick={() => setSel(m.id)} className={`glass glossy lift rounded-2xl p-4 text-left transition ${sel === m.id ? "ring-2 ring-orange-500" : ""}`}>
               <div className="flex items-center justify-between"><b className="text-lg">{m.acronym}</b><Stars n={m.difficulty} /></div>
               <div className="text-xs text-slate-500">{m.city} · difficulty</div>
               <div className="mt-2 text-sm">{next.semester}</div>
@@ -99,8 +99,8 @@ export default function Masters() {
               <BarChart data={costData}>
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="name" /><YAxis tickFormatter={(v) => `${v / 1000}k`} /><Tooltip formatter={(v) => taka(v)} />
-                <Bar dataKey="min" stackId="a" fill="#4f46e5" name="Minimum" />
-                <Bar dataKey="extra" stackId="a" fill="#a5b4fc" name="Up to" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="min" stackId="a" fill="#134a8c" name="Minimum" />
+                <Bar dataKey="extra" stackId="a" fill="#ff9a52" name="Up to" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

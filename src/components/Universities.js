@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import universities from "@/data/universities.json";
 import { useLang } from "./LangProvider";
 import { Badge, Card, ExtLink, PageHeader, tierTone } from "./ui";
@@ -12,6 +12,8 @@ const mid = (u) => u.salary?.reported ?? (u.salary?.estimatedRange ? Math.round(
 export default function Universities() {
   const { t } = useLang();
   const [q, setQ] = useState("");
+  // Prefill from ?q= (used by the Ctrl+K search).
+  useEffect(() => { const v = new URLSearchParams(location.search).get("q"); if (v) setQ(v); }, []);
   const [tier, setTier] = useState("all");
   const [division, setDivision] = useState("all");
   const [onlyCSE, setOnlyCSE] = useState(true);
@@ -44,7 +46,7 @@ export default function Universities() {
   }, [q, tier, division, onlyCSE, onlyPortal, minSalary, sort]);
 
   const toggleWatch = (id) => setWatch((w) => (w.includes(id) ? w.filter((x) => x !== id) : [...w, id]));
-  const input = "rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm";
+  const input = "h-10 rounded-xl border border-slate-200 bg-surface/70 px-3 text-sm shadow-sm outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-200";
 
   return (
     <div>
@@ -88,7 +90,7 @@ export default function Universities() {
           const isOpen = open === u.id;
           const starred = watch.includes(u.id);
           return (
-            <div key={u.id} className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
+            <div key={u.id} className="glass glossy lift rounded-2xl p-4">
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <div className="font-semibold leading-tight">{u.acronym}</div>

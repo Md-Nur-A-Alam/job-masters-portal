@@ -1,10 +1,227 @@
 @import "tailwindcss";
 @import "leaflet/dist/leaflet.css";
 
-body {
-  font-family: system-ui, -apple-system, "Segoe UI", "Nirmala UI", "Noto Sans Bengali", Arial, sans-serif;
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Brand palette from the CSE Pathway logo: navy #0a2d5c and orange #ff6a00.
+   "indigo" is remapped to the logo navy so every existing indigo utility follows the brand. */
+@theme {
+  --color-indigo-50: #eef4fb;
+  --color-indigo-100: #d9e6f5;
+  --color-indigo-200: #b3cbe9;
+  --color-indigo-300: #7fa6d6;
+  --color-indigo-400: #4a7cbd;
+  --color-indigo-500: #1f5aa3;
+  --color-indigo-600: #134a8c;
+  --color-indigo-700: #0d3a73;
+  --color-indigo-800: #0a2d5c;
+  --color-indigo-900: #071f42;
+  --color-indigo-950: #04132b;
+  --color-orange-50: #fff4ec;
+  --color-orange-100: #ffe4d1;
+  --color-orange-200: #ffc6a0;
+  --color-orange-300: #ffa064;
+  --color-orange-400: #ff7f2e;
+  --color-orange-500: #ff6a00;
+  --color-orange-600: #f05a00;
+  --color-orange-700: #c64600;
+  --color-orange-800: #9c3800;
+  --color-orange-900: #7a2e05;
+  --color-orange-950: #431602;
+  --color-brand-50: #fff4ec;
+  --color-brand-100: #ffe4d1;
+  --color-brand-200: #ffc6a0;
+  --color-brand-300: #ffa064;
+  --color-brand-400: #ff7f2e;
+  --color-brand-500: #ff6a00;
+  --color-brand-600: #f05a00;
+  --color-brand-700: #c64600;
+  --color-brand-800: #9c3800;
+  --color-brand-900: #7a2e05;
+  --color-brand-950: #431602;
+  --color-navy-50: #eef4fb;
+  --color-navy-100: #d9e6f5;
+  --color-navy-200: #b3cbe9;
+  --color-navy-300: #7fa6d6;
+  --color-navy-400: #4a7cbd;
+  --color-navy-500: #1f5aa3;
+  --color-navy-600: #134a8c;
+  --color-navy-700: #0d3a73;
+  --color-navy-800: #0a2d5c;
+  --color-navy-900: #071f42;
+  --color-navy-950: #04132b;
+  --color-surface: #ffffff;
+  --font-sans: var(--font-jakarta), var(--font-bangla), ui-sans-serif, system-ui, sans-serif;
+  --font-bangla: var(--font-hind);
 }
 
-.leaflet-container {
-  font-family: inherit;
+:root {
+  --bg-glow-1: rgb(19 74 140 / 0.18);
+  --bg-glow-2: rgb(255 106 0 / 0.14);
+  --glass-bg: rgb(255 255 255 / 0.62);
+  --glass-border: rgb(255 255 255 / 0.7);
+  --glass-shadow: 0 1px 0 0 rgb(255 255 255 / 0.7) inset, 0 12px 32px -14px rgb(7 31 66 / 0.28);
+  --grid-line: rgb(10 45 92 / 0.05);
+  color-scheme: light;
 }
+
+/* Dark theme: re-tone the slate scale and the tints so every page adapts without per-component classes. */
+.dark {
+  --color-surface: #0e1a31;
+  --color-slate-50: #060d1c;
+  --color-slate-100: #111c33;
+  --color-slate-200: #1b2944;
+  --color-slate-300: #2a3b5c;
+  --color-slate-400: #5b6b85;
+  --color-slate-500: #93a3bb;
+  --color-slate-600: #b0bdd0;
+  --color-slate-700: #cdd6e4;
+  --color-slate-800: #e1e7f0;
+  --color-slate-900: #f1f5f9;
+  --color-indigo-50: color-mix(in oklab, #4a7cbd 12%, transparent);
+  --color-indigo-100: color-mix(in oklab, #4a7cbd 20%, transparent);
+  --color-indigo-200: color-mix(in oklab, #4a7cbd 30%, transparent);
+  --color-indigo-300: color-mix(in oklab, #4a7cbd 45%, transparent);
+  --color-indigo-700: #9dbcf0;
+  --color-indigo-800: #c3d6f5;
+  --color-indigo-900: #e0eafa;
+  --color-amber-50: color-mix(in oklab, oklch(76.9% 0.188 70.08) 12%, transparent);
+  --color-amber-100: color-mix(in oklab, oklch(76.9% 0.188 70.08) 20%, transparent);
+  --color-amber-200: color-mix(in oklab, oklch(76.9% 0.188 70.08) 30%, transparent);
+  --color-amber-300: color-mix(in oklab, oklch(76.9% 0.188 70.08) 45%, transparent);
+  --color-amber-700: oklch(87.9% 0.169 91.605);
+  --color-amber-800: oklch(92.4% 0.12 95.746);
+  --color-amber-900: oklch(96.2% 0.059 95.617);
+  --color-emerald-50: color-mix(in oklab, oklch(69.6% 0.17 162.48) 12%, transparent);
+  --color-emerald-100: color-mix(in oklab, oklch(69.6% 0.17 162.48) 20%, transparent);
+  --color-emerald-200: color-mix(in oklab, oklch(69.6% 0.17 162.48) 30%, transparent);
+  --color-emerald-300: color-mix(in oklab, oklch(69.6% 0.17 162.48) 45%, transparent);
+  --color-emerald-700: oklch(84.5% 0.143 164.978);
+  --color-emerald-800: oklch(90.5% 0.093 164.15);
+  --color-emerald-900: oklch(95% 0.052 163.051);
+  --color-rose-50: color-mix(in oklab, oklch(64.5% 0.246 16.439) 12%, transparent);
+  --color-rose-100: color-mix(in oklab, oklch(64.5% 0.246 16.439) 20%, transparent);
+  --color-rose-200: color-mix(in oklab, oklch(64.5% 0.246 16.439) 30%, transparent);
+  --color-rose-300: color-mix(in oklab, oklch(64.5% 0.246 16.439) 45%, transparent);
+  --color-rose-700: oklch(81% 0.117 11.638);
+  --color-rose-800: oklch(89.2% 0.058 10.001);
+  --color-rose-900: oklch(94.1% 0.03 12.58);
+  --color-sky-50: color-mix(in oklab, oklch(68.5% 0.169 237.323) 12%, transparent);
+  --color-sky-100: color-mix(in oklab, oklch(68.5% 0.169 237.323) 20%, transparent);
+  --color-sky-200: color-mix(in oklab, oklch(68.5% 0.169 237.323) 30%, transparent);
+  --color-sky-300: color-mix(in oklab, oklch(68.5% 0.169 237.323) 45%, transparent);
+  --color-sky-700: oklch(82.8% 0.111 230.318);
+  --color-sky-800: oklch(90.1% 0.058 230.902);
+  --color-sky-900: oklch(95.1% 0.026 236.824);
+  --color-orange-50: color-mix(in oklab, #ff6a00 12%, transparent);
+  --color-orange-100: color-mix(in oklab, #ff6a00 20%, transparent);
+  --color-orange-200: color-mix(in oklab, #ff6a00 30%, transparent);
+  --color-orange-300: color-mix(in oklab, #ff6a00 45%, transparent);
+  --color-orange-700: #ffa064;
+  --color-orange-800: #ffc6a0;
+  --color-orange-900: #ffe4d1;
+  --color-red-50: color-mix(in oklab, oklch(63.7% 0.237 25.331) 12%, transparent);
+  --color-red-100: color-mix(in oklab, oklch(63.7% 0.237 25.331) 20%, transparent);
+  --color-red-200: color-mix(in oklab, oklch(63.7% 0.237 25.331) 30%, transparent);
+  --color-red-300: color-mix(in oklab, oklch(63.7% 0.237 25.331) 45%, transparent);
+  --color-red-700: oklch(80.8% 0.114 19.571);
+  --color-red-800: oklch(88.5% 0.062 18.334);
+  --color-red-900: oklch(93.6% 0.032 17.717);
+  --color-navy-50: color-mix(in oklab, #4a7cbd 12%, transparent);
+  --color-navy-100: color-mix(in oklab, #4a7cbd 20%, transparent);
+  --color-navy-200: color-mix(in oklab, #4a7cbd 30%, transparent);
+  --color-navy-300: color-mix(in oklab, #4a7cbd 45%, transparent);
+  --color-navy-700: #9dbcf0;
+  --color-navy-800: #c3d6f5;
+  --color-navy-900: #e0eafa;
+  --color-brand-50: color-mix(in oklab, #ff6a00 12%, transparent);
+  --color-brand-100: color-mix(in oklab, #ff6a00 20%, transparent);
+  --color-brand-200: color-mix(in oklab, #ff6a00 30%, transparent);
+  --color-brand-300: color-mix(in oklab, #ff6a00 45%, transparent);
+  --color-brand-700: #ffa064;
+  --color-brand-800: #ffc6a0;
+  --color-brand-900: #ffe4d1;
+  --bg-glow-1: rgb(31 90 163 / 0.35);
+  --bg-glow-2: rgb(255 106 0 / 0.16);
+  --glass-bg: rgb(14 26 49 / 0.58);
+  --glass-border: rgb(255 255 255 / 0.08);
+  --glass-shadow: 0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 16px 40px -18px rgb(0 0 0 / 0.7);
+  --grid-line: rgb(255 255 255 / 0.035);
+  color-scheme: dark;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background-color: var(--color-slate-50);
+  background-image:
+    radial-gradient(60rem 40rem at -10% -10%, var(--bg-glow-1), transparent 60%),
+    radial-gradient(50rem 36rem at 110% 110%, var(--bg-glow-2), transparent 60%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: auto, auto, 32px 32px, 32px 32px;
+  background-attachment: fixed;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+html[lang="bn"] body { font-family: var(--font-hind), var(--font-jakarta), sans-serif; }
+
+@layer components {
+/* Glass surfaces */
+.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+.glossy { position: relative; overflow: hidden; isolation: isolate; }
+.glossy::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.35), rgb(255 255 255 / 0) 42%);
+}
+.dark .glossy::before { background: linear-gradient(135deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0) 42%); }
+.brand-gradient { background-image: linear-gradient(135deg, #0a2d5c 0%, #134a8c 55%, #1f5aa3 100%); }
+.accent-gradient { background-image: linear-gradient(135deg, #ff7f2e, #f05a00); }
+.text-gradient { background: linear-gradient(90deg, #ff7f2e, #f05a00); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+}
+
+/* Motion */
+@keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes scale-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes shimmer { to { background-position: 200% 0; } }
+.animate-page { animation: fade-up 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-scale { animation: scale-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.stagger > * { animation: fade-up 480ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.stagger > *:nth-child(1) { animation-delay: 45ms; }
+.stagger > *:nth-child(2) { animation-delay: 90ms; }
+.stagger > *:nth-child(3) { animation-delay: 135ms; }
+.stagger > *:nth-child(4) { animation-delay: 180ms; }
+.stagger > *:nth-child(5) { animation-delay: 225ms; }
+.stagger > *:nth-child(6) { animation-delay: 270ms; }
+.stagger > *:nth-child(7) { animation-delay: 315ms; }
+.stagger > *:nth-child(8) { animation-delay: 360ms; }
+.stagger > *:nth-child(9) { animation-delay: 405ms; }
+.stagger > *:nth-child(10) { animation-delay: 450ms; }
+.stagger > *:nth-child(11) { animation-delay: 495ms; }
+.stagger > *:nth-child(12) { animation-delay: 540ms; }
+.lift { transition: transform 200ms ease, box-shadow 200ms ease; }
+.lift:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -18px rgb(7 31 66 / 0.45); }
+.shine { background-size: 200% 100%; background-image: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.25) 50%, transparent 70%); animation: shimmer 2.4s linear infinite; }
+
+:focus-visible { outline: 2px solid #ff6a00; outline-offset: 2px; border-radius: 6px; }
+::selection { background: rgb(255 106 0 / 0.25); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  body { background: white !important; }
+  .glass { backdrop-filter: none; box-shadow: none; border-color: #ddd; }
+}
+
+.leaflet-container { font-family: inherit; border-radius: 1rem; }
+.dark .leaflet-tile { filter: brightness(0.75) invert(1) contrast(0.9) hue-rotate(200deg) saturate(0.4) brightness(0.9); }
+.recharts-text { fill: var(--color-slate-500); }
+.recharts-cartesian-grid line { stroke: var(--color-slate-200); }
+.recharts-default-tooltip { background: var(--glass-bg) !important; border-radius: 12px; border: 1px solid var(--glass-border) !important; backdrop-filter: blur(12px); }

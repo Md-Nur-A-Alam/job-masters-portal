@@ -5,7 +5,7 @@ import universities from "@/data/universities.json";
 import masters from "@/data/masters.json";
 import { taka } from "@/lib/dates";
 
-const TIER_COLOR = { 1: "#dc2626", 2: "#f59e0b", 3: "#0ea5e9" };
+const TIER_COLOR = { 1: "#e11d48", 2: "#ff6a00", 3: "#1f5aa3" };
 
 export default function MapView({ tiers, showApprox, showMasters, onlyCSE }) {
   const list = universities.filter(
@@ -34,7 +34,7 @@ export default function MapView({ tiers, showApprox, showMasters, onlyCSE }) {
       ))}
       {showMasters &&
         masters.universities.map((m) => (
-          <CircleMarker key={m.id} center={[m.lat, m.lng]} radius={11} pathOptions={{ color: "#4f1d96", weight: 3, fillColor: "#8b5cf6", fillOpacity: 0.95 }}>
+          <CircleMarker key={m.id} center={[m.lat, m.lng]} radius={11} pathOptions={{ color: "#ff6a00", weight: 3, fillColor: "#ff9a52", fillOpacity: 0.95 }}>
             <Popup>
               <div className="text-sm">
                 <b>{m.acronym}</b> (M.Sc. target)

@@ -135,7 +135,7 @@ export default function PrepMap() {
       <PageHeader title={t("prep")} subtitle="Segment → subject → topic → atomic subtopics, with questions. Tick topics as you master them; progress is saved in this browser." />
       <div className="mb-4 flex gap-2">
         {tabs.map(([id, label]) => (
-          <button key={id} onClick={() => setTab(id)} className={`rounded-lg px-4 py-2 text-sm ${tab === id ? "bg-indigo-700 text-white" : "bg-white ring-1 ring-slate-200 hover:bg-slate-100"}`}>{label}</button>
+          <button key={id} onClick={() => setTab(id)} className={`min-h-10 cursor-pointer rounded-xl px-4 py-2 text-sm font-semibold transition ${tab === id ? "brand-gradient text-white shadow" : "glass text-slate-700 ring-1 ring-slate-200 hover:bg-slate-100"}`}>{label}</button>
         ))}
       </div>
       {tab === "lecturer" && <MapSection data={lecturer} storeKey="prep-lecturer" />}
