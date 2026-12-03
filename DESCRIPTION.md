@@ -13,6 +13,7 @@ A personal decision-and-preparation site for a CSE graduate moving into teaching
 | Masters universities | 4 (BUET, KUET, CUET, RUET) |
 | Lecturer prep map | 6 segments, 19 subjects, 84 topics, 130 sample questions |
 | Masters prep map | 6 segments, 13 subjects, 37 topics, 38 sample questions |
+| Full topic list | 14 subjects, 167 topics (your list + BAUST syllabus) |
 | Study plan | 16 weeks |
 
 ## 3. Pages and features
@@ -24,6 +25,7 @@ A personal decision-and-preparation site for a CSE graduate moving into teaching
 | **Jobs** (`/jobs`) | Open posts with a countdown to the deadline; recent history; job aggregators; the watchlist; a weekly check routine. |
 | **Masters** (`/masters`) | A card per university with the next expected window and a confidence badge; detail panel with programme, intakes, pattern, cost estimate, fees, duration, seats, funding, eligibility, selection method, tips, past cycles with sources; cost chart and document checklist. |
 | **Prep** (`/prep`) | Three tabs: Lecturer map, Masters map, Study plan. Segment, subject, topic, atomic subtopics, with written, viva, demo and MCQ questions. Search, segment and question-type filters, tick-off progress bars. The study plan has weekly tasks, exam formats and resources. |
+| **Topic list** (`/topics`) | Full lecturer-test topic list built from your handwritten list and the BAUST CSE OBE syllabus 2021. Each topic has priority (must / should / good to know), question type (theory, math, code, diagram, viva) and source. A decision helper picks the next topics to study and ranks subjects by their share of a typical test. Filters, tick-off progress and print to PDF. |
 | **My fit** (`/fit`) | Transparent fit score per tier (CGPA, publications, teaching, competitive programming, masters, public-university degree). Highlights to stress, gaps with fixes, a CV checklist, courses you can teach today, and good first targets. |
 | **Guide** (`/guide`) | FAQ for lecturer candidates, masters candidates and how to use the site. |
 

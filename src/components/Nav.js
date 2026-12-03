@@ -12,6 +12,7 @@ const links = [
   ["/jobs", "jobs"],
   ["/masters", "masters"],
   ["/prep", "prep"],
+  ["/topics", "topics"],
   ["/fit", "fit"],
   ["/guide", "guide"],
 ];

@@ -7,6 +7,7 @@ export const dict = {
   jobs: { en: "Jobs", bn: "চাকরি" },
   masters: { en: "Masters", bn: "মাস্টার্স" },
   prep: { en: "Prep", bn: "প্রস্তুতি" },
+  topics: { en: "Topic list", bn: "টপিক তালিকা" },
   fit: { en: "My fit", bn: "আমার যোগ্যতা" },
   guide: { en: "Guide & FAQ", bn: "গাইড ও প্রশ্নোত্তর" },
   today: { en: "Today", bn: "আজ" },
