@@ -11,7 +11,7 @@ A personal decision-and-preparation site for a CSE graduate moving into teaching
 | Private universities listed | 111 (100 with a CSE department, 70 with a careers page) |
 | Open lecturer posts tracked | 5, plus recent history and job aggregators |
 | Masters universities | 4 (BUET, KUET, CUET, RUET) |
-| Lecturer prep map | 6 segments, 19 subjects, 68 topics, 98 sample questions |
+| Lecturer prep map | 6 segments, 19 subjects, 84 topics, 130 sample questions |
 | Masters prep map | 6 segments, 13 subjects, 37 topics, 38 sample questions |
 | Study plan | 16 weeks |
 
