@@ -150,6 +150,91 @@
   color-scheme: dark;
 }
 
+/* Scholar theme: ivory paper, ink-navy structure, and four accents that each mean one thing:
+   teal = information / navigation, burnt orange = action, crimson = must / urgent, gold = highlight.
+   High contrast (ink text on paper), solid cards instead of frosted glass, serif headings. */
+.scholar {
+  --color-surface: #fffdf8;
+  --color-slate-50: #f4efe4;
+  --color-slate-100: #ece4d4;
+  --color-slate-200: #dccfb8;
+  --color-slate-300: #c4b393;
+  --color-slate-400: #8c7f66;
+  --color-slate-500: #5e5545;
+  --color-slate-600: #463f34;
+  --color-slate-700: #312c25;
+  --color-slate-800: #211d18;
+  --color-slate-900: #12100c;
+  --color-navy-50: #e8eef7;
+  --color-navy-100: #cfdcee;
+  --color-navy-200: #a7bfdf;
+  --color-navy-700: #0b2545;
+  --color-navy-800: #0b2545;
+  --color-navy-900: #071a33;
+  --color-indigo-50: #e8eef7;
+  --color-indigo-100: #cfdcee;
+  --color-indigo-200: #a7bfdf;
+  --color-indigo-700: #0b2545;
+  --color-indigo-800: #0b2545;
+  --color-sky-50: #e3f3f0;
+  --color-sky-100: #c4e7e1;
+  --color-sky-200: #93d1c6;
+  --color-sky-300: #5fb6a8;
+  --color-sky-400: #2f9a8b;
+  --color-sky-500: #0f8576;
+  --color-sky-600: #0f766e;
+  --color-sky-700: #0f5f58;
+  --color-sky-800: #114e49;
+  --color-sky-900: #0c3b37;
+  --color-rose-50: #fbe9ec;
+  --color-rose-100: #f6d0d7;
+  --color-rose-200: #eaa5b1;
+  --color-rose-500: #b4173e;
+  --color-rose-600: #9f1239;
+  --color-rose-700: #881337;
+  --color-rose-800: #6d0f2c;
+  --color-amber-400: #d4a72c;
+  --color-amber-500: #c8961b;
+  --color-orange-500: #e35d0a;
+  --color-orange-600: #c94f06;
+  --color-orange-700: #a84105;
+  --color-emerald-500: #0f8a5f;
+  --color-emerald-600: #0b734f;
+  --color-emerald-700: #0a5c40;
+  --bg-glow-1: rgb(15 118 110 / 0.10);
+  --bg-glow-2: rgb(227 93 10 / 0.08);
+  --glass-bg: rgb(255 253 248 / 0.96);
+  --glass-border: #d8cbb2;
+  --glass-shadow: 0 1px 0 0 rgb(255 255 255 / 0.9) inset, 0 1px 2px rgb(11 37 69 / 0.08), 0 14px 30px -20px rgb(11 37 69 / 0.45);
+  --grid-line: rgb(11 37 69 / 0.055);
+  color-scheme: light;
+}
+.scholar .glass { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.scholar .glossy::before { background: linear-gradient(180deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 30%); }
+.scholar .brand-gradient { background-image: linear-gradient(135deg, #0b2545 0%, #13406b 60%, #0f766e 130%); }
+.scholar .accent-gradient { background-image: linear-gradient(135deg, #ee6a12, #c94f06); }
+.scholar .text-gradient { background: linear-gradient(90deg, #ee6a12, #c94f06); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.scholar h1, .scholar h2 { font-family: var(--font-serif), var(--font-hind), Georgia, serif; letter-spacing: -0.005em; }
+html[lang="bn"].scholar h1, html[lang="bn"].scholar h2 { font-family: var(--font-hind), var(--font-serif), serif; }
+
+/* Scholar: the navigation is a solid ink-navy panel with light text and an orange current page. */
+.scholar [data-panel="nav"] {
+  background: linear-gradient(180deg, #0b2545 0%, #0e2f57 100%);
+  border-color: #0b2545;
+  box-shadow: 0 20px 40px -20px rgb(11 37 69 / 0.65);
+  --color-slate-500: #9fb3cf;
+  --color-slate-700: #dfe8f4;
+  --color-navy-800: #ffffff;
+  --color-surface: #ffffff;
+}
+.scholar [data-panel="nav"]::before { background: linear-gradient(160deg, rgb(255 255 255 / 0.08), transparent 40%); }
+.scholar [data-panel="nav"] a:not([aria-current]):hover { background: rgb(255 255 255 / 0.08); color: #fff; }
+.scholar [data-panel="nav"] [aria-current="page"] { background-image: linear-gradient(135deg, #ee6a12, #c94f06); box-shadow: 0 10px 24px -12px rgb(227 93 10 / 0.8); }
+.scholar [data-panel="nav"] [aria-current="page"] svg { color: #fff; }
+.scholar [data-panel="nav"] [aria-current="page"] > span:first-child { background: #fff; }
+.scholar [data-panel="nav"] button { color: #9fb3cf; }
+.scholar [data-panel="nav"] button:hover { background: rgb(255 255 255 / 0.08); color: #fff; }
+
 html { scroll-behavior: smooth; }
 body {
   background-color: var(--color-slate-50);

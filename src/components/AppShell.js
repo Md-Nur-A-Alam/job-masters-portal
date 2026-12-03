@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowUp, ChevronsLeft, Menu, Moon, Search, Sun, X } from "lucide-react";
+import { ArrowUp, BookOpenText, ChevronsLeft, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { useLang } from "./LangProvider";
 import { useTheme } from "./ThemeProvider";
 import { NAV, isActive } from "./nav-items";
@@ -65,7 +65,7 @@ function IconButton({ label, onClick, children, className = "" }) {
 
 export default function AppShell({ children }) {
   const { t, lang, setLang } = useLang();
-  const { theme, toggle } = useTheme();
+  const { theme, setTheme } = useTheme();
   const today = useToday();
   const path = usePathname();
   const [drawer, setDrawer] = useState(false);
@@ -103,6 +103,7 @@ export default function AppShell({ children }) {
 
       {/* Desktop sidebar */}
       <aside
+        data-panel="nav"
         className={`glass glossy fixed inset-y-3 left-3 z-[1100] hidden flex-col rounded-3xl p-3 transition-[width] duration-300 ease-out lg:flex print:hidden ${collapsed ? "w-[72px]" : "w-[256px]"}`}
       >
         <Link href="/" className="mb-6 px-1 pt-1" aria-label="CSE Pathway home"><Brand compact={collapsed} tagline={t("tagline")} /></Link>
@@ -122,6 +123,7 @@ export default function AppShell({ children }) {
         <div onClick={() => setDrawer(false)} className={`absolute inset-0 bg-navy-950/40 backdrop-blur-sm transition-opacity duration-300 ${drawer ? "opacity-100" : "opacity-0"}`} />
         <aside
           role="dialog"
+          data-panel="nav"
           aria-modal="true"
           aria-label={t("menu")}
           className={`glass glossy absolute inset-y-2 left-2 flex w-[290px] max-w-[85vw] flex-col rounded-3xl p-4 transition-transform ${drawer ? "translate-x-0 duration-300 ease-out" : "-translate-x-[110%] duration-200 ease-in"}`}
@@ -161,12 +163,14 @@ export default function AppShell({ children }) {
                 </button>
               ))}
             </div>
-            <IconButton label={theme === "dark" ? t("themeLight") : t("themeDark")} onClick={toggle}>
-              <span className="relative block h-5 w-5">
-                <Sun size={20} className={`absolute inset-0 transition-all duration-300 ${theme === "dark" ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-50 opacity-0"}`} />
-                <Moon size={20} className={`absolute inset-0 transition-all duration-300 ${theme === "dark" ? "rotate-90 scale-50 opacity-0" : "rotate-0 scale-100 opacity-100"}`} />
-              </span>
-            </IconButton>
+            <div role="group" aria-label={t("theme")} className="flex rounded-xl bg-slate-100/80 p-1 ring-1 ring-slate-200">
+              {[["scholar", BookOpenText, t("themeScholar")], ["light", Sun, t("themeLight")], ["dark", Moon, t("themeDark")]].map(([id, Icon, label]) => (
+                <button key={id} onClick={() => setTheme(id)} aria-pressed={theme === id} aria-label={label} title={label}
+                  className={`grid h-8 w-8 cursor-pointer place-items-center rounded-lg transition-all duration-200 ${theme === id ? "brand-gradient text-white shadow" : "text-slate-500 hover:text-navy-800 dark:hover:text-white"}`}>
+                  <Icon size={16} aria-hidden />
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </header>

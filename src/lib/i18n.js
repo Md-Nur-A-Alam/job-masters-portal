@@ -15,6 +15,8 @@ export const dict = {
   menu: { en: "Menu", bn: "মেনু" },
   closeMenu: { en: "Close menu", bn: "মেনু বন্ধ করুন" },
   collapse: { en: "Collapse sidebar", bn: "সাইডবার ছোট করুন" },
+  theme: { en: "Theme", bn: "থিম" },
+  themeScholar: { en: "Scholar theme (colour, high contrast)", bn: "স্কলার থিম (রঙিন, স্পষ্ট)" },
   themeLight: { en: "Light theme", bn: "লাইট থিম" },
   themeDark: { en: "Dark theme", bn: "ডার্ক থিম" },
   quickSearch: { en: "Search pages, universities, topics…", bn: "পেজ, বিশ্ববিদ্যালয়, টপিক খুঁজুন…" },
