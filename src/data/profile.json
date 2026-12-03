@@ -1,0 +1,48 @@
+{
+  "source": "Subset of md_nur_a_alam_profile.json (portfolio + LinkedIn + GitHub), kept for the 'My fit' page. Edit here if your profile changes.",
+  "name": "Md. Nur A Alam",
+  "headline": "Software Engineer · AI researcher · Competitive programmer",
+  "photo": "https://avatars.githubusercontent.com/u/116455455?v=4",
+  "currentRole": "Software Engineer, Pedago Academy (Dhaka, since Aug 2026)",
+  "location": "Dhaka (hometown Satkhira)",
+  "degree": { "name": "B.Sc. Engg. in CSE", "institution": "BAUST, Saidpur", "year": 2026, "cgpa": 3.96, "scale": 4, "rank": "1st in CSE-13 batch", "honour": "Chancellor Award / Gold Medal (nominated, subject to approval)" },
+  "ssc": 4.82,
+  "hsc": 4.25,
+  "hasMasters": false,
+  "publications": [
+    { "title": "CornNetLite: An Ultralight CNN for Corn Leaf Disease Classification", "venue": "IEEE STI 2025", "role": "1st author", "status": "published", "highlight": "118 KB model, 98.93% accuracy" },
+    { "title": "BnLiteBait: Attention-Based Lightweight Clickbait Detection in Bengali", "venue": "IEEE BIM 2025", "role": "3rd author", "status": "published", "highlight": "Macro-F1 82.65% / 95.23%" },
+    { "title": "i-COSTE 2026 paper", "venue": "i-COSTE 2026", "role": "co-author", "status": "accepted", "highlight": "Accepted, to appear" }
+  ],
+  "thesis": "MediNet-XG: lightweight medical image classifier (342 KB, 98.82% accuracy)",
+  "research": ["Lightweight CNNs / edge AI", "Computer vision", "Bangla NLP", "Model compression"],
+  "competitive": { "problemsSolved": "1500+", "contests": "70+", "icpc": "ICPC Dhaka Regional 2025: Preliminary rank 41/1700 (top 2.4%), onsite 135/313", "intra": "3x BAUST intra-university champion", "beecrowd": "Top 1% (1023 solved)", "mathOlympiad": "National Undergraduate Math Olympiad, Rangpur: 1st runner-up 2023, 2nd runner-up 2024" },
+  "teaching": [
+    "Math Olympiad Instructor, Mojaru (EdTech)",
+    "Math & Science Instructor, Golden Sun Cadet Coaching Center",
+    "President: BAUST Computer Club, BAUST Mathematics Club, CSE Society (ran workshops and contests)"
+  ],
+  "industry": ["Software Engineer, Pedago Academy (LMS/ERP/CRM)", "Laravel Developer, PRAN-RFL Group", "Automation Engineer / SE Intern, Lawstatics"],
+  "skills": ["C/C++", "Python", "Java", "JavaScript/React/Next.js", "Laravel/PHP", "TensorFlow/PyTorch", "SQL", "Git"],
+  "english": "Duolingo English Test 123 (Aug 2026)",
+  "gaps": [
+    { "item": "No Master's degree yet", "impact": "Tier-1 universities (NSU, BRACU, IUB, EWU, UIU) shortlist many M.Sc./PhD holders; a Master's in progress (BUET/KUET) helps a lot.", "action": "Apply for the BUET/KUET/RUET M.Sc. (2027 cycles) and list it as 'ongoing' on your CV." },
+    { "item": "Private-university bachelor's", "impact": "Some boards prefer public-university graduates.", "action": "Lead with CGPA 3.96 + 1st position + IEEE papers + ICPC; these beat the label." },
+    { "item": "Codeforces rating ~1000–1100", "impact": "Only matters if a board asks about CP; the ICPC rank is the stronger signal.", "action": "Quote the ICPC preliminary rank (41/1700) and beecrowd top 1% instead of the rating." },
+    { "item": "No formal university teaching yet", "impact": "Demo class carries the most weight.", "action": "Record 3 demo classes (Normalization, Dijkstra, TCP) and offer to teach as an adjunct/part-time lecturer." },
+    { "item": "IELTS not taken", "impact": "Tier-1 universities sometimes ask for IELTS/TOEFL or check spoken English in the interview.", "action": "Duolingo 123 is a good start; take IELTS (target 7.0+) if aiming at NSU/BRACU/IUB." }
+  ],
+  "cvChecklist": [
+    "1-page academic CV + a 2-page detailed CV",
+    "Top block: CGPA 3.96/4.00, 1st of batch, Gold Medal nominee",
+    "Publications with DOI links (IEEE Xplore) first, then accepted paper",
+    "Teaching & mentoring section (Mojaru, coaching, club workshops)",
+    "ICPC + contest achievements (ranks, not ratings)",
+    "Research interests aligned to the department (edge AI, CV, Bangla NLP)",
+    "Teaching statement (1 page): courses you can teach today",
+    "Google Scholar / ResearchGate / GitHub / portfolio links",
+    "2–3 referees: thesis supervisor, Head of CSE BAUST, current employer",
+    "Scanned certificates & transcripts in one PDF (<5 MB)"
+  ],
+  "canTeachNow": ["Structured Programming (C)", "Data Structures", "Algorithms", "Discrete Mathematics", "DBMS", "Web Technologies", "Machine Learning", "Artificial Intelligence", "Competitive Programming (club/lab)"]
+}
