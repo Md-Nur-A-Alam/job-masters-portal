@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Bot, Check, Database, ExternalLink, Globe, Loader2, RefreshCw, Send, Settings2, Sparkles, Trash2, User, X } from "lucide-react";
+import { Bot, Check, Cpu, Database, ExternalLink, Globe, Loader2, RefreshCw, Send, Settings2, Sparkles, Trash2, User, X } from "lucide-react";
 import { useLang } from "./LangProvider";
 import { Badge, Card, PageHeader } from "./ui";
 import Markdown from "./Markdown";
@@ -44,39 +44,103 @@ const QUICK = [
 async function api(path, body) {
   const res = await fetch(path, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : undefined);
   const json = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(json.error || `Request failed (${res.status})`);
+  if (!res.ok) throw Object.assign(new Error(json.error || `Request failed (${res.status})`), { code: json.code, model: json.model });
   return json;
 }
 
-function Chat({ ready }) {
+// Text chat models only, best free-tier picks first (Flash-Lite, then Flash, then Pro).
+const SKIP = /tts|transcribe|image|embedding|live|audio|robotics|computer-use|veo|imagen|learnlm|aqa|nano|banana/i;
+const rank = (id) => (/flash-lite/.test(id) ? 0 : /flash/.test(id) ? 1 : /pro/.test(id) ? 2 : 3) + (/preview|exp/.test(id) ? 0.5 : 0);
+const chatModels = (list = []) => list.filter((m) => !SKIP.test(m.id)).sort((a, b) => rank(a.id) - rank(b.id) || b.id.localeCompare(a.id));
+const RETRYABLE = ["quota", "busy", "model", "search-quota"];
+
+function ModelPicker({ profiles, profile, model, models, loading, onProfile, onModel, onReload }) {
+  const list = chatModels(models);
+  const options = list.some((m) => m.id === model) ? list : [{ id: model, label: model }, ...list];
+  const sel = "min-h-9 min-w-0 cursor-pointer rounded-xl border border-slate-200 bg-surface/70 px-2 text-xs font-semibold text-slate-700 outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-200";
+  return (
+    <div className="mb-3 flex flex-wrap items-center gap-2 rounded-2xl bg-slate-50/70 p-2 ring-1 ring-slate-200">
+      <Cpu size={15} className="ml-1 text-slate-500" aria-hidden />
+      {profiles.length > 1 && (
+        <select aria-label="Account" className={sel} value={profile.id} onChange={(e) => onProfile(e.target.value)}>
+          {profiles.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
+        </select>
+      )}
+      <select aria-label="Model" className={`${sel} flex-1`} value={model} onChange={(e) => onModel(e.target.value)}>
+        {options.map((m) => <option key={m.id} value={m.id}>{m.id}</option>)}
+      </select>
+      <button type="button" onClick={onReload} disabled={loading} className="grid h-9 w-9 cursor-pointer place-items-center rounded-xl text-slate-500 ring-1 ring-slate-200 hover:text-orange-600 disabled:opacity-50" aria-label="Reload model list" title="Reload model list">
+        {loading ? <Loader2 size={14} className="animate-spin" /> : <RefreshCw size={14} />}
+      </button>
+    </div>
+  );
+}
+
+function Chat({ ready, profiles = [], activeId }) {
   const { t } = useLang();
   const [messages, setMessages] = useLocal("assistant-chat", []);
   const [input, setInput] = useState("");
   const [search, setSearch] = useState(true);
   const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState("");
+  const [err, setErr] = useState(null);
   const endRef = useRef(null);
+  // Account + model for this chat (saved in this browser; the Settings default is used otherwise).
+  const [choice, setChoice] = useLocal("assistant-model", {});
+  const [models, setModels] = useState({});
+  const [loadingModels, setLoadingModels] = useState(false);
+  const tried = useRef(new Set());
+  const profile = profiles.find((p) => p.id === choice?.profileId) || profiles.find((p) => p.id === activeId) || profiles[0];
+  const model = (choice?.profileId === profile?.id && choice?.model) || profile?.model;
+
+  async function loadModels(id) {
+    if (!id) return;
+    setLoadingModels(true);
+    try { const r = await api(`/api/assistant/models?id=${id}`); setModels((m) => ({ ...m, [id]: r.models })); } catch { /* keep the current model */ }
+    setLoadingModels(false);
+  }
+  useEffect(() => { if (profile && !models[profile.id]) loadModels(profile.id); }, [profile?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Next model to try after a quota or busy error: same account first, then the other accounts.
+  function nextChoice() {
+    const own = chatModels(models[profile.id]).map((m) => ({ profileId: profile.id, model: m.id }));
+    const others = profiles.filter((p) => p.id !== profile.id).map((p) => ({ profileId: p.id, model: p.model }));
+    return [...own, ...others].find((c) => !tried.current.has(`${c.profileId}/${c.model}`));
+  }
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, busy]);
 
-  async function send(text) {
-    const q = (text ?? input).trim();
-    if (!q || busy) return;
-    const next = [...messages, { role: "user", content: q }];
-    setMessages(next);
-    setInput("");
-    setErr("");
+  async function ask(history, use) {
+    setErr(null);
     setBusy(true);
+    tried.current.add(`${use.profileId}/${use.model}`);
     try {
-      const r = await api("/api/assistant/chat", { messages: next, search });
-      setMessages([...next, { role: "assistant", content: r.text, sources: r.sources, records: r.records, model: r.model, notice: r.notice }]);
+      const r = await api("/api/assistant/chat", { messages: history, search, profileId: use.profileId, model: use.model });
+      setMessages([...history, { role: "assistant", content: r.text, sources: r.sources, records: r.records, model: r.model, account: r.account, notice: r.notice }]);
+      tried.current.clear();
     } catch (e) {
-      setErr(e.message);
+      setErr({ message: e.message, code: e.code, history });
     } finally {
       setBusy(false);
     }
   }
+
+  function send(text) {
+    const q = (text ?? input).trim();
+    if (!q || busy || !profile) return;
+    const next = [...messages, { role: "user", content: q }];
+    setMessages(next);
+    setInput("");
+    tried.current.clear();
+    ask(next, { profileId: profile.id, model });
+  }
+
+  function retryWith(c) {
+    setChoice(c);
+    ask(err.history, c);
+  }
+  const alt = err && RETRYABLE.includes(err.code) ? nextChoice() : null;
+  const label = (c) => `${c.model}${c.profileId !== profile?.id ? ` · ${profiles.find((p) => p.id === c.profileId)?.label}` : ""}`;
 
   return (
     <Card title="Chat" icon={Bot} className="flex min-h-[560px] flex-col" action={
@@ -87,6 +151,12 @@ function Chat({ ready }) {
         {messages.length > 0 && <button onClick={() => setMessages([])} className="grid h-9 w-9 cursor-pointer place-items-center rounded-xl text-slate-500 hover:bg-rose-50 hover:text-rose-700" aria-label="Clear chat" title="Clear chat"><Trash2 size={16} /></button>}
       </div>
     }>
+      {profile && (
+        <ModelPicker profiles={profiles} profile={profile} model={model} models={models[profile.id]} loading={loadingModels}
+          onProfile={(id) => setChoice({ profileId: id, model: profiles.find((p) => p.id === id)?.model })}
+          onModel={(m) => setChoice({ profileId: profile.id, model: m })}
+          onReload={() => loadModels(profile.id)} />
+      )}
       <div className="-mx-2 flex-1 space-y-4 overflow-y-auto px-2" style={{ maxHeight: "60vh" }} aria-live="polite">
         {!messages.length && (
           <div className="py-6 text-center">
@@ -125,6 +195,7 @@ function Chat({ ready }) {
                   ))}
                 </div>
               )}
+              {m.role === "assistant" && m.model && <p className="mt-2 text-[10px] text-slate-400">{m.model}{m.account ? ` · ${m.account}` : ""}</p>}
             </div>
           </div>
         ))}
@@ -134,7 +205,21 @@ function Chat({ ready }) {
             {search ? "Searching the web and thinking…" : "Thinking…"}
           </div>
         )}
-        {err && <p className="rounded-xl bg-rose-50 px-3 py-2 text-sm text-rose-800 ring-1 ring-rose-200">{err}</p>}
+        {err && (
+          <div role="alert" className="rounded-xl bg-rose-50 px-3 py-2 text-sm text-rose-800 ring-1 ring-rose-200">
+            <p>{err.message}</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {alt && (
+                <button onClick={() => retryWith(alt)} disabled={busy} className="accent-gradient inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-xs font-bold text-white disabled:opacity-60">
+                  <RefreshCw size={13} aria-hidden /> Retry with {label(alt)}
+                </button>
+              )}
+              <button onClick={() => ask(err.history, { profileId: profile.id, model })} disabled={busy} className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-xs font-semibold text-rose-800 ring-1 ring-rose-300 hover:bg-rose-100 disabled:opacity-60">
+                Retry with {model}
+              </button>
+            </div>
+          </div>
+        )}
         <div ref={endRef} />
       </div>
       <form onSubmit={(e) => { e.preventDefault(); send(); }} className="mt-4 flex items-end gap-2">
@@ -146,7 +231,7 @@ function Chat({ ready }) {
           disabled={!ready}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }}
-          placeholder={ready ? "Type a question… (Enter to send, Shift+Enter for a new line)" : "Add a Gemini API key in Settings to start"}
+          placeholder={ready ? "Type a question… (Enter to send, Shift+Enter for a new line)" : "Add a Gemini API key to start"}
           className="min-h-12 flex-1 resize-none rounded-2xl border border-slate-200 bg-surface/70 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-orange-400 focus:ring-2 focus:ring-orange-200"
         />
         <button type="submit" disabled={!ready || busy || !input.trim()} aria-label="Send" className="accent-gradient grid h-12 w-12 cursor-pointer place-items-center rounded-2xl text-white shadow-lg shadow-orange-600/25 transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50">
@@ -235,7 +320,7 @@ function Updates({ ready }) {
 export default function Assistant() {
   const [status, setStatus] = useState(null);
   useEffect(() => {
-    api("/api/assistant/settings").then((s) => setStatus({ ok: true, active: s.profiles.find((p) => p.id === s.activeId) })).catch((e) => setStatus({ ok: false, error: e.message }));
+    api("/api/assistant/settings").then((s) => setStatus({ ok: true, profiles: s.profiles, activeId: s.activeId, active: s.profiles.find((p) => p.id === s.activeId) || s.profiles[0] })).catch((e) => setStatus({ ok: false, error: e.message }));
   }, []);
   const ready = !!status?.active;
 
@@ -243,16 +328,16 @@ export default function Assistant() {
     <div className="space-y-6">
       <PageHeader icon={Sparkles} eyebrow="Gemini + Google Search" title="AI Assistant" subtitle="Chat about jobs, deadlines and preparation, or run a web-search update that refreshes the site's data after you review it.">
         <Link href="/settings" className="glass inline-flex min-h-10 items-center gap-2 rounded-xl px-4 text-sm font-semibold text-slate-700 transition hover:text-orange-600">
-          <Settings2 size={16} aria-hidden /> {status?.active ? `${status.active.label} · ${status.active.model}` : "Settings"}
+          <Settings2 size={16} aria-hidden /> Settings
         </Link>
       </PageHeader>
       {status && !ready && (
         <div className="glass rounded-2xl p-4 text-sm text-slate-700">
-          {status.ok ? <>No Gemini API key yet. <Link href="/settings" className="font-semibold text-orange-600 underline">Add one in Settings</Link> (free keys come from Google AI Studio).</> : status.error}
+          {status.ok ? <>No Gemini API key yet. Add <code>GEMINI_API_KEY_1</code> to <code>.env.local</code> (or the Vercel environment variables) and restart. Free keys come from Google AI Studio.</> : status.error}
         </div>
       )}
       <div className="grid gap-6 xl:grid-cols-[1.25fr_1fr]">
-        <Chat ready={ready} />
+        <Chat ready={ready} profiles={status?.profiles} activeId={status?.activeId} />
         <Updates ready={ready} />
       </div>
     </div>

@@ -1,14 +1,17 @@
 import { generate } from "@/lib/assistant/gemini";
-import { activeProfile, guard } from "@/lib/assistant/store";
+import { getSettings, guard } from "@/lib/assistant/store";
 import { promptText, siteContext, today } from "@/lib/assistant/tasks";
 import { fill } from "@/lib/assistant/prompts";
 import { retrieve } from "@/lib/assistant/retrieve";
 
 export async function POST(request) {
   { const denied = guard(request); if (denied) return denied; }
-  const profile = await activeProfile();
-  if (!profile) return Response.json({ error: "Add a Gemini API key on the Settings page first." }, { status: 400 });
-  const { messages = [], search = true } = await request.json();
+  const { messages = [], search = true, profileId, model: wanted } = await request.json();
+  // The chat can pick its own account and model per request (falls back to the active one).
+  const s = await getSettings();
+  const profile = s.profiles.find((p) => p.id === profileId) || s.profiles.find((p) => p.id === s.activeId) || s.profiles[0];
+  if (!profile) return Response.json({ error: "No Gemini API key yet: add GEMINI_API_KEY_1 to the environment variables." }, { status: 400 });
+  const model = typeof wanted === "string" && /^[\w.-]{3,80}$/.test(wanted) ? wanted : profile.model;
 
   // RAG: retrieve the database records that match this question (earlier user turns help with follow-ups).
   const users = messages.filter((m) => m.role === "user");
@@ -23,18 +26,18 @@ export async function POST(request) {
   const records_ = records.map(({ ref, kind, title, score }) => ({ ref, kind, title, score }));
 
   try {
-    const res = await generate({ apiKey: profile.apiKey, model: profile.model, system, contents, search });
-    return Response.json({ ...res, model: profile.model, records: records_ });
+    const res = await generate({ apiKey: profile.apiKey, model, system, contents, search });
+    return Response.json({ ...res, model, account: profile.label, records: records_ });
   } catch (e) {
     // Web search not allowed on this key: answer without it and say so.
     if (e.code === "search-quota") {
       try {
-        const res = await generate({ apiKey: profile.apiKey, model: profile.model, system, contents, search: false });
-        return Response.json({ ...res, model: profile.model, records: records_, notice: "Web search is not available on this API key (free projects usually need billing for Google Search). This answer uses your database and the model's own knowledge only." });
+        const res = await generate({ apiKey: profile.apiKey, model, system, contents, search: false });
+        return Response.json({ ...res, model, account: profile.label, records: records_, notice: "Web search is not available on this API key (free projects usually need billing for Google Search). This answer uses your database and the model's own knowledge only." });
       } catch (e2) {
-        return Response.json({ error: e2.message }, { status: 502 });
+        return Response.json({ error: e2.message, code: e2.code, model }, { status: 502 });
       }
     }
-    return Response.json({ error: e.message }, { status: 502 });
+    return Response.json({ error: e.message, code: e.code, model }, { status: 502 });
   }
 }

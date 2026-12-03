@@ -36,11 +36,12 @@ Open **AI Assistant** in the sidebar.
 
 ### Setup
 
-1. Get a key at https://aistudio.google.com/apikey.
-2. Open **Settings**, add the key, press **Load models** to test it and pick a model.
-3. Add more accounts (other Google accounts or projects) and switch between them with **Use this**.
+1. Get a key at https://aistudio.google.com/apikey (a second Google account or project gives a second, separate quota).
+2. Copy `.env.example` to `.env.local` and fill in `GEMINI_API_KEY_1`, `GEMINI_API_KEY_2` (models and labels are optional). Restart `npm run dev`.
+3. **Settings** shows the accounts: pick the default with **Use this**, choose its model (**Load models** also tests the key), and edit the prompts.
+4. **Switch model in the chat**: the bar above the chat picks the account and model for each question (saved in the browser). Every model has its own free quota, so when one is used up or busy the error offers **Retry with …** the next model or account in one click.
 
-Keys, pending proposals and backups live in `.assistant/` (git-ignored). The API routes refuse requests that are not from `localhost`, and updates write files, so run the site locally (`npm run dev`) to use them. A `GEMINI_API_KEY` (and optional `GEMINI_MODEL`) in `.env.local` also works as a fallback account.
+Pending proposals, backups and prompt edits live in `.assistant/` (git-ignored). On your computer no password is needed; anywhere else the assistant needs `ASSISTANT_PASSWORD` (see Deploy below).
 
 ### Prompts
 

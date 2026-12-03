@@ -9,10 +9,10 @@ function explain(status, raw, search) {
   const m = raw || "";
   if (/quota|rate limit|RESOURCE_EXHAUSTED/i.test(m) || status === 429) {
     if (search) return new GeminiError("Web search (Google Search grounding) is not available on this API key: its quota is 0 or used up. Free Google AI Studio projects usually need billing enabled to use search. Ordinary chat still works.", "search-quota");
-    return new GeminiError("This key has used up its request quota for now. Wait a minute, switch to a Flash-Lite model, or add another account in Settings.", "quota");
+    return new GeminiError("This model's free quota on this key is used up for now. Pick another model (each model has its own quota) or the other account, then retry, or wait a minute.", "quota");
   }
-  if (/high demand|overloaded|UNAVAILABLE/i.test(m) || status === 503) return new GeminiError("This model is busy right now (high demand). Try again in a minute or pick a Flash-Lite model in Settings.", "busy");
-  if (/no longer available|not found|is not supported/i.test(m)) return new GeminiError(`This model cannot be used with your key: ${m} Pick another model in Settings (press Load models).`, "model");
+  if (/high demand|overloaded|UNAVAILABLE/i.test(m) || status === 503) return new GeminiError("This model is busy right now (high demand). Retry in a minute or pick another model.", "busy");
+  if (/no longer available|not found|is not supported/i.test(m)) return new GeminiError(`This model cannot be used with your key: ${m} Pick another model.`, "model");
   if (/API key not valid|PERMISSION_DENIED|API_KEY/i.test(m)) return new GeminiError("Google rejected the API key. Check that it was copied in full, or replace it in Settings.", "key");
   return new GeminiError(m || `Gemini request failed (${status})`, "other");
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckCircle2, KeyRound, Loader2, Plus, RotateCcw, Save, ScrollText, Settings2, Trash2 } from "lucide-react";
+import { CheckCircle2, KeyRound, Loader2, RotateCcw, Save, ScrollText, Settings2, Trash2 } from "lucide-react";
 import { Badge, Card, PageHeader, Segmented, inputCls } from "./ui";
 
 async function api(path, body) {
@@ -31,8 +31,6 @@ export default function Settings() {
   const [msg, setMsg] = useState("");
   const [models, setModels] = useState({});
   const [loadingModels, setLoadingModels] = useState(null);
-  const [form, setForm] = useState({ label: "", apiKey: "", model: "gemini-flash-lite-latest" });
-  const [newModels, setNewModels] = useState([]);
   const [promptTab, setPromptTab] = useState("chat");
   const [draft, setDraft] = useState({});
 
@@ -46,28 +44,22 @@ export default function Settings() {
     try { const r = await api(`/api/assistant/models?id=${id}`); setModels((m) => ({ ...m, [id]: r.models })); } catch (e) { setErr(e.message); }
     setLoadingModels(null);
   }
-  async function loadNewModels() {
-    if (!form.apiKey) return setErr("Paste the API key first.");
-    setLoadingModels("new");
-    try { const r = await api("/api/assistant/models", { apiKey: form.apiKey }); setNewModels(r.models); flash(`Key works: ${r.models.length} models available.`); } catch (e) { setErr(e.message); }
-    setLoadingModels(null);
-  }
-
   if (!s) return <p className="text-sm text-slate-500">{err || "Loading…"}</p>;
   const promptText = draft[promptTab] ?? s.prompts?.[promptTab] ?? s.defaults[promptTab].text;
   const customised = s.prompts?.[promptTab] != null;
 
   return (
     <div className="space-y-6">
-      <PageHeader icon={Settings2} eyebrow="Assistant" title="Settings" subtitle="Keys come from environment variables (GEMINI_API_KEY_1, _2 …) or are saved on this computer in .assistant/settings.json (git-ignored). They are never sent to the browser in full." />
-      {s.onVercel && <p className="rounded-xl bg-orange-50 px-4 py-2.5 text-sm text-orange-900 ring-1 ring-orange-200">Running on Vercel: changes made on this page (active account, model, prompts, added accounts) are temporary and can reset at any time. For lasting changes, edit the environment variables in Vercel (GEMINI_ACTIVE, GEMINI_MODEL_n) and redeploy, or change them on your computer.</p>}
+      <PageHeader icon={Settings2} eyebrow="Assistant" title="Settings" subtitle="Gemini keys come from environment variables (GEMINI_API_KEY_1, _2 … in .env.local or on Vercel). They stay on the server and are never sent to the browser in full." />
+      {s.onVercel && <p className="rounded-xl bg-orange-50 px-4 py-2.5 text-sm text-orange-900 ring-1 ring-orange-200">Running on Vercel: changes made on this page (active account, model, prompts) are temporary and can reset at any time. For lasting changes, edit the environment variables in Vercel (GEMINI_ACTIVE, GEMINI_MODEL_n) and redeploy, or change them on your computer.</p>}
       {err && <p className="rounded-xl bg-rose-50 px-4 py-2.5 text-sm text-rose-800 ring-1 ring-rose-200">{err}</p>}
       {msg && <p className="animate-scale flex items-center gap-2 rounded-xl bg-emerald-50 px-4 py-2.5 text-sm text-emerald-800 ring-1 ring-emerald-200"><CheckCircle2 size={16} /> {msg}</p>}
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div>
         <Card title="Gemini accounts" icon={KeyRound}>
-          {!s.profiles.length && <p className="text-sm text-slate-500">No account yet. Add one on the right.</p>}
-          <ul className="space-y-3">
+          {!s.profiles.length && <p className="text-sm text-slate-500">No account yet. Add <code>GEMINI_API_KEY_1</code> (and <code>_2</code> …) to <code>.env.local</code> or the Vercel environment variables, then restart.</p>}
+          <p className="mb-3 text-xs text-slate-500">The active account and its model are the defaults for data updates and new chats. In the chat you can also switch model or account for each question.</p>
+          <ul className="grid gap-3 xl:grid-cols-2">
             {s.profiles.map((p) => (
               <li key={p.id} className={`rounded-2xl p-4 ring-1 transition ${p.id === s.activeId ? "bg-orange-50 ring-orange-300" : "bg-surface/60 ring-slate-200"}`}>
                 <div className="flex flex-wrap items-center gap-2">
@@ -79,37 +71,12 @@ export default function Settings() {
                 </div>
                 <label className="mt-3 block text-xs font-semibold text-slate-600" htmlFor={`m-${p.id}`}>Model</label>
                 <ModelSelect id={`m-${p.id}`} value={p.model} models={models[p.id] || []} loading={loadingModels === p.id} onLoad={() => loadModels(p.id)} onChange={(v) => act({ action: "updateProfile", id: p.id, model: v }, `Model set to ${v}.`)} />
-                {p.fromEnv ? <p className="mt-2 text-xs text-slate-500">Key from environment variables; change it there.</p> : <details className="mt-2 text-xs">
-                  <summary className="cursor-pointer font-semibold text-slate-600">Replace API key</summary>
-                  <form className="mt-2 flex gap-2" onSubmit={(e) => { e.preventDefault(); const k = e.target.key.value; if (k) act({ action: "updateProfile", id: p.id, apiKey: k }, "Key replaced."); e.target.reset(); }}>
-                    <input name="key" type="password" autoComplete="off" placeholder="New API key" className={`${inputCls} flex-1`} />
-                    <button className="min-h-10 cursor-pointer rounded-xl px-3 text-xs font-semibold text-white brand-gradient">Save</button>
-                  </form>
-                </details>}
+                {p.fromEnv ? <p className="mt-2 text-xs text-slate-500">Key from environment variables; change it there.</p> : <p className="mt-2 text-xs text-slate-500">Saved only on this computer (.assistant/settings.json).</p>}
               </li>
             ))}
           </ul>
         </Card>
 
-        <Card title="Add an account" icon={Plus}>
-          <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); act({ action: "addProfile", ...form }, "Account added.").then(() => setForm({ label: "", apiKey: "", model: form.model })); }}>
-            <div>
-              <label className="text-xs font-semibold text-slate-600" htmlFor="new-label">Name</label>
-              <input id="new-label" className={`${inputCls} mt-1 w-full`} placeholder="e.g. Personal Gmail" value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} />
-            </div>
-            <div>
-              <label className="text-xs font-semibold text-slate-600" htmlFor="new-key">Gemini API key</label>
-              <input id="new-key" type="password" autoComplete="off" className={`${inputCls} mt-1 w-full`} placeholder="Paste the key from Google AI Studio" value={form.apiKey} onChange={(e) => setForm({ ...form, apiKey: e.target.value })} />
-              <p className="mt-1 text-xs text-slate-500">Get a key at <a className="text-orange-600 underline" href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">aistudio.google.com/apikey</a>. Use a different Google account for a separate quota.</p>
-            </div>
-            <div>
-              <label className="text-xs font-semibold text-slate-600" htmlFor="new-model">Model</label>
-              <div className="mt-1"><ModelSelect id="new-model" value={form.model} models={newModels} loading={loadingModels === "new"} onLoad={loadNewModels} onChange={(v) => setForm({ ...form, model: v })} /></div>
-              <p className="mt-1 text-xs text-slate-500">“Load models” also tests the key. Flash models are fast and cheap; Pro models reason better for the data updates.</p>
-            </div>
-            <button className="accent-gradient inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl px-5 text-sm font-bold text-white shadow-lg shadow-orange-600/25"><Plus size={16} /> Add account</button>
-          </form>
-        </Card>
       </div>
 
       <Card title="Prompts" icon={ScrollText} action={customised ? <Badge tone="amber">Customised</Badge> : <Badge>Default</Badge>}>
