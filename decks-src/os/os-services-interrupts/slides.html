@@ -1,0 +1,704 @@
+<!-- 1 TITLE -->
+<section class="slide dark" data-t="Start">
+  <span class="blob" style="width:420px;height:420px;background:var(--accent);top:-140px;right:-90px;opacity:.35"></span>
+  <span class="blob" style="width:360px;height:360px;background:var(--primary);bottom:-170px;left:-110px;animation-delay:-4s;opacity:.5"></span>
+  <div class="inner"><div class="hero">
+    <div>
+      <span class="chip rv"><i></i><span class="inl"><span class="bn">অপারেটিং সিস্টেম · OS Structure</span><span class="en">Operating Systems · OS Structure</span></span></span>
+      <h1 style="margin-top:22px"><span class="bn words">OS Services ও<br><em>Interrupts</em></span><span class="en words">OS Services &amp;<br><em>Interrupts</em></span></h1>
+      <p class="lead rv d4" style="margin-top:18px"><span class="bn">OS দশটি <b>service</b> দেয়, আর বেশিরভাগই দেয় <b>interrupt</b>-এ সাড়া দিয়ে: থামো, handler চালাও, আবার শুরু করো।</span><span class="en">The OS offers ten <b>services</b>, and delivers most of them by reacting to <b>interrupts</b>: stop, run the handler, resume.</span></p>
+      <div class="rv d5" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+        <button class="btn b-sun" data-go="1"><span class="bn">ক্লাস শুরু করি</span><span class="en">Start the class</span></button>
+        <button class="btn b-ghost" data-go="simslide"><span class="bn">Overhead ল্যাব</span><span class="en">Overhead lab</span></button>
+        <button class="btn b-ghost" data-go="path"><span class="bn">সোজা চর্চায়</span><span class="en">Jump to practice</span></button>
+      </div>
+    </div>
+    <div class="orbitwrap rv-s d3" aria-hidden="true">
+      <div class="ring"><b style="left:50%;top:0">ISR</b><b style="left:100%;top:50%">iret</b><b style="left:50%;top:100%">IRQ</b><b style="left:0;top:50%">%</b></div>
+      <div class="ring r2"><b style="left:15%;top:15%;color:#fff">DMA</b><b style="left:85%;top:85%;color:var(--accent)">trap</b><b style="left:85%;top:15%;color:#fff">NMI</b><b style="left:15%;top:85%;color:var(--accent)">PC</b></div>
+      <div class="core"><img data-icon alt=""></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>{{BRAND}} · Operating Systems</span><span class="sn"></span></div>
+</section>
+
+<!-- 2 AGENDA -->
+<section class="slide warm" data-t="Today">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">আজকের ক্লাস</span><span class="en">Today's class</span></span></span>
+    <h2 class="rv d1"><span class="bn">চারটি ভাগ, ৪৫ মিনিট</span><span class="en">Four parts, 45 minutes</span></h2>
+    <div class="agenda">
+      <button class="ag rv d1 bg-primary" data-go="s1"><span class="n">1</span><span><b><span class="bn">OS service</span><span class="en">OS services</span></b><br><small><span class="bn">দশটি service, protection বনাম security</span><span class="en">Ten services, protection vs security</span></small></span></button>
+      <button class="ag rv d2 bg-hot" data-go="s2"><span class="n">2</span><span><b><span class="bn">Interrupt কী</span><span class="en">What an interrupt is</span></b><br><small><span class="bn">Interrupt, trap, exception, শ্রেণি</span><span class="en">Interrupt, trap, exception, classes</span></small></span></button>
+      <button class="ag rv d3 bg-deep" data-go="s3"><span class="n">3</span><span><b><span class="bn">Handling ও vector</span><span class="en">Handling and the vector</span></b><br><small><span class="bn">১০ ধাপ, I/O cycle, x86 table</span><span class="en">10 steps, I/O cycle, x86 table</span></small></span></button>
+      <button class="ag rv d4 bg-accent" data-go="s4"><span class="n">4</span><span><b><span class="bn">Polling, interrupt, DMA</span><span class="en">Polling, interrupts, DMA</span></b><br><small><span class="bn">Overhead অংক, latency, পরীক্ষা</span><span class="en">Overhead maths, latency, exams</span></small></span></button>
+    </div>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 3 OBJECTIVES -->
+<section class="slide white" data-t="Objectives">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">ক্লাস শেষে তুমি পারবে</span><span class="en">By the end you can</span></span></span>
+    <h2 class="rv d1"><span class="bn">শেখার লক্ষ্য</span><span class="en">Learning objectives</span></h2>
+    <div class="steps4 rv d2">
+      <div class="st"><b><span class="bn">তালিকা</span><span class="en">List</span></b><p><span class="bn">দশটি service, user-এর সুবিধা বনাম system-এর দক্ষতা ভাগ করে</span><span class="en">the ten services, split into user-helpful and system-efficiency</span></p></div>
+      <div class="st"><b><span class="bn">শ্রেণিবিভাগ</span><span class="en">Classify</span></b><p><span class="bn">interrupt, trap, exception; maskable/NMI; sync/async</span><span class="en">interrupt, trap, exception; maskable/NMI; sync/async</span></p></div>
+      <div class="st"><b><span class="bn">ব্যাখ্যা</span><span class="en">Explain</span></b><p><span class="bn">handling-এর ধাপ, I/O cycle, interrupt vector, vectored ও chaining</span><span class="en">handling steps, the I/O cycle, the vector, vectored and chained interrupts</span></p></div>
+      <div class="st"><b><span class="bn">হিসাব</span><span class="en">Compute</span></b><p><span class="bn">polling, interrupt ও DMA-র CPU overhead</span><span class="en">the CPU overhead of polling, interrupts and DMA</span></p></div>
+    </div>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 4 DIVIDER 1 -->
+<section class="slide dark divider" id="s1" data-t="1 Services">
+  <div class="inner"><div class="dv"><span class="big rv-s">1</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">প্রথম ভাগ</span><span class="en">Part one</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">OS আমাদের জন্য কী কী করে?</span><span class="en words">What does the OS do for us?</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 5 SERVICES FIGURE -->
+<section class="slide white" data-t="Services figure">
+  <div class="inner"><div class="split">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">Silberschatz-এর ছবি</span><span class="en">The textbook figure</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">"Program চালানোর পরিবেশ"</span><span class="en">"An environment for the execution of programs"</span></h2>
+      <p class="rv d2" style="margin-top:10px"><span class="bn">Service-গুলো user program আর hardware-এর মাঝখানে বসে। User program UI দিয়ে, আর program <b>system call</b> দিয়ে এগুলো চায়।</span><span class="en">Services sit between user programs and the hardware. Users reach them through the UI, programs through <b>system calls</b>.</span></p>
+      <div class="note sun rv d3" style="margin-top:12px"><span class="bn">"List and explain the services" প্রশ্নে এই ছবিটা আঁকলেই বাড়তি নম্বর।</span><span class="en">Drawing this figure earns extra marks on "list and explain the services".</span></div>
+    </div>
+    <svg class="fig rv-s d2" viewBox="0 0 460 400" role="img" aria-label="Layers: user programs, user interfaces, system calls, services, operating system, hardware">
+      <g font-size="14" font-weight="700">
+        <rect x="10" y="10" width="440" height="40" rx="10" fill="var(--paper)" stroke="var(--line)"/><text x="230" y="36" text-anchor="middle" fill="var(--ink)">user and other system programs</text>
+        <rect x="10" y="60" width="140" height="40" rx="10" fill="var(--soft)" stroke="var(--primary)"/><text x="80" y="86" text-anchor="middle" fill="var(--ink)">GUI</text>
+        <rect x="160" y="60" width="140" height="40" rx="10" fill="var(--soft)" stroke="var(--primary)"/><text x="230" y="86" text-anchor="middle" fill="var(--ink)">touch screen</text>
+        <rect x="310" y="60" width="140" height="40" rx="10" fill="var(--soft)" stroke="var(--primary)"/><text x="380" y="86" text-anchor="middle" fill="var(--ink)">command line</text>
+        <rect x="10" y="110" width="440" height="36" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="230" y="134" text-anchor="middle" fill="var(--accent-ink)">system calls</text>
+        <rect x="10" y="156" width="440" height="150" rx="12" fill="var(--paper)" stroke="var(--primary)" stroke-width="2"/>
+        <text x="20" y="182" fill="var(--ink)">program execution</text><text x="180" y="182" fill="var(--ink)">I/O operations</text><text x="325" y="182" fill="var(--ink)">file systems</text>
+        <text x="20" y="214" fill="var(--ink)">communication</text><text x="180" y="214" fill="var(--ink)">resource allocation</text><text x="345" y="214" fill="var(--ink)">accounting</text>
+        <text x="20" y="252" fill="var(--hot)">error detection</text><text x="180" y="252" fill="var(--hot)">protection and security</text>
+        <text x="20" y="288" font-size="12" fill="var(--mut)">services</text>
+        <rect x="10" y="316" width="440" height="36" rx="10" fill="var(--soft)" stroke="var(--primary)"/><text x="230" y="340" text-anchor="middle" fill="var(--ink)">operating system</text>
+        <rect x="10" y="360" width="440" height="36" rx="10" fill="var(--paper)" stroke="var(--line)"/><text x="230" y="384" text-anchor="middle" fill="var(--ink)">hardware</text>
+      </g>
+    </svg>
+  </div></div>
+  <div class="sf"><span>1 · Services</span><span class="sn"></span></div>
+</section>
+
+<!-- 6 SERVICES A -->
+<section class="slide warm" data-t="Services for users">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">A · User-কে সাহায্য (convenience)</span><span class="en">A · Helping the user (convenience)</span></span></span>
+    <h2 class="rv d1"><span class="bn">প্রথম ছয়টি service</span><span class="en">The first six services</span></h2>
+    <div class="grid g3" style="margin-top:6px">
+      <div class="card rv d1"><h3>1 · User interface</h3><p><span class="bn">CLI (shell, bash, cmd), GUI, touch screen, batch (file-এ command)</span><span class="en">CLI (shell, bash, cmd), GUI, touch screen, batch (commands in files)</span></p></div>
+      <div class="card rv d2"><h3>2 · Program execution</h3><p><span class="bn">Memory-তে load, চালানো, normal বা abnormal (error জানিয়ে) শেষ; fork/exec, loader, scheduler</span><span class="en">Load into memory, run, end normally or abnormally (reporting errors); fork/exec, loader, scheduler</span></p></div>
+      <div class="card rv d3"><h3>3 · I/O operations</h3><p><span class="bn">দক্ষতা ও protection-এর জন্য user সরাসরি device চালায় না; OS দেয় driver, buffering, spooling</span><span class="en">Users cannot drive devices directly; the OS provides drivers, buffering, spooling</span></p></div>
+      <div class="card rv d3"><h3>4 · File-system manipulation</h3><p><span class="bn">File ও directory create, delete, read, write, search, তথ্য দেখা, permission</span><span class="en">Create, delete, read, write, search files and directories; list info; permissions</span></p></div>
+      <div class="card rv d4"><h3>5 · Communications</h3><p><span class="bn">একই computer বা network-এ process-এর মধ্যে: <b>shared memory</b> বা <b>message passing</b> (pipe, socket, signal)</span><span class="en">Between processes, same machine or network: <b>shared memory</b> or <b>message passing</b> (pipes, sockets, signals)</span></p></div>
+      <div class="card rv d5"><h3>6 · Error detection</h3><p><span class="bn">CPU/memory (memory error, power failure), I/O (parity, printer-এ কাগজ নেই), program (overflow, illegal access); ঠিক ব্যবস্থা ও debugging</span><span class="en">CPU/memory (memory error, power failure), I/O (parity, out of paper), programs (overflow, illegal access); act and help debug</span></p></div>
+    </div>
+  </div>
+  <div class="sf"><span>1 · Services</span><span class="sn"></span></div>
+</section>
+
+<!-- 7 SERVICES B -->
+<section class="slide white" data-t="Services for the system">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">B · System-কে দক্ষ রাখা (sharing)</span><span class="en">B · Keeping the system efficient (sharing)</span></span></span>
+    <h2 class="rv d1"><span class="bn">বাকি চারটি service</span><span class="en">The remaining four</span></h2>
+    <div class="grid g2" style="margin-top:6px">
+      <div class="card rv d1"><h3>7 · Resource allocation</h3><p><span class="bn">অনেক user/job: CPU cycle, main memory, file storage, I/O device ভাগ (CPU scheduling, memory, device allocation)</span><span class="en">Many users/jobs: allocate CPU cycles, memory, storage, I/O devices (scheduling, memory and device allocation)</span></p></div>
+      <div class="card rv d2"><h3>8 · Logging / accounting</h3><p><span class="bn">কে কত ও কী ধরনের resource ব্যবহার করে: billing বা tuning-এর statistics</span><span class="en">Who uses how much of what: for billing or usage statistics to tune the system</span></p></div>
+      <div class="card rv d3"><h3>9 · Protection</h3><p><span class="bn">সব access <b>নিয়ন্ত্রিত</b>: এক process আরেকটি বা OS-এ হস্তক্ষেপ করবে না (memory protection, permission, mode bit)</span><span class="en">All access is <b>controlled</b>: no process interferes with another or the OS (memory protection, permissions, mode bit)</span></p></div>
+      <div class="card rv d4"><h3>10 · Security</h3><p><span class="bn"><b>বাইরের</b> আক্রমণ ঠেকানো: authentication (password, biometrics), device ও network রক্ষা, break-in log</span><span class="en">Defend against <b>outsiders</b>: authentication (passwords, biometrics), guard devices and network, log break-ins</span></p></div>
+    </div>
+    <div class="note mint rv d5"><span class="bn"><b>মূল ধারণা:</b> ১–৬ user-এর জন্য <b>সুবিধা</b>; ৭–১০ shared computer-কে <b>দক্ষ ও নিরাপদ</b> রাখে। এই ভাগটা লিখলে বাড়তি নম্বর। (Textbook protection ও security একসাথে রাখে; exam key আলাদা ধরে → ১০)</span><span class="en"><b>Key idea:</b> 1–6 give users <b>convenience</b>; 7–10 keep a shared computer <b>efficient and safe</b>. Stating the split earns a mark. (The textbook groups protection and security; exam keys count them separately → 10.)</span></div>
+  </div>
+  <div class="sf"><span>1 · Services</span><span class="sn"></span></div>
+</section>
+
+<!-- 8 PROTECTION VS SECURITY + SET -->
+<section class="slide lilac" data-t="Protection vs security">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">প্রিয় short প্রশ্ন</span><span class="en">A favourite short question</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">Protection বনাম security</span><span class="en">Protection vs security</span></h2>
+      <table class="mx sm rv d2" style="margin-top:10px;width:100%">
+        <tr><th></th><th style="text-align:left">Protection</th><th style="text-align:left">Security</th></tr>
+        <tr><td style="letter-spacing:0"><span class="bn">হুমকি</span><span class="en">Threat</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">ভেতরের: system-এর process/user</span><span class="en">internal: processes/users inside</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">বাইরের: intruder, malware, network</span><span class="en">external: intruders, malware, network</span></td></tr>
+        <tr><td style="letter-spacing:0"><span class="bn">উপায়</span><span class="en">Means</span></td><td style="text-align:left;letter-spacing:0">access control, mode bit, memory bounds, permissions</td><td style="text-align:left;letter-spacing:0">authentication, encryption, firewall, audit log</td></tr>
+        <tr><td style="letter-spacing:0"><span class="bn">প্রশ্ন</span><span class="en">Asks</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">"কে কী access করতে পারে?"</span><span class="en">"Who may access what?"</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">"এটা কি সত্যিই সেই user, system কি সুরক্ষিত?"</span><span class="en">"Is this really the user; is the system defended?"</span></td></tr>
+      </table>
+    </div>
+    <div class="rv d3"><h3><span class="bn">কোন দলে? চাপ দাও</span><span class="en">Which group? Tap</span></h3><div data-set="svc" style="margin-top:8px"></div></div>
+  </div></div>
+  <div class="sf"><span>1 · Services</span><span class="sn"></span></div>
+</section>
+
+<!-- 9 DIVIDER 2 -->
+<section class="slide dark divider" id="s2" data-t="2 Interrupts">
+  <div class="inner"><div class="dv"><span class="big rv-s">2</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">দ্বিতীয় ভাগ</span><span class="en">Part two</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">CPU-কে থামানোর সংকেত</span><span class="en words">The signal that stops the CPU</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 10 WHAT IS AN INTERRUPT -->
+<section class="slide warm" data-t="What is an interrupt">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">সংজ্ঞা</span><span class="en">Definition</span></span></span>
+      <p class="defn rv d1" style="margin-top:10px"><span class="bn"><mark>Interrupt</mark> হলো hardware বা software-এর সংকেত যে একটি ঘটনা এখনই মনোযোগ চায়। CPU চলমান কাজ <b>থামায়</b>, <b>ISR</b> (interrupt handler)-এ যায়, শেষে আগের কাজ <b>আবার শুরু</b> করে, যেন কিছুই হয়নি।</span><span class="en">An <mark>interrupt</mark> is a hardware or software signal that an event needs immediate attention. The CPU <b>suspends</b> its work, runs the <b>ISR</b> (interrupt handler), then <b>resumes</b> as if nothing happened.</span></p>
+      <div class="grid g2 rv d2" style="margin-top:12px">
+        <div class="card"><h3>Hardware</h3><p><span class="bn">System bus দিয়ে <b>interrupt-request line</b>-এ সংকেত</span><span class="en">A signal on the <b>interrupt-request line</b>, via the system bus</span></p></div>
+        <div class="card"><h3>Software</h3><p><span class="bn">বিশেষ instruction: <b>system call / trap</b></span><span class="en">A special instruction: a <b>system call / trap</b></span></p></div>
+      </div>
+    </div>
+    <div class="card rv-s d2">
+      <span class="label"><i></i><span class="inl"><span class="bn">মূল ধারণা</span><span class="en">Key idea</span></span></span>
+      <p class="bigq" style="margin-top:8px;font-size:clamp(1.3rem,2vw,1.8rem)"><span class="bn">আধুনিক OS <b>interrupt driven</b></span><span class="en">A modern OS is <b>interrupt driven</b></span></p>
+      <p style="margin-top:8px"><span class="bn">চালানোর process নেই, service দেওয়ার device নেই, সাড়া দেওয়ার user নেই: OS চুপচাপ অপেক্ষা করে। প্রায় প্রতিটি ঘটনা আসে interrupt বা trap হয়ে।</span><span class="en">No process to run, no device to service, no user to answer: the OS sits idle. Almost every event arrives as an interrupt or a trap.</span></p>
+      <p class="eqline" style="margin-top:10px">device <b>raises</b> · CPU <b>catches</b> · handler <b>clears</b></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>2 · Interrupts</span><span class="sn"></span></div>
+</section>
+
+<!-- 11 INTERRUPT TRAP EXCEPTION -->
+<section class="slide white" data-t="Interrupt, trap, exception">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">পরীক্ষার পরিষ্কার সংস্করণ</span><span class="en">The clean exam version</span></span></span>
+    <h2 class="rv d1" style="font-size:clamp(1.5rem,2.4vw,2.2rem)"><span class="bn">Interrupt বনাম trap বনাম exception</span><span class="en">Interrupt vs trap vs exception</span></h2>
+    <table class="mx sm rv d2" style="margin-top:6px;width:100%">
+      <tr><th></th><th style="text-align:left">Interrupt (hardware)</th><th style="text-align:left">Trap (software interrupt)</th><th style="text-align:left">Exception (fault)</th></tr>
+      <tr><td style="letter-spacing:0"><span class="bn">উৎস</span><span class="en">Source</span></td><td style="text-align:left;letter-spacing:0">disk, NIC, keyboard, timer</td><td style="text-align:left;letter-spacing:0"><span class="bn">ইচ্ছাকৃত instruction</span><span class="en">deliberate instruction</span> (syscall, int 0x80, svc)</td><td style="text-align:left;letter-spacing:0"><span class="bn">বর্তমান instruction-এর ভুল</span><span class="en">error in the current instruction</span></td></tr>
+      <tr><td style="letter-spacing:0"><span class="bn">সময়</span><span class="en">Timing</span></td><td class="nd" style="text-align:left;letter-spacing:0">asynchronous</td><td style="text-align:left;letter-spacing:0">synchronous</td><td style="text-align:left;letter-spacing:0">synchronous</td></tr>
+      <tr><td style="letter-spacing:0"><span class="bn">ইচ্ছাকৃত?</span><span class="en">Intended?</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">হ্যাঁ (device service চায়)</span><span class="en">yes (device wants service)</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">হ্যাঁ (program service চায়)</span><span class="en">yes (program wants service)</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">না (কিছু ভুল হয়েছে)</span><span class="en">no (something went wrong)</span></td></tr>
+      <tr><td style="letter-spacing:0"><span class="bn">ফেরে</span><span class="en">Returns to</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">পরের instruction</span><span class="en">next instruction</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">trap-এর <b>পরের</b> instruction</span><span class="en">the instruction <b>after</b> the trap</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">একই instruction আবার (page fault) বা process বন্ধ (÷0)</span><span class="en">re-executes it (page fault) or kills the process (÷0)</span></td></tr>
+      <tr><td style="letter-spacing:0"><span class="bn">উদাহরণ</span><span class="en">Examples</span></td><td style="text-align:left;letter-spacing:0">disk read done, key press, timer tick, packet</td><td style="text-align:left;letter-spacing:0">read(), write(), fork(), breakpoint int 3</td><td style="text-align:left;letter-spacing:0">÷0, invalid opcode, page fault, protection fault</td></tr>
+    </table>
+    <div class="note sun rv d3"><span class="bn">Silberschatz: "trap (বা exception) = error বা user-এর service অনুরোধে software-generated interrupt।" প্রশ্ন অস্পষ্ট হলে দুই নামকরণই উল্লেখ করো।</span><span class="en">Silberschatz: "a trap (or exception) is a software-generated interrupt caused by an error or a user request". If the question is ambiguous, mention both conventions.</span></div>
+  </div>
+  <div class="sf"><span>2 · Interrupts</span><span class="sn"></span></div>
+</section>
+
+<!-- 12 OTHER CLASSIFICATIONS -->
+<section class="slide lilac" data-t="Classifications">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">অন্য ভিত্তিতে শ্রেণি</span><span class="en">Other classifications</span></span></span>
+      <table class="mx sm rv d1" style="margin-top:10px;width:100%">
+        <tr><th style="text-align:left"><span class="bn">ভিত্তি</span><span class="en">Basis</span></th><th style="text-align:left"><span class="bn">ধরন</span><span class="en">Kinds</span></th></tr>
+        <tr><td style="text-align:left;letter-spacing:0"><span class="bn">বন্ধ করা যায়?</span><span class="en">Can it be disabled?</span></td><td style="text-align:left;letter-spacing:0"><b>Maskable</b> <span class="bn">(device)</span><span class="en">(devices)</span> · <b>NMI</b> <span class="bn">(memory error, watchdog, power failure)</span><span class="en">(memory error, watchdog, power failure)</span></td></tr>
+        <tr><td style="text-align:left;letter-spacing:0"><span class="bn">কে সংকেত দেয়</span><span class="en">Who signals</span></td><td style="text-align:left;letter-spacing:0">hardware · software</td></tr>
+        <tr><td style="text-align:left;letter-spacing:0"><span class="bn">সময়</span><span class="en">Timing</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">asynchronous (device) · synchronous (trap, exception)</span><span class="en">asynchronous (devices) · synchronous (traps, exceptions)</span></td></tr>
+        <tr><td style="text-align:left;letter-spacing:0">Trigger</td><td style="text-align:left;letter-spacing:0">edge-triggered · level-triggered</td></tr>
+        <tr><td style="text-align:left;letter-spacing:0"><span class="bn">প্রতি line-এ উৎস</span><span class="en">Sources per line</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">shared (chaining লাগে) · dedicated</span><span class="en">shared (needs chaining) · dedicated</span></td></tr>
+      </table>
+    </div>
+    <div class="card rv-s d2">
+      <h3><span class="bn">Intel-এর তিন ভাগ (exception)</span><span class="en">Intel's three kinds of exception</span></h3>
+      <p class="eqline" style="margin-top:8px"><b>Fault</b> · <span class="bn">restartable; faulting instruction-এ ফেরে (page fault)</span><span class="en">restartable; returns to the faulting instruction (page fault)</span></p>
+      <p class="eqline"><b>Trap</b> · <span class="bn">পরের instruction-এ ফেরে (breakpoint, overflow)</span><span class="en">returns to the next instruction (breakpoint, overflow)</span></p>
+      <p class="eqline"><b>Abort</b> · <span class="bn">ফেরার উপায় নেই (machine check, double fault)</span><span class="en">unrecoverable (machine check, double fault)</span></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>2 · Interrupts</span><span class="sn"></span></div>
+</section>
+
+<!-- 13 TAP QUIZ KIND -->
+<section class="slide white" data-t="Which kind?">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">যাচাই করো</span><span class="en">Quick check</span></span></span>
+    <h2 class="rv d1"><span class="bn">Interrupt, trap না exception?</span><span class="en">Interrupt, trap or exception?</span></h2>
+    <div class="rv d2" data-set="kind"></div>
+  </div>
+  <div class="sf"><span>2 · Interrupts</span><span class="sn"></span></div>
+</section>
+
+<!-- 14 TRY IT 1 -->
+<section class="slide warm" data-t="Try it: classify">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে করো ১</span><span class="en">Try it 1</span></span></span>
+    <p class="bigq rv d1" style="max-width:52ch"><span class="bn">প্রতিটির ধরন, sync/async, আর কোথায় ফেরে লেখো: (ক) network packet এলো (খ) breakpoint int 3 (গ) invalid opcode (ঘ) power failure সংকেত</span><span class="en">For each give the kind, sync/async and where it returns: (a) a network packet arrives (b) breakpoint int 3 (c) invalid opcode (d) a power-failure signal</span></p>
+    <div class="row rv d2"><button class="sm" data-reveal="#t1ans" data-fx="20"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answer</span></button></div>
+    <div id="t1ans" hidden class="note mint"><span class="bn">(ক) hardware interrupt, asynchronous, পরের instruction। (খ) trap, synchronous, পরের instruction। (গ) exception, synchronous; সাধারণত process বন্ধ। (ঘ) <b>NMI</b>: hardware, asynchronous, বন্ধ করা যায় না; OS কয়েক ms পায় জরুরি state save করতে।</span><span class="en">(a) hardware interrupt, asynchronous, next instruction. (b) trap, synchronous, next instruction. (c) exception, synchronous; the process is usually killed. (d) <b>NMI</b>: hardware, asynchronous, cannot be masked; the OS gets a few ms to save critical state.</span></div>
+    <div class="workspace rv d3" style="min-height:200px"><span class="inl"><span class="bn"><kbd>D</kbd> চেপে লেখো</span><span class="en">Press D and write here</span></span></div>
+  </div>
+  <div class="sf"><span>2 · Interrupts</span><span class="sn"></span></div>
+</section>
+
+<!-- 15 DIVIDER 3 -->
+<section class="slide dark divider" id="s3" data-t="3 Handling">
+  <div class="inner"><div class="dv"><span class="big rv-s">3</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">তৃতীয় ভাগ</span><span class="en">Part three</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">থামো, handler চালাও, ফিরে এসো</span><span class="en words">Stop, run the handler, come back</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 16 HANDLING FLOW FIGURE -->
+<section class="slide white" data-t="Handling flow">
+  <div class="inner" style="justify-content:flex-start">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">Basic interrupt mechanism</span><span class="en">The basic interrupt mechanism</span></span></span>
+    <h2 class="rv d1" style="font-size:clamp(1.5rem,2.4vw,2.2rem)"><span class="bn">প্রতিটি instruction-এর পর CPU line দেখে</span><span class="en">After every instruction the CPU checks the line</span></h2>
+    <svg class="fig rv-s d2" viewBox="0 0 1000 400" role="img" aria-label="Flowchart of interrupt handling">
+      <defs><marker id="ia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--primary)"/></marker></defs>
+      <g font-size="15" font-weight="700">
+        <rect x="20" y="20" width="260" height="56" rx="12" fill="var(--soft)" stroke="var(--primary)" stroke-width="2"/><text x="150" y="54" text-anchor="middle" fill="var(--ink)">execute one instruction</text>
+        <polygon points="150,110 270,160 150,210 30,160" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="150" y="156" text-anchor="middle" fill="var(--ink)">interrupt line</text><text x="150" y="176" text-anchor="middle" fill="var(--ink)">raised?</text>
+        <line x1="150" y1="76" x2="150" y2="106" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#ia)"/>
+        <path d="M 30 160 L 8 160 L 8 48 L 16 48" fill="none" stroke="var(--primary)" stroke-width="2.5" marker-end="url(#ia)"/><text x="12" y="200" fill="var(--mut)">no</text>
+        <line x1="270" y1="160" x2="330" y2="160" stroke="var(--hot)" stroke-width="3" marker-end="url(#ia)"/><text x="282" y="150" fill="var(--hot)">yes</text>
+        <rect x="335" y="20" width="300" height="360" rx="14" fill="var(--paper)" stroke="var(--hot)" stroke-width="2.5"/>
+        <text x="350" y="46" font-size="13" fill="var(--hot)">HARDWARE (CPU)</text>
+        <text x="350" y="76" fill="var(--ink)">1 finish current instruction</text>
+        <text x="350" y="108" fill="var(--ink)">2 disable / mask lower</text>
+        <text x="350" y="140" fill="var(--ink)">3 save PC + PSW on stack</text>
+        <text x="350" y="172" fill="var(--ink)">4 switch to kernel mode</text>
+        <text x="350" y="204" fill="var(--ink)">5 read number from controller</text>
+        <text x="350" y="236" fill="var(--ink)">6 jump: VECTOR[number]</text>
+        <line x1="635" y1="232" x2="675" y2="232" stroke="var(--primary)" stroke-width="3" marker-end="url(#ia)"/>
+        <rect x="680" y="20" width="300" height="360" rx="14" fill="var(--soft)" stroke="var(--primary)" stroke-width="2.5"/>
+        <text x="695" y="46" font-size="13" fill="var(--primary)">SOFTWARE (ISR)</text>
+        <text x="695" y="140" fill="var(--ink)">7 save registers it uses</text>
+        <text x="695" y="172" fill="var(--ink)">8 service the device</text>
+        <text x="710" y="194" font-size="13" fill="var(--mut)">copy data, wake process, ack</text>
+        <text x="695" y="226" fill="var(--ink)">9 restore registers</text>
+        <text x="695" y="258" fill="var(--hot)">10 iret: restore PC + PSW,</text>
+        <text x="725" y="280" fill="var(--hot)">re-enable interrupts</text>
+        <text x="695" y="336" font-size="14" fill="var(--ok)">resume (maybe another process</text>
+        <text x="695" y="358" font-size="14" fill="var(--ok)">if the scheduler decides)</text>
+      </g>
+    </svg>
+  </div>
+  <div class="sf"><span>3 · Handling</span><span class="sn"></span></div>
+</section>
+
+<!-- 17 WORKED EXAMPLE 1: STEPS -->
+<section class="slide warm" data-t="Ten steps">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">উদাহরণ ১ · keyboard-এ একটি key চাপা</span><span class="en">Worked example 1 · a key is pressed</span></span></span>
+      <div style="display:grid;gap:6px;margin-top:10px">
+        <p class="eqline step"><b>1</b> <span class="bn">Keyboard controller interrupt-request line তোলে</span><span class="en">The keyboard controller raises the request line</span></p>
+        <p class="eqline step"><b>2</b> <span class="bn">CPU চলমান instruction শেষ করে</span><span class="en">The CPU completes the current instruction</span></p>
+        <p class="eqline step"><b>3</b> <span class="bn">PC + PSW kernel stack-এ save</span><span class="en">Saves PC + PSW on the kernel stack</span></p>
+        <p class="eqline step"><b>4</b> <span class="bn">Kernel mode; সমান/নিচু priority mask</span><span class="en">Kernel mode; masks equal/lower priority</span></p>
+        <p class="eqline step"><b>5–6</b> <span class="bn">Controller থেকে নম্বর → vector[n] → keyboard ISR</span><span class="en">Number from the controller → vector[n] → keyboard ISR</span></p>
+      </div>
+    </div>
+    <div style="display:grid;gap:6px;margin-top:34px">
+      <p class="eqline step"><b>7</b> <span class="bn">ISR যে register বদলাবে সেগুলো save</span><span class="en">ISR saves the registers it will change</span></p>
+      <p class="eqline step"><b>8</b> <span class="bn">Scan code buffer-এ, অপেক্ষারত process জাগায়, controller-কে ack</span><span class="en">Copies the scan code, wakes the waiting process, acks the controller</span></p>
+      <p class="eqline step"><b>9</b> <span class="bn">Register restore</span><span class="en">Restores registers</span></p>
+      <p class="eqline step"><b>10</b> <span class="bn">iret: PC + PSW ফেরত, interrupt চালু; program চলতে থাকে</span><span class="en">iret: PC + PSW back, interrupts on; the program continues</span></p>
+      <div class="note sun step"><span class="bn">শিক্ষক (CPU) বোর্ডে লিখছেন, ছাত্র (device) হাত তোলে; বাক্য শেষ করেন (instruction), লাইন চিহ্ন দেন (PC save), seating chart দেখেন (vector), উত্তর দেন (ISR), ফিরে যান (iret)।</span><span class="en">A teacher (CPU) writes; a student (device) raises a hand; the teacher finishes the sentence (instruction), marks the line (save PC), checks the seating chart (vector), answers (ISR), returns (iret).</span></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>3 · Handling</span><span class="sn"></span></div>
+</section>
+
+<!-- 18 I/O CYCLE + TIMELINE -->
+<section class="slide white" data-t="I/O cycle and timeline">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">Interrupt-driven I/O cycle</span><span class="en">The interrupt-driven I/O cycle</span></span></span>
+      <svg class="fig rv-s d1" viewBox="0 0 460 330" role="img" aria-label="Seven-step I/O cycle between CPU and I/O controller">
+        <defs><marker id="ib" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--primary)"/></marker></defs>
+        <g font-size="13" font-weight="700">
+          <text x="10" y="18" fill="var(--primary)">CPU</text><text x="330" y="18" fill="var(--accent-ink)">I/O controller</text>
+          <rect x="10" y="28" width="200" height="38" rx="8" fill="var(--soft)" stroke="var(--primary)"/><text x="18" y="52" fill="var(--ink)">1 driver initiates I/O</text>
+          <line x1="210" y1="47" x2="300" y2="47" stroke="var(--primary)" stroke-width="2" marker-end="url(#ib)"/>
+          <rect x="305" y="28" width="150" height="38" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="313" y="52" fill="var(--ink)">2 initiates I/O</text>
+          <rect x="10" y="84" width="200" height="54" rx="8" fill="var(--soft)" stroke="var(--primary)"/><text x="18" y="106" fill="var(--ink)">3 CPU does other work,</text><text x="18" y="126" fill="var(--ink)">checks between instrs</text>
+          <rect x="305" y="140" width="150" height="54" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="313" y="162" fill="var(--ink)">4 done / error:</text><text x="313" y="182" fill="var(--hot)">interrupt signal</text>
+          <line x1="300" y1="170" x2="214" y2="176" stroke="var(--hot)" stroke-width="2.5" marker-end="url(#ib)"/>
+          <rect x="10" y="156" width="200" height="38" rx="8" fill="var(--soft)" stroke="var(--primary)"/><text x="18" y="180" fill="var(--ink)">5 transfer to handler</text>
+          <rect x="10" y="210" width="200" height="54" rx="8" fill="var(--soft)" stroke="var(--primary)"/><text x="18" y="232" fill="var(--ink)">6 handler processes</text><text x="18" y="252" fill="var(--ink)">data, returns</text>
+          <rect x="10" y="280" width="200" height="38" rx="8" fill="var(--ok-soft)" stroke="var(--ok)"/><text x="18" y="304" fill="var(--ink)">7 resume interrupted task</text>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <span class="label rv d2"><i></i><span class="inl"><span class="bn">একটি process-এর output timeline</span><span class="en">Timeline: one process doing output</span></span></span>
+      <svg class="fig rv-s d2" viewBox="0 0 460 250" role="img" aria-label="Timeline of CPU user work, short handler bursts, and device transfers">
+        <g font-size="12" font-weight="700">
+          <text x="4" y="40" fill="var(--ink)">CPU user</text><text x="4" y="80" fill="var(--ink)">CPU ISR</text><text x="4" y="140" fill="var(--ink)">I/O idle</text><text x="4" y="180" fill="var(--ink)">I/O xfer</text>
+          <rect x="80" y="28" width="90" height="18" fill="var(--primary)"/><rect x="190" y="28" width="60" height="18" fill="var(--primary)"/><rect x="270" y="28" width="60" height="18" fill="var(--primary)"/><rect x="350" y="28" width="100" height="18" fill="var(--primary)"/>
+          <rect x="250" y="68" width="20" height="18" fill="var(--hot)"/><rect x="330" y="68" width="20" height="18" fill="var(--hot)"/>
+          <line x1="80" y1="137" x2="110" y2="137" stroke="var(--mut)" stroke-width="3"/><line x1="250" y1="137" x2="290" y2="137" stroke="var(--mut)" stroke-width="3"/><line x1="330" y1="137" x2="450" y2="137" stroke="var(--mut)" stroke-width="3"/>
+          <rect x="110" y="168" width="140" height="18" fill="var(--accent)"/><rect x="290" y="168" width="40" height="18" fill="var(--accent)"/>
+          <text x="96" y="212" fill="var(--mut)">request</text><text x="226" y="212" fill="var(--mut)">done</text><text x="276" y="232" fill="var(--mut)">request</text><text x="322" y="212" fill="var(--mut)">done</text>
+        </g>
+      </svg>
+      <div class="note mint rv d3"><span class="bn">Device transfer করার সময় CPU কাজের কাজ করে; খরচ শুধু ছোট handler (লাল)।</span><span class="en">The CPU does useful work while the device transfers; it pays only for short handler bursts (red).</span></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>3 · Handling</span><span class="sn"></span></div>
+</section>
+
+<!-- 19 VECTOR, VECTORED, CHAINING -->
+<section class="slide lilac" data-t="Interrupt vector">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div style="display:grid;gap:10px">
+      <span class="label rv"><i></i><span class="inl"><span class="bn">তিনটি সংজ্ঞা</span><span class="en">Three definitions</span></span></span>
+      <div class="card rv d1"><h3>Interrupt vector</h3><p><span class="bn">ISR address-এর table, low memory-তে (বা x86-এ IDTR register যেখানে দেখায়)। Interrupt number = <b>index</b>, খোঁজাখুঁজি নেই → দ্রুত।</span><span class="en">A table of ISR addresses in low memory (or where a register such as x86's IDTR points). The interrupt number is an <b>index</b>: no search, so fast.</span></p></div>
+      <div class="card rv d2"><h3>Vectored interrupt</h3><p><span class="bn">Device নিজে (controller দিয়ে) vector number দেয় → CPU সরাসরি handler-এ। বিকল্প <b>non-vectored (polled)</b>: একটি সাধারণ handler সব device জিজ্ঞেস করে।</span><span class="en">The device supplies the vector number (via the controller) → straight to the handler. The alternative, <b>non-vectored (polled)</b>: one handler asks every device.</span></p></div>
+      <div class="card rv d3"><h3>Interrupt chaining</h3><p><span class="bn">Vector entry-র চেয়ে device বেশি → প্রতিটি entry handler-এর <b>list</b>-এ; একে একে ডাকা হয় যতক্ষণ না একজন দাবি করে।</span><span class="en">More devices than entries → each entry heads a <b>list</b> of handlers, called in turn until one claims it.</span></p></div>
+    </div>
+    <div>
+      <span class="label rv d2"><i></i><span class="inl"><span class="bn">কোন device? তিন উপায়</span><span class="en">Which device? Three methods</span></span></span>
+      <table class="mx sm rv d3" style="margin-top:10px;width:100%">
+        <tr><th style="text-align:left"><span class="bn">পদ্ধতি</span><span class="en">Method</span></th><th style="text-align:left"><span class="bn">কীভাবে</span><span class="en">How</span></th><th><span class="bn">গতি</span><span class="en">Speed</span></th></tr>
+        <tr><td style="text-align:left;letter-spacing:0">Software poll</td><td style="text-align:left;letter-spacing:0"><span class="bn">সাধারণ ISR প্রতিটি status register পড়ে</span><span class="en">common ISR reads each status register</span></td><td style="letter-spacing:0"><span class="bn">ধীর, সহজ</span><span class="en">slow, simple</span></td></tr>
+        <tr><td style="text-align:left;letter-spacing:0">Daisy chain</td><td style="text-align:left;letter-spacing:0"><span class="bn">Ack line device থেকে device-এ; প্রথম অনুরোধকারী vector দেয়</span><span class="en">ack line passes device to device; the first requester puts its vector on the bus</span></td><td style="letter-spacing:0"><span class="bn">অবস্থান = priority</span><span class="en">priority by position</span></td></tr>
+        <tr><td style="text-align:left;letter-spacing:0">PIC / APIC</td><td style="text-align:left;letter-spacing:0"><span class="bn">Controller vector number পাঠায়</span><span class="en">controller sends the vector number</span></td><td style="letter-spacing:0"><span class="bn">দ্রুত, আজকের মান</span><span class="en">fast, today's standard</span></td></tr>
+      </table>
+    </div>
+  </div></div>
+  <div class="sf"><span>3 · Handling</span><span class="sn"></span></div>
+</section>
+
+<!-- 20 X86 TABLE + PRIORITY -->
+<section class="slide white" data-t="x86 vector table">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">Intel x86 event-vector table</span><span class="en">Intel x86 event-vector table</span></span></span>
+      <table class="mx sm rv d1" style="margin-top:8px;font-size:13px">
+        <tr><th>#</th><th style="text-align:left"><span class="bn">বিবরণ</span><span class="en">Description</span></th><th>#</th><th style="text-align:left"><span class="bn">বিবরণ</span><span class="en">Description</span></th></tr>
+        <tr><td>0</td><td style="text-align:left;letter-spacing:0">divide error</td><td>10</td><td style="text-align:left;letter-spacing:0">invalid TSS</td></tr>
+        <tr><td>1</td><td style="text-align:left;letter-spacing:0">debug exception</td><td>11</td><td style="text-align:left;letter-spacing:0">segment not present</td></tr>
+        <tr class="ok"><td>2</td><td style="text-align:left;letter-spacing:0"><b>NMI</b> (null interrupt)</td><td>12</td><td style="text-align:left;letter-spacing:0">stack fault</td></tr>
+        <tr><td>3</td><td style="text-align:left;letter-spacing:0">breakpoint</td><td>13</td><td style="text-align:left;letter-spacing:0">general protection</td></tr>
+        <tr><td>4</td><td style="text-align:left;letter-spacing:0">INTO overflow</td><td class="nd">14</td><td style="text-align:left;letter-spacing:0"><b>page fault</b></td></tr>
+        <tr><td>5</td><td style="text-align:left;letter-spacing:0">bound range</td><td>15</td><td style="text-align:left;letter-spacing:0">(Intel reserved)</td></tr>
+        <tr><td>6</td><td style="text-align:left;letter-spacing:0">invalid opcode</td><td>16</td><td style="text-align:left;letter-spacing:0">floating-point error</td></tr>
+        <tr><td>7</td><td style="text-align:left;letter-spacing:0">device not available</td><td>17</td><td style="text-align:left;letter-spacing:0">alignment check</td></tr>
+        <tr><td>8</td><td style="text-align:left;letter-spacing:0">double fault</td><td>18</td><td style="text-align:left;letter-spacing:0">machine check</td></tr>
+        <tr><td>9</td><td style="text-align:left;letter-spacing:0">coproc. overrun</td><td>19–31</td><td style="text-align:left;letter-spacing:0">(Intel reserved)</td></tr>
+      </table>
+    </div>
+    <div style="display:grid;gap:10px">
+      <div class="rulebig rv d2"><span class="k">0–31</span><p class="defn"><span class="bn">Non-maskable event ও exception</span><span class="en">Non-maskable events and exceptions</span></p></div>
+      <div class="rulebig rv d3"><span class="k">32–255</span><p class="defn"><span class="bn"><mark>Maskable</mark> device interrupt (OS বেছে নেয়; পুরনো Linux-এ system call 0x80)</span><span class="en"><mark>Maskable</mark> device interrupts (OS-chosen; old Linux system call 0x80)</span></p></div>
+      <div class="card rv d4"><h3><span class="bn">Priority level</span><span class="en">Priority levels</span></h3><p><span class="bn">উঁচু priority নিচুটিকে defer বা <b>preempt</b> করে (nested interrupt)। সাধারণ ক্রম:</span><span class="en">Higher priority defers or <b>preempts</b> a lower ISR (nested interrupts). Typical order:</span></p><p class="eqline" style="font-size:15px">machine check / power &gt; timer &gt; disk &gt; network &gt; keyboard</p></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>3 · Handling</span><span class="sn"></span></div>
+</section>
+
+<!-- 21 SPECIAL INTERRUPTS -->
+<section class="slide warm" data-t="Special interrupts">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">প্রতিটি OS যাদের ওপর নির্ভর করে</span><span class="en">Every OS relies on these</span></span></span>
+    <h2 class="rv d1"><span class="bn">চারটি বিশেষ interrupt</span><span class="en">Four special interrupts</span></h2>
+    <div class="grid g2" style="margin-top:6px">
+      <div class="card rv d1 bg-primary" style="color:#fff"><h3 style="color:#fff">Timer interrupt ★</h3><p><span class="bn">নির্দিষ্ট time slice পরে interrupt: user program infinite loop-এ থাকলেও OS নিয়ন্ত্রণ ফেরত পায়। Timer set করা <b>privileged</b>। এটা ছাড়া preemptive scheduling অসম্ভব।</span><span class="en">Fires after a time slice: the OS regains control even from an infinite loop. Setting it is <b>privileged</b>. Without it, preemptive scheduling is impossible.</span></p></div>
+      <div class="card rv d2"><h3>System-call trap</h3><p><span class="bn">Kernel-এ ঢোকার একমাত্র বৈধ, অনুরোধ-করা পথ (API ও system call ক্লাস)।</span><span class="en">The only legal, requested entry into the kernel (see API &amp; system call).</span></p></div>
+      <div class="card rv d3"><h3>Page fault</h3><p><span class="bn">Memory-তে নেই এমন page ছুঁলে; OS page আনে আর <b>একই instruction আবার</b> চালায়।</span><span class="en">Touching a page not in memory; the OS loads it and <b>restarts the same instruction</b>.</span></p></div>
+      <div class="card rv d4"><h3>Power-fail / machine-check NMI</h3><p><span class="bn">OS কয়েক মিলিসেকেন্ড পায় জরুরি state save করতে।</span><span class="en">Gives the OS a few milliseconds to save critical state.</span></p></div>
+    </div>
+  </div>
+  <div class="sf"><span>3 · Handling</span><span class="sn"></span></div>
+</section>
+
+<!-- 22 ANSWER CARDS 1 -->
+<section class="slide lilac" data-t="Check 1">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">যাচাই করো</span><span class="en">Quick check</span></span></span>
+    <h2 class="rv d1"><span class="bn">উত্তর বেছে নাও</span><span class="en">Pick the answer</span></h2>
+    <div class="grid g2" style="align-items:start">
+      <div class="qa rv d2" data-q="check" data-n="1"></div>
+      <div class="qa rv d3" data-q="pf" data-n="2"></div>
+    </div>
+  </div>
+  <div class="sf"><span>3 · Handling</span><span class="sn"></span></div>
+</section>
+
+<!-- 23 BOARD 1 -->
+<section class="slide white" id="board1" data-t="Board: disk read">
+  <div class="inner" style="justify-content:flex-start">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">বোর্ডে করি ১</span><span class="en">Work it out 1</span></span></span>
+    <p class="bigq rv d1" style="max-width:56ch"><span class="bn">Process A read() করে disk থেকে block চায়, তারপর process B চলে। Disk শেষ হলে কী কী ঘটে? Trap, interrupt আর vector কোথায় কোথায় আসে দেখাও।</span><span class="en">Process A calls read() for a disk block; then process B runs. What happens when the disk finishes? Show where the trap, the interrupt and the vector appear.</span></p>
+    <div class="row rv d2"><button class="sm" data-reveal="#b1ans" data-fx="30"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answer</span></button></div>
+    <div id="b1ans" hidden class="note mint"><span class="bn">read() = <b>trap</b> (synchronous) → driver I/O শুরু করে, A block হয়, scheduler B চালায় → disk শেষ → controller <b>hardware interrupt</b> (asynchronous) → B-এর চলমান instruction শেষ, PC/PSW save, kernel mode → <b>vector[n]</b> → disk ISR: data copy, A-কে ready করে, ack → iret → B চলে, অথবা scheduler A-কে চালায়।</span><span class="en">read() is a <b>trap</b> (synchronous) → the driver starts I/O, A blocks, the scheduler runs B → the disk finishes → the controller raises a <b>hardware interrupt</b> (asynchronous) → B's current instruction completes, PC/PSW saved, kernel mode → <b>vector[n]</b> → disk ISR copies data, makes A ready, acks → iret → B resumes, or the scheduler runs A.</span></div>
+    <div class="workspace grid-bg rv d3"><span class="inl"><span class="bn"><kbd>D</kbd> চেপে এখানে আঁকো</span><span class="en">Press D and draw here</span></span></div>
+  </div>
+  <div class="sf"><span>3 · Handling</span><span class="sn"></span></div>
+</section>
+
+<!-- 24 DIVIDER 4 -->
+<section class="slide dark divider" id="s4" data-t="4 Polling, interrupts, DMA">
+  <div class="inner"><div class="dv"><span class="big rv-s">4</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">চতুর্থ ভাগ</span><span class="en">Part four</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">CPU কত খরচ করে I/O-তে?</span><span class="en words">How much CPU does I/O cost?</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 25 THREE METHODS -->
+<section class="slide white" data-t="Polling vs interrupt vs DMA">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">তিন উপায়</span><span class="en">Three ways to move data</span></span></span>
+    <h2 class="rv d1" style="font-size:clamp(1.5rem,2.4vw,2.2rem)"><span class="bn">Polling বনাম interrupt-driven বনাম DMA</span><span class="en">Polling vs interrupt-driven vs DMA</span></h2>
+    <table class="mx sm rv d2" style="margin-top:6px;width:100%">
+      <tr><th></th><th style="text-align:left">Polling</th><th style="text-align:left">Interrupt-driven</th><th style="text-align:left">DMA</th></tr>
+      <tr><td style="letter-spacing:0"><span class="bn">কে দেখে</span><span class="en">Who checks</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">CPU বারবার (busy-wait)</span><span class="en">CPU, repeatedly (busy-wait)</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">Device CPU-কে জানায়</span><span class="en">device tells the CPU</span></td><td style="text-align:left;letter-spacing:0">device + DMA controller</td></tr>
+      <tr><td style="letter-spacing:0"><span class="bn">প্রতি unit-এ CPU</span><span class="en">CPU per unit</span></td><td style="text-align:left;letter-spacing:0">check + move</td><td style="text-align:left;letter-spacing:0">interrupt + move</td><td class="nd" style="text-align:left;letter-spacing:0"><span class="bn">কিছুই না (setup + 1 completion interrupt)</span><span class="en">none (setup + 1 completion interrupt)</span></td></tr>
+      <tr><td style="letter-spacing:0"><span class="bn">Idle-এ খরচ</span><span class="en">Cost when idle</span></td><td class="nd" style="text-align:left;letter-spacing:0"><span class="bn">বেশি</span><span class="en">high</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">শূন্য</span><span class="en">zero</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">শূন্য</span><span class="en">zero</span></td></tr>
+      <tr><td style="letter-spacing:0"><span class="bn">দ্রুত block device</span><span class="en">Fast block device</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">বেশি</span><span class="en">high</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">বেশি (প্রতি word-এ interrupt)</span><span class="en">high (one per word)</span></td><td style="text-align:left;letter-spacing:0"><b><span class="bn">কম</span><span class="en">low</span></b></td></tr>
+      <tr><td style="letter-spacing:0"><span class="bn">সবচেয়ে ভালো</span><span class="en">Best for</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">খুব দ্রুত/সহজ device, ছোট অপেক্ষা</span><span class="en">very fast/simple devices, short waits</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">ধীর, অনিশ্চিত (keyboard, mouse)</span><span class="en">slow, unpredictable (keyboard, mouse)</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">বড় transfer (disk, network, GPU)</span><span class="en">bulk transfers (disk, network, GPU)</span></td></tr>
+      <tr><td style="letter-spacing:0"><span class="bn">বাড়তি hardware</span><span class="en">Extra hardware</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">নেই</span><span class="en">none</span></td><td style="text-align:left;letter-spacing:0">interrupt controller</td><td style="text-align:left;letter-spacing:0">DMA controller; <b>cycle stealing</b></td></tr>
+    </table>
+    <div class="note sun rv d3"><span class="bn"><b>Cycle stealing:</b> DMA controller bus নিলে CPU অল্প সময় memory পায় না (cache চালাতে পারে); CPU একটু ধীর, কিন্তু মোট throughput অনেক বাড়ে।</span><span class="en"><b>Cycle stealing:</b> while DMA holds the bus, the CPU briefly cannot reach memory (caches still work); the CPU slows slightly but total throughput rises sharply.</span></div>
+  </div>
+  <div class="sf"><span>4 · I/O methods</span><span class="sn"></span></div>
+</section>
+
+<!-- 26 WORKED EXAMPLE 2: POLLING -->
+<section class="slide warm" data-t="Polling overhead">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">উদাহরণ ২ · ক্লাসিক অংক</span><span class="en">Worked example 2 · the classic numerical</span></span></span>
+    <h2 class="rv d1" style="font-size:clamp(1.4rem,2.2vw,2rem)"><span class="bn">500 MHz CPU (5 × 10⁸ cycle/s), প্রতি poll 400 cycle</span><span class="en">500 MHz CPU (5 × 10⁸ cycles/s), 400 cycles per poll</span></h2>
+    <div class="rulebig rv d1" style="margin:6px 0"><span class="k">%</span><p class="defn"><span class="bn">fraction = event/s × cycle/event ÷ clock rate</span><span class="en">fraction = events/s × cycles/event ÷ clock rate</span></p></div>
+    <div style="display:grid;gap:8px">
+      <p class="eqline step"><b>(a) Mouse, 30 poll/s:</b> 30 × 400 = 12,000 → 12,000 / 500,000,000 = <b>0.0024 %</b> <span class="bn">(নগণ্য)</span><span class="en">(negligible)</span></p>
+      <p class="eqline step"><b>(b) Floppy 50,000 B/s, 2 B/poll:</b> 25,000 poll/s × 400 = 10,000,000 → <b>2 %</b></p>
+      <p class="eqline step"><b>(c) Hard disk 4,000,000 B/s, 16 B/poll:</b> 250,000 × 400 = 100,000,000 → <b>20 %</b> <span class="bn">— অনেক বেশি!</span><span class="en">— far too much!</span></p>
+      <div class="note coral step"><span class="bn">১০০ %-এর বেশি এলে ওই device ওই পদ্ধতিতে চালানোই সম্ভব নয়।</span><span class="en">Over 100 % means the device cannot be served that way at all.</span></div>
+    </div>
+  </div>
+  <div class="sf"><span>4 · I/O methods</span><span class="sn"></span></div>
+</section>
+
+<!-- 27 WORKED EXAMPLE 3: INTERRUPT + DMA -->
+<section class="slide white" data-t="Interrupt vs DMA">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">উদাহরণ ৩ · একই 4 MB/s disk</span><span class="en">Worked example 3 · the same 4 MB/s disk</span></span></span>
+      <div style="display:grid;gap:8px;margin-top:10px">
+        <p class="eqline step"><b>(d) Interrupt, 16 B, 500 cycle:</b> 250,000 × 500 = 125,000,000 → <b>25 %</b></p>
+        <p class="eqline step"><span class="bn">Disk মাত্র 10 % busy → 25 % × 0.1 = <b>2.5 %</b> (idle-এ খরচ নেই)</span><span class="en">Disk busy only 10 % → 25 % × 0.1 = <b>2.5 %</b> (idle costs nothing)</span></p>
+        <p class="eqline step"><b>(e) DMA, 8,000 B block, 1,000 + 500 cycle:</b> 4,000,000 / 8,000 = 500 block/s</p>
+        <p class="eqline step">500 × 1,500 = 750,000 → <b>0.15 %</b></p>
+      </div>
+    </div>
+    <div class="card rv-s d2">
+      <h3><span class="bn">তুলনা (disk busy)</span><span class="en">Comparison (disk busy)</span></h3>
+      <table class="mx" style="margin-top:8px;width:100%">
+        <tr><th style="text-align:left"><span class="bn">পদ্ধতি</span><span class="en">Method</span></th><th>CPU</th></tr>
+        <tr><td style="text-align:left;letter-spacing:0">Polling</td><td>20 %</td></tr>
+        <tr><td style="text-align:left;letter-spacing:0">Interrupt / 16 B</td><td>25 %</td></tr>
+        <tr class="ok"><td style="text-align:left;letter-spacing:0">DMA / 8,000 B</td><td><b>0.15 %</b></td></tr>
+      </table>
+      <p class="mut" style="margin-top:8px"><span class="bn">লক্ষ্য করো: সবসময় busy device-এ interrupt (25 %) polling (20 %)-এর চেয়েও খারাপ।</span><span class="en">Note: for an always-busy device, interrupts (25 %) are worse than polling (20 %).</span></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>4 · I/O methods</span><span class="sn"></span></div>
+</section>
+
+<!-- 28 LAB -->
+<section class="slide white" id="simslide" data-t="Overhead lab">
+  <div class="inner" style="justify-content:flex-start">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে চালাও</span><span class="en">Run it yourself</span></span></span>
+    <h2 class="rv d1" style="font-size:clamp(1.5rem,2.4vw,2.2rem)"><span class="bn">Overhead ল্যাব: মান বদলাও, bar দেখো</span><span class="en">Overhead lab: change a value, watch the bars</span></h2>
+    <div id="ovl" class="ovl rv d2"></div>
+  </div>
+  <div class="sf"><span>4 · I/O methods</span><span class="sn"></span></div>
+</section>
+
+<!-- 29 TRY IT 2 -->
+<section class="slide lilac" data-t="Try it: keyboard">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে করো ২</span><span class="en">Try it 2</span></span></span>
+    <p class="bigq rv d1" style="max-width:48ch"><span class="bn">500 MHz CPU keyboard-কে সেকেন্ডে 100 বার poll করে, প্রতি poll 400 cycle। CPU-র কত %? Polling কি চলবে?</span><span class="en">A 500 MHz CPU polls a keyboard 100 times a second at 400 cycles each. What % of CPU? Is polling acceptable?</span></p>
+    <div class="row rv d2"><button class="sm" data-reveal="#t2ans" data-fx="20"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answer</span></button></div>
+    <div id="t2ans" hidden class="note mint"><span class="bn">100 × 400 = 40,000 cycle/s → 40,000 / 500,000,000 = <b>0.008 %</b>। নগণ্য: ধীর device কম হারে poll করা ঠিক আছে।</span><span class="en">100 × 400 = 40,000 cycles/s → 40,000 / 500,000,000 = <b>0.008 %</b>. Negligible: polling a slow device at a low rate is fine.</span></div>
+    <div class="workspace rv d3" style="min-height:200px"><span class="inl"><span class="bn"><kbd>D</kbd> চেপে হিসাব করো</span><span class="en">Press D and work here</span></span></div>
+  </div>
+  <div class="sf"><span>4 · I/O methods</span><span class="sn"></span></div>
+</section>
+
+<!-- 30 TRY IT 3 -->
+<section class="slide white" data-t="Try it: network card">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে করো ৩</span><span class="en">Try it 3</span></span></span>
+    <p class="bigq rv d1" style="max-width:50ch"><span class="bn">Network card সেকেন্ডে 10,000,000 byte পায়, 1,500 byte packet, প্রতি packet-এ একটি interrupt 2,000 cycle, CPU 1 GHz। CPU-র কত %?</span><span class="en">A network card receives 10,000,000 B/s in 1,500-byte packets, one interrupt per packet costing 2,000 cycles, on a 1 GHz CPU. What % of CPU?</span></p>
+    <div class="row rv d2"><button class="sm" data-reveal="#t3ans" data-fx="20"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answer</span></button></div>
+    <div id="t3ans" hidden class="note mint"><span class="bn">Packet/s = 10,000,000 / 1,500 ≈ 6,666.7; cycle = 6,666.7 × 2,000 ≈ 13,333,333 → 13.33 × 10⁶ / 10⁹ ≈ <b>1.33 %</b>।</span><span class="en">Packets/s = 10,000,000 / 1,500 ≈ 6,666.7; cycles ≈ 6,666.7 × 2,000 ≈ 13,333,333 → 13.33 × 10⁶ / 10⁹ ≈ <b>1.33 %</b>.</span></div>
+    <div class="workspace rv d3" style="min-height:200px"><span class="inl"><span class="bn"><kbd>D</kbd> চেপে হিসাব করো</span><span class="en">Press D and work here</span></span></div>
+  </div>
+  <div class="sf"><span>4 · I/O methods</span><span class="sn"></span></div>
+</section>
+
+<!-- 31 WORKED EXAMPLE 4: LOAD + LATENCY -->
+<section class="slide warm" data-t="Latency, top/bottom half">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">উদাহরণ ৪ · interrupt load</span><span class="en">Worked example 4 · interrupt load</span></span></span>
+      <div style="display:grid;gap:8px;margin-top:10px">
+        <p class="eqline step"><span class="bn">Timer সেকেন্ডে 1,000 বার, handler 20 µs</span><span class="en">Timer fires 1,000 times/s; handler 20 µs</span></p>
+        <p class="eqline step">1,000 × 20 µs = 20,000 µs = 20 ms <span class="bn">প্রতি সেকেন্ডে</span><span class="en">per second</span></p>
+        <p class="eqline step zoom"><b>20 ms / 1 s = 2 %</b></p>
+        <p class="eqline step"><span class="bn">একই নিয়মে: 2,000 interrupt/s × 50 µs = 0.1 s → <b>10 %</b></span><span class="en">Same rule: 2,000 interrupts/s × 50 µs = 0.1 s → <b>10 %</b></span></p>
+      </div>
+    </div>
+    <div class="card rv-s d2">
+      <h3>Interrupt latency</h3>
+      <p><span class="bn">Interrupt আসা থেকে ISR শুরু পর্যন্ত সময়। Interrupt অনেকক্ষণ বন্ধ থাকলে বাড়ে, তাই ISR ছোট ও দুই ভাগে:</span><span class="en">Time from arrival to the start of the ISR. It grows when interrupts stay disabled, so ISRs are short and split:</span></p>
+      <p class="eqline" style="margin-top:6px"><b>Top half</b> · <span class="bn">সাথে সাথে, mask করা অবস্থায়: ack, জরুরি data copy, বাকিটা schedule</span><span class="en">at once, masked: ack, copy urgent data, schedule the rest</span></p>
+      <p class="eqline"><b>Bottom half</b> · <span class="bn">পরে, interrupt চালু রেখে: Linux softirq, tasklet, workqueue; Windows <b>DPC</b></span><span class="en">later, interrupts on: Linux softirqs, tasklets, workqueues; Windows <b>DPC</b></span></p>
+      <p class="mut" style="margin-top:6px"><span class="bn">Real-time system-এ latency-র সীমা সবচেয়ে জরুরি।</span><span class="en">Real-time systems care most about bounded latency.</span></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>4 · I/O methods</span><span class="sn"></span></div>
+</section>
+
+<!-- 32 BOARD 2 -->
+<section class="slide white" id="board2" data-t="Board: compare">
+  <div class="inner" style="justify-content:flex-start">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">বোর্ডে করি ২</span><span class="en">Work it out 2</span></span></span>
+    <p class="bigq rv d1" style="max-width:58ch"><span class="bn">1 GHz CPU, device 2,000,000 byte/s। (a) 8 byte করে poll, 500 cycle (b) 8 byte-এ একটি interrupt, 600 cycle, সবসময় busy (c) DMA 4,000 byte block, মোট 1,500 cycle। তিনটির CPU % বের করো।</span><span class="en">1 GHz CPU, device 2,000,000 B/s. (a) polling 8 bytes at a time, 500 cycles (b) one interrupt per 8 bytes, 600 cycles, always busy (c) DMA with 4,000-byte blocks, 1,500 cycles in all. Find the CPU % of each.</span></p>
+    <div class="row rv d2"><button class="sm" data-reveal="#b2ans" data-fx="30"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answer</span></button></div>
+    <div id="b2ans" hidden class="note mint"><span class="bn">Event/s = 2,000,000 / 8 = 250,000। (a) 250,000 × 500 = 1.25 × 10⁸ → <b>12.5 %</b> (b) 250,000 × 600 = 1.5 × 10⁸ → <b>15 %</b> (c) 500 block/s × 1,500 = 750,000 → <b>0.075 %</b>। DMA জেতে।</span><span class="en">Events/s = 2,000,000 / 8 = 250,000. (a) 250,000 × 500 = 1.25 × 10⁸ → <b>12.5 %</b> (b) 250,000 × 600 = 1.5 × 10⁸ → <b>15 %</b> (c) 500 blocks/s × 1,500 = 750,000 → <b>0.075 %</b>. DMA wins.</span></div>
+    <div class="workspace grid-bg rv d3"><span class="inl"><span class="bn"><kbd>D</kbd> চেপে এখানে সমাধান করো</span><span class="en">Press D and solve here</span></span></div>
+  </div>
+  <div class="sf"><span>4 · I/O methods</span><span class="sn"></span></div>
+</section>
+
+<!-- 33 EXAM PATTERNS -->
+<section class="slide warm" data-t="Exam patterns">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">লেকচারার, BCS, ব্যাংক IT</span><span class="en">Lecturer, BCS, bank IT</span></span></span>
+    <h2 class="rv d1"><span class="bn">প্রশ্নের ধরন ও কী লিখবে</span><span class="en">Question patterns and what to write</span></h2>
+    <table class="mx sm rv d2" style="margin-top:6px;width:100%">
+      <tr><th style="text-align:left"><span class="bn">প্রশ্ন</span><span class="en">Asked</span></th><th style="text-align:left"><span class="bn">লিখবে</span><span class="en">Write</span></th></tr>
+      <tr><td style="text-align:left;letter-spacing:0">List the OS services (10)</td><td style="text-align:left;letter-spacing:0"><span class="bn">ছবি + দশটি, দুই দলে, প্রতিটি ১–২ লাইন</span><span class="en">figure + ten, in two groups, 1–2 lines each</span></td></tr>
+      <tr><td style="text-align:left;letter-spacing:0">Protection vs security</td><td style="text-align:left;letter-spacing:0"><span class="bn">তিন সারির টেবিল</span><span class="en">the three-row table</span></td></tr>
+      <tr><td style="text-align:left;letter-spacing:0">Interrupt + handling</td><td style="text-align:left;letter-spacing:0"><span class="bn">সংজ্ঞা + ১০ ধাপ + I/O cycle ছবি</span><span class="en">definition + 10 steps + I/O cycle figure</span></td></tr>
+      <tr><td style="text-align:left;letter-spacing:0">Interrupt vs trap vs exception</td><td style="text-align:left;letter-spacing:0"><span class="bn">উৎস, sync?, কোথায় ফেরে, উদাহরণ</span><span class="en">source, sync?, return point, examples</span></td></tr>
+      <tr><td style="text-align:left;letter-spacing:0">Vector / vectored / chaining · timer</td><td style="text-align:left;letter-spacing:0"><span class="bn">তিন সংজ্ঞা · OS নিয়ন্ত্রণ ফেরত, preemption</span><span class="en">three definitions · OS regains control, preemption</span></td></tr>
+      <tr><td style="text-align:left;letter-spacing:0">Polling vs interrupt vs DMA, % CPU</td><td style="text-align:left;letter-spacing:0"><span class="bn">টেবিল + event/s × cycle ÷ clock</span><span class="en">table + events/s × cycles ÷ clock</span></td></tr>
+      <tr><td style="text-align:left;letter-spacing:0">MCQ: page fault is a …</td><td style="text-align:left;letter-spacing:0"><span class="bn">Exception (fault), synchronous, restartable</span><span class="en">exception (fault), synchronous, restartable</span></td></tr>
+    </table>
+  </div>
+  <div class="sf"><span>4 · Exams</span><span class="sn"></span></div>
+</section>
+
+<!-- 34 MISTAKES -->
+<section class="slide lilac" data-t="Common mistakes">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নম্বর কাটা যায় যেখানে</span><span class="en">Where marks are lost</span></span></span>
+    <h2 class="rv d1"><span class="bn">সাধারণ ভুল</span><span class="en">Common mistakes</span></h2>
+    <div class="grid g2" style="margin-top:6px">
+      <div class="note coral rv d1"><span class="bn">৫–৬টি service লেখা, বা service-এর সাথে component (process manager, memory manager) গুলিয়ে ফেলা</span><span class="en">Listing only 5–6 services, or mixing services with components (process/memory manager)</span></div>
+      <div class="note coral rv d2"><span class="bn">Page fault-কে "disk-এর hardware interrupt" বলা: এটা MMU-র synchronous exception</span><span class="en">Calling a page fault "a hardware interrupt from the disk": it is a synchronous MMU exception</span></div>
+      <div class="note coral rv d3"><span class="bn">"CPU instruction-এর মাঝখানে সবসময় দেখে" বলা: দেখে <b>প্রতিটি instruction-এর পর</b></span><span class="en">"The CPU checks mid-instruction": it checks <b>after each instruction</b></span></div>
+      <div class="note coral rv d3"><span class="bn">PC ও status save বা return-from-interrupt বাদ দেওয়া</span><span class="en">Forgetting to save PC and status, or the return-from-interrupt</span></div>
+      <div class="note coral rv d4"><span class="bn">Protection আর security এক বলা; অংকে cycle আর second গুলানো, ভুল transfer size দিয়ে ভাগ</span><span class="en">Treating protection and security as one; mixing cycles and seconds; dividing by the wrong transfer size</span></div>
+      <div class="note coral rv d5"><span class="bn">"Interrupt সবসময় polling-এর চেয়ে ভালো" বলা: খুব দ্রুত বা সবসময় busy device-এ polling সস্তা হতে পারে</span><span class="en">"Interrupts always beat polling": for a very fast or always-busy device, polling can be cheaper</span></div>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Exams</span><span class="sn"></span></div>
+</section>
+
+<!-- 35 VIVA 1 -->
+<section class="slide white" data-t="Viva 1">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">ভাইভা বোর্ড ১</span><span class="en">Viva board 1</span></span></span>
+    <h2 class="rv d1"><span class="bn">কার্ডে চাপ দিয়ে উত্তর দেখো</span><span class="en">Tap a card for the answer</span></h2>
+    <div class="reasons rv d2">
+      <button class="rs"><div class="in"><div class="f bg-primary"><span class="no">1</span><b><span class="bn">Interrupt কী?</span><span class="en">What is an interrupt?</span></b></div><div class="b"><span class="bn">Hardware/software সংকেত: CPU কাজ থামায়, ISR চালায়, তারপর আবার শুরু করে।</span><span class="en">A hardware/software signal: the CPU suspends, runs an ISR, then resumes.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-hot"><span class="no">2</span><b>ISR?</b></div><div class="b"><span class="bn">নির্দিষ্ট interrupt-এর service দেওয়া kernel routine (interrupt handler)।</span><span class="en">The kernel routine that services a particular interrupt (interrupt handler).</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-deep"><span class="no">3</span><b><span class="bn">Trap বনাম interrupt?</span><span class="en">Trap vs interrupt?</span></b></div><div class="b"><span class="bn">Trap synchronous, চলমান program ঘটায়; hardware interrupt asynchronous, device ঘটায়।</span><span class="en">A trap is synchronous, caused by the running program; a hardware interrupt is asynchronous, caused by a device.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-accent"><span class="no">4</span><b><span class="bn">Page fault কি interrupt?</span><span class="en">Is a page fault an interrupt?</span></b></div><div class="b"><span class="bn">Exception (fault): synchronous, faulting instruction আবার চলে।</span><span class="en">An exception (fault): synchronous; the faulting instruction is restarted.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-primary"><span class="no">5</span><b><span class="bn">Vector / vectored?</span><span class="en">Vector / vectored?</span></b></div><div class="b"><span class="bn">Vector = number দিয়ে index করা ISR address table। Vectored = device নিজে number দেয়, polling ছাড়াই সরাসরি handler।</span><span class="en">Vector = ISR address table indexed by number. Vectored = the device supplies the number, so no polling.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-hot"><span class="no">6</span><b><span class="bn">চলমান instruction-এর কী হয়?</span><span class="en">What happens to the current instruction?</span></b></div><div class="b"><span class="bn">আগে শেষ হয়; তারপর PC ও status save, যাতে ঠিক সেখান থেকে আবার চলে।</span><span class="en">It completes first; then PC and status are saved so execution resumes exactly there.</span></div></div></button>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Exams</span><span class="sn"></span></div>
+</section>
+
+<!-- 36 VIVA 2 -->
+<section class="slide warm" data-t="Viva 2">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">ভাইভা বোর্ড ২</span><span class="en">Viva board 2</span></span></span>
+    <h2 class="rv d1"><span class="bn">আরও ছয়টি প্রিয় প্রশ্ন</span><span class="en">Six more favourites</span></h2>
+    <div class="reasons rv d2">
+      <button class="rs"><div class="in"><div class="f bg-deep"><span class="no">7</span><b><span class="bn">Chaining?</span><span class="en">Chaining?</span></b></div><div class="b"><span class="bn">প্রতিটি vector entry handler-এর list-এ; device বেশি হলে একে একে চেষ্টা।</span><span class="en">Each vector entry points to a list of handlers tried in turn, used when devices outnumber entries.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-accent"><span class="no">8</span><b>Maskable vs NMI?</b></div><div class="b"><span class="bn">Maskable বন্ধ করা যায় (keyboard, disk, network); NMI যায় না (memory error, power failure, watchdog)। x86: 0–31 / 32–255।</span><span class="en">Maskable can be disabled (keyboard, disk, network); NMIs cannot (memory error, power failure, watchdog). x86: 0–31 / 32–255.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-primary"><span class="no">9</span><b><span class="bn">Timer কেন?</span><span class="en">Why a timer?</span></b></div><div class="b"><span class="bn">User program থেকে OS নিয়ন্ত্রণ ফেরত পায়; time-sharing ও preemption।</span><span class="en">So the OS regains control from a user program; time-sharing and preemption.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-hot"><span class="no">10</span><b><span class="bn">DMA কেন?</span><span class="en">Why DMA?</span></b></div><div class="b"><span class="bn">CPU প্রতিটি byte না সামলে বড় block সরানো; প্রতি block-এ একটি interrupt। Cycle stealing: DMA মাঝে মাঝে bus নেয়।</span><span class="en">Moves large blocks without the CPU handling each byte; one interrupt per block. Cycle stealing: DMA occasionally takes the bus.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-deep"><span class="no">11</span><b><span class="bn">দশটি service?</span><span class="en">The ten services?</span></b></div><div class="b">UI, program execution, I/O, file system, communications, error detection, resource allocation, accounting, protection, security.</div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-accent"><span class="no">12</span><b><span class="bn">Top / bottom half কেন?</span><span class="en">Why top and bottom halves?</span></b></div><div class="b"><span class="bn">Top half-এ interrupt mask থাকে; লম্বা হলে latency বাড়ে। জরুরিটুকু এখন, বাকিটা পরে (softirq, tasklet, DPC)।</span><span class="en">The top half runs masked; a long one raises latency. Do the urgent part now, the rest later (softirq, tasklet, DPC).</span></div></div></button>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Exams</span><span class="sn"></span></div>
+</section>
+
+<!-- 37 ANSWER CARDS 2 -->
+<section class="slide lilac" data-t="Try it: numbers">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে করো</span><span class="en">Try it yourself</span></span></span>
+    <h2 class="rv d1"><span class="bn">উত্তর লিখে যাচাই করো (শুধু সংখ্যা, %)</span><span class="en">Type and check (number only, %)</span></h2>
+    <div class="grid g2" style="align-items:start">
+      <div class="qa rv d2" data-q="isr10" data-n="1"></div>
+      <div class="qa rv d3" data-q="dma02" data-n="2"></div>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Practice</span><span class="sn"></span></div>
+</section>
+
+<!-- 38 LEARNING PATH -->
+<section class="slide lilac" id="path" data-t="Learning path">
+  <div class="inner" style="justify-content:flex-start;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+      <div><span class="label"><i></i><span class="inl"><span class="bn">লার্নিং পাথ</span><span class="en">Learning path</span></span></span>
+      <h2 style="font-size:clamp(1.5rem,2.6vw,2.3rem);margin-top:6px"><span class="bn">শেখো → উদাহরণ → চর্চা</span><span class="en">Learn → Example → Practice</span></h2></div>
+      <div class="row"><button class="sm" id="unlockAll"><span class="bn">শিক্ষক মোড: সব খোলো</span><span class="en">Teacher: unlock all</span></button><button class="sm" id="reset"><span class="bn">রিসেট</span><span class="en">Reset</span></button></div>
+    </div>
+    <div class="ws"><nav class="levels" id="levels" data-scroll aria-label="Levels"></nav><div class="panel" id="panel"></div></div>
+  </div>
+</section>
+
+<!-- 39 TIMED CHALLENGE -->
+<section class="slide dark" data-t="Challenge">
+  <div class="inner" id="mockbox"></div>
+  <div class="sf"><span>4 · Practice</span><span class="sn"></span></div>
+</section>
+
+<!-- 40 SUMMARY -->
+<section class="slide white" data-t="Summary">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">এক নজরে</span><span class="en">At a glance</span></span></span>
+    <h2 class="rv d1"><span class="bn">সারাংশ</span><span class="en">Summary</span></h2>
+    <div class="recap rv d2">
+      <div class="bg-primary"><i>10</i><b><span class="bn">৬টি user-এর সুবিধা + ৪টি system-এর দক্ষতা</span><span class="en">6 for convenience + 4 for efficiency</span></b></div>
+      <div class="bg-hot"><i>⚡</i><b><span class="bn">Interrupt async; trap ও exception sync</span><span class="en">Interrupt async; trap and exception sync</span></b></div>
+      <div class="bg-deep"><i>↯</i><b><span class="bn">শেষ করো → PC/PSW save → vector[n] → ISR → iret</span><span class="en">Finish → save PC/PSW → vector[n] → ISR → iret</span></b></div>
+      <div class="bg-accent"><i>x86</i><b><span class="bn">0–31 exception/NMI · 32–255 maskable · chaining</span><span class="en">0–31 exceptions/NMI · 32–255 maskable · chaining</span></b></div>
+      <div class="bg-primary"><i>%</i><b><span class="bn">event/s × cycle ÷ clock: 20 %, 25 %, 0.15 %</span><span class="en">events/s × cycles ÷ clock: 20 %, 25 %, 0.15 %</span></b></div>
+      <div class="bg-hot"><i>⏱</i><b><span class="bn">Timer → preemption; top/bottom half → কম latency</span><span class="en">Timer → preemption; top/bottom half → low latency</span></b></div>
+    </div>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 41 CLOSE -->
+<section class="slide dark" data-t="Thanks">
+  <span class="blob" style="width:480px;height:480px;background:var(--accent);top:-170px;left:30%;opacity:.25"></span>
+  <div class="inner" style="align-items:center;text-align:center">
+    <div class="close-logo rv-s"><img data-logo alt=""></div>
+    <h2 style="margin-top:24px"><span class="bn words">কোনো প্রশ্ন? ধন্যবাদ!</span><span class="en words">Any questions? Thank you!</span></h2>
+    <p class="lead rv d4" style="margin:0 auto"><span class="bn">পরের ক্লাস: CPU scheduling (timer interrupt-ই preemption সম্ভব করে)</span><span class="en">Next class: CPU scheduling (the timer interrupt makes preemption possible)</span></p>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>

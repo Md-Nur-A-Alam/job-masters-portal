@@ -1,0 +1,180 @@
+[
+  {
+    "id": "os-fs-01", "type": "mcq", "level": 1,
+    "q": "Which file attribute is the only one kept in human-readable form?",
+    "options": ["Identifier", "Name", "Location", "Protection"],
+    "answer": 1,
+    "explain": "The name is for humans; the identifier (e.g. inode number) is the system's internal unique tag."
+  },
+  {
+    "id": "os-fs-02", "type": "mcq", "level": 1,
+    "q": "Which access method is modelled on a magnetic tape?",
+    "options": ["Direct access", "Indexed access", "Sequential access", "Hashed access"],
+    "answer": 2,
+    "explain": "Sequential access processes records in order (read_next / write_next / rewind), exactly how a tape works. Direct access is modelled on a disk."
+  },
+  {
+    "id": "os-fs-03", "type": "mcq", "level": 1,
+    "q": "Which allocation method suffers from **external fragmentation**?",
+    "options": ["Contiguous", "Linked", "Indexed", "FAT"],
+    "answer": 0,
+    "explain": "Contiguous allocation needs a run of free blocks, so free space breaks into unusable holes. Linked and indexed allocation can use any free block."
+  },
+  {
+    "id": "os-fs-04", "type": "mcq", "level": 2,
+    "q": "In linked allocation, reading the i-th block of a file requires:",
+    "options": ["1 disk read", "2 disk reads", "About i disk reads", "log i disk reads"],
+    "answer": 2,
+    "explain": "Each block holds the pointer to the next, so you must follow the chain from the first block. FAT fixes this by keeping the chain in a cached table."
+  },
+  {
+    "id": "os-fs-05", "type": "mcq", "level": 2,
+    "q": "Block size 4 KiB, block pointer 4 bytes. How many data blocks can a **single indirect** block address?",
+    "options": ["256", "512", "1,024", "4,096"],
+    "answer": 2,
+    "explain": "k = B/P = 4096/4 = **1,024** pointers per index block. 4,096 forgets to divide by the pointer size."
+  },
+  {
+    "id": "os-fs-06", "type": "mcq", "level": 2,
+    "q": "An **access control list (ACL)** corresponds to which part of the access matrix?",
+    "options": ["A row", "A column", "A diagonal", "A single cell"],
+    "answer": 1,
+    "explain": "An ACL is stored with each **object** and lists ⟨domain, rights⟩ pairs: a column. A capability list is a row (per domain)."
+  },
+  {
+    "id": "os-fs-07", "type": "mcq", "level": 2,
+    "q": "Which directory structure allows sharing of files and subdirectories but forbids cycles?",
+    "options": ["Single-level", "Two-level", "Tree-structured", "Acyclic graph"],
+    "answer": 3,
+    "explain": "An acyclic graph allows links (sharing) without cycles. A tree forbids sharing; a general graph allows cycles."
+  },
+  {
+    "id": "os-fs-08", "type": "mcq", "level": 2,
+    "q": "A program that copies itself across a network **on its own**, without attaching to a host program, is a:",
+    "options": ["Virus", "Worm", "Trojan horse", "Logic bomb"],
+    "answer": 1,
+    "explain": "A worm is standalone and self-propagating (e.g. the 1988 Morris worm). A virus needs a host program and user action."
+  },
+  {
+    "id": "os-fs-09", "type": "mcq", "level": 3,
+    "q": "With a bit vector where 1 = free and 16-bit words, the first three words are 0 and the fourth word's first 1 bit is at offset 3. The first free block number is:",
+    "options": ["3", "19", "48", "51"],
+    "answer": 3,
+    "explain": "Block = (bits per word × number of 0-valued words) + offset = 16 × 3 + 3 = **51**."
+  },
+  {
+    "id": "os-fs-10", "type": "mcq", "level": 3,
+    "q": "Why is revocation of access rights harder with capability lists than with ACLs?",
+    "options": ["Capabilities are stored with the object", "Capabilities are distributed among many domains, so the OS must find them all", "Capabilities cannot be copied", "ACLs are stored in hardware"],
+    "answer": 1,
+    "explain": "With an ACL you just delete an entry in the object's list. Capabilities are held by domains throughout the system; schemes such as back-pointers, indirection or keys are needed."
+  },
+  {
+    "id": "os-fs-11", "type": "truefalse", "level": 1,
+    "q": "In UNIX, the file name is stored inside the inode.",
+    "answer": false,
+    "explain": "The directory entry maps the name to an inode number; the inode holds all other attributes and the block pointers. That is why one inode can have several names (hard links)."
+  },
+  {
+    "id": "os-fs-12", "type": "truefalse", "level": 2,
+    "q": "Increasing the size of a block pointer from 4 bytes to 8 bytes (block size unchanged) increases the maximum file size of an inode-based file system.",
+    "answer": false,
+    "explain": "Fewer pointers fit in each index block (k = B/P falls from 1,024 to 512 for 4 KiB blocks), so the maximum falls from ≈ 4 TiB to ≈ 513 GiB. (Larger pointers do allow larger *disks*.)"
+  },
+  {
+    "id": "os-fs-13", "type": "truefalse", "level": 2,
+    "q": "Deleting the target of a symbolic link leaves a dangling link, but deleting one name of a hard-linked file does not remove the data while another hard link exists.",
+    "answer": true,
+    "explain": "A hard link shares the inode, whose link count must reach 0 before the data is freed. A symlink only stores a path."
+  },
+  {
+    "id": "os-fs-14", "type": "truefalse", "level": 1,
+    "q": "Protection deals with threats from outside the system, while security deals with controlling access inside it.",
+    "answer": false,
+    "explain": "It is the other way round: **protection** is the internal access-control mechanism; **security** defends against external attacks."
+  },
+  {
+    "id": "os-fs-15", "type": "numerical", "level": 2, "marks": 5,
+    "q": "A UNIX-style inode has **12 direct** pointers and one each of **single, double and triple indirect** pointers. The block size is **4 KiB** and each pointer is **4 bytes**. Find the maximum file size.",
+    "answer": "k = 4096 / 4 = **1,024** pointers per block.\n\n| Part | Blocks | Size |\n|---|---|---|\n| Direct | 12 | 48 KiB |\n| Single | 1,024 | 4 MiB |\n| Double | 1,048,576 | 4 GiB |\n| Triple | 1,073,741,824 | 4 TiB |\n\nTotal = 1,074,791,436 blocks × 4,096 B = **4,402,345,721,856 B ≈ 4 TiB** (4 TiB + 4 GiB + 4 MiB + 48 KiB).",
+    "explain": "Marks: k (1), each term (3), total with units (1). Computed and checked by script."
+  },
+  {
+    "id": "os-fs-16", "type": "numerical", "level": 2, "marks": 4,
+    "q": "Block size is **2 KiB**, pointers are 4 bytes, and the inode has **10 direct**, one **single indirect** and one **double indirect** pointer (no triple). Find the maximum file size.",
+    "answer": "k = 2048 / 4 = **512**.\n\nBlocks = 10 + 512 + 512² = 10 + 512 + 262,144 = **262,666**.\n\nSize = 262,666 × 2,048 = **537,939,968 B ≈ 513 MiB**.",
+    "explain": "No triple indirect term here. Verified by script."
+  },
+  {
+    "id": "os-fs-17", "type": "numerical", "level": 3, "marks": 4,
+    "q": "With 4 KiB blocks, 4-byte pointers and 12 direct pointers, which pointer path holds the byte at offset **10 MiB** (10,485,760), and how many disk reads are needed to read it if the inode is not cached?",
+    "answer": "Logical block = 10,485,760 / 4,096 = **2,560**.\n- Direct covers 0–11 → 2,560 − 12 = 2,548.\n- Single indirect covers the next 1,024 → 2,548 − 1,024 = **1,524** into the double-indirect range.\n- Outer index = ⌊1524 / 1024⌋ = **1**, inner index = 1524 mod 1024 = **500**.\n\nReads: inode + outer index block + inner index block + data = **4**.",
+    "explain": "Subtract the ranges in order. A common slip is forgetting the 12 direct blocks."
+  },
+  {
+    "id": "os-fs-18", "type": "numerical", "level": 2, "marks": 3,
+    "q": "(a) How big is the free-space bitmap for a 1 TiB disk with 4 KiB blocks? (b) How big is a FAT for an 8 GiB volume with 4 KiB clusters and 4-byte entries?",
+    "answer": "(a) Blocks = 2⁴⁰ / 2¹² = 2²⁸ → 2²⁸ bits = 2²⁵ bytes = **32 MiB**.\n\n(b) Clusters = 2³³ / 2¹² = 2²¹ = 2,097,152 → × 4 B = 2²³ B = **8 MiB**.",
+    "explain": "One bit per block for a bitmap; one entry per cluster for a FAT. Work in powers of two."
+  },
+  {
+    "id": "os-fs-19", "type": "numerical", "level": 2, "marks": 3,
+    "q": "Blocks are 512 bytes. Map logical byte address **1,300** of a file to a block and offset under (a) contiguous allocation starting at block 40, (b) linked allocation where each block begins with a 4-byte pointer.",
+    "answer": "(a) Q = ⌊1300/512⌋ = 2, R = 276 → block **40 + 2 = 42**, offset **276**.\n\n(b) Data per block = 508. Q = ⌊1300/508⌋ = 2, R = 1300 − 1016 = 284 → follow the chain to the **third block** of the file (Q = 2 links from the first) and read byte **284 + 4 = 288** within it.",
+    "explain": "In linked allocation divide by the *data* part of the block and skip the pointer when computing the offset."
+  },
+  {
+    "id": "os-fs-20", "type": "short", "level": 1, "marks": 2,
+    "q": "Differentiate sequential, direct and indexed access.",
+    "answer": "- **Sequential:** records read in order (read_next); tape model.\n- **Direct:** any fixed-length record by number, at byte n × L; disk model.\n- **Indexed:** search an index for the key, then jump directly to the block (e.g. ISAM).",
+    "explain": "One line each plus an example."
+  },
+  {
+    "id": "os-fs-21", "type": "short", "level": 2, "marks": 3,
+    "q": "Compare ACLs and capability lists.",
+    "answer": "| | ACL | Capability list |\n|---|---|---|\n| Matrix part | column (per object) | row (per domain) |\n| Easy question | who can access object O? | what can domain D access? |\n| Revocation | easy (delete entry) | hard (capabilities scattered) |\n| Check cost | search list on each access | possession proves right |\n\nReal systems combine them: ACL checked at open(), descriptor used as a capability afterwards.",
+    "explain": "The combination point earns the third mark."
+  },
+  {
+    "id": "os-fs-22", "type": "short", "level": 2, "marks": 3,
+    "q": "Define Trojan horse, trap door and logic bomb.",
+    "answer": "- **Trojan horse:** a program that looks useful but misuses the rights of the user running it (e.g. a fake login screen).\n- **Trap door:** a hidden entry point that bypasses normal authentication, left by a designer.\n- **Logic bomb:** code that causes damage only when a trigger condition occurs (a date, an event).",
+    "explain": "Each needs the defining feature: disguise / hidden entry / trigger."
+  },
+  {
+    "id": "os-fs-23", "type": "written", "level": 2, "marks": 10,
+    "q": "Describe contiguous, linked and indexed allocation with diagrams. Compare them and explain how the UNIX inode combines them to support both small and very large files.",
+    "answer": "**Contiguous:** file = (start, length); block i at start + i. Fast sequential and direct access; external fragmentation, hard to grow (extents help).\n\n**Linked:** each block points to the next; directory stores first/last. No external fragmentation, easy growth; direct access needs i reads, pointer overhead, fragile. **FAT** moves pointers into a cached table.\n\n**Indexed:** one index block per file holds all block pointers. Direct access, no external fragmentation; index block overhead for small files.\n\n| | Ext. frag. | Direct access | Growth |\n|---|---|---|---|\n| Contiguous | yes | fast | hard |\n| Linked | no | slow | easy |\n| Indexed | no | fast | easy |\n\n**Inode (combined scheme):** 12 direct pointers serve small files in one read after the inode; single, double and triple indirect pointers give k, k², k³ more blocks. With 4 KiB blocks and 4-byte pointers (k = 1,024) the maximum is (12 + 1024 + 1024² + 1024³) × 4 KiB ≈ **4 TiB**.",
+    "explain": "Marks: 2 per method with diagram, 2 comparison, 2 inode with numbers."
+  },
+  {
+    "id": "os-fs-24", "type": "written", "level": 3, "marks": 8,
+    "q": "Explain the access matrix model of protection. Describe the copy, owner, control and switch rights, and two ways to implement the matrix.",
+    "answer": "**Model:** rows = domains, columns = objects; access(i, j) = rights a process in Dᵢ has on Oⱼ. Domains are also objects, so switching and control can be expressed.\n\n| | F1 | F2 | Printer | D2 |\n|---|---|---|---|---|\n| D1 | read* | | | switch |\n| D2 | | read, write, owner | print | |\n\n- **switch:** Dᵢ may change to Dⱼ.\n- **copy (\\*):** the right may be copied within its column (transfer and limited copy are variants).\n- **owner:** may add/remove rights in its object's column.\n- **control:** Dᵢ may remove rights from row Dⱼ.\n\n**Implementations:** global table of triples; **ACL** per object (column) — easy revocation; **capability list** per domain (row) — fast checks, hard revocation; lock–key as a compromise.",
+    "explain": "Include a small example matrix and explain one row in words."
+  },
+  {
+    "id": "os-fs-25", "type": "viva", "level": 1,
+    "q": "What is the difference between a virus and a worm?",
+    "answer": "A virus is a code fragment that attaches to a host program and spreads when that program is run or shared. A worm is a standalone program that spreads by itself over a network without a host.",
+    "explain": "The one-line contrast: needs a host vs self-propagating."
+  },
+  {
+    "id": "os-fs-26", "type": "viva", "level": 2,
+    "q": "Why does UNIX not allow hard links to directories?",
+    "answer": "Hard links to directories could create cycles, so traversal could loop forever and the reference count of a directory in a cycle would never reach zero, needing garbage collection. Forbidding them keeps the graph acyclic. (Symbolic links are allowed because traversal can skip them.)",
+    "explain": "Connects directory structure (acyclic vs general graph) to a practical rule."
+  },
+  {
+    "id": "os-fs-27", "type": "viva", "level": 2,
+    "q": "What is the principle of least privilege? Give an example.",
+    "answer": "Every program, user and system component should run with only the privileges it needs to do its job, and only for as long as it needs them. Example: a web server binds to port 80 as root and then drops to an unprivileged user; a backup operator can read but not delete files.",
+    "explain": "A concrete example is expected."
+  },
+  {
+    "id": "os-fs-28", "type": "demo", "level": 2,
+    "q": "**Teaching demo (5 min):** teach the inode maximum-file-size calculation to a class.",
+    "answer": "1. Draw an inode box: attributes, 12 direct pointers, single, double, triple indirect.\n2. Ask: 'A 4 KiB block holds 4-byte pointers. How many?' → k = 1,024.\n3. Build the table row by row with the class: 48 KiB, 4 MiB, 4 GiB, 4 TiB.\n4. Add: ≈ 4 TiB; point out the triple term dominates.\n5. Twist: 'What if the pointer were 8 bytes?' → k = 512 → ≈ 513 GiB. Ask why it shrank.\n6. Close with the formula (d + k + k² + k³)B.",
+    "explain": "Judged on a clear diagram, student involvement, a correct final answer and a 'what if' check of understanding."
+  }
+]

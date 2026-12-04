@@ -1,0 +1,11 @@
+{
+  "title": "{{BRAND}} · Socket Communication & Virtual Machine",
+  "lang": "en",
+  "id": "cp-os-sockvm",
+  "transition": "fade",
+  "transitionPicker": true,
+  "mockN": 10,
+  "mockMin": 12,
+  "mockBn": "সময় ধরে চ্যালেঞ্জ",
+  "mockEn": "Timed challenge"
+}

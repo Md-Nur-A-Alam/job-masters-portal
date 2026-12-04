@@ -1,0 +1,279 @@
+[
+  {
+    "id": "os-rag-01",
+    "type": "mcq",
+    "level": 1,
+    "q": "In a resource-allocation graph, a directed edge from process Pᵢ to resource type Rⱼ is called a:",
+    "options": [
+      "Assignment edge",
+      "Request edge",
+      "Claim edge",
+      "Wait-for edge"
+    ],
+    "answer": 1,
+    "explain": "P → R = request (Pᵢ is waiting). R → P = assignment. A dashed P ⇢ R is a claim edge."
+  },
+  {
+    "id": "os-rag-02",
+    "type": "mcq",
+    "level": 1,
+    "q": "If a resource-allocation graph contains **no cycle**, then:",
+    "options": [
+      "The system is deadlocked",
+      "The system may be deadlocked",
+      "No process is deadlocked",
+      "Only single-instance resources exist"
+    ],
+    "answer": 2,
+    "explain": "A cycle is necessary for deadlock, so no cycle means no deadlock, regardless of instance counts."
+  },
+  {
+    "id": "os-rag-03",
+    "type": "mcq",
+    "level": 2,
+    "q": "A RAG contains a cycle and **every resource type has exactly one instance**. Then:",
+    "options": [
+      "Deadlock may or may not exist",
+      "A deadlock exists",
+      "The state is safe",
+      "We must run Banker's algorithm to know"
+    ],
+    "answer": 1,
+    "explain": "With single instances each resource in the cycle is held by the next process in the cycle; nobody outside can free it. Cycle ⇔ deadlock."
+  },
+  {
+    "id": "os-rag-04",
+    "type": "mcq",
+    "level": 2,
+    "q": "The wait-for graph is obtained from the RAG by:",
+    "options": [
+      "Removing all process nodes",
+      "Removing resource nodes and collapsing Pᵢ → R → Pⱼ into Pᵢ → Pⱼ",
+      "Reversing all edges",
+      "Adding claim edges"
+    ],
+    "answer": 1,
+    "explain": "Resource nodes carry no extra information when each has one instance, so \"Pᵢ waits for a resource held by Pⱼ\" becomes Pᵢ → Pⱼ."
+  },
+  {
+    "id": "os-rag-05",
+    "type": "mcq",
+    "level": 2,
+    "q": "The time complexity of detecting a cycle in a wait-for graph of n processes (adjacency matrix) is:",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(n²)",
+      "O(m·n²)"
+    ],
+    "answer": 2,
+    "explain": "DFS scans an n-entry row per vertex: O(n²). O(m·n²) is the multi-instance matrix detection algorithm."
+  },
+  {
+    "id": "os-rag-06",
+    "type": "mcq",
+    "level": 2,
+    "q": "Claim edges in a RAG are used for deadlock:",
+    "options": [
+      "Prevention",
+      "Avoidance",
+      "Detection",
+      "Recovery"
+    ],
+    "answer": 1,
+    "explain": "Claim edges record future requests; a request is granted only if converting it to an assignment edge creates no cycle: an avoidance scheme for single-instance resources."
+  },
+  {
+    "id": "os-rag-07",
+    "type": "mcq",
+    "level": 3,
+    "q": "R1 has 2 instances held by P1 and P3; R2 has 1 instance held by P2. P1 requests R2 and P2 requests R1. Which is correct?",
+    "options": [
+      "There is no cycle",
+      "There is a cycle and P1, P2 are deadlocked",
+      "There is a cycle but no deadlock",
+      "P3 is deadlocked"
+    ],
+    "answer": 2,
+    "explain": "Cycle P1 → R2 → P2 → R1 → P1 exists, but P3 is not waiting. P3 finishes and frees an R1 → P2 finishes, frees R2 → P1 finishes."
+  },
+  {
+    "id": "os-rag-08",
+    "type": "mcq",
+    "level": 2,
+    "q": "In a correct RAG drawing, an assignment edge starts from:",
+    "options": [
+      "The border of the resource rectangle",
+      "A specific dot (instance) inside the rectangle",
+      "The process circle",
+      "Anywhere on the resource"
+    ],
+    "answer": 1,
+    "explain": "Assignment edges leave a particular instance (dot); request edges only reach the rectangle's border because the process asks for any instance."
+  },
+  {
+    "id": "os-rag-09",
+    "type": "mcq",
+    "level": 3,
+    "q": "During DFS on a directed wait-for graph, which observation proves a cycle?",
+    "options": [
+      "Reaching any previously visited vertex",
+      "Reaching a vertex that is on the current recursion stack (grey)",
+      "Reaching a vertex that is fully explored (black)",
+      "Visiting all vertices"
+    ],
+    "answer": 1,
+    "explain": "Only a back edge to a grey vertex closes a cycle. An edge to a black vertex (a cross or forward edge) does not, e.g. P2 → P4 after P4 is finished."
+  },
+  {
+    "id": "os-rag-10",
+    "type": "truefalse",
+    "level": 1,
+    "q": "A cycle in a RAG is a necessary condition for deadlock.",
+    "answer": true,
+    "explain": "Deadlock requires circular wait, which appears as a cycle in the RAG."
+  },
+  {
+    "id": "os-rag-11",
+    "type": "truefalse",
+    "level": 2,
+    "q": "A wait-for graph can be used to detect deadlock even when resource types have multiple instances.",
+    "answer": false,
+    "explain": "With multiple instances \"waits for Pⱼ\" is ambiguous; use graph reduction or the matrix detection algorithm instead."
+  },
+  {
+    "id": "os-rag-12",
+    "type": "truefalse",
+    "level": 2,
+    "q": "In graph reduction, the final verdict (deadlocked or not) depends on the order in which reducible processes are chosen.",
+    "answer": false,
+    "explain": "Reducing a process only frees resources, which can never make another process un-reducible; so every order reaches the same final graph."
+  },
+  {
+    "id": "os-rag-13",
+    "type": "truefalse",
+    "level": 1,
+    "q": "An assignment edge points from a resource to a process.",
+    "answer": true,
+    "explain": "R → P means an instance of R has been allocated to P."
+  },
+  {
+    "id": "os-rag-14",
+    "type": "numerical",
+    "level": 2,
+    "marks": 6,
+    "q": "Single-instance resources R1–R5. Assignments: R1→P2, R2→P3, R3→P4, R4→P1, R5→P5. Requests: P1→R1, P2→R2, P2→R3, P3→R3, P4→R4, P4→R5. (a) Draw the wait-for graph. (b) List all cycles. (c) Which processes are deadlocked?",
+    "answer": "**(a)** Edges: P1→P2, P2→P3, P2→P4, P3→P4, P4→P1, P4→P5.\n\n```text\nP1 ◀──────────────────┐\n│                     │\n▼                     │\nP2 ──▶ P3 ──▶ P4 ─────┘\n│             ▲  │\n└─────────────┘  └──▶ P5\n```\n\n**(b)** P1 → P2 → P3 → P4 → P1 and P1 → P2 → P4 → P1.\n\n**(c)** **P1, P2, P3, P4** are deadlocked. P5 waits for no one and is not deadlocked.",
+    "explain": "Single instances → cycle ⇔ deadlock. P4 also waits for R5, but even after P5 releases it, P4 still needs R4 held by P1."
+  },
+  {
+    "id": "os-rag-15",
+    "type": "numerical",
+    "level": 3,
+    "marks": 6,
+    "q": "Resources: R1 (1 instance), R2 (2), R3 (1), R4 (3). P1 holds one R2 and requests R1; P2 holds R1 and one R2 and requests R3; P3 holds R3 and one R4. (a) Is there a deadlock? (b) What if P3 now requests an instance of R2?",
+    "answer": "**(a)** Edges P1→R1→P2→R3→P3, R2→P1, R2→P2, R4→P3. **No cycle → no deadlock.** Reduction: P3 (no requests) → frees R3 → P2 → frees R1, R2 → P1.\n\n**(b)** Add P3→R2. Cycles: P1→R1→P2→R3→P3→R2→P1 and P2→R3→P3→R2→P2. Both R2 instances are held by P1 and P2, which are in the cycles; free instances: only R4 (2). No process can be reduced → **deadlock: P1, P2, P3**.",
+    "explain": "This is Silberschatz's textbook pair. In (b) the cycle alone is not proof because R2 has 2 instances; the reduction shows nobody can proceed."
+  },
+  {
+    "id": "os-rag-16",
+    "type": "numerical",
+    "level": 2,
+    "marks": 5,
+    "q": "R1 has 2 instances (one held by P2, one by P3); R2 has 2 instances (one held by P1, one by P4). P1 requests R1 and P3 requests R2. Write the Allocation and Request matrices and decide whether the system is deadlocked.",
+    "answer": "| P | Allocation (R1 R2) | Request (R1 R2) |\n|---|---|---|\n| P1 | 0 1 | 1 0 |\n| P2 | 1 0 | 0 0 |\n| P3 | 1 0 | 0 1 |\n| P4 | 0 1 | 0 0 |\n\nAvailable = (0, 0). Work: P2 → (1,0); P4 → (1,1); P1 (1,0) ✓ → (1,2); P3 (0,1) ✓ → (2,2). **All finish → no deadlock**, although the RAG has the cycle P1 → R1 → P3 → R2 → P1.",
+    "explain": "The classic \"cycle without deadlock\": holders P2 and P4 are outside the cycle."
+  },
+  {
+    "id": "os-rag-17",
+    "type": "numerical",
+    "level": 3,
+    "marks": 4,
+    "q": "R1 (1 instance) is held by P1; R2 (2 instances) is held by P2 and P3; R3 (1 instance) is held by P2. P1 requests R2, P2 requests R1, P3 requests R3. Is the system deadlocked?",
+    "answer": "Available = (0, 0, 0). P1 needs R2 (none free), P2 needs R1 (held by P1), P3 needs R3 (held by P2). **No process can be reduced → deadlock {P1, P2, P3}.**\n\nCycles: P1 → R2 → P2 → R1 → P1 and P1 → R2 → P3 → R3 → P2 → R1 → P1.",
+    "explain": "Here every holder of R2 is itself blocked, so the multiple instances do not help."
+  },
+  {
+    "id": "os-rag-18",
+    "type": "short",
+    "level": 1,
+    "q": "Distinguish request edge, assignment edge and claim edge.",
+    "answer": "- **Request edge** Pᵢ → Rⱼ: Pᵢ has requested an instance of Rⱼ and is waiting.\n- **Assignment edge** Rⱼ → Pᵢ: an instance of Rⱼ is allocated to Pᵢ.\n- **Claim edge** Pᵢ ⇢ Rⱼ (dashed): Pᵢ may request Rⱼ in future; used in the avoidance algorithm.",
+    "explain": "Mention drawing conventions (request to the border, assignment from a dot) for full marks."
+  },
+  {
+    "id": "os-rag-19",
+    "type": "short",
+    "level": 2,
+    "q": "\"A cycle in the resource-allocation graph always means deadlock.\" Is this true? Justify with an example.",
+    "answer": "**False in general.** True only when every resource type in the cycle has a single instance. Counterexample: R1, R2 each with 2 instances; R1 held by P2 and P3, R2 held by P1 and P4; P1 requests R1, P3 requests R2. Cycle P1 → R1 → P3 → R2 → P1, yet P2 and P4 can finish, release instances, and everyone completes.",
+    "explain": "Examiners expect the counterexample drawn as a figure."
+  },
+  {
+    "id": "os-rag-20",
+    "type": "short",
+    "level": 2,
+    "q": "Why does the wait-for graph method fail for resources with multiple instances?",
+    "answer": "A process waiting for a multi-instance resource can be satisfied by **any** holder releasing an instance, so there is no single Pⱼ it \"waits for\". A cycle through one holder says nothing about holders outside the cycle. Use graph reduction / the O(m·n²) detection algorithm instead.",
+    "explain": "Key phrase: \"waits for\" is not well defined."
+  },
+  {
+    "id": "os-rag-21",
+    "type": "written",
+    "level": 2,
+    "marks": 10,
+    "q": "Explain the resource-allocation graph with a neat diagram. State the relationship between cycles and deadlock, and show how a RAG is converted into a wait-for graph. Give the complexity of deadlock detection using a wait-for graph.",
+    "answer": "**RAG:** vertices = processes (circles) and resource types (rectangles with one dot per instance); edges = request Pᵢ → Rⱼ, assignment Rⱼ → Pᵢ (from a dot), claim Pᵢ ⇢ Rⱼ (dashed).\n\n```text\n(P1) ──req──▶ [R1 ●] ──assign──▶ (P2) ──req──▶ [R2 ●] ──assign──▶ (P1)\n```\n\n**Cycle rules:** no cycle ⇒ no deadlock; cycle with single instances ⇒ deadlock; cycle with multiple instances ⇒ possible deadlock (reduce the graph).\n\n**Wait-for graph:** delete resource nodes; Pᵢ → Rq → Pⱼ becomes Pᵢ → Pⱼ. The figure above gives P1 → P2 → P1: a cycle → deadlock.\n\n**Complexity:** maintaining the graph is cheap; cycle detection by DFS is O(n²) for n processes (adjacency matrix), O(V + E) with lists.",
+    "explain": "Marks: 3 diagram + notation, 3 rules with counterexample mention, 2 conversion, 2 complexity."
+  },
+  {
+    "id": "os-rag-22",
+    "type": "written",
+    "level": 3,
+    "marks": 10,
+    "q": "Explain how claim edges are used to avoid deadlock for single-instance resources. Illustrate with an example where a free resource is nevertheless refused.",
+    "answer": "Each process declares claim edges Pᵢ ⇢ Rⱼ before it starts. When Pᵢ requests Rⱼ, the claim edge becomes a request edge; the request is granted only if converting it into the assignment edge Rⱼ → Pᵢ does **not** create a cycle (claim edges included). Checking costs O(n²).\n\n**Example:** R1 assigned to P1; P2 requests R1; claims P1 ⇢ R2 and P2 ⇢ R2; R2 is free.\n\n- If **P2** requests R2 and it were granted: R2 → P2 → R1 → P1 ⇢ R2 is a cycle → **unsafe** (if P1 later requests R2, deadlock). So the request is refused even though R2 is free.\n- If **P1** requests R2: R2 → P1 creates no cycle → granted.\n\nFor multiple instances this scheme does not work; Banker's algorithm is used instead.",
+    "explain": "The \"free yet refused\" point shows you understand avoidance vs allocation."
+  },
+  {
+    "id": "os-rag-23",
+    "type": "code",
+    "level": 2,
+    "marks": 6,
+    "q": "Write a C function that returns 1 if a wait-for graph (adjacency matrix `adj[N][N]`, `adj[i][j] = 1` if Pi waits for Pj) contains a cycle, else 0.",
+    "answer": "```c\nint color[N];                     /* 0 white, 1 grey, 2 black */\nint dfs(int u) {\n    color[u] = 1;\n    for (int v = 0; v < N; v++)\n        if (adj[u][v]) {\n            if (color[v] == 1) return 1;            /* back edge */\n            if (color[v] == 0 && dfs(v)) return 1;\n        }\n    color[u] = 2;\n    return 0;\n}\nint has_cycle(void) {\n    for (int i = 0; i < N; i++) color[i] = 0;\n    for (int i = 0; i < N; i++)\n        if (color[i] == 0 && dfs(i)) return 1;\n    return 0;\n}\n```\n\nRunning time O(N²).",
+    "explain": "A single \"visited\" flag is wrong for directed graphs: it reports false cycles when two paths reach the same finished vertex."
+  },
+  {
+    "id": "os-rag-24",
+    "type": "viva",
+    "level": 1,
+    "q": "What does a cycle in a RAG represent?",
+    "answer": "The circular-wait condition: each process in the cycle waits for a resource held by the next. With single instances this is a deadlock.",
+    "explain": "Link the graph to the Coffman condition."
+  },
+  {
+    "id": "os-rag-25",
+    "type": "viva",
+    "level": 2,
+    "q": "Where are wait-for graphs used in real systems?",
+    "answer": "Database lock managers (e.g. transaction deadlock detection in RDBMSs) maintain a wait-for graph among transactions, detect cycles, and abort a victim transaction. Debuggers and lock validators use similar graphs.",
+    "explain": "Shows practical awareness."
+  },
+  {
+    "id": "os-rag-26",
+    "type": "viva",
+    "level": 2,
+    "q": "How do you decide deadlock in a multi-instance RAG that has a cycle?",
+    "answer": "Reduce the graph: repeatedly remove a process whose requests can be met by free instances, freeing what it holds. If all processes are removed there is no deadlock; the remaining processes are deadlocked. This is the detection algorithm in graphical form.",
+    "explain": "Mention that reduction order does not matter."
+  },
+  {
+    "id": "os-rag-27",
+    "type": "demo",
+    "level": 2,
+    "q": "Demo class (5 minutes): teach \"cycle does not always mean deadlock\" using a RAG.",
+    "answer": "1. **Recall (30 s):** single instance: cycle ⇔ deadlock.\n2. **Draw (1.5 min):** R1 and R2 with two dots each; R1 → P2, R1 → P3, R2 → P1, R2 → P4; P1 → R1, P3 → R2.\n3. **Find the cycle (1 min):** ask the class; P1 → R1 → P3 → R2 → P1.\n4. **Reduce (1.5 min):** erase P2 (no requests) → R1 dot free → P1 gets it, finishes, frees R2 → P3 finishes. Everyone done.\n5. **Conclude (30 s):** \"Cycle is necessary, sufficient only with single instances.\" Check question: \"What change would make this a deadlock?\" (make R1 and R2 single-instance).",
+    "explain": "Panels reward a clear figure, student participation in finding the cycle, and the reduction shown by erasing edges."
+  }
+]

@@ -1,0 +1,303 @@
+[
+  {
+    "id": "os-api-01",
+    "type": "mcq",
+    "level": 1,
+    "q": "A **system call** is best described as:",
+    "options": [
+      "A call to any function in the C standard library",
+      "A programmatic request from a process to the kernel for a privileged service",
+      "A hardware interrupt raised by an I/O device",
+      "A call from one user process to another"
+    ],
+    "answer": 1,
+    "explain": "A system call is a request to the **kernel**, entered through a trap. Library functions (option A) may or may not make system calls; device interrupts (C) are asynchronous hardware events."
+  },
+  {
+    "id": "os-api-02",
+    "type": "mcq",
+    "level": 1,
+    "q": "Which of the following is **not** a system call on UNIX/Linux?",
+    "options": [
+      "fork()",
+      "read()",
+      "printf()",
+      "exec()"
+    ],
+    "answer": 2,
+    "explain": "`printf()` is a C library (API) function. It formats and buffers text and eventually calls the `write()` system call."
+  },
+  {
+    "id": "os-api-03",
+    "type": "mcq",
+    "level": 1,
+    "q": "Which is **not** an example of an API named in Silberschatz?",
+    "options": [
+      "Windows API",
+      "POSIX API",
+      "Java API",
+      "BIOS API"
+    ],
+    "answer": 3,
+    "explain": "The three APIs the textbook names are Win32/Windows API, POSIX API (UNIX, Linux, macOS) and the Java API for the JVM."
+  },
+  {
+    "id": "os-api-04",
+    "type": "mcq",
+    "level": 2,
+    "q": "The kernel uses which of the following to locate the routine for a requested system call?",
+    "options": [
+      "The name of the API function",
+      "A system-call number used as an index into the system-call table",
+      "The program counter of the caller",
+      "The process ID of the caller"
+    ],
+    "answer": 1,
+    "explain": "Each system call has a **number**. The system-call interface indexes a table of function pointers with it. The API name is unknown to the kernel (e.g. `open()` actually issues `openat`)."
+  },
+  {
+    "id": "os-api-05",
+    "type": "mcq",
+    "level": 2,
+    "q": "The Windows API equivalent of the UNIX `fork()` system call (in the Silberschatz table) is:",
+    "options": [
+      "CreateThread()",
+      "CreateProcess()",
+      "WaitForSingleObject()",
+      "CreateFile()"
+    ],
+    "answer": 1,
+    "explain": "`CreateProcess()` pairs with `fork()`. Note it creates **and** loads a new program, so it is really fork + exec in one call."
+  },
+  {
+    "id": "os-api-06",
+    "type": "mcq",
+    "level": 2,
+    "q": "`ioctl()` belongs to which category of system calls?",
+    "options": [
+      "Process control",
+      "File management",
+      "Device management",
+      "Protection"
+    ],
+    "answer": 2,
+    "explain": "`ioctl()` gets/sets device attributes; Windows pairs it with `SetConsoleMode()`. Both are **device management**."
+  },
+  {
+    "id": "os-api-07",
+    "type": "mcq",
+    "level": 2,
+    "q": "`chmod()`, `umask()` and `chown()` are examples of which type of system call?",
+    "options": [
+      "Information maintenance",
+      "Protection",
+      "Communications",
+      "File management"
+    ],
+    "answer": 1,
+    "explain": "They set permissions and ownership: **protection**. A common trap is to choose file management because they act on files."
+  },
+  {
+    "id": "os-api-08",
+    "type": "mcq",
+    "level": 2,
+    "q": "When parameters are more numerous than the available registers, a common method is to:",
+    "options": [
+      "Abort the system call",
+      "Store them in a block in memory and pass the address of the block in a register",
+      "Pass them through a file",
+      "Use a hardware interrupt for each parameter"
+    ],
+    "answer": 1,
+    "explain": "The **block/table** method (used by Linux and Solaris); the **stack** method is the other alternative."
+  },
+  {
+    "id": "os-api-09",
+    "type": "mcq",
+    "level": 3,
+    "q": "On Linux, one call to the API function `printf(\"hi\")` (no newline, output to a terminal) immediately results in how many system calls?",
+    "options": [
+      "Zero, until the buffer is flushed",
+      "Exactly one write()",
+      "Two: open() and write()",
+      "One trap per character"
+    ],
+    "answer": 0,
+    "explain": "stdout to a terminal is **line-buffered**: \"hi\" sits in the library buffer until a newline, a full buffer, `fflush()` or exit. One API call can make **zero** system calls."
+  },
+  {
+    "id": "os-api-10",
+    "type": "mcq",
+    "level": 3,
+    "q": "A program copies a 10,000-byte file using a 4,096-byte buffer in a `while ((n = read(...)) > 0) write(...)` loop. How many `read()` calls are made?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "10"
+    ],
+    "answer": 2,
+    "explain": "Returns 4096, 4096, 1808 and then **0** (EOF) which ends the loop: ⌈10000/4096⌉ + 1 = 4. Verified with strace."
+  },
+  {
+    "id": "os-api-11",
+    "type": "truefalse",
+    "level": 1,
+    "q": "A system call causes the CPU to switch from user mode to kernel mode.",
+    "answer": true,
+    "explain": "The trap instruction changes the mode bit from 1 (user) to 0 (kernel) and jumps to a fixed kernel entry point."
+  },
+  {
+    "id": "os-api-12",
+    "type": "truefalse",
+    "level": 1,
+    "q": "Every API function call results in exactly one system call.",
+    "answer": false,
+    "explain": "An API call can make zero (`strlen`), one (`getpid`) or many (`system(\"ls\")`) system calls."
+  },
+  {
+    "id": "os-api-13",
+    "type": "truefalse",
+    "level": 2,
+    "q": "Microsoft documents the native Windows system calls and recommends programs call them directly.",
+    "answer": false,
+    "explain": "Windows system calls (Nt* functions) are undocumented and change between versions; programs are expected to use the Win32 API."
+  },
+  {
+    "id": "os-api-14",
+    "type": "truefalse",
+    "level": 2,
+    "q": "On Linux x86-64, the system-call number is placed in a register before executing the `syscall` instruction.",
+    "answer": true,
+    "explain": "The number goes in `rax`, arguments in `rdi, rsi, rdx, r10, r8, r9`. For example `write` = 1, `read` = 0, `openat` = 257."
+  },
+  {
+    "id": "os-api-15",
+    "type": "truefalse",
+    "level": 3,
+    "q": "A system call is a kind of trap (software interrupt) and is therefore synchronous with the executing program.",
+    "answer": true,
+    "explain": "It is caused deliberately by an instruction in the running program, unlike asynchronous device interrupts."
+  },
+  {
+    "id": "os-api-16",
+    "type": "short",
+    "level": 1,
+    "marks": 2,
+    "q": "Define **API** and give two examples.",
+    "answer": "An **Application Programming Interface** specifies a set of functions available to application programmers, including the parameters passed to each function and the return values the programmer can expect. Examples: **POSIX API** (UNIX/Linux/macOS), **Windows API**, Java API.",
+    "explain": "Mention *parameters* and *return values*; two examples get full marks."
+  },
+  {
+    "id": "os-api-17",
+    "type": "short",
+    "level": 2,
+    "marks": 3,
+    "q": "Name the three methods of passing parameters to the operating system during a system call.",
+    "answer": "1. **Registers:** put parameters in CPU registers (fast, limited count).\n2. **Block/table in memory:** store parameters in a block; pass the block's address in a register (Linux, Solaris).\n3. **Stack:** the program pushes parameters; the OS pops them.\n\nBlock and stack methods do not limit the number or length of parameters.",
+    "explain": "One mark per method; a one-line pro/con earns the marks fully."
+  },
+  {
+    "id": "os-api-18",
+    "type": "short",
+    "level": 2,
+    "marks": 3,
+    "q": "Give one Windows and one UNIX system call for each of: process control, file management, communications.",
+    "answer": "| Category | Windows | UNIX |\n|---|---|---|\n| Process control | CreateProcess() | fork() |\n| File management | CreateFile() | open() |\n| Communications | CreatePipe() | pipe() |",
+    "explain": "Any correct pair from the textbook table is accepted (e.g. ExitProcess/exit, ReadFile/read, MapViewOfFile/mmap)."
+  },
+  {
+    "id": "os-api-19",
+    "type": "written",
+    "level": 2,
+    "marks": 10,
+    "q": "What is a system call? With a neat figure, explain how a user application invoking the `open()` system call is handled. Why do application programmers prefer an API over direct system calls?",
+    "answer": "**Definition.** A system call is a programmatic request from a process to the OS kernel for a privileged service; it is made through a trap instruction that switches the CPU to kernel mode and transfers control to a fixed kernel entry point.\n\n**Figure.**\n```text\n user mode:   application: open(\"a.txt\", O_RDONLY)\n                   |\n              libc wrapper: number -> rax, args -> regs, syscall\n ============ trap: user -> kernel ============\n kernel mode: system-call interface\n                 table[i] -> sys_open\n              implementation of open()\n                 return fd / error\n ============ return: kernel -> user ==========\n user mode:   wrapper sets errno if error; app gets fd\n```\n**Explanation.** (1) The application calls the API function. (2) The wrapper loads the system-call number and parameters into registers and executes the trap. (3) The CPU enters kernel mode. (4) The system-call interface saves state and indexes the system-call table with the number. (5) The kernel routine validates arguments and does the work. (6) The return value goes back in a register; control returns to user mode; the wrapper converts errors to −1/errno.\n\n**Why APIs:** portability (same POSIX code on many systems), simplicity (no registers or numbers), stability (kernel may change), extra library services (buffering, formatting).",
+    "explain": "Marks: definition 2, figure 3 (must show mode switch and system-call table), explanation 3, API reasons 2."
+  },
+  {
+    "id": "os-api-20",
+    "type": "written",
+    "level": 2,
+    "marks": 10,
+    "q": "Classify system calls into their major types. For each type, list typical operations and give Windows and UNIX examples.",
+    "answer": "| Type | Typical operations | Windows | UNIX |\n|---|---|---|---|\n| Process control | create/terminate, load/execute, wait, allocate memory, locks | CreateProcess, ExitProcess, WaitForSingleObject | fork, exit, wait |\n| File management | create/delete, open/close, read/write/reposition, attributes | CreateFile, ReadFile, WriteFile, CloseHandle | open, read, write, close |\n| Device management | request/release, read/write, attributes, attach/detach | SetConsoleMode, ReadConsole, WriteConsole | ioctl, read, write |\n| Information maintenance | time/date, system data, process attributes | GetCurrentProcessID, SetTimer, Sleep | getpid, alarm, sleep |\n| Communications | create/delete connection, send/receive, shared memory | CreatePipe, CreateFileMapping, MapViewOfFile | pipe, shm_open, mmap |\n| Protection | get/set permissions, allow/deny access | SetFileSecurity, InitializeSecurityDescriptor, SetSecurityDescriptorGroup | chmod, umask, chown |\n\nCommunication uses two models: **message passing** and **shared memory**.",
+    "explain": "Six categories with correct examples = full marks. Mentioning the two communication models is a bonus point examiners like."
+  },
+  {
+    "id": "os-api-21",
+    "type": "numerical",
+    "level": 2,
+    "marks": 4,
+    "q": "A program copies a **1,000,000-byte** file with a 4,096-byte buffer using `open`, a `read`/`write` loop that stops when `read` returns 0, and `close`. Count the `read`, `write` and total system calls (open to close).",
+    "answer": "⌈1000000/4096⌉ = **245** (244 full reads of 4096 = 999,424 bytes, then 576 bytes).\n\n- reads = 245 + 1 (EOF) = **246**\n- writes = **245**\n- open + close = **4**\n- total = **495**",
+    "explain": "Formula: reads = ⌈S/B⌉ + 1, writes = ⌈S/B⌉, plus 4. Checked by script. The trap is forgetting the final read that returns 0."
+  },
+  {
+    "id": "os-api-22",
+    "type": "numerical",
+    "level": 2,
+    "marks": 3,
+    "q": "The same copy loop is used for a 1 MiB (1,048,576-byte) file, first with a 1,024-byte buffer and then with a 4,096-byte buffer. How many system calls (open to close) in each case?",
+    "answer": "- B = 1024: 1024 + 1 reads, 1024 writes, + 4 → **2,053**\n- B = 4096: 256 + 1 reads, 256 writes, + 4 → **517**\n\nA 4× larger buffer cuts the calls by about 4×.",
+    "explain": "1 MiB divides exactly, but the EOF read is still needed. Shows why buffering reduces system-call overhead."
+  },
+  {
+    "id": "os-api-23",
+    "type": "output",
+    "level": 2,
+    "marks": 3,
+    "q": "What does this program print on a Linux terminal? How many `write` system calls does it make?\n\n```c\n#include <stdio.h>\n#include <unistd.h>\nint main(void) {\n    printf(\"A\");\n    write(1, \"B\", 1);\n    printf(\"C\\n\");\n    return 0;\n}\n```",
+    "answer": "Output: **`BAC`** (then newline).\n\nTwo `write` system calls: `write(1, \"B\", 1)` and `write(1, \"AC\\n\", 3)`.",
+    "explain": "`printf` buffers \"A\" in user space; `write` goes straight to the kernel, so B appears first; the newline flushes \"AC\\n\". Verified with strace."
+  },
+  {
+    "id": "os-api-24",
+    "type": "output",
+    "level": 2,
+    "marks": 3,
+    "q": "What does this print on a terminal?\n\n```c\nssize_t n = write(1, \"Hello, OS\\n\", 10);\nprintf(\"write returned %zd\\n\", n);\nn = write(-1, \"x\", 1);\nperror(\"write to fd -1\");\nprintf(\"returned %zd\\n\", n);\n```",
+    "answer": "```text\nHello, OS\nwrite returned 10\nwrite to fd -1: Bad file descriptor\nreturned -1\n```",
+    "explain": "`write` returns the number of bytes written; on failure it returns −1 and sets errno = EBADF, which perror prints. (perror goes to stderr; on a terminal the lines appear in this order.)"
+  },
+  {
+    "id": "os-api-25",
+    "type": "viva",
+    "level": 1,
+    "q": "Is `printf()` a system call? Explain.",
+    "answer": "No. It is a C standard library (API) function that formats and buffers output in user mode. When the buffer is flushed it invokes the `write()` system call, which is what actually enters the kernel.",
+    "explain": "The examiner wants the words *library function* and *write()*."
+  },
+  {
+    "id": "os-api-26",
+    "type": "viva",
+    "level": 2,
+    "q": "Why is a system call more expensive than an ordinary function call?",
+    "answer": "It needs a trap and a mode switch (user → kernel → user), saving and restoring registers, validation of every argument and user pointer by the kernel, and it disturbs caches and TLBs. A function call is just `call`/`ret` within one mode.",
+    "explain": "Mention *mode switch* and *validation*; bonus for vDSO as a way to avoid kernel entry."
+  },
+  {
+    "id": "os-api-27",
+    "type": "viva",
+    "level": 2,
+    "q": "How does the kernel know which service a process wants when it executes the trap instruction?",
+    "answer": "The process places a **system-call number** in a designated register (e.g. `rax` on x86-64). The system-call interface uses it as an index into the system-call table to find the kernel routine.",
+    "explain": "Follow-up is often \"where are the parameters?\": in other registers, a memory block, or the stack."
+  },
+  {
+    "id": "os-api-28",
+    "type": "viva",
+    "level": 3,
+    "q": "Why must the kernel check pointers passed by a user program?",
+    "answer": "A malicious or buggy program could pass an address inside kernel memory or another process. If the kernel wrote to it blindly, the program could corrupt or read the kernel. Linux uses `copy_from_user`/`copy_to_user`, which verify the address range belongs to the caller.",
+    "explain": "Shows understanding of why the system-call boundary is a protection boundary."
+  },
+  {
+    "id": "os-api-29",
+    "type": "demo",
+    "level": 2,
+    "q": "**Teaching demo (5 min):** explain to first-year students the difference between an API and a system call using `printf`.",
+    "answer": "1. Ask: \"Who draws the letters on your screen?\" Collect guesses.\n2. Draw two boxes: *user mode* (your program, C library) and *kernel mode* (OS, drivers) with a line between.\n3. Write `printf(\"A\"); write(1,\"B\",1); printf(\"C\\n\");` and ask for the output. Reveal **BAC**.\n4. Explain: printf is an **API** function that buffers in user mode; write is a **system call** that crosses the line by a trap.\n5. Summarise in a two-row table (API vs system call) and give the three APIs: POSIX, Win32, Java.",
+    "explain": "Examiners judge: engagement question, a board figure with the mode line, one surprising example, and a clear summary within time."
+  }
+]

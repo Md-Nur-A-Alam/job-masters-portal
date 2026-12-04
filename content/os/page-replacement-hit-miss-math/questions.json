@@ -1,0 +1,288 @@
+[
+  {
+    "id": "os-pagerep-01",
+    "type": "mcq",
+    "level": 1,
+    "q": "Which page-replacement algorithm gives the lowest possible number of page faults for a fixed number of frames?",
+    "options": [
+      "FIFO",
+      "LRU",
+      "Optimal (OPT/MIN)",
+      "Second chance"
+    ],
+    "answer": 2,
+    "explain": "OPT replaces the page whose next use is farthest in the future; it is provably optimal but needs future knowledge, so it is a benchmark."
+  },
+  {
+    "id": "os-pagerep-02",
+    "type": "mcq",
+    "level": 1,
+    "q": "Belady's anomaly is associated with:",
+    "options": [
+      "LRU",
+      "Optimal",
+      "FIFO",
+      "All stack algorithms"
+    ],
+    "answer": 2,
+    "explain": "FIFO (and FIFO-based second chance) can give more faults with more frames. LRU and OPT are stack algorithms and never do."
+  },
+  {
+    "id": "os-pagerep-03",
+    "type": "mcq",
+    "level": 2,
+    "q": "Reference string 7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1, 3 frames initially empty. Number of page faults with **FIFO**?",
+    "options": [
+      "12",
+      "14",
+      "15",
+      "9"
+    ],
+    "answer": 2,
+    "explain": "Simulation gives **15** faults (5 hits). 12 is LRU, 9 is OPT, 14 is clock with the lecture's convention."
+  },
+  {
+    "id": "os-pagerep-04",
+    "type": "mcq",
+    "level": 2,
+    "q": "Same string (7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1), 3 frames. Number of faults with **LRU**?",
+    "options": [
+      "9",
+      "10",
+      "12",
+      "15"
+    ],
+    "answer": 2,
+    "explain": "Simulation gives **12** faults. LRU looks backwards: victims 7, 1, 2, 3, 0, 4, 0, 3, 2."
+  },
+  {
+    "id": "os-pagerep-05",
+    "type": "mcq",
+    "level": 2,
+    "q": "Using FIFO with the string 1 2 3 4 1 2 5 1 2 3 4 5, the number of faults with 3 frames and 4 frames respectively is:",
+    "options": [
+      "9 and 10",
+      "10 and 9",
+      "9 and 8",
+      "10 and 8"
+    ],
+    "answer": 0,
+    "explain": "FIFO: **9** faults with 3 frames, **10** with 4 frames: Belady's anomaly. (10 and 8 is LRU.)"
+  },
+  {
+    "id": "os-pagerep-06",
+    "type": "mcq",
+    "level": 2,
+    "q": "An algorithm for which the set of pages in memory with n frames is always a subset of the set with n + 1 frames is called a:",
+    "options": [
+      "Working-set algorithm",
+      "Stack algorithm",
+      "Clock algorithm",
+      "Counting algorithm"
+    ],
+    "answer": 1,
+    "explain": "That inclusion property defines stack algorithms (LRU, OPT); they cannot exhibit Belady's anomaly."
+  },
+  {
+    "id": "os-pagerep-07",
+    "type": "mcq",
+    "level": 2,
+    "q": "In the second-chance (clock) algorithm, if every frame's reference bit is 1 when a fault occurs, the algorithm behaves like:",
+    "options": [
+      "LRU",
+      "Optimal",
+      "FIFO",
+      "MFU"
+    ],
+    "answer": 2,
+    "explain": "The hand clears every bit in one sweep and returns to its starting frame, which is the oldest: pure FIFO."
+  },
+  {
+    "id": "os-pagerep-08",
+    "type": "mcq",
+    "level": 3,
+    "q": "A process references 6 distinct pages in a string of 20 references; 3 frames start empty. Which fault count is **impossible** for any algorithm?",
+    "options": [
+      "5",
+      "9",
+      "12",
+      "15"
+    ],
+    "answer": 0,
+    "explain": "Each distinct page causes at least one compulsory fault, so faults ≥ 6. For the Silberschatz string 9 (OPT), 12 (LRU) and 15 (FIFO) all occur."
+  },
+  {
+    "id": "os-pagerep-09",
+    "type": "mcq",
+    "level": 3,
+    "q": "Which statement about LRU is **false**?",
+    "options": [
+      "It is a stack algorithm",
+      "It never suffers Belady's anomaly",
+      "It needs future knowledge of references",
+      "Exact LRU needs hardware support on every reference"
+    ],
+    "answer": 2,
+    "explain": "LRU uses past references only; OPT needs future knowledge."
+  },
+  {
+    "id": "os-pagerep-10",
+    "type": "truefalse",
+    "level": 1,
+    "q": "In FIFO page replacement, a hit moves the page to the back of the queue.",
+    "answer": false,
+    "explain": "A hit changes nothing in FIFO; moving on hit would make it LRU."
+  },
+  {
+    "id": "os-pagerep-11",
+    "type": "truefalse",
+    "level": 1,
+    "q": "Increasing the number of frames can never increase page faults under LRU.",
+    "answer": true,
+    "explain": "LRU is a stack algorithm (inclusion property), so it is immune to Belady's anomaly."
+  },
+  {
+    "id": "os-pagerep-12",
+    "type": "truefalse",
+    "level": 2,
+    "q": "With frames initially empty, the number of page faults is at least the number of distinct pages in the reference string.",
+    "answer": true,
+    "explain": "The first reference to each page is a compulsory miss."
+  },
+  {
+    "id": "os-pagerep-13",
+    "type": "truefalse",
+    "level": 2,
+    "q": "MFU evicts the page with the largest reference count.",
+    "answer": true,
+    "explain": "MFU argues a small-count page was just brought in and is yet to be used. LFU evicts the smallest count."
+  },
+  {
+    "id": "os-pagerep-14",
+    "type": "short",
+    "level": 1,
+    "q": "Define Belady's anomaly and name the algorithms that can and cannot exhibit it.",
+    "answer": "**Belady's anomaly:** for some algorithms the number of page faults can increase when the number of allocated frames increases.\n\n- Can: **FIFO**, FIFO-based **second chance/clock**.\n- Cannot: **stack algorithms**, i.e. **LRU** and **Optimal**.\n\nExample: FIFO on 1,2,3,4,1,2,5,1,2,3,4,5 → 9 faults with 3 frames, 10 with 4.",
+    "explain": "Definition, both lists and the example earn full marks."
+  },
+  {
+    "id": "os-pagerep-15",
+    "type": "short",
+    "level": 2,
+    "q": "How can LRU be implemented? Why do real systems approximate it?",
+    "answer": "1. **Counters:** each PTE stores a logical clock value updated on every reference; evict the smallest (needs a search and a write per reference).\n2. **Stack:** doubly linked list of page numbers; move the referenced page to the top; the bottom is the victim (pointer updates per reference).\n\nBoth need work on **every memory reference**, too costly in software and expensive in hardware, so systems use reference bits: additional-reference-bits (aging), second chance/clock, enhanced second chance.",
+    "explain": "Name both exact methods and at least one approximation."
+  },
+  {
+    "id": "os-pagerep-16",
+    "type": "short",
+    "level": 2,
+    "q": "Compare FIFO, LRU and Optimal in one table.",
+    "answer": "| | FIFO | LRU | Optimal |\n|---|---|---|---|\n| Victim | oldest load | oldest use (past) | farthest next use (future) |\n| Implementable? | easily (queue) | costly (counters/stack) | no |\n| Belady's anomaly | yes | no | no |\n| Silberschatz string, 3 frames | 15 | 12 | 9 |",
+    "explain": "Fault counts verified by simulator."
+  },
+  {
+    "id": "os-pagerep-17",
+    "type": "numerical",
+    "level": 2,
+    "q": "Reference string 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1 with 3 frames (initially empty). Draw the FIFO table and count the faults.",
+    "answer": "| Ref | 7 | 0 | 1 | 2 | 0 | 3 | 0 | 4 | 2 | 3 | 0 | 3 | 2 | 1 | 2 | 0 | 1 | 7 | 0 | 1 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| F1 | 7 | 7 | 7 | 2 | 2 | 2 | 2 | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 7 | 7 | 7 |\n| F2 | – | 0 | 0 | 0 | 0 | 3 | 3 | 3 | 2 | 2 | 2 | 2 | 2 | 1 | 1 | 1 | 1 | 1 | 0 | 0 |\n| F3 | – | – | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 3 | 3 | 3 | 3 | 3 | 2 | 2 | 2 | 2 | 2 | 1 |\n| | **F** | **F** | **F** | **F** | H | **F** | **F** | **F** | **F** | **F** | **F** | H | H | **F** | **F** | H | H | **F** | **F** | **F** |\n\n**15 faults, 5 hits**; fault rate 75%.",
+    "explain": "Self-check: 15 + 5 = 20 references. Table generated by a simulator script.",
+    "marks": 6
+  },
+  {
+    "id": "os-pagerep-18",
+    "type": "numerical",
+    "level": 2,
+    "q": "Same string (7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1), 3 frames. Draw the tables for LRU and Optimal and give the hit ratios.",
+    "answer": "**LRU**\n\n| Ref | 7 | 0 | 1 | 2 | 0 | 3 | 0 | 4 | 2 | 3 | 0 | 3 | 2 | 1 | 2 | 0 | 1 | 7 | 0 | 1 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| F1 | 7 | 7 | 7 | 2 | 2 | 2 | 2 | 4 | 4 | 4 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |\n| F2 | – | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 3 | 3 | 3 | 3 | 3 | 0 | 0 | 0 | 0 | 0 |\n| F3 | – | – | 1 | 1 | 1 | 3 | 3 | 3 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 7 | 7 | 7 |\n| | **F** | **F** | **F** | **F** | H | **F** | H | **F** | **F** | **F** | **F** | H | H | **F** | H | **F** | H | **F** | H | H |\n\n**12 faults**, hit ratio 8/20 = **40%**.\n\n**Optimal**\n\n| Ref | 7 | 0 | 1 | 2 | 0 | 3 | 0 | 4 | 2 | 3 | 0 | 3 | 2 | 1 | 2 | 0 | 1 | 7 | 0 | 1 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| F1 | 7 | 7 | 7 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 7 | 7 | 7 |\n| F2 | – | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |\n| F3 | – | – | 1 | 1 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |\n| | **F** | **F** | **F** | **F** | H | **F** | H | **F** | H | H | **F** | H | H | **F** | H | H | H | **F** | H | H |\n\n**9 faults**, hit ratio 11/20 = **55%**.",
+    "explain": "OPT ≤ LRU ≤ FIFO here (9 ≤ 12 ≤ 15). Tables generated by simulator.",
+    "marks": 6
+  },
+  {
+    "id": "os-pagerep-19",
+    "type": "numerical",
+    "level": 3,
+    "q": "Demonstrate Belady's anomaly with FIFO on 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5 using 3 and 4 frames. Then show that LRU does not exhibit it on the same string.",
+    "answer": "**FIFO, 3 frames**\n\n| Ref | 1 | 2 | 3 | 4 | 1 | 2 | 5 | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| F1 | 1 | 1 | 1 | 4 | 4 | 4 | 5 | 5 | 5 | 5 | 5 | 5 |\n| F2 | – | 2 | 2 | 2 | 1 | 1 | 1 | 1 | 1 | 3 | 3 | 3 |\n| F3 | – | – | 3 | 3 | 3 | 2 | 2 | 2 | 2 | 2 | 4 | 4 |\n| | **F** | **F** | **F** | **F** | **F** | **F** | **F** | H | H | **F** | **F** | H |\n\n**9 faults.**\n\n**FIFO, 4 frames**\n\n| Ref | 1 | 2 | 3 | 4 | 1 | 2 | 5 | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| F1 | 1 | 1 | 1 | 1 | 1 | 1 | 5 | 5 | 5 | 5 | 4 | 4 |\n| F2 | – | 2 | 2 | 2 | 2 | 2 | 2 | 1 | 1 | 1 | 1 | 5 |\n| F3 | – | – | 3 | 3 | 3 | 3 | 3 | 3 | 2 | 2 | 2 | 2 |\n| F4 | – | – | – | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | 3 |\n| | **F** | **F** | **F** | **F** | H | H | **F** | **F** | **F** | **F** | **F** | **F** |\n\n**10 faults** → more frames, more faults.\n\n**LRU:** 3 frames → **10** faults, 4 frames → **8** faults (decreases).",
+    "explain": "Marks: two FIFO tables (3 + 3), LRU counts (2). All counts from the simulator.",
+    "marks": 8
+  },
+  {
+    "id": "os-pagerep-20",
+    "type": "numerical",
+    "level": 2,
+    "q": "Reference string 1, 2, 3, 4, 2, 1, 5, 6, 2, 1, 2, 3, 7, 6, 3, 2, 1, 2, 3, 6. Find the faults for FIFO, LRU and Optimal with 3 and with 4 frames.",
+    "answer": "| Frames | FIFO | LRU | Optimal |\n|---|---|---|---|\n| 3 | **16** | **15** | **11** |\n| 4 | **14** | **10** | **8** |",
+    "explain": "Classic Silberschatz exercise; all six counts verified by simulator. Show at least one table in an exam.",
+    "marks": 6
+  },
+  {
+    "id": "os-pagerep-21",
+    "type": "numerical",
+    "level": 2,
+    "q": "Reference string 4, 7, 6, 1, 7, 6, 1, 2, 7, 2 with 3 frames. Find the faults under FIFO, LRU and Optimal.",
+    "answer": "FIFO = **6**, LRU = **6**, Optimal = **5**.\n\nFIFO table:\n\n| Ref | 4 | 7 | 6 | 1 | 7 | 6 | 1 | 2 | 7 | 2 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| F1 | 4 | 4 | 4 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |\n| F2 | – | 7 | 7 | 7 | 7 | 7 | 7 | 2 | 2 | 2 |\n| F3 | – | – | 6 | 6 | 6 | 6 | 6 | 6 | 7 | 7 |\n| | **F** | **F** | **F** | **F** | H | H | H | **F** | **F** | H |",
+    "explain": "Counts from the simulator. Compulsory faults alone are 5 (pages 4, 7, 6, 1, 2), so OPT = 5 is the lower bound.",
+    "marks": 4
+  },
+  {
+    "id": "os-pagerep-22",
+    "type": "numerical",
+    "level": 3,
+    "q": "Apply the second-chance (clock) algorithm to 7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1 with 3 frames. Convention: reference bit = 1 on load and on hit; the hand advances past a newly loaded page. Show page·bit in each cell and count faults.",
+    "answer": "| Ref | 7 | 0 | 1 | 2 | 0 | 3 | 0 | 4 | 2 | 3 | 0 | 3 | 2 | 1 | 2 | 0 | 1 | 7 | 0 | 1 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| F1 | 7·1 | 7·1 | 7·1 | 2·1 | 2·1 | 2·1 | 2·1 | 4·1 | 4·1 | 4·1 | 4·0 | 3·1 | 3·1 | 3·0 | 3·0 | 0·1 | 0·1 | 0·0 | 0·1 | 0·1 |\n| F2 | – | 0·1 | 0·1 | 0·0 | 0·1 | 0·0 | 0·1 | 0·0 | 2·1 | 2·1 | 2·0 | 2·0 | 2·1 | 1·1 | 1·1 | 1·1 | 1·1 | 7·1 | 7·1 | 7·1 |\n| F3 | – | – | 1·1 | 1·0 | 1·0 | 3·1 | 3·1 | 3·0 | 3·0 | 3·1 | 0·1 | 0·1 | 0·1 | 0·0 | 2·1 | 2·1 | 2·1 | 2·0 | 2·0 | 1·1 |\n| | **F** | **F** | **F** | **F** | H | **F** | H | **F** | **F** | H | **F** | **F** | H | **F** | **F** | **F** | H | **F** | H | **F** |\n\n**14 faults.**",
+    "explain": "Conventions vary (e.g. new pages with bit 0), which can change the count; the answer must state its convention. Table generated by simulator.",
+    "marks": 6
+  },
+  {
+    "id": "os-pagerep-23",
+    "type": "written",
+    "level": 2,
+    "q": "Explain FIFO, LRU and Optimal page replacement. Apply each to 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1 with 3 frames and compare.",
+    "answer": "**FIFO** evicts the oldest-loaded page (queue). **LRU** evicts the page unused for the longest time (look back). **OPT** evicts the page whose next use is farthest away (look ahead).\n\n**FIFO**\n\n| Ref | 7 | 0 | 1 | 2 | 0 | 3 | 0 | 4 | 2 | 3 | 0 | 3 | 2 | 1 | 2 | 0 | 1 | 7 | 0 | 1 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| F1 | 7 | 7 | 7 | 2 | 2 | 2 | 2 | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 7 | 7 | 7 |\n| F2 | – | 0 | 0 | 0 | 0 | 3 | 3 | 3 | 2 | 2 | 2 | 2 | 2 | 1 | 1 | 1 | 1 | 1 | 0 | 0 |\n| F3 | – | – | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 3 | 3 | 3 | 3 | 3 | 2 | 2 | 2 | 2 | 2 | 1 |\n| | **F** | **F** | **F** | **F** | H | **F** | **F** | **F** | **F** | **F** | **F** | H | H | **F** | **F** | H | H | **F** | **F** | **F** |\n\n**LRU**\n\n| Ref | 7 | 0 | 1 | 2 | 0 | 3 | 0 | 4 | 2 | 3 | 0 | 3 | 2 | 1 | 2 | 0 | 1 | 7 | 0 | 1 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| F1 | 7 | 7 | 7 | 2 | 2 | 2 | 2 | 4 | 4 | 4 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |\n| F2 | – | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 3 | 3 | 3 | 3 | 3 | 0 | 0 | 0 | 0 | 0 |\n| F3 | – | – | 1 | 1 | 1 | 3 | 3 | 3 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 7 | 7 | 7 |\n| | **F** | **F** | **F** | **F** | H | **F** | H | **F** | **F** | **F** | **F** | H | H | **F** | H | **F** | H | **F** | H | H |\n\n**Optimal**\n\n| Ref | 7 | 0 | 1 | 2 | 0 | 3 | 0 | 4 | 2 | 3 | 0 | 3 | 2 | 1 | 2 | 0 | 1 | 7 | 0 | 1 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| F1 | 7 | 7 | 7 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 7 | 7 | 7 |\n| F2 | – | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |\n| F3 | – | – | 1 | 1 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |\n| | **F** | **F** | **F** | **F** | H | **F** | H | **F** | H | H | **F** | H | H | **F** | H | H | H | **F** | H | H |\n\n| | FIFO | LRU | OPT |\n|---|---|---|---|\n| Faults | 15 | 12 | 9 |\n| Hit ratio | 25% | 40% | 55% |\n\nOPT is the benchmark; LRU approximates it using locality; FIFO is simplest but ignores usage and suffers Belady's anomaly.",
+    "explain": "Marks: definitions (3), three tables (5), comparison (2).",
+    "marks": 10
+  },
+  {
+    "id": "os-pagerep-24",
+    "type": "written",
+    "level": 3,
+    "q": "What are stack algorithms? Prove (sketch) that they cannot suffer from Belady's anomaly, show that FIFO is not a stack algorithm with an example, and explain why LRU is one.",
+    "answer": "**Stack algorithm:** for every reference string and time t, M(n, t) ⊆ M(n + 1, t), where M(n, t) is the set of pages in memory with n frames.\n\n**No anomaly:** if a reference hits with n frames, the page is in M(n, t) ⊆ M(n+1, t), so it also hits with n + 1 frames. Hence faults(n + 1) ≤ faults(n).\n\n**LRU:** M(n, t) = the n most recently used pages, which is always contained in the n + 1 most recently used pages. **OPT** similarly keeps pages ordered by next use.\n\n**FIFO counter-example:** 1,2,3,4,1,2,5,1,2,3,4,5. After reference 7: 3 frames hold {5, 1, 2}, 4 frames hold {5, 2, 3, 4}. Page 1 is in the first set but not the second, so inclusion fails; result 9 vs 10 faults.",
+    "explain": "Marks: definition (2), proof (3), LRU argument (2), FIFO counter-example (3). Sets verified by simulator.",
+    "marks": 10
+  },
+  {
+    "id": "os-pagerep-25",
+    "type": "viva",
+    "level": 1,
+    "q": "Why is the Optimal algorithm not used in real operating systems?",
+    "answer": "It needs to know the future reference string. It is used only to measure how close practical algorithms come to the best possible.",
+    "explain": "One line plus \"benchmark\"."
+  },
+  {
+    "id": "os-pagerep-26",
+    "type": "viva",
+    "level": 2,
+    "q": "What is the role of the dirty (modify) bit in page replacement?",
+    "answer": "If the victim has not been modified since it was loaded, it need not be written back to disk, so the fault needs only one I/O (read) instead of two. Enhanced second chance prefers clean, unreferenced pages (0,0).",
+    "explain": "Mention halving the service time."
+  },
+  {
+    "id": "os-pagerep-27",
+    "type": "viva",
+    "level": 2,
+    "q": "How do you quickly check a page-fault answer?",
+    "answer": "(1) faults + hits = length of the string; (2) faults ≥ number of distinct pages (empty frames); (3) OPT gives the smallest count; (4) no page appears twice in one column.",
+    "explain": "Examiners like students who verify their own work."
+  },
+  {
+    "id": "os-pagerep-28",
+    "type": "demo",
+    "level": 2,
+    "q": "**Teaching demo (5 min):** demonstrate Belady's anomaly to a class.",
+    "answer": "1. Write the string 1 2 3 4 1 2 5 1 2 3 4 5 and ask: \"More memory should mean fewer faults, right?\"\n2. Split the class: half does FIFO with 3 frames, half with 4 frames (2 minutes).\n3. Collect results: 9 vs 10. Show both tables side by side.\n4. Explain: after page 5 arrives, the 3-frame memory still has {1, 2}; the 4-frame memory has thrown out 1, starting a chain of faults.\n5. Close: LRU gives 10 → 8; stack algorithms never show the anomaly.",
+    "explain": "Discovery-based demo with a prediction question; examiners value class participation and a clear explanation of why."
+  }
+]

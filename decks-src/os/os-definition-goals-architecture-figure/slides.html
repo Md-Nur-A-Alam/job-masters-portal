@@ -1,0 +1,731 @@
+<!-- 1 TITLE -->
+<section class="slide dark" data-t="Start">
+  <span class="blob" style="width:420px;height:420px;background:var(--accent);top:-140px;right:-90px;opacity:.35"></span>
+  <span class="blob" style="width:360px;height:360px;background:var(--primary);bottom:-170px;left:-110px;animation-delay:-4s;opacity:.5"></span>
+  <div class="inner"><div class="hero">
+    <div>
+      <span class="chip rv"><i></i><span class="inl"><span class="bn">অপারেটিং সিস্টেম · ভূমিকা</span><span class="en">Operating Systems · Introduction</span></span></span>
+      <h1 style="margin-top:22px"><span class="bn words">Operating System:<br><em>সংজ্ঞা, লক্ষ্য, গঠন</em></span><span class="en words">Operating System:<br><em>definition, goals, figure</em></span></h1>
+      <p class="lead rv d4" style="margin-top:18px"><span class="bn">যে software খালি hardware-কে একটি <b>ব্যবহারযোগ্য, ভাগ করা যায়</b> এমন machine বানায়।</span><span class="en">The software that turns bare hardware into a <b>usable, shared</b> machine.</span></p>
+      <div class="rv d5" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+        <button class="btn b-sun" data-go="1"><span class="bn">ক্লাস শুরু করি</span><span class="en">Start the class</span></button>
+        <button class="btn b-ghost" data-go="utilslide"><span class="bn">সিমুলেটর</span><span class="en">Simulator</span></button>
+        <button class="btn b-ghost" data-go="path"><span class="bn">সোজা চর্চায়</span><span class="en">Jump to practice</span></button>
+      </div>
+    </div>
+    <div class="orbitwrap rv-s d3" aria-hidden="true">
+      <div class="ring"><b style="left:50%;top:0">CPU</b><b style="left:100%;top:50%">RAM</b><b style="left:50%;top:100%">I/O</b><b style="left:0;top:50%">1−pⁿ</b></div>
+      <div class="ring r2"><b style="left:15%;top:15%;color:#fff">Users</b><b style="left:85%;top:85%;color:var(--accent)">Kernel</b><b style="left:85%;top:15%;color:#fff">Apps</b><b style="left:15%;top:85%;color:var(--accent)">HW</b></div>
+      <div class="core"><img data-icon alt=""></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>{{BRAND}} · Operating Systems</span><span class="sn"></span></div>
+</section>
+
+<!-- 2 AGENDA -->
+<section class="slide warm" data-t="Today">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">আজকের ক্লাস</span><span class="en">Today's class</span></span></span>
+    <h2 class="rv d1"><span class="bn">চারটি ভাগ, ৪৫ মিনিট</span><span class="en">Four parts, 45 minutes</span></h2>
+    <div class="agenda">
+      <button class="ag rv d1 bg-primary" data-go="s1"><span class="n">1</span><span><b><span class="bn">OS কী?</span><span class="en">What is an OS?</span></b><br><small><span class="bn">তিন বইয়ের সংজ্ঞা, চারটি ভূমিকা</span><span class="en">Three textbook definitions, four roles</span></small></span></button>
+      <button class="ag rv d2 bg-hot" data-go="s2"><span class="n">2</span><span><b><span class="bn">লক্ষ্য</span><span class="en">Goals</span></b><br><small><span class="bn">Convenience, efficiency, evolve ও আরও</span><span class="en">Convenience, efficiency, evolve and more</span></small></span></button>
+      <button class="ag rv d3 bg-deep" data-go="s3"><span class="n">3</span><span><b><span class="bn">Figure ও component</span><span class="en">Figures &amp; components</span></b><br><small><span class="bn">দুটি figure, ৮টি manager, kernel বনাম OS</span><span class="en">Two figures, 8 managers, kernel vs OS</span></small></span></button>
+      <button class="ag rv d4 bg-accent" data-go="s4"><span class="n">4</span><span><b><span class="bn">Efficiency অংক ও পরীক্ষা</span><span class="en">Efficiency maths &amp; exams</span></b><br><small><span class="bn">Timeline, 1 − pⁿ, viva</span><span class="en">Timeline, 1 − pⁿ, viva</span></small></span></button>
+    </div>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 3 OBJECTIVES -->
+<section class="slide white" data-t="Objectives">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">ক্লাস শেষে তুমি পারবে</span><span class="en">By the end you can</span></span></span>
+    <h2 class="rv d1"><span class="bn">শেখার লক্ষ্য</span><span class="en">Learning objectives</span></h2>
+    <div class="grid g3" style="margin-top:6px">
+      <div class="card rv d1"><b>1</b> · <span class="bn">পরীক্ষার মানের সংজ্ঞা লেখা, তিন বইয়ের view সহ</span><span class="en">Write an exam-quality definition with the three textbook views</span></div>
+      <div class="card rv d2"><b>2</b> · <span class="bn">Resource allocator, control program, government, extended machine ব্যাখ্যা</span><span class="en">Explain resource allocator, control program, government, extended machine</span></div>
+      <div class="card rv d3"><b>3</b> · <span class="bn">লক্ষ্যগুলো তালিকা ও যুক্তিসহ লেখা</span><span class="en">List and justify the goals of an OS</span></div>
+      <div class="card rv d3"><b>4</b> · <span class="bn">চার-component ও layered figure মুখস্থ আঁকা</span><span class="en">Draw the four-component and layered figures from memory</span></div>
+      <div class="card rv d4"><b>5</b> · <span class="bn">প্রধান component ও তাদের কাজ বলা</span><span class="en">Name the major components and their activities</span></div>
+      <div class="card rv d5"><b>6</b> · <span class="bn">Kernel, system program, application আলাদা করা; utilisation অংক</span><span class="en">Separate kernel, system programs, applications; solve utilisation sums</span></div>
+    </div>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 4 DIVIDER 1 -->
+<section class="slide dark divider" id="s1" data-t="1 What is an OS">
+  <div class="inner"><div class="dv"><span class="big rv-s">1</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">প্রথম ভাগ</span><span class="en">Part one</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">ফাইলে double-click করলে কে সামলায়?</span><span class="en words">You double-click a file. Who coordinates it?</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 5 THREE DEFINITIONS -->
+<section class="slide white" data-t="Three definitions">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">কোনো একক "official" সংজ্ঞা নেই</span><span class="en">There is no single "official" definition</span></span></span>
+    <h2 class="rv d1"><span class="bn">তিনটি বই, তিনটি দৃষ্টিভঙ্গি</span><span class="en">Three books, three viewpoints</span></h2>
+    <table class="mx mini rv d2" style="margin-top:8px;width:100%">
+      <tr><th style="text-align:left"><span class="bn">বই</span><span class="en">Book</span></th><th style="text-align:left"><span class="bn">দৃষ্টিভঙ্গি (ভাবার্থ)</span><span class="en">Viewpoint (paraphrased)</span></th></tr>
+      <tr><td style="text-align:left">Silberschatz</td><td style="text-align:left"><span class="bn">Hardware <b>manage</b> করে, application-এর <b>ভিত্তি</b> দেয়, user ও hardware-এর <b>intermediary</b></span><span class="en"><b>Manages</b> hardware, gives a <b>basis</b> for applications, acts as an <b>intermediary</b> between user and hardware</span></td></tr>
+      <tr><td style="text-align:left">Tanenbaum</td><td style="text-align:left"><span class="bn">দুটি কাজ: programmer-কে পরিষ্কার <b>extended machine</b> (top-down), আর hardware ভাগ করা <b>resource manager</b> (bottom-up)</span><span class="en">Two jobs: a clean <b>extended machine</b> for programmers (top-down) and a <b>resource manager</b> sharing the hardware (bottom-up)</span></td></tr>
+      <tr><td style="text-align:left">Stallings</td><td style="text-align:left"><span class="bn">Application program-এর <b>execution নিয়ন্ত্রণ</b> করে; application ও hardware-এর <b>interface</b></span><span class="en"><b>Controls the execution</b> of application programs; the <b>interface</b> between applications and hardware</span></td></tr>
+    </table>
+    <div class="note sun rv d3"><span class="bn">OS না থাকলে প্রতিটি program-কে নিজের device code লিখতে হতো, একে অন্যের memory মুছে দিত, আর I/O-র সময় CPU বসে থাকত।</span><span class="en">Without an OS every program would need its own device code, programs could overwrite each other, and the CPU would sit idle during I/O.</span></div>
+  </div>
+  <div class="sf"><span>1 · What is an OS</span><span class="sn"></span></div>
+</section>
+
+<!-- 6 MODEL ANSWER (WORKED EXAMPLE 1) -->
+<section class="slide lilac" data-t="Model definition">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">উদাহরণ ১ · ২ নম্বরের উত্তর গড়ি</span><span class="en">Worked example 1 · Build a 2-mark answer</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">"Define OS" — ধাপে ধাপে</span><span class="en">"Define OS", step by step</span></h2>
+      <p class="eqline step"><span class="bn">① কী: <b>system software</b>-এর সংগ্রহ</span><span class="en">① What: a collection of <b>system software</b></span></p>
+      <p class="eqline step"><span class="bn">② <mark>manages</mark> CPU, memory, storage, I/O</span><span class="en">② <mark>manages</mark> CPU, memory, storage, I/O</span></p>
+      <p class="eqline step"><span class="bn">③ program-কে common <mark>service</mark> দেয়</span><span class="en">③ provides common <mark>services</mark> to programs</span></p>
+      <p class="eqline step"><span class="bn">④ user ও hardware-এর <mark>intermediary</mark></span><span class="en">④ acts as an <mark>intermediary</mark> between users and hardware</span></p>
+      <p class="eqline step"><span class="bn">⑤ উদ্দেশ্য: conveniently, efficiently, safely; উদাহরণ Linux, Windows</span><span class="en">⑤ Purpose: conveniently, efficiently, safely; e.g. Linux, Windows</span></p>
+    </div>
+    <div style="display:grid;gap:12px">
+      <div class="card rv d2"><h3><span class="bn">উদাহরণ</span><span class="en">Examples</span></h3><p>Windows · Linux · macOS · Android · iOS · FreeRTOS · z/OS</p></div>
+      <div class="note coral rv d3"><span class="bn"><b>শূন্য নম্বর:</b> "যে software কম্পিউটার চালায়" — resource বা intermediary ধারণা নেই।</span><span class="en"><b>Zero marks:</b> "software that runs the computer": no resource or intermediary idea.</span></div>
+      <div class="note mint step zoom"><span class="bn">তিনটি শব্দ থাকলেই পূর্ণ নম্বর: <b>manages · serves · intermediary</b></span><span class="en">All three words earn full marks: <b>manages · serves · intermediary</b></span></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>1 · What is an OS</span><span class="sn"></span></div>
+</section>
+
+<!-- 7 USER VIEW VS SYSTEM VIEW -->
+<section class="slide white" data-t="User vs system view">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">কে দেখছে তার উপর নির্ভর করে</span><span class="en">It depends who is looking</span></span></span>
+    <h2 class="rv d1"><span class="bn">User view বনাম system view</span><span class="en">User view vs system view</span></h2>
+    <div class="grid g4" style="margin-top:8px">
+      <div class="card rv d1"><h3>💻 Laptop</h3><p><span class="bn">User চায় <b>সহজ ব্যবহার</b> ও দ্রুত সাড়া</span><span class="en">The user wants <b>ease of use</b> and responsiveness</span></p></div>
+      <div class="card rv d2"><h3>🖥 Mainframe</h3><p><span class="bn">অনেক user: <b>fair sharing</b> ও throughput</span><span class="en">Many users: <b>fair sharing</b> and throughput</span></p></div>
+      <div class="card rv d3"><h3>🧺 Embedded</h3><p><span class="bn">Washing machine controller: প্রায় <b>কোনো user view নেই</b></span><span class="en">A washing-machine controller: almost <b>no user view</b></span></p></div>
+      <div class="card rv d4 bg-primary" style="color:#fff"><h3 style="color:#fff">System view</h3><p><span class="bn">Hardware-এর সবচেয়ে কাছের program → <b>resource allocator</b> ও <b>control program</b></span><span class="en">The program closest to the hardware → a <b>resource allocator</b> and a <b>control program</b></span></p></div>
+    </div>
+    <div class="note sun rv d5"><span class="bn">এখান থেকে চারটি ভূমিকা: allocator, control program, government, extended machine।</span><span class="en">From here come the four roles: allocator, control program, government, extended machine.</span></div>
+  </div>
+  <div class="sf"><span>1 · What is an OS</span><span class="sn"></span></div>
+</section>
+
+<!-- 8 RESOURCE ALLOCATOR -->
+<section class="slide warm" data-t="Resource allocator">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">ভূমিকা ১</span><span class="en">Role 1</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">Resource allocator</span><span class="en">Resource allocator</span></h2>
+      <p class="rv d2" style="margin-top:8px"><span class="bn">Resource সীমিত, চাহিদা একসাথে ও পরস্পরবিরোধী। OS ঠিক করে <b>কে কী পাবে, কখন, কতক্ষণ</b> — efficiently ও fairly।</span><span class="en">Resources are finite; requests arrive together and conflict. The OS decides <b>who gets what, when and for how long</b>, efficiently and fairly.</span></p>
+      <table class="mx mini rv d3" style="margin-top:10px">
+        <tr><th>Resource</th><th><span class="bn">ভাগ হয়</span><span class="en">Shared in</span></th></tr>
+        <tr><td>CPU</td><td><b>time</b> (slices)</td></tr>
+        <tr><td>Memory</td><td><b>space</b> (partitions/pages)</td></tr>
+        <tr><td>Disk</td><td>space (blocks) + time (requests)</td></tr>
+        <tr><td>Printer</td><td>time (job by job)</td></tr>
+      </table>
+    </div>
+    <div class="card rv-s d2">
+      <h3><span class="bn">দুই ধরনের multiplexing</span><span class="en">Two kinds of multiplexing</span></h3>
+      <svg class="fig" viewBox="0 0 440 250" role="img" aria-label="Time multiplexing of the CPU and space multiplexing of memory">
+        <text x="10" y="22" font-size="15" font-weight="800" fill="var(--primary)">TIME · CPU</text>
+        <rect x="10" y="34" width="70" height="40" rx="6" fill="var(--primary)"/><text x="45" y="59" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">P1</text>
+        <rect x="84" y="34" width="70" height="40" rx="6" fill="var(--accent)"/><text x="119" y="59" text-anchor="middle" font-size="14" font-weight="800" fill="var(--on-accent)">P2</text>
+        <rect x="158" y="34" width="70" height="40" rx="6" fill="var(--hot)"/><text x="193" y="59" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">P3</text>
+        <rect x="232" y="34" width="70" height="40" rx="6" fill="var(--primary)"/><text x="267" y="59" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">P1</text>
+        <rect x="306" y="34" width="70" height="40" rx="6" fill="var(--accent)"/><text x="341" y="59" text-anchor="middle" font-size="14" font-weight="800" fill="var(--on-accent)">P2</text>
+        <line x1="10" y1="88" x2="420" y2="88" stroke="var(--mut)" stroke-width="2"/><text x="420" y="104" text-anchor="end" font-size="12" fill="var(--mut)">time →</text>
+        <text x="10" y="140" font-size="15" font-weight="800" fill="var(--hot)">SPACE · MEMORY</text>
+        <rect x="10" y="152" width="410" height="56" rx="8" fill="var(--paper)" stroke="var(--line-2)" stroke-width="2"/>
+        <rect x="14" y="156" width="80" height="48" rx="5" fill="var(--deep)"/><text x="54" y="185" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">OS</text>
+        <rect x="98" y="156" width="110" height="48" rx="5" fill="var(--primary)"/><text x="153" y="185" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">P1</text>
+        <rect x="212" y="156" width="90" height="48" rx="5" fill="var(--accent)"/><text x="257" y="185" text-anchor="middle" font-size="13" font-weight="800" fill="var(--on-accent)">P2</text>
+        <rect x="306" y="156" width="110" height="48" rx="5" fill="var(--hot)"/><text x="361" y="185" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">P3</text>
+        <text x="215" y="236" text-anchor="middle" font-size="12" fill="var(--mut)">all at the same moment</text>
+      </svg>
+    </div>
+  </div></div>
+  <div class="sf"><span>1 · What is an OS</span><span class="sn"></span></div>
+</section>
+
+<!-- 9 CONTROL PROGRAM + GOVERNMENT -->
+<section class="slide lilac" data-t="Control & government">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">ভূমিকা ২ ও ৩</span><span class="en">Roles 2 and 3</span></span></span>
+    <h2 class="rv d1"><span class="bn">Control program ও "government"</span><span class="en">Control program and "government"</span></h2>
+    <div class="grid g2" style="margin-top:8px;align-items:start">
+      <div class="card rv d2">
+        <h3>Control program</h3>
+        <p><span class="bn">User program-এর execution পরিচালনা করে যাতে <b>ভুল ও অপব্যবহার</b> না হয়; বিশেষ করে I/O device নিয়ন্ত্রণ।</span><span class="en">Manages the execution of user programs to prevent <b>errors and improper use</b>; especially controls I/O devices.</span></p>
+        <ul style="margin-top:8px;line-height:1.6">
+          <li><span class="bn">অন্যের memory-তে লেখা আটকায়</span><span class="en">Stops writes into another program's memory</span></li>
+          <li><span class="bn">Timer দিয়ে infinite loop থামায়</span><span class="en">Ends an infinite loop with the timer</span></li>
+          <li><span class="bn">সাধারণ program-কে সরাসরি disk ছুঁতে দেয় না</span><span class="en">Refuses direct disk access by ordinary programs</span></li>
+        </ul>
+      </div>
+      <div class="card rv d3">
+        <h3><span class="bn">Government (governor)</span><span class="en">Government (governor)</span></h3>
+        <p><span class="bn">Silberschatz: সরকারের মতো OS <b>নিজে কোনো useful কাজ করে না</b>।</span><span class="en">Silberschatz: like a government, the OS <b>performs no useful function by itself</b>.</span></p>
+        <p class="step" style="margin-top:8px"><span class="bn">→ এটি একটি <b>পরিবেশ (environment)</b> দেয় যেখানে অন্য program কাজ করে</span><span class="en">→ it provides an <b>environment</b> in which other programs do useful work</span></p>
+        <p class="step"><span class="bn">→ কে কোন resource পাবে তার <b>নিয়ম (policy)</b> ঠিক করে ও প্রয়োগ করে</span><span class="en">→ it sets and enforces the <b>rules (policies)</b> on who may use which resource</span></p>
+      </div>
+    </div>
+    <div class="note sun rv d4"><span class="bn">Viva প্রিয় প্রশ্ন: "OS-কে government বলা হয় কেন?" মূল বাক্য: <i>performs no useful function by itself</i>।</span><span class="en">Favourite viva question: "Why compare the OS with a government?" Key phrase: <i>performs no useful function by itself</i>.</span></div>
+  </div>
+  <div class="sf"><span>1 · What is an OS</span><span class="sn"></span></div>
+</section>
+
+<!-- 10 EXTENDED MACHINE -->
+<section class="slide white" data-t="Extended machine">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">ভূমিকা ৪</span><span class="en">Role 4</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">Extended (abstract) machine</span><span class="en">Extended (abstract) machine</span></h2>
+      <table class="mx mini rv d2" style="margin-top:10px">
+        <tr><th>Raw hardware</th><th><span class="bn">OS-এর abstraction</span><span class="en">OS abstraction</span></th></tr>
+        <tr><td style="text-align:left">Disk sectors, controller registers</td><td><b>Files</b>, directories</td></tr>
+        <tr><td style="text-align:left">CPU, registers, interrupts</td><td><b>Processes</b>, threads</td></tr>
+        <tr><td style="text-align:left">Physical RAM</td><td><b>Address spaces</b></td></tr>
+        <tr><td style="text-align:left">Network-card frames</td><td><b>Sockets</b></td></tr>
+      </table>
+    </div>
+    <div class="card rv-s d2">
+      <svg class="fig" viewBox="0 0 400 260" role="img" aria-label="Top-down view: extended machine; bottom-up view: resource manager">
+        <rect x="90" y="14" width="220" height="44" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="200" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="var(--accent-ink)">Programs / users</text>
+        <rect x="90" y="108" width="220" height="44" rx="10" fill="var(--primary)"/>
+        <text x="200" y="136" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">Operating system</text>
+        <rect x="90" y="202" width="220" height="44" rx="10" fill="var(--soft)" stroke="var(--line-2)" stroke-width="2"/>
+        <text x="200" y="230" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">Hardware</text>
+        <path d="M60 30 V 180" stroke="var(--hot)" stroke-width="4" marker-end="url(#ah1)"/>
+        <path d="M340 230 V 80" stroke="var(--ok)" stroke-width="4" marker-end="url(#ah2)"/>
+        <defs><marker id="ah1" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--hot)"/></marker>
+        <marker id="ah2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs>
+        <text x="20" y="110" font-size="12" font-weight="800" fill="var(--hot)" transform="rotate(-90 20 110)">TOP-DOWN</text>
+        <text x="384" y="150" font-size="12" font-weight="800" fill="var(--ok)" transform="rotate(90 384 150)">BOTTOM-UP</text>
+      </svg>
+      <p class="mut" style="text-align:center"><span class="bn">উপর থেকে: hardware লুকাও (extended machine) · নিচ থেকে: hardware ভাগ করো (resource manager)</span><span class="en">Top-down: hide the hardware (extended machine) · Bottom-up: share it (resource manager)</span></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>1 · What is an OS</span><span class="sn"></span></div>
+</section>
+
+<!-- 11 TAP QUIZ ROLES -->
+<section class="slide warm" data-t="Which role?">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">যাচাই করো</span><span class="en">Quick check</span></span></span>
+    <h2 class="rv d1"><span class="bn">এটি কোন ভূমিকা?</span><span class="en">Which role is this?</span></h2>
+    <div class="rv d2" data-set="roles"></div>
+  </div>
+  <div class="sf"><span>1 · What is an OS</span><span class="sn"></span></div>
+</section>
+
+<!-- 12 TRY IT 1 -->
+<section class="slide white" data-t="Try it: time or space">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে করো ১</span><span class="en">Try it 1</span></span></span>
+    <h2 class="rv d1"><span class="bn">Time, space, নাকি দুটোই?</span><span class="en">Time, space, or both?</span></h2>
+    <div class="grid g4" style="margin-top:8px">
+      <div class="card rv d1"><h3>a</h3><p><span class="bn">Network link</span><span class="en">A network link</span></p></div>
+      <div class="card rv d2"><h3>b</h3><p><span class="bn">একটি printer, তিনটি job</span><span class="en">One printer, three jobs</span></p></div>
+      <div class="card rv d3"><h3>c</h3><p><span class="bn">Disk</span><span class="en">A disk</span></p></div>
+      <div class="card rv d4"><h3>d</h3><p><span class="bn">৪ GB RAM, ৫টি process</span><span class="en">4 GB RAM, 5 processes</span></p></div>
+    </div>
+    <div class="row rv d5"><button class="sm" data-reveal="#try1" data-fx="20"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answers</span></button></div>
+    <div id="try1" hidden class="note mint"><span class="bn"><b>a</b> time (packet পালা করে; bandwidth ভাগও করা যায়) · <b>b</b> time (job by job) · <b>c</b> দুটোই: block-এ space, request-এ time · <b>d</b> space</span><span class="en"><b>a</b> time (packets take turns; bandwidth can also be divided) · <b>b</b> time (job by job) · <b>c</b> both: space in blocks, time for requests · <b>d</b> space</span></div>
+  </div>
+  <div class="sf"><span>1 · What is an OS</span><span class="sn"></span></div>
+</section>
+
+<!-- 13 DIVIDER 2 -->
+<section class="slide dark divider" id="s2" data-t="2 Goals">
+  <div class="inner"><div class="dv"><span class="big rv-s">2</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">দ্বিতীয় ভাগ</span><span class="en">Part two</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">একটি OS কী অর্জন করতে চায়?</span><span class="en words">What is an OS trying to achieve?</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 14 STALLINGS THREE -->
+<section class="slide white" data-t="Three objectives">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">Stallings-এর তিনটি objective</span><span class="en">Stallings' three objectives</span></span></span>
+    <h2 class="rv d1"><span class="bn">Convenience · Efficiency · Ability to evolve</span><span class="en">Convenience · Efficiency · Ability to evolve</span></h2>
+    <div class="grid g3" style="margin-top:8px">
+      <div class="card rv d1 bg-primary" style="color:#fff"><h3 style="color:#fff">Convenience</h3><p><span class="bn">কম্পিউটার ব্যবহার সহজ করা। PC/phone-এ প্রধান।</span><span class="en">Make the computer easy to use. Primary for PCs and phones.</span></p><p style="margin-top:8px"><b><span class="bn">কৌশল:</span><span class="en">Mechanism:</span></b> GUI, shell, file abstraction</p></div>
+      <div class="card rv d2 bg-hot" style="color:#fff"><h3 style="color:#fff">Efficiency</h3><p><span class="bn">Hardware-এর ভালো ব্যবহার: উঁচু CPU utilisation ও throughput। Server/mainframe-এ প্রধান।</span><span class="en">Use hardware well: high CPU utilisation and throughput. Primary for servers.</span></p><p style="margin-top:8px"><b><span class="bn">কৌশল:</span><span class="en">Mechanism:</span></b> multiprogramming, caching, scheduling</p></div>
+      <div class="card rv d3 bg-deep" style="color:#fff"><h3 style="color:#fff">Ability to evolve</h3><p><span class="bn">পুরোনো program না ভেঙে নতুন hardware, service, fix যোগ করা।</span><span class="en">Add new hardware, services and fixes without breaking old programs.</span></p><p style="margin-top:8px"><b><span class="bn">কৌশল:</span><span class="en">Mechanism:</span></b> modular design, drivers, updates</p></div>
+    </div>
+    <div class="note coral rv d4"><span class="bn"><b>সংঘাত:</b> animated GUI convenient, কিন্তু CPU ও memory খায়। আগে machine দামি ছিল → efficiency প্রধান; আজ personal device-এ convenience প্রধান।</span><span class="en"><b>Conflict:</b> an animated GUI is convenient but costs CPU and memory. Machines were once expensive → efficiency first; today convenience dominates on personal devices.</span></div>
+  </div>
+  <div class="sf"><span>2 · Goals</span><span class="sn"></span></div>
+</section>
+
+<!-- 15 MORE GOALS -->
+<section class="slide lilac" data-t="More goals">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">১০ নম্বরের উত্তরে আরও লাগবে</span><span class="en">A 10-mark answer needs more</span></span></span>
+    <h2 class="rv d1"><span class="bn">প্রতিটি লক্ষ্য: অর্থ + একটি কৌশল</span><span class="en">Each goal: meaning + one mechanism</span></h2>
+    <table class="mx mini rv d2" style="margin-top:8px;width:100%">
+      <tr><th style="text-align:left">Goal</th><th style="text-align:left"><span class="bn">অর্থ</span><span class="en">Meaning</span></th><th style="text-align:left"><span class="bn">কৌশল</span><span class="en">Mechanism</span></th></tr>
+      <tr><td style="text-align:left">Reliability</td><td style="text-align:left"><span class="bn">ত্রুটিপূর্ণ program/device থাকলেও চলতে থাকা</span><span class="en">Keep running despite faulty programs or devices</span></td><td style="text-align:left">protection, error detection</td></tr>
+      <tr><td style="text-align:left">Protection &amp; security</td><td style="text-align:left"><span class="bn">Access নিয়ন্ত্রণ; আক্রমণ ঠেকানো</span><span class="en">Control access; defend against attacks</span></td><td style="text-align:left">dual mode, permissions, authentication</td></tr>
+      <tr><td style="text-align:left">Fairness</td><td style="text-align:left"><span class="bn">কোনো process starve করবে না</span><span class="en">No process should starve</span></td><td style="text-align:left">fair-share scheduling, ageing</td></tr>
+      <tr><td style="text-align:left">Responsiveness</td><td style="text-align:left"><span class="bn">Interactive user-এর জন্য কম response time</span><span class="en">Short response time for interactive users</span></td><td style="text-align:left">time-sharing, I/O-bound priority</td></tr>
+      <tr><td style="text-align:left">Portability</td><td style="text-align:left"><span class="bn">অনেক hardware-এ চলা</span><span class="en">Run on many hardware platforms</span></td><td style="text-align:left">hardware abstraction layer</td></tr>
+    </table>
+    <div class="note sun rv d3"><span class="bn">শুধু নামের তালিকা দিলে অর্ধেক নম্বর। প্রতিটির পাশে এক লাইন অর্থ ও এক উদাহরণ।</span><span class="en">A bare list of names gets half marks. Give one line of meaning and one example each.</span></div>
+  </div>
+  <div class="sf"><span>2 · Goals</span><span class="sn"></span></div>
+</section>
+
+<!-- 16 ANSWER CARDS 1 -->
+<section class="slide warm" data-t="Check: goals">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">উত্তর দাও</span><span class="en">Answer cards</span></span></span>
+    <h2 class="rv d1"><span class="bn">লক্ষ্য ও ভূমিকা যাচাই</span><span class="en">Check goals and roles</span></h2>
+    <div class="grid g2" style="align-items:start">
+      <div class="qa rv d2" data-q="stall" data-n="1"></div>
+      <div class="qa rv d3" data-q="topdown" data-n="2"></div>
+    </div>
+  </div>
+  <div class="sf"><span>2 · Goals</span><span class="sn"></span></div>
+</section>
+
+<!-- 17 DIVIDER 3 -->
+<section class="slide dark divider" id="s3" data-t="3 Figures">
+  <div class="inner"><div class="dv"><span class="big rv-s">3</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">তৃতীয় ভাগ</span><span class="en">Part three</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">দুটি figure যা প্রতিটি পরীক্ষায় আসে</span><span class="en words">Two figures every exam asks for</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 18 FOUR COMPONENTS FIGURE (WORKED EXAMPLE 2) -->
+<section class="slide white" data-t="Four components">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div class="card rv-s d1">
+      <svg class="fig" viewBox="0 0 460 330" role="img" aria-label="Abstract view: users, system and application programs, operating system, hardware">
+        <g font-size="13" font-weight="800" text-anchor="middle">
+          <rect x="14" y="8" width="88" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="58" y="31" fill="var(--accent-ink)">user 1</text>
+          <rect x="124" y="8" width="88" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="168" y="31" fill="var(--accent-ink)">user 2</text>
+          <rect x="234" y="8" width="88" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="278" y="31" fill="var(--accent-ink)">user 3</text>
+          <text x="340" y="31" fill="var(--mut)">…</text>
+          <rect x="358" y="8" width="88" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="402" y="31" fill="var(--accent-ink)">user n</text>
+        </g>
+        <g stroke="var(--mut)" stroke-width="2"><line x1="58" y1="44" x2="58" y2="76"/><line x1="168" y1="44" x2="168" y2="76"/><line x1="278" y1="44" x2="278" y2="76"/><line x1="402" y1="44" x2="402" y2="76"/></g>
+        <rect x="14" y="76" width="432" height="70" rx="10" fill="var(--soft)" stroke="var(--line-2)" stroke-width="2"/>
+        <text x="230" y="102" text-anchor="middle" font-size="13" fill="var(--mut)">compiler · assembler · text editor · … · database</text>
+        <text x="230" y="130" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">system and application programs</text>
+        <line x1="230" y1="146" x2="230" y2="174" stroke="var(--mut)" stroke-width="2"/>
+        <rect x="14" y="174" width="432" height="54" rx="10" fill="var(--primary)"/>
+        <text x="230" y="207" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">operating system</text>
+        <line x1="230" y1="228" x2="230" y2="256" stroke="var(--mut)" stroke-width="2"/>
+        <rect x="14" y="256" width="432" height="66" rx="10" fill="var(--deep)"/>
+        <text x="230" y="282" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">computer hardware</text>
+        <text x="230" y="306" text-anchor="middle" font-size="13" fill="var(--accent)">CPU · memory · I/O devices · storage</text>
+      </svg>
+    </div>
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">উদাহরণ ২ · নিচ থেকে উপরে আঁকো</span><span class="en">Worked example 2 · Draw it bottom-up</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">Abstract view: চারটি component</span><span class="en">Abstract view: four components</span></h2>
+      <p class="eqline step"><span class="bn">① Hardware: CPU, memory, I/O, storage</span><span class="en">① Hardware: CPU, memory, I/O, storage</span></p>
+      <p class="eqline step"><span class="bn">② OS: সরাসরি hardware-এর উপরে</span><span class="en">② OS: directly on the hardware</span></p>
+      <p class="eqline step"><span class="bn">③ System ও application programs</span><span class="en">③ System and application programs</span></p>
+      <p class="eqline step"><span class="bn">④ Users 1…n, প্রতিটি থেকে রেখা</span><span class="en">④ Users 1…n, each with a line down</span></p>
+      <div class="note coral step"><span class="bn">OS-কে program-এর <b>উপরে</b> আঁকা বা users বাদ দেওয়া = figure-এর নম্বর শেষ।</span><span class="en">Drawing the OS <b>above</b> the programs or leaving out users loses the figure marks.</span></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>3 · Figures</span><span class="sn"></span></div>
+</section>
+
+<!-- 19 LAYERED FIGURE -->
+<section class="slide lilac" data-t="Layered figure">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div class="card rv-s d1">
+      <svg class="fig" viewBox="0 0 470 360" role="img" aria-label="Layered OS figure with system-call interface between user mode and kernel mode">
+        <g font-weight="800" text-anchor="middle">
+          <rect x="10" y="6" width="380" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="200" y="29" font-size="14" fill="var(--accent-ink)">Users</text>
+          <rect x="10" y="48" width="380" height="40" rx="8" fill="var(--paper)" stroke="var(--line-2)" stroke-width="2"/><text x="200" y="73" font-size="13" fill="var(--ink)">Applications: browser, editor, game, DB</text>
+          <rect x="10" y="94" width="380" height="50" rx="8" fill="var(--paper)" stroke="var(--line-2)" stroke-width="2"/><text x="200" y="115" font-size="13" fill="var(--ink)">System programs: shell, GUI, compilers, loaders</text><text x="200" y="134" font-size="12" fill="var(--mut)">libraries (libc, Win32 API)</text>
+          <line x1="6" y1="156" x2="394" y2="156" stroke="var(--hot)" stroke-width="4" stroke-dasharray="10 6"/>
+          <text x="200" y="174" font-size="13" fill="var(--hot)">system-call interface</text>
+          <rect x="10" y="182" width="380" height="118" rx="10" fill="var(--primary)"/>
+          <text x="200" y="202" font-size="14" fill="#fff">KERNEL</text>
+          <rect x="20" y="212" width="84" height="44" rx="6" fill="#fff" opacity=".92"/><text x="62" y="231" font-size="11" fill="var(--primary)">process &amp;</text><text x="62" y="247" font-size="11" fill="var(--primary)">CPU sched.</text>
+          <rect x="112" y="212" width="84" height="44" rx="6" fill="#fff" opacity=".92"/><text x="154" y="239" font-size="11" fill="var(--primary)">memory mgr</text>
+          <rect x="204" y="212" width="84" height="44" rx="6" fill="#fff" opacity=".92"/><text x="246" y="239" font-size="11" fill="var(--primary)">file system</text>
+          <rect x="296" y="212" width="84" height="44" rx="6" fill="#fff" opacity=".92"/><text x="338" y="231" font-size="11" fill="var(--primary)">I/O subsys.</text><text x="338" y="247" font-size="11" fill="var(--primary)">+ drivers</text>
+          <text x="200" y="285" font-size="12" fill="#fff">protection · networking · interrupt handlers</text>
+          <rect x="10" y="308" width="380" height="44" rx="8" fill="var(--deep)"/><text x="200" y="335" font-size="13" fill="#fff">Hardware: CPU, memory, disks, network, timers</text>
+          <text x="432" y="100" font-size="13" fill="var(--ok)" transform="rotate(90 432 100)">USER MODE</text>
+          <text x="432" y="245" font-size="13" fill="var(--hot)" transform="rotate(90 432 245)">KERNEL MODE</text>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">"OS-এর architecture আঁকো"</span><span class="en">"Draw the architecture of an OS"</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">আঁকার সময় চারটি কথা বলো</span><span class="en">Say four things while drawing</span></h2>
+      <p class="eqline step"><span class="bn">1 · <b>System-call interface</b> user mode থেকে kernel-এ ঢোকার একমাত্র বৈধ দরজা</span><span class="en">1 · The <b>system-call interface</b> is the only legal door from user mode into the kernel</span></p>
+      <p class="eqline step"><span class="bn">2 · রেখার উপরে সব <b>user mode</b>; kernel চলে <b>kernel (supervisor) mode</b>-এ</span><span class="en">2 · Everything above the line is <b>user mode</b>; the kernel runs in <b>kernel (supervisor) mode</b></span></p>
+      <p class="eqline step"><span class="bn">3 · <b>Device driver</b> kernel-এর সেই অংশ যা নির্দিষ্ট controller চেনে</span><span class="en">3 · <b>Device drivers</b> are the kernel part that knows a specific controller</span></p>
+      <p class="eqline step"><span class="bn">4 · Shell ও GUI <b>system program</b>, kernel নয়</span><span class="en">4 · The shell and GUI are <b>system programs</b>, not the kernel</span></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>3 · Figures</span><span class="sn"></span></div>
+</section>
+
+<!-- 20 BOARD PROBLEM 1 -->
+<section class="slide white" id="board1" data-t="Board: place it">
+  <div class="inner" style="justify-content:flex-start">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">বোর্ডে করি ১</span><span class="en">Board problem 1</span></span></span>
+    <p class="bigq rv d1" style="max-width:52ch"><span class="bn">মুখস্থ থেকে layered figure আঁকো, তারপর বসাও: <b>shell, Chrome, disk driver, CPU scheduler, libc, compiler</b>। কোনটি user mode-এ?</span><span class="en">Draw the layered figure from memory, then place: <b>shell, Chrome, disk driver, CPU scheduler, libc, compiler</b>. Which run in user mode?</span></p>
+    <div class="row rv d2"><button class="sm" data-reveal="#b1ans" data-fx="30"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answer</span></button></div>
+    <div id="b1ans" hidden class="note mint"><span class="bn"><b>User mode:</b> Chrome (application), shell, compiler (system program), libc (library) · <b>Kernel mode:</b> disk driver (I/O subsystem), CPU scheduler (process management)। রেখাটি system-call interface।</span><span class="en"><b>User mode:</b> Chrome (application), shell, compiler (system programs), libc (library) · <b>Kernel mode:</b> disk driver (I/O subsystem), CPU scheduler (process management). The line between them is the system-call interface.</span></div>
+    <div class="workspace grid-bg rv d3"><span class="inl"><span class="bn"><kbd>D</kbd> চেপে এখানে আঁকো</span><span class="en">Press D and draw here</span></span></div>
+  </div>
+  <div class="sf"><span>3 · Figures</span><span class="sn"></span></div>
+</section>
+
+<!-- 21 COMPONENTS 1 -->
+<section class="slide warm" data-t="Components 1">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">OS-এর manager-গুলো (১/২)</span><span class="en">The OS managers (1/2)</span></span></span>
+    <h2 class="rv d1"><span class="bn">Component ও তাদের activities</span><span class="en">Components and their activities</span></h2>
+    <div class="grid g2" style="margin-top:6px">
+      <div class="card rv d1"><h3>Process management</h3><p><span class="bn">Process তৈরি/মোছা, suspend/resume, CPU scheduling, synchronisation, IPC, deadlock handling</span><span class="en">Create/delete, suspend/resume, CPU scheduling, synchronisation, IPC, deadlock handling</span></p></div>
+      <div class="card rv d2"><h3>Main-memory management</h3><p><span class="bn">কোন অংশ কে ব্যবহার করছে তার হিসাব, কোন process load হবে, allocate/free, virtual memory</span><span class="en">Track who uses which part, decide which processes to load, allocate/free, virtual memory</span></p></div>
+      <div class="card rv d3"><h3>File management</h3><p><span class="bn">File ও directory তৈরি/মোছা, storage-এ map করা, backup, access control</span><span class="en">Create/delete files and directories, map them onto storage, backup, access control</span></p></div>
+      <div class="card rv d4"><h3>Mass-storage management</h3><p><span class="bn">Free-space management, storage allocation, <b>disk scheduling</b>, partitioning</span><span class="en">Free-space management, storage allocation, <b>disk scheduling</b>, partitioning</span></p></div>
+    </div>
+  </div>
+  <div class="sf"><span>3 · Components</span><span class="sn"></span></div>
+</section>
+
+<!-- 22 COMPONENTS 2 -->
+<section class="slide white" data-t="Components 2">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">OS-এর manager-গুলো (২/২)</span><span class="en">The OS managers (2/2)</span></span></span>
+    <div class="grid g2" style="margin-top:6px">
+      <div class="card rv d1"><h3>I/O system</h3><p><span class="bn">Device-এর জটিলতা লুকানো; buffering, caching, spooling; driver interface</span><span class="en">Hide device peculiarities; buffering, caching, spooling; driver interface</span></p></div>
+      <div class="card rv d2"><h3>Protection &amp; security</h3><p><span class="bn">Protection = ভেতরের access control; security = আক্রমণ থেকে রক্ষা; user ID</span><span class="en">Protection = internal access control; security = defence against attacks; user IDs</span></p></div>
+      <div class="card rv d3"><h3>Networking</h3><p><span class="bn">Protocol stack, socket, distributed file access</span><span class="en">Protocol stacks, sockets, distributed file access</span></p></div>
+      <div class="card rv d4"><h3>User interface</h3><p><span class="bn">CLI (shell), GUI, touch, batch</span><span class="en">CLI (shell), GUI, touch, batch</span></p></div>
+    </div>
+    <div class="split rv d5" style="margin-top:10px">
+      <div class="note sun"><span class="bn"><b>Program</b> = passive (disk-এর file) · <b>Process</b> = active (চলমান program, PC ও resource সহ)। Process হলো OS-এর কাজের একক।</span><span class="en"><b>Program</b> = passive (a file on disk) · <b>Process</b> = active (a program in execution with a PC and resources). The process is the unit of work.</span></div>
+      <div class="note coral"><span class="bn">Protection ও security এক নয়: একটি ভেতরের নিয়ম, অন্যটি বাইরের আক্রমণ ঠেকানো।</span><span class="en">Protection ≠ security: one is internal access control, the other defends against attacks.</span></div>
+    </div>
+  </div>
+  <div class="sf"><span>3 · Components</span><span class="sn"></span></div>
+</section>
+
+<!-- 23 SERVICES TAP QUIZ -->
+<section class="slide lilac" data-t="OS services">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">OS services</span><span class="en">OS services</span></span></span>
+      <table class="mx mini rv d1" style="margin-top:10px">
+        <tr><th><span class="bn">User-কে সাহায্য</span><span class="en">Helpful to the user</span></th><th><span class="bn">System-কে efficient রাখে</span><span class="en">Keeps the system efficient</span></th></tr>
+        <tr><td>User interface</td><td>Resource allocation</td></tr>
+        <tr><td>Program execution</td><td>Accounting (logging)</td></tr>
+        <tr><td>I/O operations</td><td>Protection &amp; security</td></tr>
+        <tr><td>File-system manipulation</td><td></td></tr>
+        <tr><td>Communication</td><td></td></tr>
+        <tr><td>Error detection</td><td></td></tr>
+      </table>
+    </div>
+    <div class="rv d2"><h3><span class="bn">চাপ দিয়ে ভাগ করো</span><span class="en">Tap to sort</span></h3><div data-set="svc"></div></div>
+  </div></div>
+  <div class="sf"><span>3 · Components</span><span class="sn"></span></div>
+</section>
+
+<!-- 24 KERNEL VS OS -->
+<section class="slide white" data-t="Kernel vs OS">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">"OS" আসলে কোনটা?</span><span class="en">What exactly is "the OS"?</span></span></span>
+    <h2 class="rv d1"><span class="bn">সরু অর্থ বনাম চওড়া অর্থ</span><span class="en">Narrow sense vs broad sense</span></h2>
+    <table class="mx mini rv d2" style="margin-top:8px;width:100%">
+      <tr><th style="text-align:left"><span class="bn">অংশ</span><span class="en">Part</span></th><th>Mode</th><th style="text-align:left"><span class="bn">উদাহরণ</span><span class="en">Example</span></th><th style="text-align:left"><span class="bn">এটাই কি OS?</span><span class="en">Is it "the OS"?</span></th></tr>
+      <tr><td style="text-align:left">Kernel</td><td>kernel</td><td style="text-align:left">Linux kernel, ntoskrnl.exe</td><td style="text-align:left"><span class="pill-ok">yes</span> <span class="bn">সবসময় চলে</span><span class="en">runs at all times</span></td></tr>
+      <tr><td style="text-align:left">System programs</td><td>user</td><td style="text-align:left">ls, shell, Task Manager, compilers</td><td style="text-align:left"><span class="pill-w"><span class="bn">সাথে আসে</span><span class="en">shipped with it</span></span></td></tr>
+      <tr><td style="text-align:left">Middleware</td><td>user</td><td style="text-align:left">Android runtime, graphics frameworks</td><td style="text-align:left"><span class="pill-w"><span class="bn">mobile distribution-এ</span><span class="en">in mobile distributions</span></span></td></tr>
+      <tr><td style="text-align:left">Applications</td><td>user</td><td style="text-align:left">Chrome, MS Word, a game</td><td style="text-align:left"><span class="pill-no">no</span></td></tr>
+    </table>
+    <div class="note sun rv d3"><span class="bn"><b>US v. Microsoft:</b> web browser OS-এর অংশ কিনা — এই প্রশ্নটাই মামলায় তর্ক হয়েছিল। নিরাপদ উত্তর: OS-এর সাথে bundle করা application, kernel-এর অংশ নয়।</span><span class="en"><b>US v. Microsoft</b> argued whether a web browser belongs to the OS. Safe answer: an application bundled with the OS, not part of the kernel.</span></div>
+  </div>
+  <div class="sf"><span>3 · Components</span><span class="sn"></span></div>
+</section>
+
+<!-- 25 BOOT + INTERRUPT-DRIVEN -->
+<section class="slide warm" data-t="Boot & interrupts">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">Power button থেকে login</span><span class="en">From power button to login</span></span></span>
+    <h2 class="rv d1"><span class="bn">Bootstrap ও interrupt-driven OS</span><span class="en">Bootstrap and the interrupt-driven OS</span></h2>
+    <div class="flowrow" style="margin-top:8px">
+      <div class="card step"><h3>1 · Firmware</h3><p><span class="bn">ROM/EEPROM-এ bootstrap (BIOS/UEFI): hardware init</span><span class="en">Bootstrap in ROM/EEPROM (BIOS/UEFI): initialise hardware</span></p></div>
+      <span class="arrow">→</span>
+      <div class="card step"><h3>2 · Boot loader</h3><p><span class="bn">Disk-এ kernel খুঁজে memory-তে load</span><span class="en">Finds the kernel on disk, loads it</span></p></div>
+      <span class="arrow">→</span>
+      <div class="card step"><h3>3 · Kernel</h3><p><span class="bn">Subsystem ও driver init</span><span class="en">Initialises subsystems and drivers</span></p></div>
+      <span class="arrow">→</span>
+      <div class="card step"><h3>4 · init / systemd</h3><p><span class="bn">Daemon ও login program চালু</span><span class="en">Starts daemons and the login program</span></p></div>
+    </div>
+    <div class="note mint step"><span class="bn"><b>Interrupt-driven:</b> এরপর kernel <b>event</b>-এর অপেক্ষায় থাকে — hardware interrupt (device done, timer) বা software trap (system call, exception)।</span><span class="en"><b>Interrupt-driven:</b> the kernel then waits for <b>events</b>: hardware interrupts (device done, timer) or software traps (system calls, exceptions).</span></div>
+  </div>
+  <div class="sf"><span>3 · Components</span><span class="sn"></span></div>
+</section>
+
+<!-- 26 TRY IT 2 -->
+<section class="slide white" data-t="Try it: kernel or not">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে করো ২</span><span class="en">Try it 2</span></span></span>
+    <h2 class="rv d1"><span class="bn">Kernel, system program, নাকি application?</span><span class="en">Kernel, system program or application?</span></h2>
+    <div class="grid g3" style="margin-top:8px">
+      <div class="card rv d1"><h3>a</h3><p>gcc compiler</p></div>
+      <div class="card rv d2"><h3>b</h3><p><span class="bn">Page-fault handler</span><span class="en">The page-fault handler</span></p></div>
+      <div class="card rv d3"><h3>c</h3><p>Task Manager</p></div>
+      <div class="card rv d3"><h3>d</h3><p>VLC media player</p></div>
+      <div class="card rv d4"><h3>e</h3><p>bash shell</p></div>
+      <div class="card rv d5"><h3>f</h3><p><span class="bn">BIOS/UEFI bootstrap</span><span class="en">BIOS/UEFI bootstrap</span></p></div>
+    </div>
+    <div class="row rv d5"><button class="sm" data-reveal="#try2" data-fx="20"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answers</span></button></div>
+    <div id="try2" hidden class="note mint"><span class="bn"><b>a</b> system program · <b>b</b> kernel (memory manager) · <b>c</b> system program · <b>d</b> application · <b>e</b> system program (user mode) · <b>f</b> কোনোটিই নয়: firmware, শুধু power-on-এ চলে</span><span class="en"><b>a</b> system program · <b>b</b> kernel (memory manager) · <b>c</b> system program · <b>d</b> application · <b>e</b> system program (user mode) · <b>f</b> none: firmware, runs only at power-on</span></div>
+  </div>
+  <div class="sf"><span>3 · Components</span><span class="sn"></span></div>
+</section>
+
+<!-- 27 DIVIDER 4 -->
+<section class="slide dark divider" id="s4" data-t="4 Efficiency">
+  <div class="inner"><div class="dv"><span class="big rv-s">4</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">চতুর্থ ভাগ</span><span class="en">Part four</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">OS কেন CPU-কে ব্যস্ত রাখে: অংক দিয়ে</span><span class="en words">Why an OS keeps the CPU busy: in numbers</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 28 WORKED EXAMPLE 3: TIMELINE -->
+<section class="slide white" data-t="Serial vs overlapped">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">উদাহরণ ৩ · A ও B: CPU 5 → I/O 15 → CPU 5 ms, আলাদা I/O device</span><span class="en">Worked example 3 · A and B: CPU 5 → I/O 15 → CPU 5 ms, own I/O devices</span></span></span>
+    <div class="split" style="align-items:start;margin-top:6px">
+      <div class="card rv d1">
+        <svg class="fig" viewBox="0 0 540 250" role="img" aria-label="Gantt charts: serial 50 ms and overlapped 30 ms">
+          <g font-size="12" font-weight="800">
+            <text x="0" y="16" fill="var(--mut)">(a) SERIAL · CPU</text>
+            <rect x="30" y="24" width="50" height="30" fill="var(--primary)"/><text x="55" y="44" text-anchor="middle" fill="#fff">A</text>
+            <rect x="80" y="24" width="150" height="30" fill="var(--no-soft)"/><text x="155" y="44" text-anchor="middle" fill="var(--no)">idle (A I/O)</text>
+            <rect x="230" y="24" width="50" height="30" fill="var(--primary)"/><text x="255" y="44" text-anchor="middle" fill="#fff">A</text>
+            <rect x="280" y="24" width="50" height="30" fill="var(--accent)"/><text x="305" y="44" text-anchor="middle" fill="var(--on-accent)">B</text>
+            <rect x="330" y="24" width="150" height="30" fill="var(--no-soft)"/><text x="405" y="44" text-anchor="middle" fill="var(--no)">idle (B I/O)</text>
+            <rect x="480" y="24" width="50" height="30" fill="var(--accent)"/><text x="505" y="44" text-anchor="middle" fill="var(--on-accent)">B</text>
+            <g fill="var(--mut)" font-weight="600" text-anchor="middle"><text x="30" y="70">0</text><text x="80" y="70">5</text><text x="230" y="70">20</text><text x="280" y="70">25</text><text x="330" y="70">30</text><text x="480" y="70">45</text><text x="530" y="70">50</text></g>
+            <text x="0" y="112" fill="var(--mut)">(b) OVERLAPPED · CPU</text>
+            <rect x="30" y="120" width="50" height="30" fill="var(--primary)"/><text x="55" y="140" text-anchor="middle" fill="#fff">A</text>
+            <rect x="80" y="120" width="50" height="30" fill="var(--accent)"/><text x="105" y="140" text-anchor="middle" fill="var(--on-accent)">B</text>
+            <rect x="130" y="120" width="100" height="30" fill="var(--no-soft)"/><text x="180" y="140" text-anchor="middle" fill="var(--no)">idle</text>
+            <rect x="230" y="120" width="50" height="30" fill="var(--primary)"/><text x="255" y="140" text-anchor="middle" fill="#fff">A</text>
+            <rect x="280" y="120" width="50" height="30" fill="var(--accent)"/><text x="305" y="140" text-anchor="middle" fill="var(--on-accent)">B</text>
+            <text x="0" y="176" fill="var(--mut)">dev A</text><rect x="80" y="164" width="150" height="16" rx="4" fill="var(--primary)" opacity=".35"/><text x="155" y="177" text-anchor="middle" fill="var(--primary)">A I/O 5–20</text>
+            <text x="0" y="200" fill="var(--mut)">dev B</text><rect x="130" y="188" width="150" height="16" rx="4" fill="var(--accent)" opacity=".45"/><text x="205" y="201" text-anchor="middle" fill="var(--accent-ink)">B I/O 10–25</text>
+            <g fill="var(--mut)" font-weight="600" text-anchor="middle"><text x="30" y="226">0</text><text x="80" y="226">5</text><text x="130" y="226">10</text><text x="230" y="226">20</text><text x="280" y="226">25</text><text x="330" y="226">30</text></g>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <p class="eqline step"><span class="bn">(a) প্রতিটি job 5 + 15 + 5 = 25 ms → মোট 50 ms</span><span class="en">(a) Each job 5 + 15 + 5 = 25 ms → total 50 ms</span></p>
+        <p class="eqline step"><span class="bn">CPU busy 4 × 5 = 20 ms → U = 20/50 = <b>40%</b></span><span class="en">CPU busy 4 × 5 = 20 ms → U = 20/50 = <b>40%</b></span></p>
+        <p class="eqline step"><span class="bn">(b) A 0–5, B 5–10; A-এর I/O 20-এ শেষ → A 20–25; B 25–30</span><span class="en">(b) A 0–5, B 5–10; A's I/O ends at 20 → A 20–25; B 25–30</span></p>
+        <p class="eqline step"><span class="bn">মোট 30 ms, busy 20 ms → U = 20/30 = <b>66.7%</b></span><span class="en">Total 30 ms, busy 20 ms → U = 20/30 = <b>66.7%</b></span></p>
+        <p class="note mint step zoom"><span class="bn">Busy সময় একই থাকে; শুধু মোট সময় 20 ms কমে। এটাই <b>efficiency</b> goal।</span><span class="en">Busy time stays the same; only the total shrinks by 20 ms. That is the <b>efficiency</b> goal.</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Efficiency</span><span class="sn"></span></div>
+</section>
+
+<!-- 29 WORKED EXAMPLE 4: 1 - p^n -->
+<section class="slide lilac" data-t="U = 1 − pⁿ">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">উদাহরণ ৪ · সাধারণ সূত্র</span><span class="en">Worked example 4 · The general formula</span></span></span>
+      <div class="rulebig rv d1" style="margin-top:10px"><span class="k">U</span><p class="defn"><mark>CPU utilisation ≈ 1 − pⁿ</mark></p></div>
+      <p class="rv d2" style="margin-top:10px"><span class="bn">p = একটি process I/O-র অপেক্ষায় থাকার ভগ্নাংশ, n = memory-তে স্বাধীন process। <b>pⁿ = সবাই একসাথে অপেক্ষায় = CPU idle</b>।</span><span class="en">p = fraction of time a process waits for I/O, n = independent processes in memory. <b>pⁿ = all waiting at once = CPU idle</b>.</span></p>
+      <div class="note coral rv d3" style="margin-top:10px"><span class="bn">pⁿ-কে utilisation লেখা সবচেয়ে বড় ফাঁদ (0.8⁴ = 40.96% ✗)।</span><span class="en">Writing pⁿ as the utilisation is the classic trap (0.8⁴ = 40.96% ✗).</span></div>
+    </div>
+    <div class="card rv-s d2">
+      <h3><span class="bn">p = 0.8 হলে</span><span class="en">With p = 0.8</span></h3>
+      <table class="mx sm" style="margin-top:8px">
+        <tr><th>n</th><th>pⁿ</th><th>U</th></tr>
+        <tr class="step"><td>1</td><td>0.8</td><td>20%</td></tr>
+        <tr class="step"><td>2</td><td>0.64</td><td>36%</td></tr>
+        <tr class="step"><td>4</td><td>0.4096</td><td>59.04%</td></tr>
+        <tr class="step ok"><td>10</td><td>0.1074</td><td>89.26%</td></tr>
+      </table>
+      <p class="mut step" style="margin-top:8px"><span class="bn">যাচাই: n = 1 হলে 1 − p = 20% = 10 ms কাজ, 40 ms অপেক্ষা।</span><span class="en">Self-check: n = 1 gives 1 − p = 20% = compute 10 ms, wait 40 ms.</span></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>4 · Efficiency</span><span class="sn"></span></div>
+</section>
+
+<!-- 30 SIMULATOR -->
+<section class="slide white" id="utilslide" data-t="Simulator">
+  <div class="inner" style="justify-content:flex-start">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে চালাও</span><span class="en">Explore it yourself</span></span></span>
+    <h2 class="rv d1" style="font-size:clamp(1.5rem,2.4vw,2.2rem)"><span class="bn">Multiprogramming: n বাড়ালে utilisation কত বাড়ে?</span><span class="en">Multiprogramming: how does utilisation grow with n?</span></h2>
+    <div id="util" class="sim rv d2"></div>
+  </div>
+  <div class="sf"><span>4 · Efficiency</span><span class="sn"></span></div>
+</section>
+
+<!-- 31 TRY IT 3 -->
+<section class="slide warm" data-t="Try it: timelines">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে করো ৩</span><span class="en">Try it 3</span></span></span>
+    <h2 class="rv d1"><span class="bn">দুটো ছোট অংক</span><span class="en">Two short sums</span></h2>
+    <div class="grid g2" style="margin-top:8px;align-items:start">
+      <div class="card rv d2">
+        <h3><span class="bn">(i) A ও B: CPU 3 → I/O 9 → CPU 3 ms</span><span class="en">(i) A and B: CPU 3 → I/O 9 → CPU 3 ms</span></h3>
+        <p><span class="bn">Serial ও overlapped-এ মোট সময় ও utilisation?</span><span class="en">Total time and utilisation, serial and overlapped?</span></p>
+        <button class="sm" data-reveal="#t3a" data-fx="20" style="margin-top:8px"><span class="bn">উত্তর</span><span class="en">Answer</span></button>
+        <div id="t3a" hidden class="note mint" style="margin-top:8px"><span class="bn">Serial: 2 × 15 = 30 ms, busy 12 → <b>40%</b> · Overlap: A 0–3, B 3–6, idle 6–12, A 12–15, B 15–18 → <b>18 ms</b>, 12/18 = <b>66.67%</b></span><span class="en">Serial: 2 × 15 = 30 ms, busy 12 → <b>40%</b> · Overlap: A 0–3, B 3–6, idle 6–12, A 12–15, B 15–18 → <b>18 ms</b>, 12/18 = <b>66.67%</b></span></div>
+      </div>
+      <div class="card rv d3">
+        <h3><span class="bn">(ii) p = 0.5, n = 3; আর p = 0.9 হলে 50%-এর জন্য ন্যূনতম n?</span><span class="en">(ii) p = 0.5, n = 3; and with p = 0.9, minimum n for 50%?</span></h3>
+        <button class="sm" data-reveal="#t3b" data-fx="20" style="margin-top:8px"><span class="bn">উত্তর</span><span class="en">Answer</span></button>
+        <div id="t3b" hidden class="note mint" style="margin-top:8px"><span class="bn">1 − 0.125 = <b>87.5%</b> · 0.9⁶ → 46.86%, 0.9⁷ → 52.17% → <b>n = 7</b></span><span class="en">1 − 0.125 = <b>87.5%</b> · n = 6 → 46.86%, n = 7 → 52.17% → <b>n = 7</b></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Efficiency</span><span class="sn"></span></div>
+</section>
+
+<!-- 32 BOARD PROBLEM 2 -->
+<section class="slide white" id="board2" data-t="Board: timeline">
+  <div class="inner" style="justify-content:flex-start">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">বোর্ডে করি ২ · পরীক্ষার অংক (৪ নম্বর)</span><span class="en">Board problem 2 · Exam sum (4 marks)</span></span></span>
+    <p class="bigq rv d1" style="max-width:52ch"><span class="bn">A ও B: CPU 4 → I/O 6 → CPU 4 ms, আলাদা device। (a) serial (b) overlapped — মোট সময় ও CPU utilisation, timeline সহ।</span><span class="en">A and B: CPU 4 → I/O 6 → CPU 4 ms, own devices. Total time and CPU utilisation (a) serial, (b) overlapped, with a timeline.</span></p>
+    <div class="row rv d2"><button class="sm" data-reveal="#b2ans" data-fx="30"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answer</span></button></div>
+    <div id="b2ans" hidden class="note mint"><span class="bn">(a) প্রতিটি 14 ms → <b>28 ms</b>, busy 16 → <b>57.14%</b> · (b) A 0–4, B 4–8, idle 8–10, A 10–14, B 14–18 (A I/O 4–10, B I/O 8–14) → <b>18 ms</b>, 16/18 = <b>88.89%</b></span><span class="en">(a) 14 ms each → <b>28 ms</b>, busy 16 → <b>57.14%</b> · (b) A 0–4, B 4–8, idle 8–10, A 10–14, B 14–18 (A I/O 4–10, B I/O 8–14) → <b>18 ms</b>, 16/18 = <b>88.89%</b></span></div>
+    <div class="workspace grid-bg rv d3"><span class="inl"><span class="bn"><kbd>D</kbd> চেপে timeline আঁকো</span><span class="en">Press D and draw the timeline</span></span></div>
+  </div>
+  <div class="sf"><span>4 · Efficiency</span><span class="sn"></span></div>
+</section>
+
+<!-- 33 EXAM PATTERNS -->
+<section class="slide lilac" data-t="Exam patterns">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">লেকচারার, BCS, ব্যাংক IT</span><span class="en">Lecturer, BCS, bank IT</span></span></span>
+    <h2 class="rv d1"><span class="bn">প্রশ্ন দেখলে কী লিখবে</span><span class="en">What to write when you see…</span></h2>
+    <table class="mx mini rv d2" style="margin-top:6px;width:100%">
+      <tr><th style="text-align:left"><span class="bn">প্রশ্ন</span><span class="en">Asked</span></th><th style="text-align:left"><span class="bn">লিখবে</span><span class="en">Write</span></th></tr>
+      <tr><td style="text-align:left">Define OS; resource manager / control program</td><td style="text-align:left"><span class="bn">৩-শব্দের সংজ্ঞা + প্রতিটি ভূমিকার একটি উদাহরণ</span><span class="en">3-word definition + one example per role</span></td></tr>
+      <tr><td style="text-align:left">Abstract view / architecture figure</td><td style="text-align:left"><span class="bn">চার-component figure; layered figure, mode রেখাসহ</span><span class="en">Four-component figure; layered figure with the mode line</span></td></tr>
+      <tr><td style="text-align:left">Goals / objectives</td><td style="text-align:left"><span class="bn">Stallings-এর ৩টি + আরও ৩টি, প্রতিটির কৌশল</span><span class="en">Stallings' 3 + 3 more, each with a mechanism</span></td></tr>
+      <tr><td style="text-align:left">Components and functions</td><td style="text-align:left"><span class="bn">৮টি manager, activities সহ</span><span class="en">8 managers with activities</span></td></tr>
+      <tr><td style="text-align:left">"OS is like a government"</td><td style="text-align:left"><span class="bn">নিজে কাজ করে না; পরিবেশ ও নিয়ম দেয়</span><span class="en">No useful work itself; environment and rules</span></td></tr>
+      <tr><td style="text-align:left">Program vs process · kernel vs OS</td><td style="text-align:left"><span class="bn">passive/active · সরু/চওড়া অর্থ</span><span class="en">passive/active · narrow/broad sense</span></td></tr>
+      <tr><td style="text-align:left">CPU utilisation with n programs</td><td style="text-align:left">1 − pⁿ <span class="bn">বা timeline</span><span class="en">or a timeline</span></td></tr>
+    </table>
+  </div>
+  <div class="sf"><span>4 · Exams</span><span class="sn"></span></div>
+</section>
+
+<!-- 34 COMMON MISTAKES -->
+<section class="slide white" data-t="Common mistakes">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নম্বর কাটা যায় যেখানে</span><span class="en">Where marks are lost</span></span></span>
+    <h2 class="rv d1"><span class="bn">সাধারণ ভুল</span><span class="en">Common mistakes</span></h2>
+    <div class="grid g2" style="margin-top:6px">
+      <div class="note coral rv d1"><span class="bn">"যে software কম্পিউটার চালায়" — অস্পষ্ট সংজ্ঞা</span><span class="en">"Software that runs the computer": too vague</span></div>
+      <div class="note coral rv d2"><span class="bn">OS-কে program-এর উপরে আঁকা, বা users box বাদ দেওয়া</span><span class="en">OS drawn above the programs, or the users box missing</span></div>
+      <div class="note coral rv d3"><span class="bn">Shell বা GUI-কে kernel বলা</span><span class="en">Calling the shell or GUI "the kernel"</span></div>
+      <div class="note coral rv d3"><span class="bn">ব্যাখ্যা ছাড়া goal-এর তালিকা; convenience ও efficiency সবসময় একমত বলা</span><span class="en">Goals with no explanation; claiming convenience and efficiency always agree</span></div>
+      <div class="note coral rv d4"><span class="bn">Protection ও security গুলিয়ে ফেলা</span><span class="en">Confusing protection with security</span></div>
+      <div class="note coral rv d5"><span class="bn">pⁿ-কে utilisation লেখা (pⁿ = idle)</span><span class="en">Writing pⁿ as the utilisation (pⁿ = idle)</span></div>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Exams</span><span class="sn"></span></div>
+</section>
+
+<!-- 36 VIVA -->
+<section class="slide white" data-t="Viva">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">ভাইভা বোর্ড</span><span class="en">Viva board</span></span></span>
+    <h2 class="rv d1"><span class="bn">কার্ডে চাপ দিয়ে উত্তর দেখো</span><span class="en">Tap a card for the answer</span></h2>
+    <div class="reasons rv d2">
+      <button class="rs"><div class="in"><div class="f bg-primary"><span class="no">1</span><b><span class="bn">OS এক বাক্যে?</span><span class="en">OS in one sentence?</span></b></div><div class="b"><span class="bn">Hardware resource manage করে, program-কে service ও পরিবেশ দেয়, user ও hardware-এর intermediary।</span><span class="en">System software that manages hardware, provides services and an environment for programs, and acts as an intermediary.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-hot"><span class="no">2</span><b><span class="bn">Tanenbaum-এর দুই view?</span><span class="en">Tanenbaum's two views?</span></b></div><div class="b"><span class="bn">Extended machine (top-down) ও resource manager (bottom-up)।</span><span class="en">Extended machine (top-down) and resource manager (bottom-up).</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-deep"><span class="no">3</span><b><span class="bn">Compiler কি OS-এর অংশ?</span><span class="en">Is a compiler part of the OS?</span></b></div><div class="b"><span class="bn">OS-এর সাথে আসা system program, kernel-এর অংশ নয়।</span><span class="en">A system program shipped with the OS, not part of the kernel.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-accent"><span class="no">4</span><b><span class="bn">OS কে চালু করে?</span><span class="en">What starts the OS?</span></b></div><div class="b"><span class="bn">Firmware-এর (BIOS/UEFI) bootstrap program kernel load করে।</span><span class="en">The bootstrap program in firmware (BIOS/UEFI) loads the kernel.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-primary"><span class="no">5</span><b><span class="bn">Interrupt-driven কেন?</span><span class="en">Why interrupt-driven?</span></b></div><div class="b"><span class="bn">Interrupt বা trap (system call, exception) না আসা পর্যন্ত বসে থাকে।</span><span class="en">It sits idle until an interrupt or trap (system call, exception) signals work.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-hot"><span class="no">6</span><b><span class="bn">Time বনাম space multiplexing?</span><span class="en">Time vs space multiplexing?</span></b></div><div class="b"><span class="bn">CPU ভাগ হয় time-এ, memory ভাগ হয় space-এ।</span><span class="en">The CPU is shared in time; memory is shared in space.</span></div></div></button>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Exams</span><span class="sn"></span></div>
+</section>
+
+<!-- 37 ANSWER CARDS 2 -->
+<section class="slide lilac" data-t="Type and check">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে করো</span><span class="en">Try it yourself</span></span></span>
+    <h2 class="rv d1"><span class="bn">উত্তর লিখে যাচাই করো</span><span class="en">Type and check</span></h2>
+    <div class="grid g2" style="align-items:start">
+      <div class="qa rv d2" data-q="n11" data-n="1"></div>
+      <div class="qa rv d3" data-q="u3" data-n="2"></div>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Practice</span><span class="sn"></span></div>
+</section>
+
+<!-- 38 LEARNING PATH -->
+<section class="slide lilac" id="path" data-t="Learning path">
+  <div class="inner" style="justify-content:flex-start;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+      <div><span class="label"><i></i><span class="inl"><span class="bn">লার্নিং পাথ</span><span class="en">Learning path</span></span></span>
+      <h2 style="font-size:clamp(1.5rem,2.6vw,2.3rem);margin-top:6px"><span class="bn">শেখো → উদাহরণ → চর্চা</span><span class="en">Learn → Example → Practice</span></h2></div>
+      <div class="row"><button class="sm" id="unlockAll"><span class="bn">শিক্ষক মোড: সব খোলো</span><span class="en">Teacher: unlock all</span></button><button class="sm" id="reset"><span class="bn">রিসেট</span><span class="en">Reset</span></button></div>
+    </div>
+    <div class="ws"><nav class="levels" id="levels" data-scroll aria-label="Levels"></nav><div class="panel" id="panel"></div></div>
+  </div>
+</section>
+
+<!-- 39 TIMED CHALLENGE -->
+<section class="slide dark" data-t="Challenge">
+  <div class="inner" id="mockbox"></div>
+  <div class="sf"><span>4 · Practice</span><span class="sn"></span></div>
+</section>
+
+<!-- 40 SUMMARY -->
+<section class="slide white" data-t="Summary">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">এক নজরে</span><span class="en">At a glance</span></span></span>
+    <h2 class="rv d1"><span class="bn">সারাংশ</span><span class="en">Summary</span></h2>
+    <div class="recap rv d2">
+      <div class="bg-primary"><i>?</i><b><span class="bn">Manages · serves · intermediary</span><span class="en">Manages · serves · intermediary</span></b></div>
+      <div class="bg-hot"><i>4</i><b><span class="bn">Allocator, control program, government, extended machine</span><span class="en">Allocator, control program, government, extended machine</span></b></div>
+      <div class="bg-deep"><i>★</i><b><span class="bn">Convenience, efficiency, evolve (+ reliability, security, fairness)</span><span class="en">Convenience, efficiency, evolve (+ reliability, security, fairness)</span></b></div>
+      <div class="bg-accent"><i>▤</i><b><span class="bn">Users / programs / OS / hardware; system-call রেখা</span><span class="en">Users / programs / OS / hardware; the system-call line</span></b></div>
+      <div class="bg-primary"><i>⚙</i><b><span class="bn">Process, memory, file, storage, I/O, protection, network, UI</span><span class="en">Process, memory, file, storage, I/O, protection, network, UI</span></b></div>
+      <div class="bg-hot"><i>%</i><b>U = 1 − pⁿ · 40% → 66.7%</b></div>
+    </div>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 41 CLOSE -->
+<section class="slide dark" data-t="Thanks">
+  <span class="blob" style="width:480px;height:480px;background:var(--accent);top:-170px;left:30%;opacity:.25"></span>
+  <div class="inner" style="align-items:center;text-align:center">
+    <div class="close-logo rv-s"><img data-logo alt=""></div>
+    <h2 style="margin-top:24px"><span class="bn words">কোনো প্রশ্ন? ধন্যবাদ!</span><span class="en words">Any questions? Thank you!</span></h2>
+    <p class="lead rv d4" style="margin:0 auto"><span class="bn">পরের ক্লাস: Kernel ও dual-mode operation</span><span class="en">Next class: the kernel and dual-mode operation</span></p>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>

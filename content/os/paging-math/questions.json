@@ -1,0 +1,288 @@
+[
+  {
+    "id": "os-paging-01",
+    "type": "mcq",
+    "level": 1,
+    "q": "A system has 32-bit logical addresses and a 4 KB page size. How many bits are used for the page number?",
+    "options": [
+      "12",
+      "20",
+      "22",
+      "32"
+    ],
+    "answer": 1,
+    "explain": "Offset = log₂(4096) = 12 bits, so page number = 32 − 12 = **20 bits**. 12 is the offset (distractor)."
+  },
+  {
+    "id": "os-paging-02",
+    "type": "mcq",
+    "level": 1,
+    "q": "32-bit logical address, 4 KB pages, 4-byte page-table entries. Size of a single-level page table per process?",
+    "options": [
+      "1 MB",
+      "4 KB",
+      "4 MB",
+      "16 MB"
+    ],
+    "answer": 2,
+    "explain": "2²⁰ entries × 4 B = 2²² B = **4 MB**."
+  },
+  {
+    "id": "os-paging-03",
+    "type": "mcq",
+    "level": 1,
+    "q": "Paging suffers from:",
+    "options": [
+      "External fragmentation only",
+      "Internal fragmentation only",
+      "Both internal and external fragmentation",
+      "No fragmentation"
+    ],
+    "answer": 1,
+    "explain": "Any free frame can hold any page, so there is no external fragmentation; the last page of a process is partly empty → internal."
+  },
+  {
+    "id": "os-paging-04",
+    "type": "mcq",
+    "level": 2,
+    "q": "With 4 KB pages and 32-bit addresses, the logical address 0x12345678 has page number and offset:",
+    "options": [
+      "0x1234, 0x5678",
+      "0x12345, 0x678",
+      "0x123, 0x45678",
+      "0x12, 0x345678"
+    ],
+    "answer": 1,
+    "explain": "12-bit offset = 3 hex digits: offset 0x678, page 0x12345."
+  },
+  {
+    "id": "os-paging-05",
+    "type": "mcq",
+    "level": 2,
+    "q": "TLB lookup = 20 ns, memory access = 100 ns, hit ratio = 80%. The effective access time is:",
+    "options": [
+      "120 ns",
+      "136 ns",
+      "140 ns",
+      "200 ns"
+    ],
+    "answer": 2,
+    "explain": "0.8 × (20 + 100) + 0.2 × (20 + 200) = 96 + 44 = **140 ns**. 136 ns is the \"parallel lookup\" model (miss = 2m), not the standard textbook one."
+  },
+  {
+    "id": "os-paging-06",
+    "type": "mcq",
+    "level": 2,
+    "q": "With TLB = 20 ns and memory = 100 ns (sequential model), what hit ratio gives EAT = 130 ns?",
+    "options": [
+      "0.80",
+      "0.85",
+      "0.90",
+      "0.95"
+    ],
+    "answer": 2,
+    "explain": "120α + 220(1 − α) = 130 → 220 − 100α = 130 → α = **0.90**."
+  },
+  {
+    "id": "os-paging-07",
+    "type": "mcq",
+    "level": 2,
+    "q": "An inverted page table has one entry for each:",
+    "options": [
+      "Page of each process",
+      "Process",
+      "Physical frame",
+      "Segment"
+    ],
+    "answer": 2,
+    "explain": "It is indexed by frame and stores ⟨pid, page⟩. Its size depends on physical memory, and there is one table for the whole system."
+  },
+  {
+    "id": "os-paging-08",
+    "type": "mcq",
+    "level": 3,
+    "q": "A 46-bit virtual address, 8 KB pages and 4-byte PTEs; each page table must fit in one page. How many levels of paging are needed?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 1,
+    "explain": "Offset 13 bits → 33 page-number bits. One page holds 8192/4 = 2048 PTEs = 11 bits. ⌈33/11⌉ = **3**."
+  },
+  {
+    "id": "os-paging-09",
+    "type": "mcq",
+    "level": 3,
+    "q": "Memory access = 200 ns, page-fault service = 8 ms. For performance degradation below 10%, the page-fault rate must be less than about:",
+    "options": [
+      "2.5 × 10⁻³",
+      "2.5 × 10⁻⁴",
+      "2.5 × 10⁻⁶",
+      "2.5 × 10⁻⁹"
+    ],
+    "answer": 2,
+    "explain": "220 > 200 + 7,999,800p → p < 20 / 7,999,800 ≈ **2.5 × 10⁻⁶** (one fault per 399,990 accesses)."
+  },
+  {
+    "id": "os-paging-10",
+    "type": "truefalse",
+    "level": 1,
+    "q": "In paging, the offset part of the logical address is copied unchanged into the physical address.",
+    "answer": true,
+    "explain": "Only the page number is replaced by the frame number."
+  },
+  {
+    "id": "os-paging-11",
+    "type": "truefalse",
+    "level": 2,
+    "q": "A TLB miss and a page fault cost roughly the same time.",
+    "answer": false,
+    "explain": "A TLB miss costs an extra memory access or a few (nanoseconds). A page fault needs disk/SSD I/O (milliseconds), about 10⁴–10⁵ times more."
+  },
+  {
+    "id": "os-paging-12",
+    "type": "truefalse",
+    "level": 2,
+    "q": "In segmentation, the offset is compared with the segment limit; an offset equal to the limit is legal.",
+    "answer": false,
+    "explain": "The legal offsets are 0 … limit − 1. d = limit traps."
+  },
+  {
+    "id": "os-paging-13",
+    "type": "truefalse",
+    "level": 2,
+    "q": "Multilevel paging reduces the memory needed for page tables but increases the cost of a TLB miss.",
+    "answer": true,
+    "explain": "Only the inner tables actually used are allocated, but a miss on a k-level table needs k memory accesses for translation plus one for the data."
+  },
+  {
+    "id": "os-paging-14",
+    "type": "short",
+    "level": 1,
+    "q": "What is a TLB and why is it needed?",
+    "answer": "A **translation look-aside buffer** is a small, fast, associative hardware cache of recent page → frame translations. Without it every memory reference needs two accesses (page table, then data). With a high hit ratio the EAT is close to a single memory access (e.g. 98% → 122 ns vs 200 ns, with t = 20, m = 100).",
+    "explain": "Mention \"two memory accesses\" and the hit ratio."
+  },
+  {
+    "id": "os-paging-15",
+    "type": "short",
+    "level": 2,
+    "q": "Why is hierarchical paging used? Show the 32-bit two-level address format.",
+    "answer": "A flat table for 32-bit addresses with 4 KB pages needs 2²⁰ PTEs (4 MB) contiguous per process. Paging the page table means only the inner tables for used regions are allocated.\n\n```text\n| p1 (10 bits) | p2 (10 bits) | d (12 bits) |\n```\np1 indexes the outer table, p2 the inner table (1024 entries = one page), d is the offset.",
+    "explain": "Include the 10/10/12 split; mention that inner tables fit exactly in one page."
+  },
+  {
+    "id": "os-paging-16",
+    "type": "short",
+    "level": 2,
+    "q": "Compare paging and segmentation.",
+    "answer": "| | Paging | Segmentation |\n|---|---|---|\n| Unit | fixed-size page | variable-size segment |\n| View | invisible to programmer | logical units (code, stack…) |\n| Address | one number split by hardware | ⟨s, d⟩ |\n| Table entry | frame number | base + limit |\n| Fragmentation | internal | external |",
+    "explain": "Five rows are enough for full marks."
+  },
+  {
+    "id": "os-paging-17",
+    "type": "numerical",
+    "level": 1,
+    "q": "Page size = 2 KB. Page table: page 0 → frame 6, page 1 → frame 4, page 2 → frame 3, page 3 → frame 7 (a 4-page process). Translate logical addresses 1000, 5000, 7000 and 9000.",
+    "answer": "| LA | p = ⌊LA/2048⌋ | d | f | PA |\n|---|---|---|---|---|\n| 1000 | 0 | 1000 | 6 | **13288** |\n| 5000 | 2 | 904 | 3 | **7048** |\n| 7000 | 3 | 856 | 7 | **15192** |\n| 9000 | 4 | 808 | – | **invalid → trap** |",
+    "explain": "PA = f × 2048 + d. Page 4 is outside the 4-page process. All values script-verified.",
+    "marks": 4
+  },
+  {
+    "id": "os-paging-18",
+    "type": "numerical",
+    "level": 2,
+    "q": "A system has a 32-bit virtual address, 2 KB pages and a 24-bit physical address. Each PTE holds the frame number plus 3 control bits, rounded to whole bytes. Find (a) page-number and offset bits, (b) number of frames, (c) PTE size, (d) page-table size.",
+    "answer": "(a) offset = 11 bits; page number = 32 − 11 = **21 bits** (2²¹ pages).\n(b) frame bits = 24 − 11 = 13 → **2¹³ = 8192 frames**.\n(c) PTE = 13 + 3 = 16 bits = **2 bytes**.\n(d) table = 2²¹ × 2 B = 2²² B = **4 MB**.",
+    "explain": "Find the PTE size from frame bits first; many students assume 4 B and get 8 MB.",
+    "marks": 5
+  },
+  {
+    "id": "os-paging-19",
+    "type": "numerical",
+    "level": 2,
+    "q": "32-bit address, 4 KB pages, 4 B PTEs, two-level paging (10/10/12). A process uses 8 MB of code and data at the bottom of its address space and 4 MB of stack at the top. How much memory do its page tables occupy? Compare with a single-level table.",
+    "answer": "Each inner table = 1024 PTEs × 4 KB = maps **4 MB**.\n- Code/data 8 MB → 2 inner tables\n- Stack 4 MB → 1 inner table\n- Outer table → 1 page\n\nTotal = 4 pages × 4 KB = **16 KB**, versus **4 MB** for a flat table.",
+    "explain": "Count only the tables actually needed. Script-verified.",
+    "marks": 4
+  },
+  {
+    "id": "os-paging-20",
+    "type": "numerical",
+    "level": 2,
+    "q": "TLB lookup = 20 ns, memory access = 100 ns. Compute the EAT for hit ratios 80% and 98% with a single-level page table, and for 98% with a two-level and a four-level table.",
+    "answer": "Single level: 80% → 0.8×120 + 0.2×220 = **140 ns**; 98% → 0.98×120 + 0.02×220 = **122 ns**.\nTwo-level (miss = t + 3m = 320): 0.98×120 + 0.02×320 = **124 ns**.\nFour-level (miss = t + 5m = 520): 0.98×120 + 0.02×520 = **128 ns**.",
+    "explain": "Miss cost on a k-level table = t + (k+1)m. All values script-verified.",
+    "marks": 4
+  },
+  {
+    "id": "os-paging-21",
+    "type": "numerical",
+    "level": 3,
+    "q": "Memory access = 200 ns; page-fault service time = 8 ms. (a) Write EAT in terms of the fault rate p. (b) Find the EAT for p = 1/1000. (c) What p keeps the slowdown under 10%?",
+    "answer": "(a) EAT = (1 − p)·200 + p·8,000,000 = **200 + 7,999,800p ns**.\n(b) p = 0.001 → 200 + 7999.8 = **8199.8 ns ≈ 8.2 µs** (about 40× slower).\n(c) 200 + 7,999,800p < 220 → p < **2.5 × 10⁻⁶**, i.e. fewer than one fault per **399,990** accesses.",
+    "explain": "Convert 8 ms to 8,000,000 ns before substituting. Script-verified.",
+    "marks": 5
+  },
+  {
+    "id": "os-paging-22",
+    "type": "numerical",
+    "level": 3,
+    "q": "Segment table (base, limit): S0 (219, 600), S1 (2300, 14), S2 (90, 100), S3 (1327, 580), S4 (1952, 96). Find the physical addresses for ⟨0, 430⟩, ⟨1, 10⟩, ⟨2, 500⟩, ⟨3, 400⟩, ⟨4, 112⟩.",
+    "answer": "| ⟨s, d⟩ | d < limit? | PA |\n|---|---|---|\n| ⟨0, 430⟩ | 430 < 600 | **649** |\n| ⟨1, 10⟩ | 10 < 14 | **2310** |\n| ⟨2, 500⟩ | 500 ≥ 100 | **trap** |\n| ⟨3, 400⟩ | 400 < 580 | **1727** |\n| ⟨4, 112⟩ | 112 ≥ 96 | **trap** |",
+    "explain": "Check the limit first, then add the base. Script-verified.",
+    "marks": 5
+  },
+  {
+    "id": "os-paging-23",
+    "type": "written",
+    "level": 2,
+    "q": "Explain paging with a neat diagram of the paging hardware. Show how a logical address is translated, how a TLB speeds it up, and derive the effective access time formula with a numerical example.",
+    "answer": "**Paging:** physical memory → frames; logical memory → equal-size pages; a per-process page table maps page → frame; no external fragmentation.\n\n```text\nCPU ─(p,d)─▶ TLB ─hit─▶ f ─▶ (f,d) ─▶ memory\n               │miss\n               ▼\n        page table (PTBR) ─▶ f, update TLB\n```\n\nTranslation: p = ⌊LA / size⌋, d = LA mod size, PA = f × size + d.\n\n**EAT:** hit costs t + m (TLB then data); miss costs t + 2m (TLB, page table, data).\nEAT = α(t + m) + (1 − α)(t + 2m).\n\nExample: t = 20 ns, m = 100 ns, α = 0.8 → 0.8 × 120 + 0.2 × 220 = **140 ns** (40% slower than 100 ns); α = 0.98 → **122 ns**.",
+    "explain": "Marks: concept (2), diagram (3), translation (2), EAT derivation and example (3).",
+    "marks": 10
+  },
+  {
+    "id": "os-paging-24",
+    "type": "written",
+    "level": 3,
+    "q": "Describe hierarchical, hashed and inverted page tables. For each give the motivation, structure and one disadvantage. Include a calculation of the number of levels for a 48-bit address with 4 KB pages and 8 B PTEs, and the size of an inverted table for 1 GB of RAM with 4 KB frames and 8 B entries.",
+    "answer": "**Hierarchical:** page the page table; only used inner tables exist. 48-bit, 4 KB → 36 page bits; one page holds 4096/8 = 512 PTEs = 9 bits → 36/9 = **4 levels**. Disadvantage: k + 1 memory accesses on a TLB miss.\n\n**Hashed:** hash the virtual page number into buckets of ⟨VPN, frame, next⟩ chains; suits > 32-bit sparse spaces. Disadvantage: chain traversal, collisions.\n\n**Inverted:** one entry per frame holding ⟨pid, page⟩. 1 GB / 4 KB = 2¹⁸ entries × 8 B = **2 MB** for the whole system. Disadvantages: search needed (use hashing), shared memory is hard.",
+    "explain": "Marks: each structure 3, calculations 1. Values script-verified.",
+    "marks": 10
+  },
+  {
+    "id": "os-paging-25",
+    "type": "viva",
+    "level": 1,
+    "q": "Why is the page size always a power of 2?",
+    "answer": "So that the page number and offset are simply the high-order and low-order bit fields of the address: no division or modulo hardware needed.",
+    "explain": "One line."
+  },
+  {
+    "id": "os-paging-26",
+    "type": "viva",
+    "level": 2,
+    "q": "What happens to the TLB on a context switch?",
+    "answer": "Either it is flushed (wiped) so the new process does not use old translations, or entries carry an **ASID** (address-space identifier) so entries from several processes can coexist and only matching ones are used.",
+    "explain": "Mentioning ASID earns the full mark."
+  },
+  {
+    "id": "os-paging-27",
+    "type": "viva",
+    "level": 3,
+    "q": "Why can the page table of a 64-bit system not be a single flat table?",
+    "answer": "With 4 KB pages and 8 B PTEs it would need 2⁵² entries × 8 B = 2⁵⁵ B = 32 PB per process. Hence multilevel (4–5 levels on x86-64), hashed or inverted tables.",
+    "explain": "Give the 32 PB number; examiners like the concrete figure."
+  },
+  {
+    "id": "os-paging-28",
+    "type": "demo",
+    "level": 2,
+    "q": "**Teaching demo (5 min):** teach address translation in paging to first-year students.",
+    "answer": "1. Analogy: a book where the \"page number\" is looked up in an index card that says which shelf (frame) holds it; the \"line number\" (offset) never changes.\n2. Board: 16-bit address, 1 KB pages → 6 | 10 bit split.\n3. Example: LA 2500 → p = 2, d = 452. Ask a student to find frame 5 in the table. PA = 5 × 1024 + 452 = 5572.\n4. Show the same in binary: replace the top six bits.\n5. Check: ask the class to translate 1024 (p = 1, d = 0 → frame 7 → 7168).",
+    "explain": "Examiners look for an analogy, a fully worked example, and a quick class check."
+  }
+]

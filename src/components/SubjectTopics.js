@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, CheckCheck, ChevronDown, ChevronRight, ChevronsDownUp, ChevronsUpDown, MessageCircleQuestion } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpenText, Check, CheckCheck, ChevronDown, ChevronRight, ChevronsDownUp, ChevronsUpDown, Dumbbell, MessageCircleQuestion, Presentation } from "lucide-react";
+import contentIndex from "@/data/content-index.json";
 import prep from "@/data/prep-lecturer.json";
 import { useLang } from "./LangProvider";
 import { Badge, Bar, Card, ProgressRing, Segmented } from "./ui";
@@ -149,6 +150,7 @@ export default function SubjectTopics({ id }) {
                     {tp.k.map((x) => <Badge key={x} tone={KIND[x][1]}>{KIND[x][0]}</Badge>)}
                     {tp.s.map((x) => <Badge key={x} tone={SRC[x][1]}>{SRC[x][0]}</Badge>)}
                     <span className="ml-1 text-xs text-slate-500">{aDone}/{tp.a.length} subtopics</span>
+                    {contentIndex[`${s.id}/${sl}`]?.lecture && <Badge tone="emerald">Lecture ready</Badge>}
                   </div>
                 </button>
                 <ChevronDown size={20} className={`mt-1 shrink-0 text-slate-500 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} aria-hidden />
@@ -157,6 +159,19 @@ export default function SubjectTopics({ id }) {
                 <div className="overflow-hidden">
                   <div className="px-4 pb-4 pl-14">
                     <Bar value={aDone / tp.a.length} className="mb-3" />
+                    {contentIndex[`${s.id}/${sl}`] && (
+                      <div className="mb-3 flex flex-wrap gap-2">
+                        {[
+                          [`/learn/${s.id}/${sl}`, "Lecture", BookOpenText, contentIndex[`${s.id}/${sl}`].lecture],
+                          [`/learn/${s.id}/${sl}/slides`, "Slides", Presentation, contentIndex[`${s.id}/${sl}`].slides],
+                          [`/learn/${s.id}/${sl}/practice`, `Practice (${contentIndex[`${s.id}/${sl}`].questions})`, Dumbbell, contentIndex[`${s.id}/${sl}`].questions > 0],
+                        ].filter((x) => x[3]).map(([href, label, Icon]) => (
+                          <Link key={href} href={href} className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-surface/70 px-3 text-sm font-semibold text-slate-800 ring-1 ring-slate-300 transition hover:text-orange-700 hover:ring-orange-400">
+                            <Icon size={15} aria-hidden /> {label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
                     <ul className="grid gap-1.5 sm:grid-cols-2">
                       {tp.a.map((a) => {
                         const on = !!atoms[atomKey(s, tp, a)];

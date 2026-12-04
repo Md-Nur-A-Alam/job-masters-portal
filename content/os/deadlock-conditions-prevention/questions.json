@@ -1,0 +1,295 @@
+[
+  {
+    "id": "os-deadlock-01",
+    "type": "mcq",
+    "level": 1,
+    "q": "Which of the following is **not** one of the four necessary conditions for deadlock?",
+    "options": [
+      "Mutual exclusion",
+      "Hold and wait",
+      "Preemption",
+      "Circular wait"
+    ],
+    "answer": 2,
+    "explain": "The condition is **no preemption**. \"Preemption\" (the ability to take resources away) actually prevents deadlock."
+  },
+  {
+    "id": "os-deadlock-02",
+    "type": "mcq",
+    "level": 1,
+    "q": "Imposing a total ordering on resource types and requiring processes to request them in increasing order prevents deadlock by denying:",
+    "options": [
+      "Mutual exclusion",
+      "Hold and wait",
+      "No preemption",
+      "Circular wait"
+    ],
+    "answer": 3,
+    "explain": "A cycle would need F(R0) < F(R1) < … < F(R0), which is impossible. This is the most practical prevention method."
+  },
+  {
+    "id": "os-deadlock-03",
+    "type": "mcq",
+    "level": 1,
+    "q": "Requiring a process to request and be allocated **all** its resources before it begins execution denies:",
+    "options": [
+      "Mutual exclusion",
+      "Hold and wait",
+      "No preemption",
+      "Circular wait"
+    ],
+    "answer": 1,
+    "explain": "A process never holds some resources while waiting for others. Cost: low utilisation and possible starvation."
+  },
+  {
+    "id": "os-deadlock-04",
+    "type": "mcq",
+    "level": 2,
+    "q": "Which deadlock condition can **generally not** be denied?",
+    "options": [
+      "Mutual exclusion",
+      "Hold and wait",
+      "No preemption",
+      "Circular wait"
+    ],
+    "answer": 0,
+    "explain": "Some resources (mutex locks, a printer mid-job) are intrinsically non-sharable. Spooling helps only for specific devices."
+  },
+  {
+    "id": "os-deadlock-05",
+    "type": "mcq",
+    "level": 2,
+    "q": "Banker's algorithm is an example of deadlock:",
+    "options": [
+      "Prevention",
+      "Avoidance",
+      "Detection",
+      "Recovery"
+    ],
+    "answer": 1,
+    "explain": "It permits all four conditions but grants a request only if the resulting state is safe. Prevention works by denying a condition at design time."
+  },
+  {
+    "id": "os-deadlock-06",
+    "type": "mcq",
+    "level": 2,
+    "q": "A system has 3 processes, each needing at most 3 units of a resource. The minimum number of units that guarantees freedom from deadlock is:",
+    "options": [
+      "6",
+      "7",
+      "9",
+      "10"
+    ],
+    "answer": 1,
+    "explain": "n(k−1)+1 = 3 × 2 + 1 = 7. With 6, every process can hold 2 and wait for a third. 9 = nk is a common wrong answer."
+  },
+  {
+    "id": "os-deadlock-07",
+    "type": "mcq",
+    "level": 3,
+    "q": "A system has 6 identical tape drives; each process needs at most 3. The **maximum** number of processes for which the system is guaranteed deadlock-free is:",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "5"
+    ],
+    "answer": 1,
+    "explain": "Need n(k−1) < R → 2n < 6 → n ≤ 2 (⌊(6−1)/2⌋ = 2). With 3 processes, each could hold 2 drives and wait."
+  },
+  {
+    "id": "os-deadlock-08",
+    "type": "mcq",
+    "level": 2,
+    "q": "In the deadlock **detection** algorithm for multiple-instance resources, which matrix replaces Banker's *Need*?",
+    "options": [
+      "Max",
+      "Allocation",
+      "Request",
+      "Available"
+    ],
+    "answer": 2,
+    "explain": "Detection checks the current outstanding **Request**, not possible future needs. Also, a process with zero allocation starts as Finish = true."
+  },
+  {
+    "id": "os-deadlock-09",
+    "type": "mcq",
+    "level": 2,
+    "q": "Two threads repeatedly acquire one lock, fail to get a second with trylock, release and retry in lockstep, so neither completes, yet both keep running. This is:",
+    "options": [
+      "Deadlock",
+      "Starvation",
+      "Livelock",
+      "Convoy effect"
+    ],
+    "answer": 2,
+    "explain": "Both are active (not blocked) but make no progress: livelock. In deadlock they would be blocked."
+  },
+  {
+    "id": "os-deadlock-10",
+    "type": "truefalse",
+    "level": 2,
+    "q": "If a resource-allocation graph contains a cycle and resource types have multiple instances, the system is necessarily deadlocked.",
+    "answer": false,
+    "explain": "With multiple instances a cycle is necessary but not sufficient: a process outside the cycle may release an instance and break it."
+  },
+  {
+    "id": "os-deadlock-11",
+    "type": "truefalse",
+    "level": 1,
+    "q": "An unsafe state is always a deadlocked state.",
+    "answer": false,
+    "explain": "Deadlocked ⊂ unsafe. Unsafe means deadlock is possible, not certain."
+  },
+  {
+    "id": "os-deadlock-12",
+    "type": "truefalse",
+    "level": 2,
+    "q": "Circular wait implies hold and wait.",
+    "answer": true,
+    "explain": "Every process in the cycle holds a resource (wanted by its predecessor) while waiting for another, so hold and wait holds automatically."
+  },
+  {
+    "id": "os-deadlock-13",
+    "type": "truefalse",
+    "level": 1,
+    "q": "Most general-purpose operating systems such as Linux and Windows use Banker's algorithm to handle deadlocks among user processes.",
+    "answer": false,
+    "explain": "They largely ignore deadlock (ostrich approach) for user resources; Banker's needs maximum claims and is too costly."
+  },
+  {
+    "id": "os-deadlock-14",
+    "type": "truefalse",
+    "level": 2,
+    "q": "When resources are preempted for deadlock recovery, the number of times a process has been rolled back should be included in the victim-selection cost.",
+    "answer": true,
+    "explain": "Otherwise the same process could be chosen every time and starve."
+  },
+  {
+    "id": "os-deadlock-15",
+    "type": "numerical",
+    "level": 2,
+    "marks": 6,
+    "q": "Resources A, B, C have 7, 2, 6 instances; Available = (0, 0, 0).\n\n| P | Allocation | Request |\n|---|---|---|\n| P0 | 0 1 0 | 0 0 0 |\n| P1 | 2 0 0 | 2 0 2 |\n| P2 | 3 0 3 | 0 0 0 |\n| P3 | 2 1 1 | 1 0 0 |\n| P4 | 0 0 2 | 0 0 2 |\n\n(a) Is the system deadlocked? (b) What if P2 then requests one more C, i.e. Request[P2] = (0, 0, 1)?",
+    "answer": "**(a)** Work (0,0,0) → P0 → (0,1,0) → P2 → (3,1,3) → P3 → (5,2,4) → P4 → (5,2,6) → P1 → (7,2,6) = total. **Not deadlocked**; sequence ⟨P0, P2, P3, P4, P1⟩.\n\n**(b)** Work (0,0,0) → P0 (request 0) → (0,1,0). P1 (2,0,2), P2 (0,0,1), P3 (1,0,0), P4 (0,0,2) all exceed (0,1,0). **Deadlocked: P1, P2, P3, P4.**",
+    "explain": "P0 is the only process that can finish, and the single B it releases is useless to everyone else. ⟨P0, P2, P3, P1, P4⟩ is also a correct sequence for (a)."
+  },
+  {
+    "id": "os-deadlock-16",
+    "type": "numerical",
+    "level": 3,
+    "marks": 8,
+    "q": "Total (A, B, C) = (4, 3, 3).\n\n| P | Allocation | Request |\n|---|---|---|\n| P0 | 1 0 1 | 0 2 0 |\n| P1 | 1 1 0 | 1 0 0 |\n| P2 | 0 1 1 | 0 0 2 |\n| P3 | 1 1 0 | 0 2 1 |\n| P4 | 0 0 1 | 2 0 0 |\n\n(a) Find Available. (b) Which processes are deadlocked? (c) Show that aborting P3 alone recovers the system.",
+    "answer": "**(a)** ΣAllocation = (3,3,3) → Available = **(1,0,0)**.\n\n**(b)** Work (1,0,0): P0 ✗; **P1** ✓ → (2,1,0); P2 ✗; P3 ✗; **P4** ✓ → (2,1,1); next pass P0 (0,2,0) ✗, P2 (0,0,2) ✗, P3 (0,2,1) ✗. **Deadlocked: {P0, P2, P3}.**\n\n**(c)** Abort P3 → Available (1,0,0) + (1,1,0) = (2,1,0). P1 → (3,2,0), P4 → (3,2,1), P0 (0,2,0) ✓ → (4,2,2), P2 (0,0,2) ✓ → (4,3,3). All finish ✓",
+    "explain": "Aborting P0 or P2 alone also works here; the choice is made on cost (priority, work done, resources held, rollbacks)."
+  },
+  {
+    "id": "os-deadlock-17",
+    "type": "numerical",
+    "level": 2,
+    "marks": 3,
+    "q": "Three processes have maximum needs of 3, 4 and 5 units of one resource type. What is the minimum number of units that guarantees deadlock freedom?",
+    "answer": "R_min = Σ(kᵢ − 1) + 1 = 2 + 3 + 4 + 1 = **10**.",
+    "explain": "Worst case: they hold 2, 3, 4 (9 units) and each waits for one more; a 10th unit lets one finish."
+  },
+  {
+    "id": "os-deadlock-18",
+    "type": "numerical",
+    "level": 2,
+    "marks": 3,
+    "q": "A system has 10 units of a resource and each process needs at most 3. What is the maximum number of processes for which deadlock can never occur?",
+    "answer": "Need n(k − 1) < R → 2n < 10 → n ≤ 4.5 → **n = 4**. (Formula ⌊(R−1)/(k−1)⌋ = ⌊9/2⌋ = 4.)",
+    "explain": "With 5 processes, each could hold 2 units (all 10 used) and wait for a third."
+  },
+  {
+    "id": "os-deadlock-19",
+    "type": "short",
+    "level": 1,
+    "q": "State the four necessary conditions for deadlock.",
+    "answer": "1. **Mutual exclusion:** at least one non-sharable resource.\n2. **Hold and wait:** a process holds resources while waiting for others.\n3. **No preemption:** resources are released only voluntarily.\n4. **Circular wait:** a cycle P0 → P1 → … → Pn → P0 of processes each waiting for the next.",
+    "explain": "One mark each; add \"all must hold simultaneously\" for full marks."
+  },
+  {
+    "id": "os-deadlock-20",
+    "type": "short",
+    "level": 2,
+    "q": "Differentiate deadlock prevention from deadlock avoidance.",
+    "answer": "| Prevention | Avoidance |\n|---|---|\n| Denies one of the four conditions by design | Allows all conditions; checks each request at run time |\n| No advance information | Needs maximum claims |\n| Low utilisation, low run-time cost | Better utilisation, high run-time cost |\n| e.g. resource ordering | e.g. Banker's algorithm, RAG claim edges |",
+    "explain": "The key words: \"design-time restriction\" vs \"run-time safe-state check\"."
+  },
+  {
+    "id": "os-deadlock-21",
+    "type": "short",
+    "level": 2,
+    "q": "How does the deadlock detection algorithm differ from Banker's safety algorithm?",
+    "answer": "- Uses **Request** (current outstanding requests) instead of **Need** (possible future requests).\n- A process with **Allocation = 0** is marked finished at the start.\n- Processes left with Finish = false are exactly the **deadlocked** ones (in the safety algorithm they only make the state unsafe).",
+    "explain": "Both are O(m·n²) and add Allocation to Work when a process is assumed to finish."
+  },
+  {
+    "id": "os-deadlock-22",
+    "type": "written",
+    "level": 2,
+    "marks": 10,
+    "q": "Explain the necessary conditions for deadlock. Describe how deadlock can be prevented by attacking each condition, with the drawbacks of each method. Prove that a total ordering of resources prevents circular wait.",
+    "answer": "**Conditions:** mutual exclusion, hold and wait, no preemption, circular wait (definitions as in Section 2 of the lecture).\n\n| Condition | Prevention | Drawback |\n|---|---|---|\n| Mutual exclusion | Make resources sharable (read-only files, spooling) | Intrinsically exclusive resources cannot be shared |\n| Hold and wait | Request all at start, or request only when holding none | Low utilisation, starvation |\n| No preemption | On failed request release all held resources; or preempt from waiting processes | Only for resources whose state can be saved (CPU, memory) |\n| Circular wait | Total order F; request in increasing F | Programmer discipline; resources requested earlier than needed |\n\n**Proof.** Suppose a cycle P0 → … → Pn → P0 exists with Pi holding Ri and waiting for R(i+1) (Pn waits for R0). By the rule, F(Ri) < F(R(i+1)) for all i and F(Rn) < F(R0). Hence F(R0) < F(R1) < … < F(Rn) < F(R0), a contradiction. So no circular wait can occur, and deadlock is impossible.",
+    "explain": "Marks: 2 conditions, 5 prevention table with drawbacks, 3 proof."
+  },
+  {
+    "id": "os-deadlock-23",
+    "type": "written",
+    "level": 3,
+    "marks": 10,
+    "q": "Describe deadlock detection and recovery. When should the detection algorithm be invoked? Discuss victim selection, rollback and starvation in recovery.",
+    "answer": "**Detection.** Single instance: build the wait-for graph; deadlock ⇔ cycle; O(n²). Multiple instances: Work = Available, Finish[i] = (Allocation[i] = 0); repeatedly pick i with Request[i] ≤ Work, Work += Allocation[i]; unfinished processes are deadlocked; O(m·n²).\n\n**When to invoke:** on every unsatisfiable request (finds the culprit, expensive) or periodically / when CPU utilisation drops below a threshold (cheaper, culprit unclear).\n\n**Recovery by termination:** abort all deadlocked processes (simple, wasteful) or one at a time re-running detection (less waste, overhead). Victim cost: priority, computation done and remaining, resources held/needed, number of processes to kill, interactive vs batch.\n\n**Recovery by preemption:** (1) select victim by cost; (2) **rollback** to a checkpoint or total restart; (3) **starvation**: include the rollback count in the cost so the same process is not always chosen.\n\nExample: Total (4,3,3), Available (1,0,0) → P1, P4 finish, {P0, P2, P3} deadlocked; aborting P3 frees (1,1,0) and all others finish.",
+    "explain": "A worked example (even a small one) distinguishes a 9–10 mark answer."
+  },
+  {
+    "id": "os-deadlock-24",
+    "type": "code",
+    "level": 2,
+    "marks": 5,
+    "q": "Two threads run `t1: lock(A); lock(B); ... unlock(B); unlock(A);` and `t2: lock(B); lock(A); ... unlock(A); unlock(B);`. Explain why the program may hang and rewrite t2 to make deadlock impossible. Which condition does your fix break?",
+    "answer": "If t1 locks A and is then preempted, t2 locks B; now t1 waits for B (held by t2) and t2 waits for A (held by t1): all four conditions hold → deadlock (only on some interleavings, so it may hang only occasionally).\n\n```c\nvoid *t2(void *x) {\n    pthread_mutex_lock(&A);   /* same global order: A before B */\n    pthread_mutex_lock(&B);\n    /* ... critical work ... */\n    pthread_mutex_unlock(&B);\n    pthread_mutex_unlock(&A);\n    return NULL;\n}\n```\n\nThe fix breaks **circular wait** by imposing the order A < B.",
+    "explain": "The bug is timing-dependent; testing may never reveal it. Lock ordering is the standard engineering fix."
+  },
+  {
+    "id": "os-deadlock-25",
+    "type": "viva",
+    "level": 1,
+    "q": "What is the difference between deadlock and starvation?",
+    "answer": "Deadlock: every process in a set is blocked waiting for another in the set; none progresses. Starvation: a process waits indefinitely while others continue to progress (e.g. low priority). Deadlock implies starvation of its members, not vice versa.",
+    "explain": "Cure for starvation: aging. Cure for deadlock: prevention/avoidance/detection."
+  },
+  {
+    "id": "os-deadlock-26",
+    "type": "viva",
+    "level": 2,
+    "q": "Why is the CPU never involved in a deadlock in the classic sense?",
+    "answer": "The CPU is a **preemptible** resource: the OS can always take it away with a context switch and give it back later. The \"no preemption\" condition fails, so it cannot be part of a deadlock cycle.",
+    "explain": "Same argument applies to memory (swapping/paging)."
+  },
+  {
+    "id": "os-deadlock-27",
+    "type": "viva",
+    "level": 2,
+    "q": "What approach does Linux take to deadlocks?",
+    "answer": "For user processes it essentially uses the ostrich approach (ignores deadlock; programmers must avoid it). Inside the kernel, developers follow lock ordering, and the `lockdep` validator checks lock-order violations at run time in debug builds.",
+    "explain": "Shows you know theory vs practice."
+  },
+  {
+    "id": "os-deadlock-28",
+    "type": "viva",
+    "level": 3,
+    "q": "Are the four Coffman conditions sufficient for deadlock?",
+    "answer": "They are necessary. They are also sufficient when each resource type has exactly one instance (then a cycle means deadlock). With multiple instances, a cycle can exist without deadlock because a process outside the cycle can release an instance.",
+    "explain": "Examiners use this to separate strong candidates."
+  },
+  {
+    "id": "os-deadlock-29",
+    "type": "demo",
+    "level": 2,
+    "q": "Demo class (5 minutes): teach the four deadlock conditions and resource ordering.",
+    "answer": "1. **Hook (1 min):** two volunteers, two markers. Each takes one and is told they need both to write. Freeze: \"What happened?\"\n2. **Conditions (2 min):** point to each in the demo: only one can hold a marker (mutual exclusion), each holds one and wants another (hold and wait), they cannot snatch (no preemption), each waits for the other (circular wait).\n3. **Fix (1.5 min):** number the markers 1 and 2; rule: always pick up 1 first. Repeat the demo: no deadlock. Sketch the F(R0) < … < F(R0) proof.\n4. **Check (30 s):** \"Which condition did the numbering break?\" (circular wait).",
+    "explain": "A live demonstration, mapping every condition to it, and one check question is what panels reward."
+  }
+]

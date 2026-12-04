@@ -1,0 +1,11 @@
+{
+  "title": "{{BRAND}} · Process Creation (fork) & IPC",
+  "lang": "en",
+  "id": "cp-os-fork",
+  "transition": "fade",
+  "transitionPicker": true,
+  "mockN": 10,
+  "mockMin": 12,
+  "mockBn": "সময় ধরে চ্যালেঞ্জ",
+  "mockEn": "Timed challenge"
+}

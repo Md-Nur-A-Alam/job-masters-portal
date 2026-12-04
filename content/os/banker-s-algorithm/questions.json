@@ -1,0 +1,179 @@
+[
+  {
+    "id": "os-bankers-01", "type": "mcq", "level": 1,
+    "q": "Banker's algorithm is a technique for deadlock …",
+    "options": ["Prevention", "Avoidance", "Detection", "Recovery"],
+    "answer": 1,
+    "explain": "It checks every request against a **safe state** before granting it, so it *avoids* deadlock. Prevention breaks a Coffman condition at design time; detection lets deadlock happen and finds it."
+  },
+  {
+    "id": "os-bankers-02", "type": "mcq", "level": 1,
+    "q": "In Banker's algorithm, the **Need** matrix is computed as:",
+    "options": ["Max + Allocation", "Max − Allocation", "Available − Allocation", "Allocation − Max"],
+    "answer": 1,
+    "explain": "Need[i][j] = Max[i][j] − Allocation[i][j]: what process *i* may still request of resource *j*."
+  },
+  {
+    "id": "os-bankers-03", "type": "mcq", "level": 1,
+    "q": "Which statement is **true**?",
+    "options": ["Every unsafe state is a deadlock", "Every deadlock state is unsafe", "A safe state may contain a deadlock", "Safe and unsafe states are the same"],
+    "answer": 1,
+    "explain": "Deadlocked ⊂ Unsafe. An unsafe state *may* lead to deadlock but is not necessarily one; a safe state can never be deadlocked."
+  },
+  {
+    "id": "os-bankers-04", "type": "mcq", "level": 2,
+    "q": "The time complexity of the safety algorithm for *n* processes and *m* resource types is:",
+    "options": ["O(n)", "O(m·n)", "O(m·n²)", "O(n³·m²)"],
+    "answer": 2,
+    "explain": "Up to *n* passes, each scanning *n* processes and comparing *m*-length vectors → **O(m·n²)**."
+  },
+  {
+    "id": "os-bankers-05", "type": "mcq", "level": 2,
+    "q": "In the resource-request algorithm, if Request_i > Need_i then:",
+    "options": ["Process waits", "Request is granted", "An error is raised: the process exceeded its maximum claim", "The system rolls back all processes"],
+    "answer": 2,
+    "explain": "Asking for more than the declared maximum is a **bug** → error. Request > Available → *wait*. Unsafe after pretend allocation → *wait + roll back*."
+  },
+  {
+    "id": "os-bankers-06", "type": "mcq", "level": 2,
+    "q": "A system has 3 processes, each needing at most 2 units of one resource type. Minimum units that guarantee no deadlock?",
+    "options": ["3", "4", "5", "6"],
+    "answer": 1,
+    "explain": "R_min = n(k−1)+1 = 3(2−1)+1 = **4**. Worst case: each holds 1 and waits; the 4th unit lets one finish."
+  },
+  {
+    "id": "os-bankers-07", "type": "mcq", "level": 2,
+    "q": "6 tape drives are shared by *n* processes, each needing at most 2. Largest *n* that is deadlock-free?",
+    "options": ["3", "4", "5", "6"],
+    "answer": 2,
+    "explain": "Need n(2−1)+1 ≤ 6 → n ≤ 5. With n = 5 each can hold 1 and one drive is still free. With 6 all could hold one and wait → deadlock."
+  },
+  {
+    "id": "os-bankers-08", "type": "mcq", "level": 2,
+    "q": "Why is Banker's algorithm rarely used in general-purpose operating systems?",
+    "options": ["It cannot handle multiple resource types", "Maximum claims are rarely known in advance and it runs on every request", "It always leads to starvation", "It requires preemption"],
+    "answer": 1,
+    "explain": "It needs a fixed set of processes and their **maximum claims**, and costs O(m·n²) per request. Real OSs mostly ignore deadlock or use detection."
+  },
+  {
+    "id": "os-bankers-09", "type": "mcq", "level": 3,
+    "q": "The deadlock **detection** algorithm differs from the **safety** algorithm mainly because it uses:",
+    "options": ["Max instead of Allocation", "Request instead of Need", "Total instead of Available", "No Work vector"],
+    "answer": 1,
+    "explain": "Detection asks \"can current requests be satisfied?\" so it compares **Request** with Work. It also marks processes with zero allocation as finished at the start."
+  },
+  {
+    "id": "os-bankers-10", "type": "truefalse", "level": 1,
+    "q": "A system in an unsafe state is always deadlocked.",
+    "answer": false,
+    "explain": "Unsafe means deadlock is *possible*, not certain. Processes might release resources early or never request their maximum."
+  },
+  {
+    "id": "os-bankers-11", "type": "truefalse", "level": 1,
+    "q": "Banker's algorithm requires each process to declare its maximum resource need in advance.",
+    "answer": true,
+    "explain": "Without Max you cannot compute Need, and the safety check is impossible."
+  },
+  {
+    "id": "os-bankers-12", "type": "truefalse", "level": 2,
+    "q": "Banker's algorithm may make a process wait even when the requested resources are currently free.",
+    "answer": true,
+    "explain": "If granting would lead to an unsafe state, the request waits. This is the cost of avoidance: lower utilisation."
+  },
+  {
+    "id": "os-bankers-13", "type": "truefalse", "level": 2,
+    "q": "Vector (6,0,0) ≤ (5,3,2) because 6 < 5+3+2.",
+    "answer": false,
+    "explain": "X ≤ Y only if **every component** satisfies X[j] ≤ Y[j]. Here 6 > 5, so it is not ≤."
+  },
+  {
+    "id": "os-bankers-14", "type": "truefalse", "level": 2,
+    "q": "A state can have more than one safe sequence.",
+    "answer": true,
+    "explain": "Any order in which all processes can finish is valid. Exams accept any correct sequence if the steps are shown."
+  },
+  {
+    "id": "os-bankers-15", "type": "numerical", "level": 2, "marks": 5,
+    "q": "A system has **10** instances of one resource type and 3 processes.\n\n| | Allocation | Max |\n|---|---|---|\n| P0 | 3 | 7 |\n| P1 | 2 | 4 |\n| P2 | 2 | 6 |\n\nIs the state safe? If yes, give a safe sequence.",
+    "answer": "Available = 10 − 7 = **3**. Need: P0 = 4, P1 = 2, P2 = 4.\n\n| Step | Pick | Work |\n|---|---|---|\n| start | | 3 |\n| 1 | P1 (2 ≤ 3) | 5 |\n| 2 | P2 (4 ≤ 5) | 7 |\n| 3 | P0 (4 ≤ 7) | 10 |\n\n**Safe:** ⟨P1, P2, P0⟩. Final Work = 10 = Total ✓",
+    "explain": "Always start by finding Available and Need, then run Work forward. Ending with Work = Total confirms the arithmetic."
+  },
+  {
+    "id": "os-bankers-16", "type": "numerical", "level": 3, "marks": 10,
+    "q": "Resources A, B, C. Available = **(0, 1, 1)**.\n\n| | Allocation | Max |\n|---|---|---|\n| P0 | 1 0 0 | 3 2 2 |\n| P1 | 6 1 2 | 6 1 3 |\n| P2 | 2 1 1 | 3 1 4 |\n| P3 | 0 0 2 | 4 2 2 |\n\n(a) Find Need and Total. (b) Is the state safe? (c) Can P0's request (0,1,0) be granted? (d) Can P2's request (0,0,1) be granted?",
+    "answer": "**(a)** Need: P0 (2,2,2), P1 (0,0,1), P2 (1,0,3), P3 (4,2,0). Total = (0,1,1) + (9,2,5) = **(9,3,6)**.\n\n**(b)** Work (0,1,1) → P1 → (6,2,3) → P2 → (8,3,4) → P3 → (8,3,6) → P0 → (9,3,6) = Total. **Safe** ⟨P1, P2, P3, P0⟩.\n\n**(c)** (0,1,0) ≤ Need (2,2,2) ✓, ≤ Available ✓. New Available (0,0,1); P1 Need (0,0,1) ≤ ✓ → (6,1,3) → P2 → (8,2,4) → P3 → (8,2,6) → P0 → (9,3,6). Safe → **grant**.\n\n**(d)** (0,0,1) ≤ Need (1,0,3) ✓, ≤ Available ✓. New Available (0,1,0). P0 (2,2,2) ✗, P1 (0,0,1) ✗, P2 (1,0,2) ✗, P3 (4,2,0) ✗. Nobody can finish → **unsafe → P2 waits**.",
+    "explain": "Part (d) is the classic trap: the resources are free, but taking the last C would starve P1, which is the only process that can start the chain."
+  },
+  {
+    "id": "os-bankers-17", "type": "numerical", "level": 3, "marks": 5,
+    "q": "Using the classic table (Allocation P0 010, P1 200, P2 302, P3 211, P4 002; Max P0 753, P1 322, P2 902, P3 222, P4 433), Available = **(x, 3, 2)**. Find the minimum *x* for which the state is safe.",
+    "answer": "Need: P0 743, P1 122, P2 600, P3 011, P4 431.\n\n- x = 0: only P3 can run → (2,4,3); P1 needs A = 1 ≤ 2 ✓ → (4,4,3); P4 (4,3,1) ✓ → (4,4,5); P0 needs 7 ✗, P2 needs 6 ✗ → **unsafe**.\n- x = 1: P1 → (3,3,2), P3 → (5,4,3), P4 → (5,4,5), P0 7 ✗, P2 6 ✗ → **unsafe**.\n- x = 2: P1 → (4,3,2), P3 → (6,4,3), P4 → (6,4,5), P2 (6,0,0) ✓ → (9,4,7), P0 ✓ → (9,5,7) → **safe**.\n\n**Minimum x = 2.**",
+    "explain": "Try increasing values and run the safety algorithm each time. The bottleneck is P2's need of 6 A's."
+  },
+  {
+    "id": "os-bankers-18", "type": "numerical", "level": 2, "marks": 3,
+    "q": "A system has 4 processes, each needing at most 3 units of a single resource. What is the minimum number of units needed to guarantee deadlock freedom?",
+    "answer": "R_min = n(k−1)+1 = 4 × 2 + 1 = **9**.",
+    "explain": "With 8 units, all four could hold 2 each and wait for a third → deadlock. The 9th unit breaks it."
+  },
+  {
+    "id": "os-bankers-19", "type": "short", "level": 1, "marks": 2,
+    "q": "Define a **safe state** and a **safe sequence**.",
+    "answer": "A state is **safe** if there exists an ordering ⟨P₁, P₂, …, Pₙ⟩ of all processes such that each Pᵢ's remaining Need can be satisfied by the currently available resources plus those held by all Pⱼ with j < i. That ordering is a **safe sequence**.",
+    "explain": "Key words examiners look for: *exists*, *all processes*, *available + released by earlier processes*."
+  },
+  {
+    "id": "os-bankers-20", "type": "short", "level": 2, "marks": 2,
+    "q": "In the safety algorithm, why do we add **Allocation** (not Max) to Work when a process finishes?",
+    "answer": "We assume the process obtains its remaining Need from Work and then finishes, releasing everything it holds: Allocation + Need. Net change to Work = −Need + (Allocation + Need) = **+Allocation**.",
+    "explain": "A favourite viva follow-up. Max = Allocation + Need, but Need was borrowed from Work first."
+  },
+  {
+    "id": "os-bankers-21", "type": "written", "level": 2, "marks": 10,
+    "q": "Describe the Banker's algorithm in detail: data structures, the safety algorithm and the resource-request algorithm. State its limitations.",
+    "answer": "**Data structures** (n processes, m resource types): Available[m], Max[n][m], Allocation[n][m], Need[n][m] with Need = Max − Allocation.\n\n**Safety algorithm**\n1. Work = Available; Finish[i] = false for all i.\n2. Find i with Finish[i] = false and Need[i] ≤ Work. If none, go to 4.\n3. Work = Work + Allocation[i]; Finish[i] = true; go to 2.\n4. Safe iff Finish[i] = true for all i. Cost O(m·n²).\n\n**Resource-request algorithm** for Request_i:\n1. If Request_i > Need_i → error (exceeded maximum claim).\n2. If Request_i > Available → Pᵢ waits.\n3. Pretend: Available −= Request; Allocation_i += Request; Need_i −= Request.\n4. Run safety. Safe → grant; unsafe → restore old state and Pᵢ waits.\n\n**Limitations:** maximum claims must be known in advance; number of processes and resources must be fixed; O(m·n²) overhead per request; lower utilisation because safe-but-refused requests wait; processes must eventually release resources.",
+    "explain": "For full marks: write both algorithms step by step, mention the complexity, and give at least three limitations. A small worked example earns extra credit."
+  },
+  {
+    "id": "os-bankers-22", "type": "written", "level": 3, "marks": 8,
+    "q": "Compare deadlock prevention, avoidance and detection with respect to required information, when they act, resource utilisation and overhead. Where does Banker's algorithm fit?",
+    "answer": "| | Prevention | Avoidance | Detection & recovery |\n|---|---|---|---|\n| Info needed | None | Maximum claims | Current requests |\n| Acts | Design time (rules) | On every request | Periodically / on suspicion |\n| Utilisation | Low | Medium | High |\n| Overhead | Low at run time | O(m·n²) per request | Detection + cost of recovery |\n| Deadlock possible? | No | No | Yes, then resolved |\n\nBanker's algorithm is the classic **avoidance** method (Dijkstra, 1965): it grants a request only if the resulting state is safe.",
+    "explain": "A table is the clearest answer format. Mention that the detection algorithm is the safety algorithm using Request instead of Need."
+  },
+  {
+    "id": "os-bankers-23", "type": "code", "level": 3, "marks": 8,
+    "q": "Write a C function `int isSafe(int n, int m, int avail[], int alloc[][M], int need[][M], int seq[])` that returns 1 and fills `seq` with a safe sequence if the state is safe, else returns 0.",
+    "answer": "```c\nint isSafe(int n, int m, int avail[], int alloc[][M], int need[][M], int seq[]) {\n    int work[M], finish[N] = {0}, count = 0;\n    for (int j = 0; j < m; j++) work[j] = avail[j];\n    while (count < n) {\n        int found = 0;\n        for (int i = 0; i < n; i++) {\n            if (finish[i]) continue;\n            int ok = 1;\n            for (int j = 0; j < m; j++)\n                if (need[i][j] > work[j]) { ok = 0; break; }\n            if (ok) {\n                for (int j = 0; j < m; j++) work[j] += alloc[i][j];\n                finish[i] = 1;\n                seq[count++] = i;\n                found = 1;\n            }\n        }\n        if (!found) return 0;   /* no process can proceed */\n    }\n    return 1;\n}\n```",
+    "explain": "Checks: copy Available into Work (don't modify avail), compare component-wise, add Allocation, stop when a full pass finds nothing."
+  },
+  {
+    "id": "os-bankers-24", "type": "output", "level": 2, "marks": 3,
+    "q": "Using the `isSafe` function from the lecture, what does this print?\n\n```c\nint avail[] = {3};\nint alloc[][1] = {{3},{2},{2}};\nint need[][1]  = {{4},{2},{4}};\nint seq[3];\nif (isSafe(3, 1, avail, alloc, need, seq))\n    printf(\"P%d P%d P%d\", seq[0], seq[1], seq[2]);\nelse printf(\"UNSAFE\");\n```",
+    "answer": "`P1 P2 P0`",
+    "explain": "Pass 1: P0 needs 4 > 3 ✗; P1 needs 2 ≤ 3 → Work 5; P2 needs 4 ≤ 5 → Work 7. Pass 2: P0 needs 4 ≤ 7 → Work 10. The scan order matters: the loop keeps going within a pass, so P2 comes before P0."
+  },
+  {
+    "id": "os-bankers-25", "type": "viva", "level": 1,
+    "q": "Why is it called the **Banker's** algorithm?",
+    "answer": "A bank never lends out its cash in a way that leaves it unable to satisfy all customers' credit lines. Likewise the OS never allocates resources in a way that leaves it unable to satisfy every process's maximum claim in some order.",
+    "explain": "Short, analogy-based answer. Mention Dijkstra if asked who proposed it."
+  },
+  {
+    "id": "os-bankers-26", "type": "viva", "level": 2,
+    "q": "If a state is unsafe, does deadlock necessarily occur? Give a reason.",
+    "answer": "No. Unsafe only means the OS can no longer *guarantee* that all processes finish. Processes may release resources early or never request their full maximum, so deadlock might not happen.",
+    "explain": "Interviewers want the word *guarantee*."
+  },
+  {
+    "id": "os-bankers-27", "type": "viva", "level": 3,
+    "q": "Can Banker's algorithm cause starvation? How would you handle it?",
+    "answer": "Yes. A process with a large Need may be repeatedly refused while smaller requests keep the system busy. Fixes: ageing (raise the priority of long-waiting requests), serve waiting requests in FIFO order when they become safe, or cap how long a request may wait.",
+    "explain": "Shows you understand that avoiding deadlock does not imply fairness."
+  },
+  {
+    "id": "os-bankers-28", "type": "demo", "level": 2,
+    "q": "**Teaching demo (5 min):** explain to a class why P0's request (0,2,0) in the classic example is refused even though Available = (2,3,0) after P1's grant.",
+    "answer": "1. Show the state after P1's grant: Available (2,3,0), Need P0 743, P1 020, P2 600, P3 011, P4 431.\n2. Pretend to grant P0 (0,2,0): Available (2,1,0), P0 Need (7,2,3).\n3. Try every process: P1 needs (0,2,0) > (2,1,0) in B; P3 needs C = 1 > 0; P0, P2, P4 need too many A's. **No one can finish.**\n4. Conclude: granting is unsafe, so P0 waits even though resources are free — the core idea of avoidance.",
+    "explain": "In a teaching demo, examiners judge clarity: state the question, show the pretend step on the board, then ask the class who can run."
+  }
+]

@@ -1,0 +1,174 @@
+[
+  {
+    "id": "os-kstruct-01", "type": "mcq", "level": 1,
+    "q": "In a **monolithic** kernel, device drivers and file systems run in:",
+    "options": ["User mode as separate servers", "Kernel mode, in the same address space as the rest of the kernel", "A virtual machine", "Firmware"],
+    "answer": 1,
+    "explain": "Monolithic = all services in one kernel-mode address space, communicating by function calls. User-mode servers describe a microkernel."
+  },
+  {
+    "id": "os-kstruct-02", "type": "mcq", "level": 1,
+    "q": "Which of the following is a **microkernel**-based OS?",
+    "options": ["Linux", "MS-DOS", "QNX", "Traditional UNIX"],
+    "answer": 2,
+    "explain": "QNX Neutrino is a classic microkernel RTOS. Linux and traditional UNIX are monolithic; MS-DOS is a simple/monolithic system."
+  },
+  {
+    "id": "os-kstruct-03", "type": "mcq", "level": 2,
+    "q": "Which service is normally kept **inside** a microkernel?",
+    "options": ["File system", "Device drivers", "Inter-process communication (message passing)", "Network protocol stack"],
+    "answer": 2,
+    "explain": "IPC is the core mechanism the microkernel must provide; file systems, drivers and networking become user-level servers."
+  },
+  {
+    "id": "os-kstruct-04", "type": "mcq", "level": 2,
+    "q": "The main performance disadvantage of a microkernel is due to:",
+    "options": ["Too many device drivers in kernel space", "Message passing that needs extra mode switches, context switches and copying", "Lack of virtual memory", "A very large kernel binary"],
+    "answer": 1,
+    "explain": "Every request to a server goes through the kernel as messages: more crossings of the user/kernel boundary and address-space switches."
+  },
+  {
+    "id": "os-kstruct-05", "type": "mcq", "level": 2,
+    "q": "Linux supports loadable kernel modules. Linux is therefore best classified as:",
+    "options": ["A microkernel", "A monolithic kernel with modular (loadable) components", "An exokernel", "A layered kernel like THE"],
+    "answer": 1,
+    "explain": "Modules are loaded into kernel space and run in kernel mode, so Linux stays monolithic. A frequent trap."
+  },
+  {
+    "id": "os-kstruct-06", "type": "mcq", "level": 2,
+    "q": "The Windows NT family (Windows 10/11) kernel is generally described as:",
+    "options": ["Pure microkernel", "Pure monolithic", "Hybrid kernel", "Exokernel"],
+    "answer": 2,
+    "explain": "NT has a microkernel-style design but runs the Executive, drivers and HAL in kernel mode: a hybrid."
+  },
+  {
+    "id": "os-kstruct-07", "type": "mcq", "level": 2,
+    "q": "macOS's XNU kernel combines:",
+    "options": ["Linux and Mach", "Mach and BSD", "MINIX and BSD", "L4 and Windows NT"],
+    "answer": 1,
+    "explain": "XNU (Darwin) = Mach microkernel + BSD UNIX layer + I/O Kit, all running in one kernel address space (hybrid)."
+  },
+  {
+    "id": "os-kstruct-08", "type": "mcq", "level": 3,
+    "q": "In the layered approach, the main difficulty is:",
+    "options": ["Layers cannot be debugged separately", "Appropriately defining the layers, since each layer may use only lower layers; plus overhead of passing through many layers", "Layers run in user mode", "It cannot support multiprogramming"],
+    "answer": 1,
+    "explain": "Layering helps debugging, but deciding the order (e.g. scheduler vs backing-store driver) is hard and every layer adds call overhead."
+  },
+  {
+    "id": "os-kstruct-09", "type": "mcq", "level": 3,
+    "q": "An **exokernel** differs from a microkernel because it:",
+    "options": ["Puts all drivers in kernel mode", "Provides no high-level abstractions; it only securely multiplexes hardware, and applications use a library OS", "Uses no protection at all", "Is used only in batch systems"],
+    "answer": 1,
+    "explain": "Exokernel (MIT) exports raw resources; abstractions live in per-application library OSs. A microkernel still provides abstractions, via user-level servers."
+  },
+  {
+    "id": "os-kstruct-10", "type": "mcq", "level": 1,
+    "q": "Dijkstra's THE operating system is the classic example of:",
+    "options": ["Microkernel structure", "Layered structure", "Exokernel structure", "Hybrid structure"],
+    "answer": 1,
+    "explain": "THE (1968) had six layers, from processor allocation (0) to the operator (5)."
+  },
+  {
+    "id": "os-kstruct-11", "type": "truefalse", "level": 1,
+    "q": "A microkernel provides fewer services to applications than a monolithic kernel.",
+    "answer": false,
+    "explain": "The services are the same; they are simply implemented by user-level servers outside the kernel."
+  },
+  {
+    "id": "os-kstruct-12", "type": "truefalse", "level": 2,
+    "q": "In a microkernel system, a crashing device driver can often be restarted without rebooting the OS.",
+    "answer": true,
+    "explain": "The driver is a user-mode process; MINIX 3's reincarnation server restarts failed drivers automatically."
+  },
+  {
+    "id": "os-kstruct-13", "type": "truefalse", "level": 2,
+    "q": "Loadable kernel modules in Linux run in user mode, which gives Linux microkernel-style fault isolation.",
+    "answer": false,
+    "explain": "LKMs run in kernel mode; a buggy module can crash the whole kernel."
+  },
+  {
+    "id": "os-kstruct-14", "type": "truefalse", "level": 3,
+    "q": "Because its kernel is very small, a microkernel such as seL4 can be formally verified.",
+    "answer": true,
+    "explain": "seL4's roughly ten-thousand-line kernel has a machine-checked correctness proof; that is infeasible for a multi-million-line monolithic kernel."
+  },
+  {
+    "id": "os-kstruct-15", "type": "short", "level": 1, "marks": 2,
+    "q": "Define monolithic kernel and microkernel.",
+    "answer": "**Monolithic kernel:** a single large kernel in which all OS services (scheduling, memory, file systems, drivers, networking) run in kernel mode in one address space and call each other directly.\n\n**Microkernel:** a minimal kernel that provides only basic mechanisms (IPC, address-space and thread management, low-level scheduling, interrupt handling); other services run as user-mode servers communicating by message passing.",
+    "explain": "Keywords: *one address space / kernel mode* vs *minimal kernel + user-mode servers + message passing*."
+  },
+  {
+    "id": "os-kstruct-16", "type": "short", "level": 2, "marks": 3,
+    "q": "What is a hybrid kernel? Give two examples and explain why it exists.",
+    "answer": "A hybrid kernel follows a microkernel-style modular design but runs most services (file systems, drivers, executive components) in kernel space to avoid message-passing overhead.\n\nExamples: **Windows NT/10/11**, **macOS/iOS XNU** (Mach + BSD).\n\nIt exists to get some structural benefits of a microkernel while keeping near-monolithic performance.",
+    "explain": "Two correct examples are essential; Linux is not a hybrid."
+  },
+  {
+    "id": "os-kstruct-17", "type": "short", "level": 2, "marks": 3,
+    "q": "Compare modular (loadable-module) kernels with layered and microkernel designs.",
+    "answer": "- **vs layered:** both have defined interfaces, but in a modular kernel **any module can call any other**, not only lower layers.\n- **vs microkernel:** both keep a smallish core and add features dynamically, but modules run **in kernel mode** and communicate by **function calls**, so there is no message-passing overhead and no fault isolation.\n\nExamples: Linux LKMs, Solaris (seven module types).",
+    "explain": "Silberschatz's exact comparison; give one similarity and one difference for each."
+  },
+  {
+    "id": "os-kstruct-18", "type": "written", "level": 2, "marks": 10,
+    "q": "Differentiate between monolithic and microkernel architectures with neat diagrams, advantages, disadvantages and examples.",
+    "answer": "**Monolithic:**\n```text\n apps | shell | libc            (user)\n ==== system-call interface ====\n scheduler, memory, VFS, FS,\n IPC, network, drivers          (kernel, one space)\n hardware\n```\n**Microkernel:**\n```text\n app | FS server | driver | net server   (user)\n      \\____ messages ____/\n ================================\n microkernel: IPC, AS, threads, IRQ      (kernel)\n hardware\n```\n\n| | Monolithic | Microkernel |\n|---|---|---|\n| Kernel contents | all services | IPC, address spaces, threads, interrupts |\n| Communication | function calls | message passing |\n| Size | large | small |\n| Performance | fast | slower (IPC) |\n| Reliability | driver bug crashes system | failed server restarted |\n| Security | large TCB | small, verifiable TCB |\n| Extensibility | recompile/module | add user server |\n| Examples | Linux, UNIX, BSD | Mach, QNX, L4/seL4, MINIX 3 |\n\n**Monolithic pros:** speed, shared data; **cons:** poor isolation, hard maintenance.\n**Microkernel pros:** reliability, security, extensibility, portability; **cons:** IPC overhead, complex design.",
+    "explain": "Two diagrams (3 marks), table with at least 6 rows (5 marks), examples (2 marks). Calling Linux a microkernel or Windows monolithic loses marks."
+  },
+  {
+    "id": "os-kstruct-19", "type": "written", "level": 3, "marks": 8,
+    "q": "Write short notes on: (a) layered approach, (b) loadable kernel modules, (c) exokernel.",
+    "answer": "**(a) Layered approach:** OS divided into layers 0 (hardware) to N (user interface); each layer uses only the operations of lower layers. Example: THE system (Dijkstra) with six layers. Pros: simple construction and layer-by-layer debugging, information hiding. Cons: hard to define the layer order; each layer adds overhead.\n\n**(b) Loadable kernel modules:** the kernel has a core and links additional services (drivers, file systems, scheduling classes) at boot or run time (`insmod`, `modprobe`). Modules have defined interfaces, can call any other module, and run in kernel mode. Examples: Linux, Solaris.\n\n**(c) Exokernel:** a kernel that only securely multiplexes physical resources (pages, disk blocks, CPU time) and provides no abstractions; each application links a library OS that implements its own abstractions. Gives applications maximum control and performance at the cost of complexity. Origin: MIT, mid-1990s.",
+    "explain": "About 2.5 marks each: definition, one example, one pro, one con."
+  },
+  {
+    "id": "os-kstruct-20", "type": "numerical", "level": 2, "marks": 4,
+    "q": "A mode switch costs 1 µs, a context switch 3 µs and the service work 5 µs. Compute the time for one request in (a) a monolithic kernel (trap, work, return) and (b) a microkernel where the request goes to one user-level server and back. Give the slowdown factor.",
+    "answer": "(a) Monolithic: 2 mode switches → 2(1) + 5 = **7 µs**.\n\n(b) Microkernel: app→kernel, kernel→server, server→kernel, kernel→app = 4 mode switches and 2 context switches → 4(1) + 2(3) + 5 = **15 µs**.\n\nSlowdown = 15 / 7 ≈ **2.14×**.",
+    "explain": "Marks for the correct switch counts first (2 vs 4 + 2), then the arithmetic."
+  },
+  {
+    "id": "os-kstruct-21", "type": "numerical", "level": 3, "marks": 4,
+    "q": "Mode switch 0.5 µs, context switch 2 µs, work 3 µs. In a microkernel the request passes through a chain of 3 servers (each hop is one request/reply round trip). How long does it take, and how does it compare with a monolithic kernel (2 mode switches + work)?",
+    "answer": "Each round trip = 4 mode switches + 2 context switches. For 3 hops: 12 mode switches and 6 context switches.\n\nMicrokernel: 12(0.5) + 6(2) + 3 = 6 + 12 + 3 = **21 µs**.\n\nMonolithic: 2(0.5) + 3 = **4 µs**. Ratio = 21/4 = **5.25×**.",
+    "explain": "Overhead grows linearly with the number of server hops (6 µs per hop here); the work stays 3 µs."
+  },
+  {
+    "id": "os-kstruct-22", "type": "numerical", "level": 2, "marks": 3,
+    "q": "Using a request cost of 4 µs (monolithic) and 9 µs (microkernel), how much CPU time per second is spent on 50,000 such requests per second in each design?",
+    "answer": "Monolithic: 50,000 × 4 µs = **0.2 s** (20% of one CPU).\n\nMicrokernel: 50,000 × 9 µs = **0.45 s** (45% of one CPU).",
+    "explain": "Shows why I/O-heavy servers favour monolithic or hybrid kernels."
+  },
+  {
+    "id": "os-kstruct-23", "type": "numerical", "level": 2, "marks": 2,
+    "q": "Assume 2 bugs per 1,000 lines of code. Estimate the number of bugs in privileged code for (a) a 20-million-line monolithic kernel, (b) a 10,000-line microkernel.",
+    "answer": "(a) 20,000,000 / 1,000 × 2 = **40,000** bugs.\n\n(b) 10,000 / 1,000 × 2 = **20** bugs.\n\nIn the microkernel the remaining bugs sit in user-mode servers, where they cannot crash the kernel.",
+    "explain": "Illustrative estimate based on Tanenbaum's 2–10 bugs/KLOC figure; the point is the size of the trusted computing base."
+  },
+  {
+    "id": "os-kstruct-24", "type": "viva", "level": 1,
+    "q": "Why is Linux faster than a pure microkernel for most workloads?",
+    "answer": "In Linux, a file read is a single trap and function calls inside the kernel. In a microkernel the same read needs messages to a file server (and maybe a driver server): extra mode switches, address-space switches and data copies.",
+    "explain": "Name the specific overheads, not just \"IPC is slow\"."
+  },
+  {
+    "id": "os-kstruct-25", "type": "viva", "level": 2,
+    "q": "If microkernels are more reliable, why do most phones and servers run monolithic Linux?",
+    "answer": "Performance, a huge driver and application ecosystem, decades of tuning, and Linux's loadable modules give enough flexibility. Reliability is achieved by testing and process isolation at higher levels. Microkernels win where safety matters most (cars, avionics, medical: QNX, seL4).",
+    "explain": "Balanced answers mention the 1992 Tanenbaum–Torvalds debate."
+  },
+  {
+    "id": "os-kstruct-26", "type": "viva", "level": 3,
+    "q": "What is the \"trusted computing base\" and why does it matter in this comparison?",
+    "answer": "The TCB is all code that must be correct for the system to be secure: in practice, everything running in kernel mode. A monolithic kernel's TCB is millions of lines; a microkernel's is thousands, so it has fewer exploitable bugs and can be audited or formally verified.",
+    "explain": "Connects kernel size to security, a mature viva point."
+  },
+  {
+    "id": "os-kstruct-27", "type": "demo", "level": 2,
+    "q": "**Teaching demo (5 min):** explain monolithic vs microkernel to a class using an analogy and a board diagram.",
+    "answer": "1. **Analogy (1 min):** monolithic = one chef cooks everything in one kitchen (fast, but if he burns his hand, the kitchen stops); microkernel = a head chef only passes orders between specialist cooks in separate rooms (slower hand-offs, but one sick cook can be replaced).\n2. **Board (2 min):** draw both structures side by side; shade kernel mode.\n3. **Count (1 min):** trace a read(): 2 mode switches vs 4 mode + 2 context switches.\n4. **Table (1 min):** speed, reliability, examples (Linux vs QNX/MINIX 3), mention hybrids (Windows, macOS).",
+    "explain": "Judged on analogy mapping, a correct shaded diagram, a quantitative point and correct examples."
+  }
+]

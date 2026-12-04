@@ -1,0 +1,282 @@
+[
+ {
+  "id": "os-pstate-01",
+  "type": "mcq",
+  "level": 1,
+  "q": "Which of the following transitions is **not** possible in the five-state process model?",
+  "options": [
+   "Ready → Running",
+   "Running → Waiting",
+   "Waiting → Running",
+   "Waiting → Ready"
+  ],
+  "answer": 2,
+  "explain": "When the awaited event occurs, a waiting process moves to **Ready**; it must then be chosen by the dispatcher. There is no Waiting → Running arrow."
+ },
+ {
+  "id": "os-pstate-02",
+  "type": "mcq",
+  "level": 1,
+  "q": "A running process issues a `read()` on a disk file. It moves to the state:",
+  "options": [
+   "Ready",
+   "Waiting (Blocked)",
+   "Terminated",
+   "New"
+  ],
+  "answer": 1,
+  "explain": "An I/O request makes the process wait for an event (I/O completion) → **Waiting**. The trap is \"Ready\": a ready process needs only the CPU."
+ },
+ {
+  "id": "os-pstate-03",
+  "type": "mcq",
+  "level": 1,
+  "q": "The transition Running → Ready is caused by:",
+  "options": [
+   "I/O completion",
+   "A system call to read a file",
+   "A timer interrupt (time-quantum expiry) or preemption",
+   "The process calling exit()"
+  ],
+  "answer": 2,
+  "explain": "Only an interrupt/preemption forces a running process back to Ready. I/O completion causes Waiting → Ready; a read call causes Running → Waiting."
+ },
+ {
+  "id": "os-pstate-04",
+  "type": "mcq",
+  "level": 1,
+  "q": "Which data structure does the OS use to represent a process?",
+  "options": [
+   "Page table",
+   "Process Control Block (PCB)",
+   "File Control Block",
+   "Interrupt vector"
+  ],
+  "answer": 1,
+  "explain": "The PCB (task control block; `task_struct` in Linux) holds state, PID, PC, registers, scheduling, memory, accounting and I/O information."
+ },
+ {
+  "id": "os-pstate-05",
+  "type": "mcq",
+  "level": 2,
+  "q": "In Linux, a process that is **ready** to run (on a run queue but not currently on a CPU) is shown by `ps` with state:",
+  "options": [
+   "S",
+   "D",
+   "R",
+   "T"
+  ],
+  "answer": 2,
+  "explain": "Linux uses one state, `TASK_RUNNING` (R), for both running and ready processes. S = interruptible sleep, D = uninterruptible sleep, T = stopped."
+ },
+ {
+  "id": "os-pstate-06",
+  "type": "mcq",
+  "level": 2,
+  "q": "A system has 8 processes and a single CPU. What is the maximum number of processes that can be in the **Waiting** state at one time?",
+  "options": [
+   "1",
+   "7",
+   "8",
+   "0"
+  ],
+  "answer": 2,
+  "explain": "All 8 can be blocked on I/O while the CPU runs the idle task. The trap answer 7 assumes one must be running; Running can be 0."
+ },
+ {
+  "id": "os-pstate-07",
+  "type": "mcq",
+  "level": 2,
+  "q": "Which item is **not** normally stored in a Process Control Block?",
+  "options": [
+   "Program counter",
+   "List of open files",
+   "CPU-scheduling priority",
+   "The source code of the program"
+  ],
+  "answer": 3,
+  "explain": "The PCB stores management information (PC, registers, priority, memory pointers, open files, accounting). The program's code lives in the text segment of its address space, not in the PCB."
+ },
+ {
+  "id": "os-pstate-08",
+  "type": "mcq",
+  "level": 2,
+  "q": "In the seven-state model, a process in **Blocked/Suspend** whose awaited event occurs moves to:",
+  "options": [
+   "Ready",
+   "Running",
+   "Ready/Suspend",
+   "Blocked"
+  ],
+  "answer": 2,
+  "explain": "It is still on disk, so it becomes **Ready/Suspend**; it reaches Ready only when the medium-term scheduler activates (swaps in) it."
+ },
+ {
+  "id": "os-pstate-09",
+  "type": "mcq",
+  "level": 2,
+  "q": "Which scheduler moves processes between main memory and disk (suspend/activate)?",
+  "options": [
+   "Long-term scheduler",
+   "Short-term scheduler",
+   "Medium-term scheduler",
+   "Dispatcher"
+  ],
+  "answer": 2,
+  "explain": "The medium-term scheduler (swapper) suspends and activates processes, changing the degree of multiprogramming. The long-term scheduler admits New → Ready; the short-term picks Ready → Running."
+ },
+ {
+  "id": "os-pstate-10",
+  "type": "mcq",
+  "level": 3,
+  "q": "A process in Linux state **D** does not terminate immediately after `kill -9`. The best explanation is:",
+  "options": [
+   "SIGKILL can be caught and ignored",
+   "The process is a zombie",
+   "It is in uninterruptible sleep (usually waiting for disk I/O) and signals are not delivered until it wakes",
+   "It is already in TASK_RUNNING"
+  ],
+  "answer": 2,
+  "explain": "`TASK_UNINTERRUPTIBLE` ignores signals until the awaited event completes. SIGKILL cannot be caught, so option 1 is false; a zombie is state Z."
+ },
+ {
+  "id": "os-pstate-11",
+  "type": "truefalse",
+  "level": 1,
+  "q": "A process can move directly from the New state to the Running state.",
+  "answer": false,
+  "explain": "A new process must be admitted to **Ready** first; only the dispatcher moves Ready → Running."
+ },
+ {
+  "id": "os-pstate-12",
+  "type": "truefalse",
+  "level": 1,
+  "q": "The PCB is stored in kernel memory, not in the user address space of the process.",
+  "answer": true,
+  "explain": "If a user program could modify its PCB it could change its own priority or memory limits, so the PCB is protected in kernel space."
+ },
+ {
+  "id": "os-pstate-13",
+  "type": "truefalse",
+  "level": 2,
+  "q": "In a non-preemptive system the Running → Ready transition caused by a timer interrupt does not occur.",
+  "answer": true,
+  "explain": "Non-preemptive scheduling lets the running process keep the CPU until it blocks or terminates (or yields voluntarily); there is no forced time-out."
+ },
+ {
+  "id": "os-pstate-14",
+  "type": "truefalse",
+  "level": 2,
+  "q": "Every suspended process is also blocked.",
+  "answer": false,
+  "explain": "A suspended process may be **Ready/Suspend**: it is on disk but would be ready if in memory. Suspended (where it is) and blocked (whether it can run) are independent."
+ },
+ {
+  "id": "os-pstate-15",
+  "type": "truefalse",
+  "level": 3,
+  "q": "A zombie process still holds its code and data in memory until its parent calls wait().",
+  "answer": false,
+  "explain": "At exit the kernel releases the address space and most resources; the zombie keeps only its PCB entry (PID, exit status, accounting) until the parent collects it."
+ },
+ {
+  "id": "os-pstate-16",
+  "type": "short",
+  "level": 1,
+  "q": "Distinguish between a program and a process.",
+  "answer": "| Program | Process |\n|---|---|\n| Passive entity: executable file on disk | Active entity: program in execution |\n| Has only code and static data | Has PC, registers, stack, heap, data, open files and a PCB |\n| One copy can serve many runs | Each run is a separate process with its own state |\n| Exists until deleted | Has a lifetime: created, runs, terminates |",
+  "explain": "Mention the PC and the PCB: that is what makes it \"active\". One program can give many processes."
+ },
+ {
+  "id": "os-pstate-17",
+  "type": "short",
+  "level": 2,
+  "q": "Why does the five-state model separate *Ready* and *Waiting* instead of using a single *Not running* state?",
+  "answer": "A single \"not running\" queue would mix processes that can use the CPU immediately with processes that are waiting for I/O or events. The dispatcher would have to scan past blocked processes every time it chooses one, and the OS could not easily find which process to wake when an event occurs. Separate **Ready** (waiting only for the CPU) and **Waiting** queues (often one per event or device) make dispatching O(1) at the head of the ready queue and make wake-up a simple move between queues.",
+  "explain": "Key words: dispatcher efficiency, waiting for CPU vs waiting for event."
+ },
+ {
+  "id": "os-pstate-18",
+  "type": "short",
+  "level": 2,
+  "q": "List the Linux process states shown by `ps` and give the textbook state each corresponds to.",
+  "answer": "- **R** (TASK_RUNNING): Ready *or* Running\n- **S** (TASK_INTERRUPTIBLE): Waiting; wakes on the event or a signal\n- **D** (TASK_UNINTERRUPTIBLE): Waiting; ignores signals (disk I/O)\n- **T** (stopped) / **t** (traced): suspended by SIGSTOP / debugger\n- **Z** (EXIT_ZOMBIE): Terminated, not yet reaped by parent\n- **X** (EXIT_DEAD): being removed",
+  "explain": "The mark-earning point is that Linux merges Ready and Running into R."
+ },
+ {
+  "id": "os-pstate-19",
+  "type": "short",
+  "level": 2,
+  "q": "What is the role of the PCB during a context switch?",
+  "answer": "On an interrupt or system call the kernel **saves** the running process's CPU context (PC, registers, SP, PSW) into **its** PCB and updates its state (to Ready or Waiting) and queue. It then selects the next process and **restores** that process's context from **its** PCB (plus memory-management info such as the page-table pointer), sets its state to Running and resumes it. Without the PCB a process could not continue exactly where it stopped.",
+  "explain": "Save to PCB of the old process, load from PCB of the new process: both directions are needed for full marks."
+ },
+ {
+  "id": "os-pstate-20",
+  "type": "numerical",
+  "level": 2,
+  "marks": 3,
+  "q": "A system has **6** processes and a **dual-core** CPU. Find (a) the maximum number of processes in Running, (b) the maximum in Ready while both cores are busy, (c) the maximum in Waiting, (d) the minimum in Running.",
+  "answer": "(a) **2**, one per core.\n(b) 6 − 2 = **4**.\n(c) **6**: every process may be blocked (both cores idle).\n(d) **0**: if all are blocked nothing runs.",
+  "explain": "Running ≤ number of CPUs; Ready ≤ n − running; Waiting ≤ n. The common mistake is assuming at least one process must be running."
+ },
+ {
+  "id": "os-pstate-21",
+  "type": "numerical",
+  "level": 2,
+  "marks": 3,
+  "q": "A process executes: compute → `read()` from disk → compute (its quantum expires once during this) → compute → `exit()`. Starting from creation, list the sequence of states and count how many times it is **dispatched**.",
+  "answer": "New → Ready → **Running** → Waiting (disk read) → Ready → **Running** → Ready (time-out) → **Running** → Terminated.\n\nEvery entry into Running is a dispatch: **3 dispatches**.",
+  "explain": "Count arrows into Running. Note that I/O completion leads to Ready, not Running, so it adds a dispatch."
+ },
+ {
+  "id": "os-pstate-22",
+  "type": "written",
+  "level": 2,
+  "marks": 10,
+  "q": "Draw the five-state process state diagram. Explain each state and each transition with an example of the event that causes it. Which transition would be absent in a non-preemptive system?",
+  "answer": "**Process:** a program in execution; at any time it is in exactly one state.\n\n~~~text\n             admitted               interrupt / time-out                exit\n  +-------+ ----------> +---------+ <-------------------- +-----------+ ------> +------------+\n  |  NEW  |             |  READY  |                       |  RUNNING  |         | TERMINATED |\n  +-------+             +---------+ --------------------> +-----------+         +------------+\n                             ^         scheduler dispatch        |\n                             | I/O or event         I/O or event |\n                             | completion                   wait |\n                             |          +-----------+            |\n                             +--------- |  WAITING  | <----------+\n                                        +-----------+\n~~~\n\n**States:** New (being created, PCB allocated); Ready (waiting only for the CPU); Running (executing); Waiting (waiting for an event such as I/O completion); Terminated (finished, PCB kept until reaped).\n\n**Transitions:**\n\n| Transition | Example event |\n|---|---|\n| New → Ready | OS admits it after `fork()` |\n| Ready → Running | Scheduler dispatches it |\n| Running → Ready | Timer interrupt ends its quantum |\n| Running → Waiting | `read()` from disk, `wait()` for child |\n| Waiting → Ready | Disk interrupt signals completion |\n| Running → Terminated | `exit(0)` or segmentation fault |\n\n**Non-preemptive system:** the Running → Ready (time-out/preemption) arrow is absent; a process leaves the CPU only by blocking or terminating.",
+  "explain": "Marking: definition 1, diagram with labelled arrows 3, states 3, transitions 2, non-preemptive point 1. Unlabelled arrows lose most of the diagram marks."
+ },
+ {
+  "id": "os-pstate-23",
+  "type": "written",
+  "level": 3,
+  "marks": 10,
+  "q": "Explain the need for suspended processes. Draw the process state diagram with two suspend states and explain every transition that involves a suspend state. What is a PCB, and which fields change when a process is suspended?",
+  "answer": "**Need:** memory is limited; if all resident processes are blocked on slow I/O the CPU idles. The OS swaps a process to disk (suspends it) to admit or resume another. Other reasons: user request (Ctrl-Z), parent request, periodic timing, OS investigating a faulty process.\n\n~~~text\n                             +-------+\n                             |  NEW  |\n                             +-------+\n          admit (memory short) /     \\ admit\n                              v       v\n  +-----------------+  activate  +---------+  dispatch  +-----------+  exit  +------+\n  |  READY/SUSPEND  | ---------> |  READY  | ---------> |  RUNNING  | -----> | EXIT |\n  |    (on disk)    | <--------- |         | <--------- |           |        +------+\n  +-----------------+  suspend   +---------+  time-out  +-----------+\n           ^                          ^                       |\n           | event occurs             | event occurs          | event wait\n  +-----------------+  suspend   +-----------+                |\n  | BLOCKED/SUSPEND | <--------- |  BLOCKED  | <--------------+\n  |    (on disk)    | ---------> |           |\n  +-----------------+  activate  +-----------+\n~~~\n\n| Transition | Meaning |\n|---|---|\n| Blocked → Blocked/Suspend | swap out a blocked process to free memory |\n| Blocked/Suspend → Ready/Suspend | its event occurs while on disk |\n| Ready/Suspend → Ready | activate (swap in) |\n| Ready → Ready/Suspend | swap out a ready process (to free memory) |\n| Blocked/Suspend → Blocked | swap in a high-priority blocked process expecting its event soon |\n| New → Ready/Suspend | admit directly to disk when memory is short |\n| Running → Ready/Suspend | rare: preempted and swapped to make room |\n\nThese moves are made by the **medium-term scheduler**.\n\n**PCB:** kernel structure representing the process (PID, state, PC, registers, scheduling info, memory info, accounting, open files). On suspension the **state** field (suspend flag) changes, the **memory-management info** is updated to record the swap location and freed frames, and the PCB is moved to the suspended queue. The PCB itself stays in memory so the OS can still manage the process.",
+  "explain": "Students often forget that the PCB is not swapped out; the OS must keep it to find and reactivate the process."
+ },
+ {
+  "id": "os-pstate-24",
+  "type": "viva",
+  "level": 1,
+  "q": "What is a PCB? Name five things it contains.",
+  "answer": "The Process Control Block is the kernel's record of a process. It contains the **PID**, **process state**, **program counter and registers**, **scheduling information** (priority, queue pointers), **memory-management information** (page table / base-limit), **accounting information** and **open files / I/O status**.",
+  "explain": "Five correct fields + \"kernel data structure\" is a full answer. Linux name: task_struct."
+ },
+ {
+  "id": "os-pstate-25",
+  "type": "viva",
+  "level": 2,
+  "q": "Why can a process not go from Waiting directly to Running?",
+  "answer": "Because when the event occurs the CPU may be busy with another process. The process becomes **Ready** and joins the ready queue; only the short-term scheduler/dispatcher decides when it actually runs. Going straight to Running would bypass the scheduler and its policy.",
+  "explain": "Examiners want \"the scheduler decides\" as the reason, not just \"it is not in the diagram\"."
+ },
+ {
+  "id": "os-pstate-26",
+  "type": "viva",
+  "level": 2,
+  "q": "How does Linux differ from the textbook five-state model?",
+  "answer": "Linux has no separate Ready state: both runnable and running tasks are **TASK_RUNNING (R)**. It splits waiting into **interruptible (S)** and **uninterruptible (D)** sleep, adds **stopped (T)** and **traced (t)**, and exit is split into **zombie (Z)** and **dead (X)**. The PCB is `task_struct`.",
+  "explain": "Mention R = ready + running and S vs D; that is what separates a good answer."
+ },
+ {
+  "id": "os-pstate-27",
+  "type": "demo",
+  "level": 2,
+  "q": "Demo class (5 minutes): teach the five-state process diagram to first-year students so that they can label all transitions.",
+  "answer": "**Plan (5 min):**\n\n1. **Hook (30 s):** \"A restaurant with one cook: customers waiting to order, one being served, some waiting for their food from the oven.\" Map: waiting to order = Ready, being served = Running, waiting for the oven = Waiting.\n2. **Build the diagram (2 min):** draw New, Ready, Running one at a time; ask the class what happens when the process needs a disk read (→ Waiting) and what happens when the disk finishes (→ Ready, *not* Running). Add Terminated.\n3. **Label arrows (1 min):** admit, dispatch, time-out, I/O wait, I/O completion, exit; ask who causes each.\n4. **Check (1 min):** \"Can Ready go to Waiting?\" \"Can Waiting go to Running?\" Hands up for yes/no.\n5. **Close (30 s):** one-line summary: \"Only the dispatcher puts a process on the CPU.\"",
+  "explain": "Assessors look for an analogy, student interaction (questions before revealing), a clear board diagram, and a closing check of understanding within time."
+ }
+]

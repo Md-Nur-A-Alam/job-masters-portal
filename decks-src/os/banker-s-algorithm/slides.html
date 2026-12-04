@@ -1,0 +1,686 @@
+<!-- 1 TITLE -->
+<section class="slide dark" data-t="Start">
+  <span class="blob" style="width:420px;height:420px;background:var(--accent);top:-140px;right:-90px;opacity:.35"></span>
+  <span class="blob" style="width:360px;height:360px;background:var(--primary);bottom:-170px;left:-110px;animation-delay:-4s;opacity:.5"></span>
+  <div class="inner"><div class="hero">
+    <div>
+      <span class="chip rv"><i></i><span class="inl"><span class="bn">অপারেটিং সিস্টেম · Deadlock</span><span class="en">Operating Systems · Deadlocks</span></span></span>
+      <h1 style="margin-top:22px"><span class="bn words">Banker's<br><em>Algorithm</em></span><span class="en words">Banker's<br><em>Algorithm</em></span></h1>
+      <p class="lead rv d4" style="margin-top:18px"><span class="bn">Safe state ধরে রেখে deadlock <b>এড়ানো</b>: প্রতিটি request দেওয়ার আগে হিসাব।</span><span class="en">Deadlock <b>avoidance</b> by staying in a safe state: check every request before granting it.</span></p>
+      <div class="rv d5" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+        <button class="btn b-sun" data-go="1"><span class="bn">ক্লাস শুরু করি</span><span class="en">Start the class</span></button>
+        <button class="btn b-ghost" data-go="simslide"><span class="bn">সিমুলেটর</span><span class="en">Simulator</span></button>
+        <button class="btn b-ghost" data-go="path"><span class="bn">সোজা চর্চায়</span><span class="en">Jump to practice</span></button>
+      </div>
+    </div>
+    <div class="orbitwrap rv-s d3" aria-hidden="true">
+      <div class="ring"><b style="left:50%;top:0">≤</b><b style="left:100%;top:50%">Σ</b><b style="left:50%;top:100%">⟨P⟩</b><b style="left:0;top:50%">n²</b></div>
+      <div class="ring r2"><b style="left:15%;top:15%;color:#fff">Max</b><b style="left:85%;top:85%;color:var(--accent)">Need</b><b style="left:85%;top:15%;color:#fff">Work</b><b style="left:15%;top:85%;color:var(--accent)">Safe</b></div>
+      <div class="core"><img data-icon alt=""></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>{{BRAND}} · Operating Systems</span><span class="sn"></span></div>
+</section>
+
+<!-- 2 AGENDA -->
+<section class="slide warm" data-t="Today">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">আজকের ক্লাস</span><span class="en">Today's class</span></span></span>
+    <h2 class="rv d1"><span class="bn">চারটি ভাগ, ৪০ মিনিট</span><span class="en">Four parts, 40 minutes</span></h2>
+    <div class="agenda">
+      <button class="ag rv d1 bg-primary" data-go="s1"><span class="n">1</span><span><b><span class="bn">মূল ধারণা</span><span class="en">The idea</span></b><br><small>Safe, unsafe, safe sequence</small></span></button>
+      <button class="ag rv d2 bg-hot" data-go="s2"><span class="n">2</span><span><b><span class="bn">দুটি অ্যালগরিদম</span><span class="en">Two algorithms</span></b><br><small><span class="bn">Safety ও resource-request</span><span class="en">Safety and resource-request</span></small></span></button>
+      <button class="ag rv d3 bg-deep" data-go="s3"><span class="n">3</span><span><b><span class="bn">সম্পূর্ণ উদাহরণ</span><span class="en">Full worked example</span></b><br><small><span class="bn">৫ process, ৩ resource, ৩টি request</span><span class="en">5 processes, 3 types, 3 requests</span></small></span></button>
+      <button class="ag rv d4 bg-accent" data-go="s4"><span class="n">4</span><span><b><span class="bn">পরীক্ষা ও চর্চা</span><span class="en">Exams and practice</span></b><br><small><span class="bn">n(k−1)+1, সীমাবদ্ধতা, viva</span><span class="en">n(k−1)+1, limits, viva</span></small></span></button>
+    </div>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 3 OBJECTIVES -->
+<section class="slide white" data-t="Objectives">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">ক্লাস শেষে তুমি পারবে</span><span class="en">By the end you can</span></span></span>
+    <h2 class="rv d1"><span class="bn">শেখার লক্ষ্য</span><span class="en">Learning objectives</span></h2>
+    <div class="steps4 rv d2">
+      <div class="st"><b><span class="bn">ব্যাখ্যা</span><span class="en">Explain</span></b><p><span class="bn">safe, unsafe ও safe sequence, আর deadlock-এর সাথে সম্পর্ক</span><span class="en">safe, unsafe and safe sequence, and how they relate to deadlock</span></p></div>
+      <div class="st"><b><span class="bn">তৈরি</span><span class="en">Build</span></b><p><span class="bn">প্রশ্ন থেকে Available, Max, Allocation, Need</span><span class="en">Available, Max, Allocation and Need from a problem</span></p></div>
+      <div class="st"><b><span class="bn">চালানো</span><span class="en">Run</span></b><p><span class="bn">safety ও request অ্যালগরিদম হাতে-কলমে, প্রতিটি ধাপসহ</span><span class="en">the safety and request algorithms by hand, every step shown</span></p></div>
+      <div class="st"><b><span class="bn">সমাধান</span><span class="en">Solve</span></b><p><span class="bn">সব পরীক্ষার ধরন: Need, total, minimum x, n(k−1)+1</span><span class="en">every exam variant: Need, total, minimum x, n(k−1)+1</span></p></div>
+    </div>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 4 DIVIDER 1 -->
+<section class="slide dark divider" id="s1" data-t="1 The idea">
+  <div class="inner"><div class="dv"><span class="big rv-s">1</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">প্রথম ভাগ</span><span class="en">Part one</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">ব্যাংক কতটা ধার দিতে পারে?</span><span class="en words">How much can the bank lend?</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 5 BANK STORY -->
+<section class="slide warm" data-t="Bank story">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">গল্প দিয়ে শুরু</span><span class="en">Start with a story</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">ব্যাংকে মোট ১০ একক টাকা</span><span class="en">A bank with 10 units of cash</span></h2>
+      <p class="rv d2" style="margin-top:10px"><span class="bn">তিনজন গ্রাহকের credit limit আছে। ব্যাংক এমনভাবে ধার দেয় যাতে <b>কোনো এক ক্রমে</b> সবাই পুরো টাকা পেয়ে ফেরত দিতে পারে।</span><span class="en">Three customers have credit limits. The bank lends only so that, <b>in some order</b>, every customer can get their full limit and repay.</span></p>
+      <table class="mx rv d3" style="margin-top:14px">
+        <tr><th></th><th><span class="bn">ধার নেওয়া</span><span class="en">Lent</span></th><th><span class="bn">সর্বোচ্চ</span><span class="en">Limit</span></th><th><span class="bn">আরও লাগবে</span><span class="en">Still needs</span></th></tr>
+        <tr><td>P0</td><td>3</td><td>7</td><td class="nd">4</td></tr>
+        <tr><td>P1</td><td>2</td><td>4</td><td class="nd">2</td></tr>
+        <tr><td>P2</td><td>2</td><td>6</td><td class="nd">4</td></tr>
+      </table>
+    </div>
+    <div class="card rv-s d2">
+      <h3><span class="bn">হাতে আছে 10 − 7 = 3। নিরাপদ?</span><span class="en">Cash in hand: 10 − 7 = 3. Safe?</span></h3>
+      <p class="mut" style="margin:6px 0 10px"><span class="bn"><kbd>→</kbd> চাপো</span><span class="en">Press <kbd>→</kbd></span></p>
+      <p class="eqline step"><span class="bn">P1-এর লাগে 2 ≤ 3 → শেষ করে ফেরত দেয় → হাতে 5</span><span class="en">P1 needs 2 ≤ 3 → finishes, repays → cash 5</span></p>
+      <p class="eqline step"><span class="bn">P2-এর লাগে 4 ≤ 5 → হাতে 7</span><span class="en">P2 needs 4 ≤ 5 → cash 7</span></p>
+      <p class="eqline step"><span class="bn">P0-এর লাগে 4 ≤ 7 → হাতে 10</span><span class="en">P0 needs 4 ≤ 7 → cash 10</span></p>
+      <p class="eqline step zoom"><b><span class="bn">Safe ✓ ক্রম ⟨P1, P2, P0⟩</span><span class="en">Safe ✓ order ⟨P1, P2, P0⟩</span></b></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>1 · The idea</span><span class="sn"></span></div>
+</section>
+
+<!-- 6 WHERE IT FITS -->
+<section class="slide white" data-t="Strategies">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">কোথায় বসে</span><span class="en">Where it fits</span></span></span>
+    <h2 class="rv d1"><span class="bn">Deadlock সামলানোর চারটি কৌশল</span><span class="en">Four ways to handle deadlock</span></h2>
+    <div class="grid g4" style="margin-top:8px">
+      <div class="card rv d1"><h3>Prevention</h3><p><span class="bn">চারটি Coffman শর্তের একটি ভেঙে দাও (design time)</span><span class="en">Break one of the four Coffman conditions (design time)</span></p></div>
+      <div class="card rv d2 bg-primary" style="color:#fff"><h3 style="color:#fff">Avoidance ★</h3><p><span class="bn">কখনো unsafe state-এ ঢুকো না। <b>Banker's algorithm</b> (Dijkstra, 1965)</span><span class="en">Never enter an unsafe state. <b>Banker's algorithm</b> (Dijkstra, 1965)</span></p></div>
+      <div class="card rv d3"><h3>Detection</h3><p><span class="bn">হতে দাও, খুঁজে বের করো, তারপর recover</span><span class="en">Let it happen, find it, then recover</span></p></div>
+      <div class="card rv d4"><h3>Ignore</h3><p><span class="bn">"Ostrich" পদ্ধতি: বেশিরভাগ desktop OS</span><span class="en">The "ostrich" approach most desktop OSs use</span></p></div>
+    </div>
+    <div class="note sun rv d5"><span class="bn"><b>Avoidance-এর শর্ত:</b> প্রতিটি process আগে থেকেই তার সর্বোচ্চ চাহিদা (Max) জানাবে।</span><span class="en"><b>The price of avoidance:</b> every process must declare its maximum claim (Max) in advance.</span></div>
+  </div>
+  <div class="sf"><span>1 · The idea</span><span class="sn"></span></div>
+</section>
+
+<!-- 7 SAFE VS UNSAFE -->
+<section class="slide lilac" data-t="Safe vs unsafe">
+  <div class="inner"><div class="split">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">সংজ্ঞা</span><span class="en">Definition</span></span></span>
+      <p class="defn rv d1" style="margin-top:10px"><span class="bn">একটি state <mark>safe</mark> যদি এমন একটি ক্রম ⟨P₁…Pₙ⟩ থাকে, যেখানে প্রতিটি Pᵢ-এর বাকি Need মেটানো যায় <b>এখনকার Available + আগের সবার ছেড়ে দেওয়া resource</b> দিয়ে।</span><span class="en">A state is <mark>safe</mark> if there is an order ⟨P₁…Pₙ⟩ in which each Pᵢ's remaining Need can be met by <b>what is available now plus what all earlier processes release</b>.</span></p>
+      <p class="rv d2" style="margin-top:10px"><span class="bn">এমন ক্রম না থাকলে state <b>unsafe</b>।</span><span class="en">If no such order exists, the state is <b>unsafe</b>.</span></p>
+      <div class="note coral rv d3" style="margin-top:12px"><span class="bn"><b>Unsafe ≠ deadlock।</b> Unsafe মানে OS guarantee হারিয়েছে; deadlock হতে পারে, নিশ্চিত নয়।</span><span class="en"><b>Unsafe ≠ deadlock.</b> Unsafe means the OS has lost its guarantee: deadlock is possible, not certain.</span></div>
+    </div>
+    <div class="card rv-s d2">
+      <svg class="regions" viewBox="0 0 420 300" role="img" aria-label="Nested regions: deadlock inside unsafe; safe outside">
+        <rect x="10" y="10" width="400" height="280" rx="26" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="3"/>
+        <text x="34" y="48" font-size="22" font-weight="800" fill="var(--ok)">SAFE</text>
+        <ellipse cx="262" cy="175" rx="138" ry="100" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="3"/>
+        <text x="190" y="110" font-size="20" font-weight="800" fill="var(--accent-ink)">UNSAFE</text>
+        <ellipse cx="282" cy="200" rx="68" ry="46" fill="var(--no-soft)" stroke="var(--no)" stroke-width="3"/>
+        <text x="236" y="207" font-size="17" font-weight="800" fill="var(--no)">DEADLOCK</text>
+      </svg>
+      <p class="mut" style="text-align:center">Deadlocked ⊂ Unsafe</p>
+    </div>
+  </div></div>
+  <div class="sf"><span>1 · The idea</span><span class="sn"></span></div>
+</section>
+
+<!-- 8 TAP QUIZ STATES -->
+<section class="slide white" data-t="True or false">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">যাচাই করো</span><span class="en">Quick check</span></span></span>
+    <h2 class="rv d1"><span class="bn">সত্য না মিথ্যা?</span><span class="en">True or false?</span></h2>
+    <div class="rv d2" data-set="state"></div>
+  </div>
+  <div class="sf"><span>1 · The idea</span><span class="sn"></span></div>
+</section>
+
+<!-- 9 ASSUMPTIONS -->
+<section class="slide warm" data-t="Assumptions">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">অ্যালগরিদম যা ধরে নেয়</span><span class="en">What the algorithm assumes</span></span></span>
+    <h2 class="rv d1"><span class="bn">পাঁচটি অনুমান</span><span class="en">Five assumptions</span></h2>
+    <div class="grid g3" style="margin-top:6px">
+      <div class="card rv d1"><b>1</b> · <span class="bn">Process-এর সংখ্যা নির্দিষ্ট</span><span class="en">A fixed number of processes</span></div>
+      <div class="card rv d2"><b>2</b> · <span class="bn">Resource instance-এর সংখ্যা নির্দিষ্ট</span><span class="en">A fixed number of resource instances</span></div>
+      <div class="card rv d3"><b>3</b> · <span class="bn">প্রত্যেকে আগে থেকে <b>Max</b> জানায়</span><span class="en">Each process declares its <b>Max</b> in advance</span></div>
+      <div class="card rv d4"><b>4</b> · <span class="bn">পুরো Max পেলে process সসীম সময়ে শেষ করে সব ছেড়ে দেয়</span><span class="en">With its full Max, a process finishes in finite time and releases everything</span></div>
+      <div class="card rv d5"><b>5</b> · <span class="bn">Request-কে অপেক্ষা করানো যায়</span><span class="en">A request may be made to wait</span></div>
+      <div class="note sun rv d5"><span class="bn">এগুলোই পরে <b>সীমাবদ্ধতা</b> হবে, মনে রাখো।</span><span class="en">These become the <b>limitations</b> later. Remember them.</span></div>
+    </div>
+  </div>
+  <div class="sf"><span>1 · The idea</span><span class="sn"></span></div>
+</section>
+
+<!-- 10 DIVIDER 2 -->
+<section class="slide dark divider" id="s2" data-t="2 Algorithms">
+  <div class="inner"><div class="dv"><span class="big rv-s">2</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">দ্বিতীয় ভাগ</span><span class="en">Part two</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">চারটি টেবিল, দুটি অ্যালগরিদম</span><span class="en words">Four tables, two algorithms</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 11 DATA STRUCTURES -->
+<section class="slide white" data-t="Data structures">
+  <div class="inner"><div class="split">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">n process, m resource type</span><span class="en">n processes, m resource types</span></span></span>
+      <table class="mx rv d1" style="margin-top:10px;width:100%">
+        <tr><th><span class="bn">নাম</span><span class="en">Name</span></th><th><span class="bn">আকার</span><span class="en">Shape</span></th><th style="text-align:left"><span class="bn">অর্থ</span><span class="en">Meaning</span></th></tr>
+        <tr><td>Available</td><td>m</td><td style="text-align:left;letter-spacing:0"><span class="bn">এখন খালি instance</span><span class="en">free instances now</span></td></tr>
+        <tr><td>Max</td><td>n × m</td><td style="text-align:left;letter-spacing:0"><span class="bn">সর্বোচ্চ চাহিদা</span><span class="en">maximum claim</span></td></tr>
+        <tr><td>Allocation</td><td>n × m</td><td style="text-align:left;letter-spacing:0"><span class="bn">এখন ধরে আছে</span><span class="en">held now</span></td></tr>
+        <tr><td>Need</td><td>n × m</td><td style="text-align:left;letter-spacing:0"><span class="bn">আরও চাইতে পারে</span><span class="en">may still request</span></td></tr>
+      </table>
+    </div>
+    <div>
+      <span class="label rv d2"><i></i><span class="inl"><span class="bn">প্রতিটি উত্তরে লিখবে</span><span class="en">Write these in every answer</span></span></span>
+      <div class="rulebig rv d2" style="margin-top:10px"><span class="k">=</span><p class="defn"><mark>Need = Max − Allocation</mark></p></div>
+      <div class="rulebig rv d3" style="margin-top:10px"><span class="k">Σ</span><p class="defn">Available = Total − Σ Allocation</p></div>
+      <div class="note mint rv d4" style="margin-top:12px"><span class="bn"><b>স্ব-পরীক্ষা:</b> Available + Σ Allocation সবসময় Total-এর সমান।</span><span class="en"><b>Self-check:</b> Available + Σ Allocation always equals Total.</span></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>2 · Algorithms</span><span class="sn"></span></div>
+</section>
+
+<!-- 12 VECTOR COMPARISON -->
+<section class="slide lilac" data-t="Comparing vectors">
+  <div class="inner">
+    <div class="split" style="align-items:start">
+      <div>
+        <span class="label rv"><i></i><span class="inl"><span class="bn">সবচেয়ে বড় ফাঁদ</span><span class="en">The biggest trap</span></span></span>
+        <h2 class="rv d1" style="margin-top:8px"><span class="bn">X ≤ Y মানে প্রতিটি ঘর ≤</span><span class="en">X ≤ Y means every entry ≤</span></h2>
+        <p class="rv d2" style="margin-top:8px"><span class="bn">X[j] ≤ Y[j] হতে হবে <b>সব j-এর জন্য</b>। যোগফল তুলনা করা চলবে না।</span><span class="en">X[j] ≤ Y[j] must hold <b>for every j</b>. Never compare the sums.</span></p>
+        <p class="vecbig rv d3" style="margin-top:12px">(6,0,0) <span style="color:var(--no)">≰</span> (5,3,2)</p>
+        <p class="mut rv d3"><span class="bn">যোগফল 6 &lt; 10, তবু 6 &gt; 5।</span><span class="en">Sum 6 &lt; 10, yet 6 &gt; 5.</span></p>
+      </div>
+      <div class="rv d3"><h3><span class="bn">চাপ দিয়ে উত্তর দাও</span><span class="en">Tap your answer</span></h3><div data-set="vec"></div></div>
+    </div>
+  </div>
+  <div class="sf"><span>2 · Algorithms</span><span class="sn"></span></div>
+</section>
+
+<!-- 13 SAFETY ALGORITHM -->
+<section class="slide white" data-t="Safety algorithm">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">অ্যালগরিদম ১</span><span class="en">Algorithm 1</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">Safety algorithm</span><span class="en">The safety algorithm</span></h2>
+<div class="algo rv d2" style="margin-top:12px">1. Work = Available
+   Finish[i] = false  (all i)
+2. find i:  Finish[i] == false
+            and <b>Need[i] ≤ Work</b>
+   none? → go to 4
+3. Work = Work + <b>Allocation[i]</b>
+   Finish[i] = true;  go to 2
+4. all Finish[i] true  ⇔  <b>SAFE</b></div>
+    </div>
+    <div style="display:grid;gap:12px">
+      <div class="card rv d3"><h3><span class="bn">কেন Allocation যোগ করি, Max নয়?</span><span class="en">Why add Allocation, not Max?</span></h3>
+        <p class="step"><span class="bn">Process টি Work থেকে বাকি Need নেয়, তারপর শেষ করে Allocation + Need ফেরত দেয়।</span><span class="en">The process takes its Need from Work, finishes, and returns Allocation + Need.</span></p>
+        <p class="eqline step">−Need + (Allocation + Need) = <b>+Allocation</b></p></div>
+      <div class="card rv d4"><h3>O(m·n²)</h3><p><span class="bn">n টি pass × n process × m তুলনা</span><span class="en">n passes × n processes × m comparisons</span></p></div>
+      <div class="note mint rv d5"><span class="bn">শেষে Work = Total হলে হিসাব ঠিক।</span><span class="en">If the final Work equals Total, your arithmetic is right.</span></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>2 · Algorithms</span><span class="sn"></span></div>
+</section>
+
+<!-- 14 REQUEST ALGORITHM -->
+<section class="slide warm" data-t="Request algorithm">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">অ্যালগরিদম ২</span><span class="en">Algorithm 2</span></span></span>
+    <h2 class="rv d1"><span class="bn">Resource-request (Pᵢ চাইছে Requestᵢ)</span><span class="en">Resource-request (Pᵢ asks for Requestᵢ)</span></h2>
+    <div class="flowrow" style="margin-top:8px">
+      <div class="card rv d1"><h3>1 · Request ≤ Need?</h3><p><span class="bn">না হলে <span class="pill-no">ERROR</span>: Max ছাড়িয়েছে (bug)</span><span class="en">No → <span class="pill-no">ERROR</span>: exceeded its maximum claim (a bug)</span></p></div>
+      <span class="arrow rv d2">→</span>
+      <div class="card rv d2"><h3>2 · Request ≤ Available?</h3><p><span class="bn">না হলে <span class="pill-w">WAIT</span>: এখন যথেষ্ট নেই</span><span class="en">No → <span class="pill-w">WAIT</span>: not enough free now</span></p></div>
+      <span class="arrow rv d3">→</span>
+      <div class="card rv d3"><h3>3 · Pretend</h3><p style="font-size:15px">Available −= Req<br>Allocationᵢ += Req<br>Needᵢ −= Req</p></div>
+      <span class="arrow rv d4">→</span>
+      <div class="card rv d4"><h3>4 · Safe?</h3><p><span class="bn">হ্যাঁ → <span class="pill-ok">GRANT</span><br>না → <span class="pill-w">WAIT</span> + পুরোনো অবস্থা ফেরত</span><span class="en">Yes → <span class="pill-ok">GRANT</span><br>No → <span class="pill-w">WAIT</span> + restore old state</span></p></div>
+    </div>
+    <div class="note coral rv d5"><span class="bn"><b>Error বনাম wait:</b> error মানে process-এর ভুল; wait স্বাভাবিক ঘটনা।</span><span class="en"><b>Error vs wait:</b> an error is the process's fault; waiting is normal.</span></div>
+  </div>
+  <div class="sf"><span>2 · Algorithms</span><span class="sn"></span></div>
+</section>
+
+<!-- 15 DIVIDER 3 -->
+<section class="slide dark divider" id="s3" data-t="3 Worked example">
+  <div class="inner"><div class="dv"><span class="big rv-s">3</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">তৃতীয় ভাগ</span><span class="en">Part three</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">পুরো একটি উদাহরণ</span><span class="en words">One complete example</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 16 EXAMPLE DATA -->
+<section class="slide white" data-t="Example data">
+  <div class="inner"><div class="split">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">ক্লাসিক প্রশ্ন</span><span class="en">The classic problem</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px">Total (A, B, C) = (10, 5, 7)</h2>
+      <table class="mx rv d2" style="margin-top:12px">
+        <tr><th></th><th>Allocation</th><th>Max</th><th>Need</th></tr>
+        <tr><td>P0</td><td>0 1 0</td><td>7 5 3</td><td class="nd"><span class="step">7 4 3</span></td></tr>
+        <tr><td>P1</td><td>2 0 0</td><td>3 2 2</td><td class="nd"><span class="step">1 2 2</span></td></tr>
+        <tr><td>P2</td><td>3 0 2</td><td>9 0 2</td><td class="nd"><span class="step">6 0 0</span></td></tr>
+        <tr><td>P3</td><td>2 1 1</td><td>2 2 2</td><td class="nd"><span class="step">0 1 1</span></td></tr>
+        <tr><td>P4</td><td>0 0 2</td><td>4 3 3</td><td class="nd"><span class="step">4 3 1</span></td></tr>
+      </table>
+    </div>
+    <div class="card rv-s d3">
+      <h3><span class="bn">১ · Need বের করো (Max − Allocation)</span><span class="en">1 · Find Need (Max − Allocation)</span></h3>
+      <p class="mut"><span class="bn"><kbd>→</kbd> চাপলে Need কলাম ভরবে</span><span class="en">Press <kbd>→</kbd> to fill the Need column</span></p>
+      <h3 style="margin-top:14px"><span class="bn">২ · Available বের করো</span><span class="en">2 · Find Available</span></h3>
+      <p class="eqline step">Σ Allocation = (7, 2, 5)</p>
+      <p class="eqline step zoom">Available = (10,5,7) − (7,2,5) = <b>(3, 3, 2)</b></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>3 · Worked example</span><span class="sn"></span></div>
+</section>
+
+<!-- 17 SAFETY RUN -->
+<section class="slide lilac" data-t="Safety run">
+  <div class="inner"><div class="split">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">৩ · Safety algorithm চালাই</span><span class="en">3 · Run the safety algorithm</span></span></span>
+      <table class="mx rv d1" style="margin-top:12px">
+        <tr><th><span class="bn">ধাপ</span><span class="en">Step</span></th><th><span class="bn">বাছাই</span><span class="en">Pick</span></th><th><span class="bn">যাচাই</span><span class="en">Check</span></th><th>Work</th></tr>
+        <tr><td>0</td><td>—</td><td style="letter-spacing:0">start</td><td>3 3 2</td></tr>
+        <tr class="step"><td>1</td><td>P1</td><td style="letter-spacing:0">122 ≤ 332</td><td>5 3 2</td></tr>
+        <tr class="step"><td>2</td><td>P3</td><td style="letter-spacing:0">011 ≤ 532</td><td>7 4 3</td></tr>
+        <tr class="step"><td>3</td><td>P4</td><td style="letter-spacing:0">431 ≤ 743</td><td>7 4 5</td></tr>
+        <tr class="step"><td>4</td><td>P0</td><td style="letter-spacing:0">743 ≤ 745</td><td>7 5 5</td></tr>
+        <tr class="step ok"><td>5</td><td>P2</td><td style="letter-spacing:0">600 ≤ 755</td><td><b>10 5 7</b></td></tr>
+      </table>
+    </div>
+    <div>
+      <p class="note mint step zoom"><span class="bn"><b>SAFE ✓</b> Safe sequence ⟨P1, P3, P4, P0, P2⟩। শেষের Work = Total।</span><span class="en"><b>SAFE ✓</b> Safe sequence ⟨P1, P3, P4, P0, P2⟩. Final Work = Total.</span></p>
+      <div class="note sun rv d2" style="margin-top:12px"><span class="bn">P0 প্রথমে কেন নয়? Need (7,4,3) &gt; Work (3,3,2)। অন্য safe sequence-ও সঠিক, যদি ধাপ দেখাও।</span><span class="en">Why not P0 first? Need (7,4,3) &gt; Work (3,3,2). Other safe sequences are also correct if you show the steps.</span></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>3 · Worked example</span><span class="sn"></span></div>
+</section>
+
+<!-- 18 SIMULATOR -->
+<section class="slide white" id="simslide" data-t="Simulator">
+  <div class="inner" style="justify-content:flex-start">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে চালাও</span><span class="en">Run it yourself</span></span></span>
+    <h2 class="rv d1" style="font-size:clamp(1.5rem,2.4vw,2.2rem)"><span class="bn">Safety simulator: কে আগে চলতে পারে?</span><span class="en">Safety simulator: who can run next?</span></h2>
+    <div id="sim" class="sim rv d2"></div>
+  </div>
+  <div class="sf"><span>3 · Worked example</span><span class="sn"></span></div>
+</section>
+
+<!-- 19 REQUEST 1 -->
+<section class="slide warm" data-t="Request P1">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">Request ১</span><span class="en">Request 1</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">P1 চাইল (1, 0, 2)</span><span class="en">P1 asks for (1, 0, 2)</span></h2>
+      <p class="eqline step">(1,0,2) ≤ Need₁ (1,2,2) ✓</p>
+      <p class="eqline step">(1,0,2) ≤ Available (3,3,2) ✓</p>
+      <p class="eqline step">Pretend: Available (2,3,0), Alloc₁ (3,0,2), Need₁ (0,2,0)</p>
+      <p class="eqline step zoom"><span class="pill-ok">GRANT</span> <span class="bn">নতুন অবস্থা safe</span><span class="en">the new state is safe</span></p>
+    </div>
+    <div class="card rv-s d2">
+      <h3><span class="bn">নতুন অবস্থায় safety run</span><span class="en">Safety run on the new state</span></h3>
+      <table class="mx sm" style="margin-top:8px">
+        <tr><th></th><th>Need</th><th>Work after</th></tr>
+        <tr class="step"><td>P1</td><td>0 2 0</td><td>5 3 2</td></tr>
+        <tr class="step"><td>P3</td><td>0 1 1</td><td>7 4 3</td></tr>
+        <tr class="step"><td>P4</td><td>4 3 1</td><td>7 4 5</td></tr>
+        <tr class="step"><td>P0</td><td>7 4 3</td><td>7 5 5</td></tr>
+        <tr class="step ok"><td>P2</td><td>6 0 0</td><td><b>10 5 7</b></td></tr>
+      </table>
+    </div>
+  </div></div>
+  <div class="sf"><span>3 · Worked example</span><span class="sn"></span></div>
+</section>
+
+<!-- 20 REQUESTS 2 & 3 -->
+<section class="slide white" data-t="Requests P4, P0">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">P1-কে দেওয়ার পর · Available (2, 3, 0)</span><span class="en">After P1's grant · Available (2, 3, 0)</span></span></span>
+    <div class="grid g2" style="align-items:start;margin-top:8px">
+      <div class="card rv d1">
+        <h3><span class="bn">Request ২ · P4 চাইল (3, 3, 0)</span><span class="en">Request 2 · P4 asks (3, 3, 0)</span></h3>
+        <p class="eqline step">≤ Need₄ (4,3,1) ✓</p>
+        <p class="eqline step">≤ Available (2,3,0)? <b style="color:var(--no)">A: 3 &gt; 2 ✗</b></p>
+        <p class="eqline step zoom"><span class="pill-w">WAIT</span> <span class="bn">safety চালাতেই হয় না</span><span class="en">no safety run needed</span></p>
+      </div>
+      <div class="card rv d2">
+        <h3><span class="bn">Request ৩ · P0 চাইল (0, 2, 0)</span><span class="en">Request 3 · P0 asks (0, 2, 0)</span></h3>
+        <p class="eqline step">≤ Need₀ (7,4,3) ✓ · ≤ Available (2,3,0) ✓</p>
+        <p class="eqline step">Pretend → Available (2, 1, 0)</p>
+        <p class="eqline step" style="font-size:15px">P0 723 ✗ · P1 020 ✗ (B) · P2 600 ✗ · P3 011 ✗ (C) · P4 431 ✗</p>
+        <p class="eqline step zoom"><span class="pill-no">UNSAFE</span> → <span class="pill-w">WAIT</span> + rollback</p>
+      </div>
+    </div>
+    <div class="note coral step"><span class="bn"><b>আসল মুহূর্ত:</b> resource খালি ছিল, তবু P0 অপেক্ষা করছে। এটাই avoidance: guarantee রক্ষা করা।</span><span class="en"><b>The aha moment:</b> resources were free, yet P0 waits. That is avoidance: keeping the guarantee.</span></div>
+  </div>
+  <div class="sf"><span>3 · Worked example</span><span class="sn"></span></div>
+</section>
+
+<!-- 21 BOARD PROBLEM -->
+<section class="slide white" id="board" data-t="Your turn">
+  <div class="inner" style="justify-content:flex-start">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">বোর্ডে করি</span><span class="en">Work it out</span></span></span>
+    <p class="bigq rv d1" style="max-width:44ch"><span class="bn">মূল অবস্থায় P3 চাইল (0, 1, 0)। Grant নাকি wait?</span><span class="en">In the original state P3 asks for (0, 1, 0). Grant or wait?</span></p>
+    <div class="row rv d2"><button class="sm" data-reveal="#p3ans" data-fx="30"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answer</span></button></div>
+    <div id="p3ans" hidden class="note mint"><span class="bn">≤ Need (0,1,1) ✓, ≤ Available (3,3,2) ✓ → নতুন Available (3,2,2) → P1 (5,2,2) → P3 (7,4,3) → P4 (7,4,5) → P0 (7,5,5) → P2 (10,5,7)। <b>Safe → GRANT</b></span><span class="en">≤ Need (0,1,1) ✓, ≤ Available (3,3,2) ✓ → new Available (3,2,2) → P1 (5,2,2) → P3 (7,4,3) → P4 (7,4,5) → P0 (7,5,5) → P2 (10,5,7). <b>Safe → GRANT</b></span></div>
+    <div class="workspace grid-bg rv d3"><span class="inl"><span class="bn"><kbd>D</kbd> চেপে এখানে সমাধান করো</span><span class="en">Press D and solve here</span></span></div>
+  </div>
+  <div class="sf"><span>3 · Worked example</span><span class="sn"></span></div>
+</section>
+
+<!-- 22 DIVIDER 4 -->
+<section class="slide dark divider" id="s4" data-t="4 Exams">
+  <div class="inner"><div class="dv"><span class="big rv-s">4</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">চতুর্থ ভাগ</span><span class="en">Part four</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">পরীক্ষায় যেভাবে আসে</span><span class="en words">How exams ask it</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 23 EXAM PATTERNS -->
+<section class="slide warm" data-t="Exam patterns">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">লেকচারার, M.Sc., BCS, ব্যাংক</span><span class="en">Lecturer, M.Sc., BCS, bank IT</span></span></span>
+    <h2 class="rv d1"><span class="bn">ছয়টি প্রশ্নের ধরন</span><span class="en">Six question patterns</span></h2>
+    <div class="grid g3" style="margin-top:6px">
+      <div class="card rv d1"><h3>Need / Available / Total</h3><p><span class="bn">দুটি সূত্র দিয়ে টেবিল পূরণ</span><span class="en">Fill the table with the two formulas</span></p></div>
+      <div class="card rv d2"><h3><span class="bn">Safe কিনা?</span><span class="en">Is it safe?</span></h3><p><span class="bn">Work টেবিল + safe sequence</span><span class="en">Work table + a safe sequence</span></p></div>
+      <div class="card rv d3"><h3><span class="bn">Request দেওয়া যাবে?</span><span class="en">Grant the request?</span></h3><p><span class="bn">৪ ধাপ: Need, Available, pretend, safety</span><span class="en">4 steps: Need, Available, pretend, safety</span></p></div>
+      <div class="card rv d3"><h3><span class="bn">ন্যূনতম x</span><span class="en">Minimum x</span></h3><p><span class="bn">x = 0, 1, 2… প্রতিটিতে safety</span><span class="en">Try x = 0, 1, 2… with a safety run each</span></p></div>
+      <div class="card rv d4"><h3>n(k−1)+1</h3><p><span class="bn">একটি resource type-এর ন্যূনতম instance</span><span class="en">Minimum instances of one resource type</span></p></div>
+      <div class="card rv d5"><h3><span class="bn">তত্ত্ব ও viva</span><span class="en">Theory &amp; viva</span></h3><p><span class="bn">কেন বাস্তবে কম ব্যবহার হয়? তুলনা?</span><span class="en">Why rarely used? Compare strategies</span></p></div>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Exams</span><span class="sn"></span></div>
+</section>
+
+<!-- 24 MINIMUM RESOURCES -->
+<section class="slide lilac" data-t="n(k−1)+1">
+  <div class="inner"><div class="split">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">একটি resource type</span><span class="en">Single resource type</span></span></span>
+      <div class="rulebig rv d1" style="margin-top:10px"><span class="k">R</span><p class="defn"><mark>R<sub>min</sub> = n(k − 1) + 1</mark></p></div>
+      <p class="rv d2" style="margin-top:10px"><span class="bn">n = process সংখ্যা, k = প্রত্যেকের সর্বোচ্চ চাহিদা। সবচেয়ে খারাপ অবস্থা: সবাই k−1 ধরে অপেক্ষা করছে; আরও একটি instance পেলেই একজন শেষ করে।</span><span class="en">n = number of processes, k = each one's maximum. Worst case: everyone holds k−1 and waits; one extra instance lets one finish.</span></p>
+      <p class="eqline step">3 processes, k = 2 → 3·1 + 1 = <b>4</b></p>
+      <p class="eqline step">4 processes, k = 3 → 4·2 + 1 = <b>9</b></p>
+    </div>
+    <div class="card rv-s d2">
+      <h3><span class="bn">3 process, k = 2, মোট মাত্র 3 টি</span><span class="en">3 processes, k = 2, only 3 instances</span></h3>
+      <div class="tiles" style="margin-top:10px"><span class="tile hi"><b>1</b><small>P0</small></span><span class="tile hi"><b>1</b><small>P1</small></span><span class="tile hi"><b>1</b><small>P2</small></span><span class="tile dim"><b>0</b><small>free</small></span></div>
+      <p class="mut" style="margin-top:8px"><span class="bn">সবাই আরও 1 টির অপেক্ষায় → deadlock</span><span class="en">Everyone waits for one more → deadlock</span></p>
+      <div class="tiles step" style="margin-top:10px"><span class="tile hi"><b>1</b><small>P0</small></span><span class="tile hi"><b>1</b><small>P1</small></span><span class="tile hi"><b>1</b><small>P2</small></span><span class="tile pl"><b>+1</b><small>free</small></span></div>
+      <p class="step"><span class="bn">৪র্থ টি পেলে P0 শেষ করে 2 টি ফেরত দেয় → সবাই শেষ করে ✓</span><span class="en">With a 4th, P0 finishes and returns 2 → everyone finishes ✓</span></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>4 · Exams</span><span class="sn"></span></div>
+</section>
+
+<!-- 25 MINIMUM X -->
+<section class="slide white" data-t="Minimum x">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">কঠিন ধরন</span><span class="en">Harder variant</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">Available = (x, 3, 2)। ন্যূনতম x?</span><span class="en">Available = (x, 3, 2). Minimum x?</span></h2>
+      <p class="rv d2" style="margin-top:8px"><span class="bn">একই ক্লাসিক Allocation ও Need।</span><span class="en">Same classic Allocation and Need.</span></p>
+      <table class="mx sm rv d2" style="margin-top:10px"><tr><th></th><th>Need</th></tr><tr><td>P0</td><td>7 4 3</td></tr><tr><td>P1</td><td>1 2 2</td></tr><tr><td>P2</td><td class="nd">6 0 0</td></tr><tr><td>P3</td><td>0 1 1</td></tr><tr><td>P4</td><td>4 3 1</td></tr></table>
+    </div>
+    <div class="card rv-s d2">
+      <p class="eqline step">x = 0 → P3 → P1 → P4 → (4,4,5): P0, P2 ✗ <span class="pill-no">unsafe</span></p>
+      <p class="eqline step">x = 1 → P1 → P3 → P4 → (5,4,5): P0, P2 ✗ <span class="pill-no">unsafe</span></p>
+      <p class="eqline step">x = 2 → P1 → P3 → P4 → (6,4,5) → P2 → (9,4,7) → P0 ✓ <span class="pill-ok">safe</span></p>
+      <p class="eqline step zoom"><b><span class="bn">ন্যূনতম x = 2</span><span class="en">Minimum x = 2</span></b></p>
+      <p class="mut step"><span class="bn">বাধা P2-এর 6 টি A।</span><span class="en">The bottleneck is P2's need for 6 A.</span></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>4 · Exams</span><span class="sn"></span></div>
+</section>
+
+<!-- 26 LIMITATIONS + COMPARISON -->
+<section class="slide warm" data-t="Limits & comparison">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">কেন বাস্তবে কম ব্যবহার হয়</span><span class="en">Why real OSs rarely use it</span></span></span>
+      <ul class="rv d1" style="margin-top:10px;line-height:1.7">
+        <li><span class="bn">Max আগে থেকে জানা যায় না</span><span class="en">Maximum claims are rarely known in advance</span></li>
+        <li><span class="bn">Process ও device বদলায়</span><span class="en">Processes and devices change dynamically</span></li>
+        <li><span class="bn">প্রতিটি request-এ O(m·n²)</span><span class="en">O(m·n²) on every request</span></li>
+        <li><span class="bn">Resource খালি থাকলেও অপেক্ষা → কম utilisation</span><span class="en">Waits even when resources are free → low utilisation</span></li>
+        <li><span class="bn">Starvation হতে পারে (aging দিয়ে সমাধান)</span><span class="en">Starvation is possible (fix with aging)</span></li>
+      </ul>
+      <p class="note mint rv d2" style="margin-top:10px"><span class="bn">ব্যবহার: admission control, real-time system, DB lock manager, capacity planning</span><span class="en">Used in: admission control, real-time systems, DB lock managers, capacity planning</span></p>
+    </div>
+    <table class="mx sm rv d2">
+      <tr><th></th><th>Prevention</th><th>Avoidance</th><th>Detection</th></tr>
+      <tr><td style="font-size:14px">Info</td><td style="letter-spacing:0">none</td><td style="letter-spacing:0"><b>Max</b></td><td style="letter-spacing:0">Request</td></tr>
+      <tr><td style="font-size:14px">Acts</td><td style="letter-spacing:0">design</td><td style="letter-spacing:0">each request</td><td style="letter-spacing:0">periodically</td></tr>
+      <tr><td style="font-size:14px">Util.</td><td style="letter-spacing:0">low</td><td style="letter-spacing:0">medium</td><td style="letter-spacing:0">high</td></tr>
+      <tr><td style="font-size:14px">Deadlock</td><td style="letter-spacing:0">never</td><td style="letter-spacing:0">never</td><td style="letter-spacing:0">yes, fixed</td></tr>
+    </table>
+  </div></div>
+  <div class="sf"><span>4 · Exams</span><span class="sn"></span></div>
+</section>
+
+<!-- 27 CODE -->
+<section class="slide white" data-t="C code">
+  <div class="inner"><div class="split" style="align-items:start">
+<pre class="code rv d1"><span class="k">int</span> isSafe(<span class="k">int</span> n, <span class="k">int</span> m, <span class="k">int</span> avail[], <span class="k">int</span> alloc[][M],
+           <span class="k">int</span> need[][M], <span class="k">int</span> seq[]) {
+  <span class="k">int</span> work[M], finish[N] = {0}, count = 0;
+  <span class="k">for</span> (<span class="k">int</span> j = 0; j &lt; m; j++) work[j] = avail[j];
+  <span class="k">while</span> (count &lt; n) {
+    <span class="k">int</span> found = 0;
+    <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; n; i++) {
+      <span class="k">if</span> (finish[i]) <span class="k">continue</span>;
+      <span class="k">int</span> ok = 1;
+      <span class="k">for</span> (<span class="k">int</span> j = 0; j &lt; m; j++)
+        <span class="k">if</span> (need[i][j] &gt; work[j]) { ok = 0; <span class="k">break</span>; }
+      <span class="k">if</span> (ok) {
+        <span class="k">for</span> (<span class="k">int</span> j = 0; j &lt; m; j++) work[j] += alloc[i][j];
+        finish[i] = 1; seq[count++] = i; found = 1;
+      }
+    }
+    <span class="k">if</span> (!found) <span class="k">return</span> 0;   <span class="c">/* nobody can run: unsafe */</span>
+  }
+  <span class="k">return</span> 1;
+}</pre>
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">কোডে লিখলে</span><span class="en">In code</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">Safety check (C)</span><span class="en">Safety check in C</span></h2>
+      <ul class="rv d2" style="margin-top:10px;line-height:1.7">
+        <li><span class="bn">avail কপি করো, বদলাবে না</span><span class="en">Copy avail; never modify it</span></li>
+        <li><span class="bn">component-wise তুলনা</span><span class="en">Compare component-wise</span></li>
+        <li><span class="bn">শেষ হলে Allocation যোগ</span><span class="en">Add Allocation when one finishes</span></li>
+        <li><span class="bn">এক pass-এ কেউ না চললে unsafe</span><span class="en">A pass with no progress → unsafe</span></li>
+      </ul>
+      <div class="note sun rv d3"><span class="bn">Output প্রশ্ন: avail {3}, alloc {3,2,2}, need {4,2,4} → <b>P1 P2 P0</b></span><span class="en">Output question: avail {3}, alloc {3,2,2}, need {4,2,4} → <b>P1 P2 P0</b></span></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>4 · Exams</span><span class="sn"></span></div>
+</section>
+
+<!-- 28 MISTAKES -->
+<section class="slide lilac" data-t="Common mistakes">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নম্বর কাটা যায় যেখানে</span><span class="en">Where marks are lost</span></span></span>
+    <h2 class="rv d1"><span class="bn">সাধারণ ভুল</span><span class="en">Common mistakes</span></h2>
+    <div class="grid g2" style="margin-top:6px">
+      <div class="note coral rv d1"><span class="bn">যোগফল দিয়ে vector তুলনা</span><span class="en">Comparing vectors by their sums</span></div>
+      <div class="note coral rv d2"><span class="bn">Work-এ Max বা Need যোগ করা (যোগ হবে Allocation)</span><span class="en">Adding Max or Need to Work (it is Allocation)</span></div>
+      <div class="note coral rv d3"><span class="bn">Request-এ Need চেক বাদ দেওয়া</span><span class="en">Skipping the Request ≤ Need check</span></div>
+      <div class="note coral rv d3"><span class="bn">Unsafe-কে deadlock বলা</span><span class="en">Calling an unsafe state a deadlock</span></div>
+      <div class="note coral rv d4"><span class="bn">Pretend করার পর rollback না লেখা</span><span class="en">Forgetting to roll back after an unsafe pretend</span></div>
+      <div class="note coral rv d5"><span class="bn">শেষে Work = Total যাচাই না করা</span><span class="en">Not checking that the final Work = Total</span></div>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Exams</span><span class="sn"></span></div>
+</section>
+
+<!-- 28b TRY IT: single resource -->
+<section class="slide white" data-t="Try it: tapes">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">অনুশীলন ১</span><span class="en">Exercise 1</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">12 টি tape drive</span><span class="en">12 tape drives</span></h2>
+      <table class="mx rv d2" style="margin-top:12px">
+        <tr><th></th><th>Max</th><th><span class="bn">ধরে আছে</span><span class="en">Holds</span></th></tr>
+        <tr><td>P0</td><td>10</td><td>5</td></tr><tr><td>P1</td><td>4</td><td>2</td></tr><tr><td>P2</td><td>9</td><td>2</td></tr>
+      </table>
+      <p class="rv d3" style="margin-top:12px"><span class="bn">(a) state কি safe? (b) P2 আরও 1 টি পেলে?</span><span class="en">(a) Is the state safe? (b) What if P2 gets one more?</span></p>
+      <button class="sm rv d4" data-reveal="#ex1" data-fx="20"><span class="bn">উত্তর</span><span class="en">Answer</span></button>
+    </div>
+    <div id="ex1" hidden class="card">
+      <p class="eqline">Available = 12 − 9 = 3 · Need (5, 2, 7)</p>
+      <p class="eqline">(a) P1 → 5 → P0 → 10 → P2 → 12 <span class="pill-ok">safe ⟨P1, P0, P2⟩</span></p>
+      <p class="eqline">(b) Available 2, P2 Need 6: P1 → 4; P0 5 &gt; 4, P2 6 &gt; 4 <span class="pill-no">unsafe</span></p>
+      <p class="mut"><span class="bn">তাই P2-এর অনুরোধ অপেক্ষা করবে।</span><span class="en">So P2's request must wait.</span></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>4 · Practice</span><span class="sn"></span></div>
+</section>
+
+<!-- 28c TRY IT: 4-process safety -->
+<section class="slide warm" data-t="Try it: 4 processes">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">অনুশীলন ২</span><span class="en">Exercise 2</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px">Available = (0, 1, 1)</h2>
+      <table class="mx sm rv d2" style="margin-top:12px">
+        <tr><th></th><th>Allocation</th><th>Max</th></tr>
+        <tr><td>P0</td><td>1 0 0</td><td>3 2 2</td></tr><tr><td>P1</td><td>6 1 2</td><td>6 1 3</td></tr>
+        <tr><td>P2</td><td>2 1 1</td><td>3 1 4</td></tr><tr><td>P3</td><td>0 0 2</td><td>4 2 2</td></tr>
+      </table>
+      <p class="rv d3" style="margin-top:10px"><span class="bn">Need ও Total বের করো। State কি safe?</span><span class="en">Find Need and Total. Is the state safe?</span></p>
+      <button class="sm rv d4" data-reveal="#ex2" data-fx="20"><span class="bn">উত্তর</span><span class="en">Answer</span></button>
+    </div>
+    <div id="ex2" hidden class="card">
+      <p class="eqline">Need: P0 222 · P1 001 · P2 103 · P3 420</p>
+      <p class="eqline">Total = (0,1,1) + (9,2,5) = <b>(9, 3, 6)</b></p>
+      <p class="eqline">(0,1,1) → P1 → (6,2,3) → P2 → (8,3,4) → P3 → (8,3,6) → P0 → (9,3,6)</p>
+      <p class="eqline"><span class="pill-ok">safe ⟨P1, P2, P3, P0⟩</span></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>4 · Practice</span><span class="sn"></span></div>
+</section>
+
+<!-- 28d BOARD 2 -->
+<section class="slide white" data-t="Board: trap request">
+  <div class="inner" style="justify-content:flex-start">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">বোর্ডে করি ২ · অনুশীলন ২-এর অবস্থা</span><span class="en">Work it out 2 · state of Exercise 2</span></span></span>
+    <p class="bigq rv d1" style="max-width:50ch"><span class="bn">P0 চাইল (0,1,0) আর আলাদাভাবে P2 চাইল (0,0,1)। কোনটি grant, কোনটি wait?</span><span class="en">P0 asks (0,1,0); separately, P2 asks (0,0,1). Which is granted, which waits?</span></p>
+    <div class="row rv d2"><button class="sm" data-reveal="#bd2" data-fx="30"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answer</span></button></div>
+    <div id="bd2" hidden class="note mint"><span class="bn">P0: Available (0,0,1) → P1 → (6,1,3) → P2 → (8,2,4) → P3 → (8,2,6) → P0 → (9,3,6) → <b>grant</b>। P2: Available (0,1,0) → কারও Need মেটে না (P1-এর C লাগবে) → <b>unsafe → wait</b>। ফাঁদ: resource খালি, তবু শেষ C টি নিলে P1 আটকে যায়।</span><span class="en">P0: Available (0,0,1) → P1 → (6,1,3) → P2 → (8,2,4) → P3 → (8,2,6) → P0 → (9,3,6) → <b>grant</b>. P2: Available (0,1,0) → nobody's Need fits (P1 needs the C) → <b>unsafe → wait</b>. The trap: the resource is free, but taking the last C blocks P1.</span></div>
+    <div class="workspace grid-bg rv d3"><span class="inl"><span class="bn"><kbd>D</kbd> চেপে এখানে সমাধান করো</span><span class="en">Press D and solve here</span></span></div>
+  </div>
+  <div class="sf"><span>4 · Practice</span><span class="sn"></span></div>
+</section>
+
+<!-- 28e ANSWER CARDS 2 -->
+<section class="slide lilac" data-t="Quick answers">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">দ্রুত যাচাই</span><span class="en">Quick check</span></span></span>
+    <h2 class="rv d1"><span class="bn">উত্তর লিখে যাচাই করো</span><span class="en">Type and check</span></h2>
+    <div class="grid g2" style="align-items:start">
+      <div class="qa rv d2" data-q="needA" data-n="1"></div>
+      <div class="qa rv d3" data-q="totalA" data-n="2"></div>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Practice</span><span class="sn"></span></div>
+</section>
+
+<section class="slide warm" data-t="Quick answers 2">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">দ্রুত যাচাই</span><span class="en">Quick check</span></span></span>
+    <h2 class="rv d1"><span class="bn">আরও দুটি</span><span class="en">Two more</span></h2>
+    <div class="grid g2" style="align-items:start">
+      <div class="qa rv d2" data-q="rmin3" data-n="3"></div>
+      <div class="qa rv d3" data-q="minx" data-n="4"></div>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Practice</span><span class="sn"></span></div>
+</section>
+
+<!-- 29 VIVA FLIP CARDS -->
+<section class="slide white" data-t="Viva">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">ভাইভা বোর্ড</span><span class="en">Viva board</span></span></span>
+    <h2 class="rv d1"><span class="bn">কার্ডে চাপ দিয়ে উত্তর দেখো</span><span class="en">Tap a card for the answer</span></h2>
+    <div class="reasons rv d2">
+      <button class="rs"><div class="in"><div class="f bg-primary"><span class="no">1</span><b><span class="bn">নাম কেন "Banker's"?</span><span class="en">Why "Banker's"?</span></b></div><div class="b"><span class="bn">ব্যাংক এমনভাবে ধার দেয় যাতে সব গ্রাহকের credit limit কোনো এক ক্রমে মেটানো যায়।</span><span class="en">A bank lends so that every customer's credit line can be met in some order.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-hot"><span class="no">2</span><b><span class="bn">Unsafe মানেই deadlock?</span><span class="en">Is unsafe a deadlock?</span></b></div><div class="b"><span class="bn">না। শুধু guarantee নেই; process আগেই ছেড়ে দিতে পারে।</span><span class="en">No. Only the guarantee is gone; processes may release early.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-deep"><span class="no">3</span><b><span class="bn">Detection-এর সাথে পার্থক্য?</span><span class="en">Difference from detection?</span></b></div><div class="b"><span class="bn">Detection Need-এর জায়গায় Request ব্যবহার করে, আর deadlock হওয়ার পরে চলে।</span><span class="en">Detection uses Request instead of Need, and runs after the fact.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-accent"><span class="no">4</span><b><span class="bn">Starvation হতে পারে?</span><span class="en">Can it starve a process?</span></b></div><div class="b"><span class="bn">হ্যাঁ, বড় Need-এর process বারবার অপেক্ষা করতে পারে। Aging বা FIFO দিয়ে সমাধান।</span><span class="en">Yes: a big-Need process may wait repeatedly. Fix with aging or FIFO service.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-primary"><span class="no">5</span><b>Complexity?</b></div><div class="b">O(m·n²) <span class="bn">প্রতিটি request-এ</span><span class="en">per request</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-hot"><span class="no">6</span><b><span class="bn">কে প্রস্তাব করেন?</span><span class="en">Who proposed it?</span></b></div><div class="b"><span class="bn">Edsger W. Dijkstra, 1965, THE operating system-এর জন্য।</span><span class="en">Edsger W. Dijkstra, 1965, for the THE operating system.</span></div></div></button>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Exams</span><span class="sn"></span></div>
+</section>
+
+<!-- 30 ANSWER CARDS -->
+<section class="slide warm" data-t="Try it">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে করো</span><span class="en">Try it yourself</span></span></span>
+    <h2 class="rv d1"><span class="bn">উত্তর লিখে যাচাই করো</span><span class="en">Type and check</span></h2>
+    <div class="grid g2" style="align-items:start">
+      <div class="qa rv d2" data-q="rmin4" data-n="1"></div>
+      <div class="qa rv d3" data-q="tapes" data-n="2"></div>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Practice</span><span class="sn"></span></div>
+</section>
+
+<!-- 31 LEARNING PATH -->
+<section class="slide lilac" id="path" data-t="Learning path">
+  <div class="inner" style="justify-content:flex-start;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+      <div><span class="label"><i></i><span class="inl"><span class="bn">লার্নিং পাথ</span><span class="en">Learning path</span></span></span>
+      <h2 style="font-size:clamp(1.5rem,2.6vw,2.3rem);margin-top:6px"><span class="bn">শেখো → উদাহরণ → চর্চা</span><span class="en">Learn → Example → Practice</span></h2></div>
+      <div class="row"><button class="sm" id="unlockAll"><span class="bn">শিক্ষক মোড: সব খোলো</span><span class="en">Teacher: unlock all</span></button><button class="sm" id="reset"><span class="bn">রিসেট</span><span class="en">Reset</span></button></div>
+    </div>
+    <div class="ws"><nav class="levels" id="levels" data-scroll aria-label="Levels"></nav><div class="panel" id="panel"></div></div>
+  </div>
+</section>
+
+<!-- 32 TIMED CHALLENGE -->
+<section class="slide dark" data-t="Challenge">
+  <div class="inner" id="mockbox"></div>
+  <div class="sf"><span>4 · Practice</span><span class="sn"></span></div>
+</section>
+
+<!-- 33 SUMMARY -->
+<section class="slide white" data-t="Summary">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">এক নজরে</span><span class="en">At a glance</span></span></span>
+    <h2 class="rv d1"><span class="bn">সারাংশ</span><span class="en">Summary</span></h2>
+    <div class="recap rv d2">
+      <div class="bg-primary"><i>✓</i><b><span class="bn">Safe রাখো → deadlock নেই</span><span class="en">Stay safe → no deadlock</span></b></div>
+      <div class="bg-hot"><i>=</i><b>Need = Max − Allocation</b></div>
+      <div class="bg-deep"><i>⚙</i><b>Need ≤ Work → Work += Allocation</b></div>
+      <div class="bg-accent"><i>→</i><b>≤ Need → ≤ Available → pretend → safe?</b></div>
+      <div class="bg-primary"><i>Σ</i><b>R = n(k−1) + 1</b></div>
+      <div class="bg-hot"><i>n²</i><b><span class="bn">O(m·n²); সাধারণ OS-এ কম ব্যবহার</span><span class="en">O(m·n²); rare in general OSs</span></b></div>
+    </div>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 34 CLOSE -->
+<section class="slide dark" data-t="Thanks">
+  <span class="blob" style="width:480px;height:480px;background:var(--accent);top:-170px;left:30%;opacity:.25"></span>
+  <div class="inner" style="align-items:center;text-align:center">
+    <div class="close-logo rv-s"><img data-logo alt=""></div>
+    <h2 style="margin-top:24px"><span class="bn words">কোনো প্রশ্ন? ধন্যবাদ!</span><span class="en words">Any questions? Thank you!</span></h2>
+    <p class="lead rv d4" style="margin:0 auto"><span class="bn">পরের ক্লাস: Resource allocation graph ও deadlock detection</span><span class="en">Next class: resource allocation graphs and deadlock detection</span></p>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>

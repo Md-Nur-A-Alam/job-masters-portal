@@ -1,0 +1,187 @@
+[
+  {
+    "id": "os-disk-01", "type": "mcq", "level": 1,
+    "q": "Which component of disk access time does disk scheduling mainly try to reduce?",
+    "options": ["Rotational latency", "Seek time", "Transfer time", "Controller overhead"],
+    "answer": 1,
+    "explain": "Reordering requests changes how far the arm moves, i.e. **seek time**. Rotational latency depends on RPM and transfer time on the data size, so the OS barely controls them."
+  },
+  {
+    "id": "os-disk-02", "type": "mcq", "level": 1,
+    "q": "The average rotational latency of a 7,200 RPM disk is about:",
+    "options": ["8.33 ms", "4.17 ms", "2.08 ms", "7.2 ms"],
+    "answer": 1,
+    "explain": "One rotation = 60,000/7,200 = 8.333 ms; the average wait is **half a rotation = 4.167 ms**. 8.33 ms is the trap (full rotation)."
+  },
+  {
+    "id": "os-disk-03", "type": "mcq", "level": 1,
+    "q": "Which disk-scheduling algorithm may cause **starvation**?",
+    "options": ["FCFS", "SSTF", "SCAN", "C-LOOK"],
+    "answer": 1,
+    "explain": "SSTF always picks the nearest request, so a far request can wait forever if nearby requests keep arriving, just like SJF in CPU scheduling."
+  },
+  {
+    "id": "os-disk-04", "type": "mcq", "level": 1,
+    "q": "The **elevator algorithm** is another name for:",
+    "options": ["SSTF", "SCAN", "FCFS", "C-LOOK"],
+    "answer": 1,
+    "explain": "SCAN sweeps to one end serving requests, then reverses, like a lift."
+  },
+  {
+    "id": "os-disk-05", "type": "mcq", "level": 2,
+    "q": "Queue 98, 183, 37, 122, 14, 124, 65, 67; head at 53; cylinders 0–199. Total head movement under **SSTF** is:",
+    "options": ["208", "236", "299", "640"],
+    "answer": 1,
+    "explain": "53→65→67→37→14→98→122→124→183 = 12+2+30+23+84+24+2+59 = **236**. 208 is LOOK moving towards 0 (also an SSTF-beating path); 640 is FCFS."
+  },
+  {
+    "id": "os-disk-06", "type": "mcq", "level": 2,
+    "q": "Same queue (98, 183, 37, 122, 14, 124, 65, 67), head 53, cylinders 0–199, head moving towards **199**. Total head movement under **LOOK** is:",
+    "options": ["331", "299", "236", "322"],
+    "answer": 1,
+    "explain": "LOOK: 53→…→183 then back to 14: (183−53)+(183−14) = 130+169 = **299**. 331 is SCAN (goes to 199); 322 is C-LOOK with the jump counted."
+  },
+  {
+    "id": "os-disk-07", "type": "mcq", "level": 2,
+    "q": "In **C-LOOK**, after serving the highest pending request the head:",
+    "options": ["Reverses and serves requests on the way down", "Goes to cylinder 0 and then serves upward", "Jumps to the lowest pending request and serves upward", "Stops until new requests arrive"],
+    "answer": 2,
+    "explain": "C-LOOK jumps to the **lowest pending request**, not to cylinder 0 (that is C-SCAN), and serves only in the upward direction."
+  },
+  {
+    "id": "os-disk-08", "type": "mcq", "level": 2,
+    "q": "An array has six 2 TB disks in **RAID 5**. Usable capacity is:",
+    "options": ["12 TB", "10 TB", "8 TB", "6 TB"],
+    "answer": 1,
+    "explain": "RAID 5 = (n−1)C = 5 × 2 = **10 TB**. 12 = RAID 0, 8 = RAID 6, 6 = RAID 1/10."
+  },
+  {
+    "id": "os-disk-09", "type": "mcq", "level": 2,
+    "q": "Which RAID level can survive the failure of **any two** disks?",
+    "options": ["RAID 0", "RAID 1", "RAID 5", "RAID 6"],
+    "answer": 3,
+    "explain": "RAID 6 stores two independent parities (P and Q). RAID 10 survives two failures only if they are in different mirror pairs, so it is not 'any two'."
+  },
+  {
+    "id": "os-disk-10", "type": "mcq", "level": 3,
+    "q": "In RAID 4, what is the main bottleneck that RAID 5 removes?",
+    "options": ["All writes must update the single dedicated parity disk", "Reads must access every disk", "Mirroring doubles the storage cost", "Bit-level striping needs synchronised spindles"],
+    "answer": 0,
+    "explain": "RAID 4 keeps all parity on one disk, so every write hits it. RAID 5 **distributes** parity across all disks, spreading the write load."
+  },
+  {
+    "id": "os-disk-11", "type": "mcq", "level": 3,
+    "q": "For NVMe SSDs, Linux typically uses which I/O scheduler?",
+    "options": ["SSTF", "C-SCAN", "none / NOOP (FIFO with merging)", "LOOK"],
+    "answer": 2,
+    "explain": "SSDs have no arm and no rotation, so seek-based ordering gives no benefit; a simple FIFO ('none') avoids extra CPU cost."
+  },
+  {
+    "id": "os-disk-12", "type": "truefalse", "level": 1,
+    "q": "SSTF always gives the minimum possible total head movement.",
+    "answer": false,
+    "explain": "SSTF is greedy. For the textbook queue it gives 236, but 53→37→14→65→67→98→122→124→183 gives 208."
+  },
+  {
+    "id": "os-disk-13", "type": "truefalse", "level": 1,
+    "q": "In C-SCAN, requests are serviced on the return trip from the last cylinder to cylinder 0.",
+    "answer": false,
+    "explain": "C-SCAN serves in **one direction only**. The return sweep serves nothing; that is what makes waiting times uniform."
+  },
+  {
+    "id": "os-disk-14", "type": "truefalse", "level": 2,
+    "q": "RAID 1 and RAID 5 both protect against accidental deletion of a file by the user.",
+    "answer": false,
+    "explain": "RAID mirrors or reconstructs blocks, so a deletion is applied to every copy. RAID is **not a backup**."
+  },
+  {
+    "id": "os-disk-15", "type": "truefalse", "level": 2,
+    "q": "LOOK never moves the head further than SCAN does for the same queue, head position and direction.",
+    "answer": true,
+    "explain": "LOOK follows the same order as SCAN but turns at the last request instead of the disk edge, so it travels the same or less (equal only when a request is at the edge)."
+  },
+  {
+    "id": "os-disk-16", "type": "numerical", "level": 2, "marks": 10,
+    "q": "A disk has cylinders 0–199. The head is at **50** and moving towards **higher** cylinders. Queue: **176, 79, 34, 60, 92, 11, 41, 114**. Find the total head movement for FCFS, SSTF, SCAN, C-SCAN, LOOK and C-LOOK. State your convention.",
+    "answer": "Convention: SCAN/C-SCAN go to cylinder 199; the C-SCAN return (199→0) and the C-LOOK jump are counted, with the other value also given.\n\n| Algorithm | Order | Total |\n|---|---|---|\n| FCFS | 50→176→79→34→60→92→11→41→114 | **510** |\n| SSTF | 50→41→34→11→60→79→92→114→176 | **204** |\n| SCAN | 50→60→79→92→114→176→199→41→34→11 | (199−50)+(199−11) = **337** |\n| C-SCAN | 50→…→176→199→0→11→34→41 | 149+199+41 = **389** (190 without return) |\n| LOOK | 50→…→176→41→34→11 | (176−50)+(176−11) = **291** |\n| C-LOOK | 50→…→176→11→34→41 | 126+165+30 = **321** (156 without jump) |",
+    "explain": "Marks: 1 for convention, about 1.5 per algorithm for order + sum. Check SSTF at 50: 41 is 9 away, 60 is 10 away, so 41 first. Totals verified with a simulator."
+  },
+  {
+    "id": "os-disk-17", "type": "numerical", "level": 2, "marks": 5,
+    "q": "Queue 98, 183, 37, 122, 14, 124, 65, 67; head 53; cylinders 0–199; the head is moving towards **0**. Find total head movement for SCAN and LOOK, and the seek time for each if moving one cylinder takes 0.1 ms.",
+    "answer": "**SCAN (down):** 53→37→14→**0**→65→67→98→122→124→183 = 53 + 183 = **236 cylinders** → 236 × 0.1 = **23.6 ms**.\n\n**LOOK (down):** 53→37→14→65→…→183 = (53−14) + (183−14) = 39 + 169 = **208 cylinders** → **20.8 ms**.",
+    "explain": "Moving down, SCAN must touch cylinder 0 before reversing. This is Silberschatz's own SCAN example (236)."
+  },
+  {
+    "id": "os-disk-18", "type": "numerical", "level": 2, "marks": 4,
+    "q": "A disk spins at 10,000 RPM, has an average seek time of 5 ms and 400 sectors of 512 bytes per track. Find (a) the average time to read one 4 KiB block stored in 8 consecutive sectors, (b) the time if the 8 sectors are scattered randomly on different tracks.",
+    "answer": "One rotation = 60,000/10,000 = 6 ms; average latency = 3 ms; one sector transfer = 6/400 = 0.015 ms.\n\n(a) 5 + 3 + 8 × 0.015 = **8.12 ms**.\n\n(b) Each sector costs 5 + 3 + 0.015 = 8.015 ms → 8 × 8.015 = **64.12 ms**.",
+    "explain": "Shows why contiguous allocation and good scheduling matter: scattered blocks pay seek + latency every time (about 8× slower here)."
+  },
+  {
+    "id": "os-disk-19", "type": "numerical", "level": 2, "marks": 3,
+    "q": "A disk has 8 surfaces, 1,024 tracks per surface, 256 sectors per track and 512 bytes per sector. Find the capacity and the number of bits needed to address a sector. If it rotates at 7,200 RPM, what is its sustained transfer rate?",
+    "answer": "Capacity = 8 × 1024 × 256 × 512 = 1,073,741,824 B = **1 GiB**.\nSectors = 2³ × 2¹⁰ × 2⁸ = 2²¹ → **21 bits**.\nTransfer rate = 256 × 512 B per rotation × 120 rotations/s = 15,728,640 B/s = **15 MiB/s**.",
+    "explain": "Write each factor as a power of two to get the address bits quickly."
+  },
+  {
+    "id": "os-disk-20", "type": "numerical", "level": 1, "marks": 3,
+    "q": "Five 4 TB disks are available. Find usable capacity for RAID 0, RAID 5 and RAID 6, and the number of disk failures each tolerates.",
+    "answer": "| Level | Usable | Tolerates |\n|---|---|---|\n| RAID 0 | 5 × 4 = **20 TB** | 0 |\n| RAID 5 | 4 × 4 = **16 TB** | 1 |\n| RAID 6 | 3 × 4 = **12 TB** | 2 |",
+    "explain": "RAID 5 gives up one disk's worth of space to parity, RAID 6 two."
+  },
+  {
+    "id": "os-disk-21", "type": "short", "level": 1, "marks": 2,
+    "q": "Define seek time, rotational latency and transfer time.",
+    "answer": "- **Seek time:** time to move the arm to the cylinder holding the data.\n- **Rotational latency:** time for the required sector to rotate under the head (average = half a rotation).\n- **Transfer time:** time for the sector(s) to pass under the head while data is read or written.\n\nAccess time = seek + rotational latency + transfer.",
+    "explain": "Examiners look for the order of events and the 'half a rotation' average."
+  },
+  {
+    "id": "os-disk-22", "type": "short", "level": 2, "marks": 2,
+    "q": "Why does C-SCAN give a more uniform waiting time than SCAN?",
+    "answer": "In SCAN, after the head turns at one end, the cylinders it has just passed get served again soon, while those at the far end wait almost two sweeps. C-SCAN always sweeps in one direction and returns without serving, so every cylinder is visited once per cycle at roughly equal intervals.",
+    "explain": "Key phrase: 'treats the cylinders as a circular list'."
+  },
+  {
+    "id": "os-disk-23", "type": "short", "level": 2, "marks": 3,
+    "q": "Explain how RAID 5 recovers a lost block, with a 4-bit example.",
+    "answer": "Parity P = D1 ⊕ D2 ⊕ D3. Example: D1 = 1010, D2 = 0110, D3 = 1100 → P = 0000. If D2's disk fails: D2 = D1 ⊕ D3 ⊕ P = 1010 ⊕ 1100 ⊕ 0000 = **0110** ✓.",
+    "explain": "XOR of all surviving blocks in the stripe (data + parity) rebuilds the missing one."
+  },
+  {
+    "id": "os-disk-24", "type": "written", "level": 2, "marks": 10,
+    "q": "Describe FCFS, SSTF, SCAN, C-SCAN, LOOK and C-LOOK disk scheduling. Using the queue 98, 183, 37, 122, 14, 124, 65, 67 with the head at 53 (cylinders 0–199, moving towards 199), compute the total head movement for each and compare them.",
+    "answer": "**Definitions:** FCFS serves in arrival order; SSTF serves the nearest request; SCAN sweeps to the disk end and reverses; C-SCAN sweeps one way, returns to 0 without serving; LOOK and C-LOOK are SCAN/C-SCAN that turn at the last request.\n\n| Algorithm | Order | Total |\n|---|---|---|\n| FCFS | 53→98→183→37→122→14→124→65→67 | **640** |\n| SSTF | 53→65→67→37→14→98→122→124→183 | **236** |\n| SCAN | 53→65→67→98→122→124→183→199→37→14 | **331** |\n| C-SCAN | 53→…→183→199→0→14→37 | **382** (183 without return) |\n| LOOK | 53→…→183→37→14 | **299** |\n| C-LOOK | 53→…→183→14→37 | **322** (153 without jump) |\n\n**Comparison:** FCFS is fair but slow. SSTF is low but can starve. SCAN/LOOK avoid starvation; C-SCAN/C-LOOK give the most uniform wait. LOOK variants save the trip to the disk edge. For SSDs FCFS is enough.",
+    "explain": "Marks: definitions 3, computations 5 (state direction and convention), comparison 2."
+  },
+  {
+    "id": "os-disk-25", "type": "written", "level": 3, "marks": 8,
+    "q": "Compare RAID levels 0, 1, 5, 6 and 10 with respect to technique, minimum disks, usable capacity, fault tolerance and write performance. Which would you choose for (a) a video-editing scratch disk, (b) a database server, (c) a 12-disk archive?",
+    "answer": "| Level | Technique | Min | Usable | Tolerates | Writes |\n|---|---|---|---|---|---|\n| 0 | Striping | 2 | nC | 0 | Fastest |\n| 1 | Mirroring | 2 | nC/2 | 1 per pair | 2 writes |\n| 5 | Striping + distributed parity | 3 | (n−1)C | 1 | 4 I/Os per small write |\n| 6 | Striping + 2 parities | 4 | (n−2)C | any 2 | 6 I/Os per small write |\n| 10 | Stripe of mirrors | 4 | nC/2 | 1 per pair | 2 writes, fast |\n\n(a) **RAID 0**: speed, data is temporary. (b) **RAID 10**: fast random writes and good fault tolerance. (c) **RAID 6**: high capacity efficiency (10/12) and survives a second failure during a long rebuild.",
+    "explain": "Justify each choice; RAID 5 for (c) loses marks because a second failure during rebuild of large disks is a real risk."
+  },
+  {
+    "id": "os-disk-26", "type": "viva", "level": 1,
+    "q": "What is the difference between SCAN and LOOK?",
+    "answer": "SCAN moves the head all the way to the end of the disk before reversing; LOOK reverses as soon as there are no more requests in the current direction.",
+    "explain": "One-line answer is enough; add that LOOK saves the useless trip to the edge."
+  },
+  {
+    "id": "os-disk-27", "type": "viva", "level": 2,
+    "q": "When you compute C-SCAN total head movement, do you count the return from the last cylinder to cylinder 0?",
+    "answer": "It depends on the convention. The arm physically travels, so many books and exam keys count it (382 for the textbook queue moving up); others treat it as a fast return and leave it out (183). I always state which convention I use and can give both.",
+    "explain": "The examiner checks that you know both conventions exist."
+  },
+  {
+    "id": "os-disk-28", "type": "viva", "level": 2,
+    "q": "Is disk scheduling still relevant now that most laptops use SSDs?",
+    "answer": "Much less for SSDs (no seek, no rotation), where Linux uses 'none' or a FIFO. It is still relevant for HDDs in servers, NAS and backup storage, and fairness ideas (deadlines, per-process queues like BFQ) are still used for SSDs.",
+    "explain": "Shows awareness of modern practice."
+  },
+  {
+    "id": "os-disk-29", "type": "demo", "level": 2,
+    "q": "**Teaching demo (5 min):** teach SCAN vs C-SCAN to a class using the queue 98, 183, 37, 122, 14, 124, 65, 67 with head 53.",
+    "answer": "1. Draw the cylinder axis 0–199 on the board and mark the head at 53 and all requests.\n2. Lift analogy: SCAN goes up serving 65, 67, 98, 122, 124, 183, reaches 199, comes back for 37, 14 → 146 + 185 = **331**.\n3. Ask: 'Who waited longest?' Requests at 14 and 37 waited a full trip up and partly down.\n4. C-SCAN: same upward sweep, then a dotted return 199→0 serving nothing, then 14, 37 → 146 + 199 + 37 = **382** (or 183 if the return is not counted).\n5. Conclude: C-SCAN moves more but gives every cylinder a uniform wait.",
+    "explain": "Judged on: one clear picture, a question to the class, both totals and the convention stated."
+  }
+]

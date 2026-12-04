@@ -1,0 +1,47 @@
+/* Banker's deck: matrices, code, simulator */
+.mx{border-collapse:separate;border-spacing:0;font:600 18px var(--font-body);background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mx th{background:var(--primary);color:#fff;font:800 15px var(--font-display);padding:8px 16px;letter-spacing:.02em}
+.mx td{padding:7px 16px;border-top:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums;letter-spacing:.12em}
+.mx td:first-child{font:800 17px var(--font-display);color:var(--primary);letter-spacing:0}
+.mx .nd{color:var(--hot);font-weight:800}
+.mx tr.ok td{background:var(--ok-soft)}
+.mx.sm td,.mx.sm th{padding:5px 12px;font-size:15px}
+pre.code{margin:0;background:var(--deep);color:#e9eef7;border-radius:16px;padding:16px 20px;font:500 14.5px/1.5 ui-monospace,Consolas,monospace;overflow:auto;text-align:left;white-space:pre}
+pre.code .c{color:#8fa3bf}pre.code .k{color:var(--accent)}
+.algo{font:600 17px/1.65 ui-monospace,Consolas,monospace;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px;text-align:left;white-space:pre}
+.algo b{color:var(--hot)}
+.vecbig{font:800 30px var(--font-display);color:var(--primary);letter-spacing:.06em}
+.pill-ok,.pill-no,.pill-w{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:800;font-size:.85em}
+.pill-ok{background:var(--ok-soft);color:var(--ok)}.pill-no{background:var(--no-soft);color:var(--no)}.pill-w{background:var(--accent-soft);color:var(--accent-ink)}
+.sim{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}
+.sim .procs{display:grid;gap:8px}
+.sim .pr{display:grid;grid-template-columns:70px 1fr 1fr 110px;align-items:center;gap:8px;padding:8px 12px;border-radius:14px;background:var(--paper);border:1px solid var(--line);font:600 16px var(--font-body);font-variant-numeric:tabular-nums;cursor:pointer;text-align:center}
+.sim .pr b{font:800 18px var(--font-display);color:var(--primary)}
+.sim .pr.done{background:var(--ok-soft);border-color:var(--ok);cursor:default}
+.sim .pr.can{box-shadow:0 0 0 2px var(--accent) inset}
+.sim .hd{display:grid;grid-template-columns:70px 1fr 1fr 110px;gap:8px;padding:0 12px;font:800 12px var(--font-display);text-transform:uppercase;letter-spacing:.08em;color:var(--mut);text-align:center}
+.sim .work{font:800 40px var(--font-display);color:var(--primary);letter-spacing:.08em}
+.sim .seq{display:flex;flex-wrap:wrap;gap:6px;min-height:34px}
+.sim .seq span{background:var(--primary);color:#fff;border-radius:999px;padding:3px 12px;font-weight:800}
+.sim .verdict{font:800 20px var(--font-display)}
+.regions{width:100%;max-height:50vh}
+.flowrow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.flowrow .card{flex:1;min-width:170px;padding:14px 16px}
+.flowrow .arrow{align-self:center;font-size:26px;color:var(--mut)}
+.sim button.sm.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* when a board answer is revealed, shrink the writing area so the slide still fits */
+.inner > [id]:not([hidden]) ~ .workspace{min-height:56px;height:56px;padding:8px}
+/* Socket & VM deck: call sequencer, figures */
+.fig{width:100%;max-height:58vh}
+.seqr{display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:14px;align-items:start}
+.seqr .side{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:8px}
+.seqr .side h3{margin:0;font-size:17px}
+.seqr .side .st{font:700 13px var(--font-body);color:var(--mut)}
+.seqr .calls{display:flex;flex-wrap:wrap;gap:6px}
+.seqr .calls button{font:700 15px ui-monospace,Consolas,monospace;padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seqr .calls button:hover{border-color:var(--primary)}
+.seqr .calls button.done{background:var(--ok);border-color:var(--ok);color:#fff;cursor:default}
+.seqr .log{font:500 13.5px/1.5 ui-monospace,Consolas,monospace;background:var(--deep);color:#e9eef7;border-radius:16px;padding:12px 16px;height:300px;overflow:auto;white-space:pre-wrap}
+.seqr .log .s{color:var(--accent)}.seqr .log .w{color:#ffb3b3}
+.seqr button.sm.on{background:var(--primary);color:#fff;border-color:var(--primary)}

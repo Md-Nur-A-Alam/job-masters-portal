@@ -1,0 +1,302 @@
+[
+ {
+  "id": "os-fork-01",
+  "type": "mcq",
+  "level": 1,
+  "q": "In the child process, `fork()` returns:",
+  "options": [
+   "The parent's PID",
+   "The child's own PID",
+   "0",
+   "−1"
+  ],
+  "answer": 2,
+  "explain": "fork() returns 0 in the child, the child's PID in the parent, and −1 on failure. The child gets its parent's PID with getppid()."
+ },
+ {
+  "id": "os-fork-02",
+  "type": "mcq",
+  "level": 1,
+  "q": "How many processes exist in total after `fork(); fork(); fork();` (including the original)?",
+  "options": [
+   "3",
+   "6",
+   "7",
+   "8"
+  ],
+  "answer": 3,
+  "explain": "Each fork doubles the processes: 2³ = **8** in total, of which 7 are new. 7 is the trap answer when the question says \"total\"."
+ },
+ {
+  "id": "os-fork-03",
+  "type": "mcq",
+  "level": 2,
+  "q": "How many times is \"x\" printed?\n\n~~~c\nfor (int i = 0; i < 3; i++) {\n    fork();\n    printf(\"x\\n\");\n}\n~~~",
+  "options": [
+   "3",
+   "8",
+   "14",
+   "24"
+  ],
+  "answer": 2,
+  "explain": "After the fork in iteration 0, 1, 2 there are 2, 4, 8 processes, each printing once: 2 + 4 + 8 = **14** = 2ⁿ⁺¹ − 2. 8 is the number of processes at the end."
+ },
+ {
+  "id": "os-fork-04",
+  "type": "mcq",
+  "level": 2,
+  "q": "How many processes (including the original) result from `fork() && fork() || fork();`?",
+  "options": [
+   "3",
+   "4",
+   "5",
+   "8"
+  ],
+  "answer": 2,
+  "explain": "Parse as (fork() && fork()) || fork(). The original's first child skips fork#2 and runs fork#3; the second child (fork#2 = 0) also runs fork#3; the original skips fork#3. Total **5**."
+ },
+ {
+  "id": "os-fork-05",
+  "type": "mcq",
+  "level": 3,
+  "q": "How many processes (including the original) result from `fork() || fork() && fork();`?",
+  "options": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "answer": 1,
+  "explain": "&& binds tighter: fork() || (fork() && fork()). The parent short-circuits; the first child forks twice along one branch only → total **4**."
+ },
+ {
+  "id": "os-fork-06",
+  "type": "mcq",
+  "level": 2,
+  "q": "What does the program print (stdout is a terminal)?\n\n~~~c\nint x = 10;\nif (fork() == 0) { x += 5; printf(\"%d \", x); exit(0); }\nwait(NULL);\nprintf(\"%d\\n\", x);\n~~~",
+  "options": [
+   "15 15",
+   "15 10",
+   "10 15",
+   "15 5"
+  ],
+  "answer": 1,
+  "explain": "The child changes its own copy (15) and exits (exit flushes its buffer); the parent waits and prints its unchanged x = 10. Memory is copied, not shared."
+ },
+ {
+  "id": "os-fork-07",
+  "type": "mcq",
+  "level": 1,
+  "q": "A process that has terminated but whose parent has not yet called `wait()` is called:",
+  "options": [
+   "Orphan",
+   "Zombie",
+   "Daemon",
+   "Idle process"
+  ],
+  "answer": 1,
+  "explain": "Zombie (defunct): only its process-table entry and exit status remain. An orphan is a running process whose parent has died."
+ },
+ {
+  "id": "os-fork-08",
+  "type": "mcq",
+  "level": 2,
+  "q": "Which IPC model requires a system call for **every** data transfer?",
+  "options": [
+   "Shared memory",
+   "Message passing",
+   "Both",
+   "Neither"
+  ],
+  "answer": 1,
+  "explain": "In message passing every send/receive goes through the kernel. Shared memory needs system calls only to set up the region."
+ },
+ {
+  "id": "os-fork-09",
+  "type": "mcq",
+  "level": 2,
+  "q": "In the `in`/`out` bounded-buffer solution with BUFFER_SIZE = 10, the maximum number of items the buffer can hold is:",
+  "options": [
+   "10",
+   "9",
+   "11",
+   "5"
+  ],
+  "answer": 1,
+  "explain": "Full is (in+1) % N == out, so one slot is always empty: **N − 1 = 9**."
+ },
+ {
+  "id": "os-fork-10",
+  "type": "mcq",
+  "level": 2,
+  "q": "For `int fd[2]; pipe(fd);`, which statement is correct?",
+  "options": [
+   "fd[0] is the write end, fd[1] the read end",
+   "fd[0] is the read end, fd[1] the write end",
+   "Both ends are bidirectional",
+   "Ordinary pipes can connect unrelated processes"
+  ],
+  "answer": 1,
+  "explain": "fd[0] read, fd[1] write (like stdin 0 / stdout 1). Ordinary pipes are one-way and need a parent-child relationship; named pipes (FIFOs) work between unrelated processes."
+ },
+ {
+  "id": "os-fork-11",
+  "type": "truefalse",
+  "level": 1,
+  "q": "After a successful `execlp()` call, the statements that follow it in the same process are executed after the new program finishes.",
+  "answer": false,
+  "explain": "exec replaces the whole program image; on success it never returns, so the following statements never run."
+ },
+ {
+  "id": "os-fork-12",
+  "type": "truefalse",
+  "level": 1,
+  "q": "An orphan process in Linux is adopted by init/systemd (PID 1) or a subreaper.",
+  "answer": true,
+  "explain": "Reparenting ensures somebody calls wait() for it later, so it does not remain a zombie forever."
+ },
+ {
+  "id": "os-fork-13",
+  "type": "truefalse",
+  "level": 2,
+  "q": "Shared memory is generally faster than message passing because after the region is set up no kernel involvement is needed for each access.",
+  "answer": true,
+  "explain": "Accesses are ordinary memory reads/writes; message passing copies data through system calls."
+ },
+ {
+  "id": "os-fork-14",
+  "type": "truefalse",
+  "level": 2,
+  "q": "`printf(\"hello\\n\"); fork();` always prints hello exactly once, whatever stdout is connected to.",
+  "answer": false,
+  "explain": "On a terminal stdout is line-buffered, so it is flushed before fork → once. Redirected to a file or pipe it is fully buffered; the unflushed buffer is copied into the child → printed **twice**."
+ },
+ {
+  "id": "os-fork-15",
+  "type": "truefalse",
+  "level": 3,
+  "q": "In a zero-capacity message link, the sender must block until the receiver receives the message.",
+  "answer": true,
+  "explain": "No message can wait in the link, so send and receive must meet: a rendezvous."
+ },
+ {
+  "id": "os-fork-16",
+  "type": "output",
+  "level": 2,
+  "marks": 3,
+  "q": "How many processes are created (not counting the original) and how many times is \"A\" printed?\n\n~~~c\nfork();\nif (fork() == 0)\n    fork();\nprintf(\"A\\n\");\n~~~",
+  "answer": "The first fork gives 2 processes. Each executes `if (fork() == 0) fork();`: the fork makes 2, and only the child forks again, so each process becomes 3.\n\nTotal = 2 × 3 = **6** processes, **5 created**, \"A\" printed **6** times.",
+  "explain": "Treat independent stages as multipliers. Verified by enumerating all fork-return sequences."
+ },
+ {
+  "id": "os-fork-17",
+  "type": "output",
+  "level": 2,
+  "marks": 3,
+  "q": "How many times is \"-\" printed (stdout to a terminal)?\n\n~~~c\nfor (int i = 0; i < 2; i++) {\n    fork();\n    printf(\"-\");\n}\n~~~",
+  "answer": "**8**. There are 4 processes at the end. Because \"-\" has no newline it stays in the stdio buffer; the child created in iteration 1 inherits the buffer that already holds the iteration-0 dash. Each of the 4 processes therefore flushes \"--\" at exit: 4 × 2 = 8.\n\nWith `printf(\"-\\n\")` on a terminal the answer would be 2 + 4 = **6**.",
+  "explain": "Classic buffering trap. Without the buffer effect students answer 6."
+ },
+ {
+  "id": "os-fork-18",
+  "type": "output",
+  "level": 3,
+  "marks": 4,
+  "q": "How many processes exist in total, and how many times are \"C\" and \"P\" printed?\n\n~~~c\nfork();\nfork();\nif (fork() == 0) printf(\"C\\n\");\nelse             printf(\"P\\n\");\n~~~",
+  "answer": "After two forks: 4 processes. Each executes the third fork, giving 8 processes. In each pair the child (return 0) prints C and the parent prints P.\n\nTotal **8** processes; **C × 4**, **P × 4**.",
+  "explain": "The order of lines is not determined (no wait), only the counts."
+ },
+ {
+  "id": "os-fork-19",
+  "type": "output",
+  "level": 2,
+  "marks": 3,
+  "q": "How many processes are created (excluding the original) by each loop?\n\n(a) `for (i = 0; i < 3; i++) if (fork() == 0) break;`\n\n(b) `for (i = 0; i < 3; i++) if (fork() > 0) break;`",
+  "answer": "(a) Every child breaks at once; only the original keeps looping → a **fan** of **3** children (4 processes).\n\n(b) Every parent breaks; each child continues → a **chain** P → C1 → C2 → C3: **3** created (4 processes).",
+  "explain": "Break patterns give n + 1 processes, not 2ⁿ."
+ },
+ {
+  "id": "os-fork-20",
+  "type": "code",
+  "level": 2,
+  "marks": 6,
+  "q": "Write a C program in which the parent sends the string \"Hello child\" to its child through an ordinary pipe, the child prints it, and the parent waits for the child.",
+  "answer": "~~~c\n#include <stdio.h>\n#include <string.h>\n#include <unistd.h>\n#include <sys/wait.h>\n\nint main(void) {\n    int fd[2]; char buf[64];\n    if (pipe(fd) == -1) { perror(\"pipe\"); return 1; }\n    pid_t pid = fork();\n    if (pid < 0) { perror(\"fork\"); return 1; }\n    if (pid == 0) {                 /* child reads */\n        close(fd[1]);\n        ssize_t n = read(fd[0], buf, sizeof buf - 1);\n        buf[n > 0 ? n : 0] = '\\0';\n        printf(\"child got: %s\\n\", buf);\n        close(fd[0]);\n    } else {                        /* parent writes */\n        close(fd[0]);\n        const char *msg = \"Hello child\";\n        write(fd[1], msg, strlen(msg));\n        close(fd[1]);\n        wait(NULL);\n    }\n    return 0;\n}\n~~~\n\nOutput: `child got: Hello child`",
+  "explain": "Marks: pipe() before fork (2), correct ends closed (1), read/write with lengths (2), wait (1). Creating the pipe after fork is a common fatal error."
+ },
+ {
+  "id": "os-fork-21",
+  "type": "short",
+  "level": 2,
+  "q": "Differentiate between a zombie and an orphan process.",
+  "answer": "| | Zombie | Orphan |\n|---|---|---|\n| Who terminated | the child | the parent |\n| Running? | no, only its process-table entry | yes |\n| Cause | parent has not called wait() | parent exited first |\n| Cleanup | parent's wait(), or init after the parent dies | adopted and later reaped by init (PID 1) |",
+  "explain": "One-line definitions plus who cleans up each earns full marks."
+ },
+ {
+  "id": "os-fork-22",
+  "type": "short",
+  "level": 2,
+  "q": "State three design issues of message passing and the options for each.",
+  "answer": "1. **Naming:** direct (`send(P, m)`, `receive(Q, m)`) or indirect via mailboxes/ports.\n2. **Synchronisation:** blocking or non-blocking send; blocking or non-blocking receive (blocking both = rendezvous).\n3. **Buffering:** zero, bounded or unbounded capacity queue.",
+  "explain": "Silberschatz's three axes; one example each is enough."
+ },
+ {
+  "id": "os-fork-23",
+  "type": "numerical",
+  "level": 2,
+  "marks": 3,
+  "q": "A bounded buffer of size N = 10 uses `in` and `out`. Find the number of items when (a) in = 3, out = 7; (b) in = 7, out = 3; (c) in = 6, out = 7. Is any of them full?",
+  "answer": "Items = (in − out + N) % N.\n\n(a) (3 − 7 + 10) % 10 = **6**\n(b) (7 − 3 + 10) % 10 = **4**\n(c) (6 − 7 + 10) % 10 = **9**; (6 + 1) % 10 = 7 = out → **full**.",
+  "explain": "Maximum is N − 1 = 9, so (c) is full. Forgetting the + N gives negative counts."
+ },
+ {
+  "id": "os-fork-24",
+  "type": "written",
+  "level": 2,
+  "marks": 10,
+  "q": "Explain process creation in UNIX using fork(), exec() and wait() with a program. What are zombie and orphan processes? How many processes does `for (i = 0; i < n; i++) fork();` create?",
+  "answer": "**fork()** creates a child that is a copy-on-write duplicate of the parent; both continue after the call; it returns 0 to the child, the child's PID to the parent, −1 on error. **exec()** replaces the program of the calling process (PID unchanged) and does not return on success. **wait()** blocks the parent until a child exits and collects its status.\n\n~~~c\npid_t pid = fork();\nif (pid == 0) { execlp(\"ls\", \"ls\", NULL); exit(1); }\nelse if (pid > 0) { wait(NULL); printf(\"Child complete\\n\"); }\n~~~\n\n**Zombie:** child terminated, parent not yet waited; only its PCB entry stays (state Z). **Orphan:** parent terminated while child runs; adopted by init (PID 1).\n\n**Loop:** each iteration doubles the processes → **2ⁿ** processes in total, **2ⁿ − 1** created (n = 3: 8 total, 7 created).",
+  "explain": "Marks: three calls with return values 4, program 3, zombie/orphan 2, count 1."
+ },
+ {
+  "id": "os-fork-25",
+  "type": "written",
+  "level": 3,
+  "marks": 10,
+  "q": "Compare shared memory and message passing. Write the bounded-buffer producer and consumer code using shared memory and explain the full and empty conditions. Why can it hold only BUFFER_SIZE − 1 items?",
+  "answer": "| | Shared memory | Message passing |\n|---|---|---|\n| Kernel | setup only | every message |\n| Speed | fast | slower |\n| Synchronisation | by programmer | by mechanism |\n| Distributed | hard | natural |\n| Best for | large data | small data |\n\n~~~c\n/* producer */\nwhile (true) {\n    while (((in + 1) % BUFFER_SIZE) == out) ;   /* full */\n    buffer[in] = next_produced;\n    in = (in + 1) % BUFFER_SIZE;\n}\n/* consumer */\nwhile (true) {\n    while (in == out) ;                        /* empty */\n    next_consumed = buffer[out];\n    out = (out + 1) % BUFFER_SIZE;\n}\n~~~\n\n**Empty:** in == out. **Full:** (in + 1) % BUFFER_SIZE == out. If all N slots were filled, in would wrap to equal out, which is indistinguishable from empty; so one slot is kept free and only N − 1 items fit. Using a shared counter would allow N items but introduces a race condition on counter++/counter--.",
+  "explain": "Examiners look for the reason for N − 1 and the mention of busy waiting / race condition with a counter."
+ },
+ {
+  "id": "os-fork-26",
+  "type": "viva",
+  "level": 1,
+  "q": "What is the difference between fork() and exec()?",
+  "answer": "fork() creates a **new process** that is a copy of the caller (new PID). exec() **replaces the program** running in the current process with a new one (same PID) and does not return on success.",
+  "explain": "\"Clone vs replace\" is the expected phrase."
+ },
+ {
+  "id": "os-fork-27",
+  "type": "viva",
+  "level": 2,
+  "q": "Why is fork() cheap in modern systems even though it \"copies\" the whole address space?",
+  "answer": "Because of **copy-on-write**: parent and child share physical pages marked read-only; a page is copied only when one of them writes to it. If the child calls exec() immediately, almost nothing is copied.",
+  "explain": "Mention COW and the fork-then-exec pattern."
+ },
+ {
+  "id": "os-fork-28",
+  "type": "viva",
+  "level": 2,
+  "q": "Why must unused pipe ends be closed?",
+  "answer": "A reader sees end-of-file only when **all** write ends are closed. If the reader keeps its copy of fd[1] open, read() blocks forever. Closing unused ends also lets a writer get SIGPIPE when no reader remains.",
+  "explain": "This shows practical understanding beyond the definition."
+ },
+ {
+  "id": "os-fork-29",
+  "type": "demo",
+  "level": 2,
+  "q": "Demo class (5 minutes): teach students how to count the output of fork() programs.",
+  "answer": "**Plan:**\n\n1. **Hook (30 s):** show `fork(); fork(); printf(\"hi\\n\");` and take a vote: 2, 3 or 4 lines?\n2. **Rule (1 min):** after fork both processes continue from the next line; child gets 0, parent gets the PID.\n3. **Tree (1.5 min):** draw the doubling tree for two forks → 4 processes → 4 lines; generalise to 2ⁿ.\n4. **Twist (1.5 min):** `fork() && fork()`: child gets 0 → && stops → 3 processes. Let students predict before drawing.\n5. **Check (30 s):** \"How many for three forks in a loop with printf inside?\" Answer 14.",
+  "explain": "Assessors look for a prediction hook, a drawn tree, generalisation, a twist and a closing check."
+ }
+]

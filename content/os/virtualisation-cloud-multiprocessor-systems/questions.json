@@ -1,0 +1,174 @@
+[
+  {
+    "id": "os-virt-01", "type": "mcq", "level": 1,
+    "q": "Which of the following is a **Type 1 (bare-metal)** hypervisor?",
+    "options": ["Oracle VirtualBox", "VMware Workstation", "VMware ESXi", "Parallels Desktop"],
+    "answer": 2,
+    "explain": "ESXi installs directly on hardware. VirtualBox, Workstation and Parallels run as applications on a host OS (Type 2)."
+  },
+  {
+    "id": "os-virt-02", "type": "mcq", "level": 1,
+    "q": "Gmail and Microsoft 365 are examples of which cloud service model?",
+    "options": ["IaaS", "PaaS", "SaaS", "NaaS"],
+    "answer": 2,
+    "explain": "The user only uses a finished application: Software as a Service."
+  },
+  {
+    "id": "os-virt-03", "type": "mcq", "level": 1,
+    "q": "In paravirtualisation:",
+    "options": ["The guest OS runs unmodified", "The guest OS is modified to make hypercalls to the hypervisor", "Every instruction is interpreted for another ISA", "No hypervisor is needed"],
+    "answer": 1,
+    "explain": "Paravirtualisation (e.g. original Xen) changes the guest kernel to call the hypervisor instead of executing sensitive instructions. Interpreting another ISA is emulation."
+  },
+  {
+    "id": "os-virt-04", "type": "mcq", "level": 2,
+    "q": "The main difference between a container and a virtual machine is that a container:",
+    "options": ["Has its own kernel", "Shares the host OS kernel", "Needs hardware virtualisation support", "Cannot limit CPU usage"],
+    "answer": 1,
+    "explain": "Containers are isolated process groups on one shared kernel (namespaces + cgroups). VMs have their own kernel on virtual hardware. cgroups do limit CPU."
+  },
+  {
+    "id": "os-virt-05", "type": "mcq", "level": 2,
+    "q": "Which Linux kernel feature **limits** the CPU and memory a container may use?",
+    "options": ["Namespaces", "Control groups (cgroups)", "chroot", "SELinux"],
+    "answer": 1,
+    "explain": "cgroups limit what a process can *use*; namespaces limit what it can *see*. chroot only changes the root directory."
+  },
+  {
+    "id": "os-virt-06", "type": "mcq", "level": 2,
+    "q": "In an **asymmetric multiprocessing (AMP)** system:",
+    "options": ["All processors run the OS and schedule themselves", "One master processor runs the OS and assigns work to the others", "Processors have no shared memory", "Each processor runs a different OS over a network"],
+    "answer": 1,
+    "explain": "AMP is master–slave. SMP is all-peers. No shared memory describes a multicomputer; different OSs over a network describes a distributed system."
+  },
+  {
+    "id": "os-virt-07", "type": "mcq", "level": 2,
+    "q": "A **multicomputer** differs from a **multiprocessor** mainly because in a multicomputer:",
+    "options": ["CPUs share one physical memory", "Each node has private memory and nodes communicate by message passing", "There is only one CPU", "All nodes must be in different countries"],
+    "answer": 1,
+    "explain": "Multiprocessor = shared memory; multicomputer = distributed memory with messages over a fast interconnect, usually in one room."
+  },
+  {
+    "id": "os-virt-08", "type": "mcq", "level": 2,
+    "q": "According to Flynn's taxonomy, a GPU executing one instruction over many data elements is:",
+    "options": ["SISD", "SIMD", "MISD", "MIMD"],
+    "answer": 1,
+    "explain": "Single instruction, multiple data (GPUs are often called SIMT, a SIMD variant). A multicore CPU is MIMD."
+  },
+  {
+    "id": "os-virt-09", "type": "mcq", "level": 3,
+    "q": "Popek and Goldberg showed a machine can be efficiently virtualised by trap-and-emulate if:",
+    "options": ["It has at least two CPU cores", "Its sensitive instructions are a subset of its privileged instructions", "It supports paging", "Its OS is open source"],
+    "answer": 1,
+    "explain": "Then every sensitive instruction traps in user mode and the VMM can emulate it. Classic x86 violated this (e.g. POPF), so binary translation or VT-x was needed."
+  },
+  {
+    "id": "os-virt-10", "type": "mcq", "level": 3,
+    "q": "What does **memory ballooning** do in a hypervisor?",
+    "options": ["Doubles the guest's RAM", "A driver inside the guest allocates pages so the guest OS releases memory that the hypervisor can give to other VMs", "Compresses the hypervisor's code", "Moves a VM to another host"],
+    "answer": 1,
+    "explain": "The balloon driver inflates (pins guest pages), forcing the guest to page out its least-needed pages; the hypervisor reclaims the underlying frames. Moving a VM is live migration."
+  },
+  {
+    "id": "os-virt-11", "type": "truefalse", "level": 1,
+    "q": "A Type 2 hypervisor runs directly on the hardware without a host operating system.",
+    "answer": false,
+    "explain": "That describes Type 1. Type 2 (hosted) runs as an application on a host OS."
+  },
+  {
+    "id": "os-virt-12", "type": "truefalse", "level": 2,
+    "q": "A Linux container can run a Windows kernel-based application natively on a Linux host.",
+    "answer": false,
+    "explain": "Containers share the host kernel, so they can only run software for that kernel. A different OS needs a VM."
+  },
+  {
+    "id": "os-virt-13", "type": "truefalse", "level": 2,
+    "q": "In NUMA systems, a CPU accesses its local memory faster than memory attached to another node.",
+    "answer": true,
+    "explain": "Non-uniform memory access: local is fast, remote crosses an interconnect. The OS tries to keep threads near their memory."
+  },
+  {
+    "id": "os-virt-14", "type": "truefalse", "level": 2,
+    "q": "Rapid elasticity and measured service are among NIST's five essential characteristics of cloud computing.",
+    "answer": true,
+    "explain": "The five are on-demand self-service, broad network access, resource pooling, rapid elasticity and measured service."
+  },
+  {
+    "id": "os-virt-15", "type": "numerical", "level": 2, "marks": 4,
+    "q": "A program is **25% serial**; the rest parallelises perfectly. Using Amdahl's law, find the speed-up and efficiency on **8** cores, and the maximum possible speed-up.",
+    "answer": "Speed-up = 1 / (0.25 + 0.75/8) = 1 / (0.25 + 0.09375) = 1 / 0.34375 = **2.909**.\n\nEfficiency = 2.909 / 8 = **36.4%**.\n\nMaximum (N → ∞) = 1 / 0.25 = **4**.",
+    "explain": "Use the **serial** fraction as S. Speed-up can never exceed 1/S. Values computed by script."
+  },
+  {
+    "id": "os-virt-16", "type": "numerical", "level": 2, "marks": 3,
+    "q": "A program is 10% serial. Compare the speed-up on 4 cores and on 16 cores. Is quadrupling the cores worth it?",
+    "answer": "N = 4: 1 / (0.1 + 0.9/4) = 1 / 0.325 = **3.077** (efficiency 76.9%).\n\nN = 16: 1 / (0.1 + 0.9/16) = 1 / 0.15625 = **6.4** (efficiency 40%).\n\nFour times the cores gives only about 2.1× more speed; efficiency halves. The limit is 1/0.1 = 10.",
+    "explain": "Shows diminishing returns. Computed by script."
+  },
+  {
+    "id": "os-virt-17", "type": "numerical", "level": 1, "marks": 3,
+    "q": "(a) 20 physical servers each run at 10% average utilisation. How many identical hosts are needed after consolidation if each host should run at no more than 70%? (b) A 64 GB host reserves 4 GB for the hypervisor. How many 4 GB VMs fit without memory overcommitment?",
+    "answer": "(a) Total load = 20 × 0.10 = 2.0 server-equivalents; hosts = ⌈2.0 / 0.70⌉ = ⌈2.86⌉ = **3**.\n\n(b) (64 − 4) / 4 = **15 VMs**.",
+    "explain": "Always round **up** for hosts. Real sizing also checks peak load and memory, but this is the exam model."
+  },
+  {
+    "id": "os-virt-18", "type": "short", "level": 1, "marks": 3,
+    "q": "Explain IaaS, PaaS and SaaS with one example each.",
+    "answer": "- **IaaS:** provider gives virtual machines, storage and networks; the customer manages the OS, runtime and apps. *AWS EC2.*\n- **PaaS:** provider also manages OS and runtime; the customer deploys only code and data. *Heroku, Google App Engine.*\n- **SaaS:** provider runs the whole application; the customer just uses it. *Gmail.*",
+    "explain": "One mark each; the 'who manages what' split is essential."
+  },
+  {
+    "id": "os-virt-19", "type": "short", "level": 2, "marks": 3,
+    "q": "Differentiate a network operating system from a distributed operating system.",
+    "answer": "| | Network OS | Distributed OS |\n|---|---|---|\n| Visibility | Users know about separate machines and access them explicitly (ssh, shared folders) | One single-system image; location hidden |\n| Migration | Manual | Data, computation and process migration by the OS |\n| Autonomy | Each machine runs its own OS | Tightly integrated OS across machines |\n| Example | Windows Server, Linux + NFS | Amoeba, Plan 9 |",
+    "explain": "Key word: **transparency**."
+  },
+  {
+    "id": "os-virt-20", "type": "short", "level": 2, "marks": 2,
+    "q": "What is processor affinity, and why does it conflict with load balancing?",
+    "answer": "**Affinity:** keeping a process on the same CPU so it reuses the data in that CPU's cache (soft = preferred, hard = enforced). **Load balancing** moves processes from busy to idle CPUs (push/pull migration), which throws away the warm cache. The scheduler must trade one against the other.",
+    "explain": "Mention cache warmth for the first mark and migration for the second."
+  },
+  {
+    "id": "os-virt-21", "type": "written", "level": 2, "marks": 10,
+    "q": "What is virtualisation? Describe its types, and compare Type 1 and Type 2 hypervisors with diagrams and examples. State four benefits.",
+    "answer": "**Definition:** abstracting one computer's hardware into several isolated execution environments (VMs), each running its own guest OS, managed by a hypervisor (VMM).\n\n**Types by technique:** full virtualisation (trap-and-emulate; binary translation), paravirtualisation (modified guest, hypercalls), hardware-assisted (VT-x/AMD-V, EPT), emulation (different ISA). **By resource:** server, OS-level (containers), storage, network, desktop (VDI), application (JVM).\n\n```text\nType 1               Type 2\n[VM][VM][VM]         [VM][VM]\n[Hypervisor]         [Hypervisor app]\n[Hardware  ]         [Host OS       ]\n                     [Hardware      ]\n```\n\n| | Type 1 | Type 2 |\n|---|---|---|\n| Runs on | hardware | host OS |\n| Performance | higher | lower |\n| Use | servers, cloud | desktops |\n| Examples | ESXi, Hyper-V, Xen, KVM | VirtualBox, VMware Workstation |\n\n**Benefits:** isolation/security, server consolidation, snapshots and cloning, live migration, running several OSs, basis of cloud computing.",
+    "explain": "Marks: definition 1, types 3, diagram + comparison 4, benefits 2."
+  },
+  {
+    "id": "os-virt-22", "type": "written", "level": 3, "marks": 10,
+    "q": "Compare multiprocessor systems, multicomputers and distributed systems. Explain SMP and AMP, and classify all of them using Flynn's taxonomy.",
+    "answer": "| | Multiprocessor | Multicomputer | Distributed system |\n|---|---|---|---|\n| Memory | shared | private per node | private per machine |\n| Communication | load/store | messages over fast interconnect | messages over LAN/WAN |\n| Latency | ns | µs | ms |\n| OS | one OS | OS copy per node | independent OSs + middleware |\n| Example | multicore server | Beowulf cluster | web, DNS |\n\n**SMP:** all CPUs are peers, each runs the kernel and self-schedules; kernel data needs locks; used by Windows/Linux. **AMP:** a master CPU runs the OS and assigns tasks to slaves; simple but the master is a bottleneck; used in embedded SoCs.\n\n**Flynn:** SISD (uniprocessor), SIMD (GPU, vector units), MISD (rare, fault-tolerant systems), MIMD (all three systems above: shared-memory MIMD = multiprocessor, distributed-memory MIMD = multicomputer and distributed systems).",
+    "explain": "Marks: comparison table 4, SMP/AMP 3, Flynn 3. A diagram of each system earns extra credit."
+  },
+  {
+    "id": "os-virt-23", "type": "viva", "level": 1,
+    "q": "In one sentence, what is the difference between a VM and a container?",
+    "answer": "A VM virtualises the hardware and runs its own kernel; a container virtualises the operating system and shares the host's kernel.",
+    "explain": "This exact contrast is what examiners want."
+  },
+  {
+    "id": "os-virt-24", "type": "viva", "level": 2,
+    "q": "Is KVM a Type 1 or Type 2 hypervisor?",
+    "answer": "Usually classed as Type 1: KVM is a Linux kernel module, so the hypervisor runs in the kernel directly on the hardware, using VT-x/AMD-V. Some call it a hybrid because Linux is also a general-purpose host OS and QEMU provides device emulation in user space.",
+    "explain": "Showing you know the debate earns more than a one-word answer."
+  },
+  {
+    "id": "os-virt-25", "type": "viva", "level": 2,
+    "q": "Why can't the original x86 architecture be virtualised by pure trap-and-emulate?",
+    "answer": "Some sensitive instructions were not privileged: for example POPF executed in user mode silently ignores the interrupt-flag change instead of trapping, so the VMM never sees it. This breaks the Popek–Goldberg condition. Solutions were binary translation (VMware), paravirtualisation (Xen) and later hardware support (Intel VT-x, AMD-V).",
+    "explain": "Name the condition and one solution."
+  },
+  {
+    "id": "os-virt-26", "type": "viva", "level": 3,
+    "q": "How does live migration of a VM work?",
+    "answer": "Pre-copy: while the VM keeps running on the source, the hypervisor copies its memory to the destination, then repeatedly re-sends pages dirtied in the meantime. When the remaining dirty set is small, it pauses the VM briefly, copies the last pages and CPU state, and resumes on the destination; network and storage must be reachable from both hosts (shared storage, same subnet).",
+    "explain": "Key terms: pre-copy, dirty pages, short stop-and-copy."
+  },
+  {
+    "id": "os-virt-27", "type": "demo", "level": 2,
+    "q": "**Teaching demo (5 min):** explain IaaS, PaaS and SaaS to first-year students.",
+    "answer": "1. Pizza / housing analogy: IaaS = rent a plot and build (you run the OS); PaaS = rent a furnished flat (bring only your code); SaaS = stay in a hotel (just use it).\n2. Draw the responsibility stack (network → servers → virtualisation → OS → runtime → app → data) with three columns, shading what the provider manages.\n3. Quick quiz: Gmail? EC2? Heroku? Zoom?\n4. Close with the five NIST characteristics in one line.",
+    "explain": "Judged on a memorable analogy, a clear diagram and checking understanding with a quiz."
+  }
+]

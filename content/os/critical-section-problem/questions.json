@@ -1,0 +1,319 @@
+[
+  {
+    "id": "os-cs-01",
+    "type": "mcq",
+    "level": 1,
+    "q": "Which requirement of the critical-section problem guarantees that a process will not **starve**?",
+    "options": [
+      "Mutual exclusion",
+      "Progress",
+      "Bounded waiting",
+      "Atomicity"
+    ],
+    "answer": 2,
+    "explain": "Bounded waiting puts a limit on how many times others may enter after a process has requested entry. Progress only guarantees that *someone* enters (no deadlock)."
+  },
+  {
+    "id": "os-cs-02",
+    "type": "mcq",
+    "level": 1,
+    "q": "A shared variable `count = 5`. One process executes `count++` and another `count--` concurrently, without synchronisation. Which set contains **all** possible final values?",
+    "options": [
+      "{5}",
+      "{4, 6}",
+      "{4, 5, 6}",
+      "{3, 4, 5, 6, 7}"
+    ],
+    "answer": 2,
+    "explain": "Each statement is load–modify–store. If they do not overlap the result is 5; if one store overwrites the other, 4 or 6. Enumerating all interleavings gives exactly {4, 5, 6}."
+  },
+  {
+    "id": "os-cs-03",
+    "type": "mcq",
+    "level": 1,
+    "q": "A counting semaphore S is initialised to 10. Then 6 `wait` (P) and 4 `signal` (V) operations are performed. The final value of S is:",
+    "options": [
+      "0",
+      "4",
+      "8",
+      "12"
+    ],
+    "answer": 2,
+    "explain": "Final = initial − waits + signals = 10 − 6 + 4 = **8**."
+  },
+  {
+    "id": "os-cs-04",
+    "type": "mcq",
+    "level": 2,
+    "q": "A counting semaphore is initialised to 7. 20 `wait` and 15 `signal` operations complete. The final value is:",
+    "options": [
+      "−2",
+      "2",
+      "12",
+      "−8"
+    ],
+    "answer": 1,
+    "explain": "7 − 20 + 15 = **2**. A common distractor is −8 (7 − 15) from swapping the counts."
+  },
+  {
+    "id": "os-cs-05",
+    "type": "mcq",
+    "level": 2,
+    "q": "In Peterson's solution for process Pi (j = 1 − i), the entry section is:",
+    "options": [
+      "flag[i] = true; turn = i; while (flag[j] && turn == j);",
+      "flag[i] = true; turn = j; while (flag[j] && turn == j);",
+      "turn = j; flag[i] = true; while (flag[j] || turn == j);",
+      "flag[j] = true; turn = i; while (flag[i] && turn == i);"
+    ],
+    "answer": 1,
+    "explain": "Set your own flag, give the turn to the other, then wait while the other wants in **and** it is the other's turn. Option C swaps the lines and uses OR; swapping the lines alone already breaks mutual exclusion."
+  },
+  {
+    "id": "os-cs-06",
+    "type": "mcq",
+    "level": 2,
+    "q": "Strict alternation (`while (turn != i); CS; turn = j;`) violates which requirement?",
+    "options": [
+      "Mutual exclusion",
+      "Progress",
+      "Both mutual exclusion and progress",
+      "None"
+    ],
+    "answer": 1,
+    "explain": "Mutual exclusion holds, but if Pj stays in its remainder section, Pi cannot enter twice in a row even though the CS is free: a process outside the entry protocol is deciding who enters → progress violated."
+  },
+  {
+    "id": "os-cs-07",
+    "type": "mcq",
+    "level": 2,
+    "q": "For the bounded-buffer problem with buffer size N, the correct initial values of (mutex, empty, full) are:",
+    "options": [
+      "(0, N, 0)",
+      "(1, 0, N)",
+      "(1, N, 0)",
+      "(N, 1, 0)"
+    ],
+    "answer": 2,
+    "explain": "mutex = 1 (free lock), empty = N (all slots empty), full = 0 (no items)."
+  },
+  {
+    "id": "os-cs-08",
+    "type": "mcq",
+    "level": 2,
+    "q": "In the blocking implementation of semaphores, a semaphore value of −3 means:",
+    "options": [
+      "The semaphore is corrupted",
+      "Three processes are inside the critical section",
+      "Three processes are blocked on the semaphore",
+      "Three more signals will be ignored"
+    ],
+    "answer": 2,
+    "explain": "`wait` decrements first and blocks if the value is negative, so |value| = number of waiting processes."
+  },
+  {
+    "id": "os-cs-09",
+    "type": "mcq",
+    "level": 3,
+    "q": "Three processes share a counting semaphore S = 2. Process k executes `wait(S); print(k); print(k); signal(S);`. Which output is **impossible**?",
+    "options": [
+      "112233",
+      "121233",
+      "221313",
+      "123123"
+    ],
+    "answer": 3,
+    "explain": "In 123123 the digits 1, 2 and 3 are all printed before any process prints its second digit, so three processes would be inside together; S = 2 allows only two. 221313 is fine: 2 finishes, then 1 and 3 overlap. A script enumerating every interleaving finds 54 possible outputs, and 123123 is not among them."
+  },
+  {
+    "id": "os-cs-10",
+    "type": "mcq",
+    "level": 2,
+    "q": "Spinlocks are most suitable when:",
+    "options": [
+      "The system has a single CPU and long critical sections",
+      "The system has multiple CPUs and the lock is held for a very short time",
+      "Processes perform I/O inside the critical section",
+      "Bounded waiting is required"
+    ],
+    "answer": 1,
+    "explain": "Spinning avoids two context switches; that pays off only if the holder is running on another CPU and releases soon."
+  },
+  {
+    "id": "os-cs-11",
+    "type": "truefalse",
+    "level": 1,
+    "q": "Peterson's solution, as given in textbooks, satisfies mutual exclusion, progress and bounded waiting for two processes.",
+    "answer": true,
+    "explain": "Yes (bound = 1). The caveat is that modern hardware may reorder memory operations, so real implementations need memory barriers."
+  },
+  {
+    "id": "os-cs-12",
+    "type": "truefalse",
+    "level": 1,
+    "q": "`test_and_set`-based spinlocks guarantee bounded waiting.",
+    "answer": false,
+    "explain": "They give mutual exclusion and progress, but one process can keep winning the race. Bounded waiting needs the extra `waiting[]` array that hands the lock to the next waiting process in cyclic order."
+  },
+  {
+    "id": "os-cs-13",
+    "type": "truefalse",
+    "level": 2,
+    "q": "In the producer-consumer solution, swapping `wait(empty)` and `wait(mutex)` in the producer can cause deadlock.",
+    "answer": true,
+    "explain": "With a full buffer the producer holds mutex and sleeps on empty; the consumer blocks on mutex and can never free a slot."
+  },
+  {
+    "id": "os-cs-14",
+    "type": "truefalse",
+    "level": 2,
+    "q": "A binary semaphore and a mutex lock are exactly the same thing.",
+    "answer": false,
+    "explain": "A mutex has an owner: only the thread that locked it may unlock it. A binary semaphore has no owner, so it can be used for signalling/ordering between different processes."
+  },
+  {
+    "id": "os-cs-15",
+    "type": "truefalse",
+    "level": 2,
+    "q": "In the first readers-writers solution, writers may starve.",
+    "answer": true,
+    "explain": "As long as at least one reader is reading, new readers enter freely and rw_mutex is never released to waiting writers."
+  },
+  {
+    "id": "os-cs-16",
+    "type": "short",
+    "level": 1,
+    "q": "Define *race condition* and *critical section*.",
+    "answer": "**Race condition:** several processes access and manipulate shared data concurrently, and the result depends on the order in which the accesses take place.\n\n**Critical section:** the segment of a process's code in which it accesses (and usually updates) shared data; no two processes may execute their critical sections at the same time.",
+    "explain": "Two crisp definitions; mention \"order-dependent result\" and \"shared data\"."
+  },
+  {
+    "id": "os-cs-17",
+    "type": "short",
+    "level": 2,
+    "q": "State the three requirements of a solution to the critical-section problem.",
+    "answer": "1. **Mutual exclusion:** if Pi is in its CS, no other process is in its CS.\n2. **Progress:** if no process is in its CS and some want to enter, only processes not in their remainder sections take part in the decision, and it cannot be postponed indefinitely.\n3. **Bounded waiting:** after a process requests entry, there is a bound on how many times others may enter before it does.\n\n(No assumption is made about relative speeds or the number of CPUs.)",
+    "explain": "Examiners check the two key phrases in progress: \"not in remainder\" and \"not postponed indefinitely\"."
+  },
+  {
+    "id": "os-cs-18",
+    "type": "short",
+    "level": 2,
+    "q": "Why does the naïve semaphore solution to the dining philosophers problem deadlock? Give two remedies.",
+    "answer": "Each philosopher does `wait(chopstick[i]); wait(chopstick[(i+1)%5]);`. If all five pick up their left chopstick at the same time, each waits forever for the right one: a **circular wait**.\n\nRemedies: (1) allow at most 4 philosophers to sit (counting semaphore = 4); (2) pick up both chopsticks only if both are free (inside a CS / monitor); (3) asymmetric order: odd philosophers take left first, even take right first.",
+    "explain": "Any two remedies earn full marks; name circular wait."
+  },
+  {
+    "id": "os-cs-19",
+    "type": "numerical",
+    "level": 2,
+    "q": "A blocking semaphore S = 1. Processes perform, in order: P1 wait, P2 wait, P3 wait, P1 signal, P2 signal, P3 signal. Give S and the waiting queue after each operation.",
+    "answer": "| Operation | S | Queue | Effect |\n|---|---|---|---|\n| P1 wait | 0 | – | P1 enters |\n| P2 wait | −1 | P2 | P2 blocks |\n| P3 wait | −2 | P2, P3 | P3 blocks |\n| P1 signal | −1 | P3 | wakes P2 |\n| P2 signal | 0 | – | wakes P3 |\n| P3 signal | 1 | – | none waiting |",
+    "explain": "wait: decrement, block if < 0. signal: increment, wake one if ≤ 0. Final value returns to the initial 1. Trace produced by a script.",
+    "marks": 4
+  },
+  {
+    "id": "os-cs-20",
+    "type": "numerical",
+    "level": 3,
+    "q": "Two threads share `x = 0`. Each executes `x++` (compiled as load, add, store) **n** times without any lock. For n = 5, what are the minimum and maximum possible final values of x?",
+    "answer": "**Minimum = 2, maximum = 10.** (For any n ≥ 2 the range is 2 … 2n.)\n\nMinimum schedule: T1 loads 0; T2 runs 4 full iterations (x = 4); T1 stores 1; T2 loads 1; T1 runs its remaining 4 iterations (x = 5); T2 adds and stores 2.",
+    "explain": "Students usually answer \"5 to 10\". Enumerating all interleavings with a script confirms the set {2, …, 10} for n = 5.",
+    "marks": 4
+  },
+  {
+    "id": "os-cs-21",
+    "type": "numerical",
+    "level": 2,
+    "q": "Bounded buffer with N = 5 (empty = 5, full = 0). The producer produces 3 items, the consumer consumes 1, then the producer tries to produce 4 more. Give empty and full at the end and state what happens to the last attempt.",
+    "answer": "After 3 produces: empty 2, full 3. After 1 consume: empty 3, full 2. Next 3 produces: empty 0, full 5. The 4th attempt **blocks** on `wait(empty)`. Final: **empty = 0, full = 5**, producer blocked.",
+    "explain": "empty + full = N always holds between operations: 0 + 5 = 5 ✓.",
+    "marks": 3
+  },
+  {
+    "id": "os-cs-22",
+    "type": "output",
+    "level": 2,
+    "q": "Semaphores `a = 0, b = 0`. All three processes start together.\n\n```c\nP1: wait(a); printf(\"1\"); signal(b);\nP2: wait(b); printf(\"2\");\nP3: printf(\"3\"); signal(a);\n```\n\nWhat is printed?",
+    "answer": "`312` (the only possible output).",
+    "explain": "P1 must wait for P3's signal(a); P2 must wait for P1's signal(b). Semaphores initialised to 0 enforce order. Verified by enumerating all interleavings.",
+    "marks": 3
+  },
+  {
+    "id": "os-cs-23",
+    "type": "output",
+    "level": 3,
+    "q": "`S = 0, T = 0`.\n\n```c\nP: printf(\"A\"); signal(S); wait(T); printf(\"B\");\nQ: wait(S); printf(\"C\"); signal(T); printf(\"D\");\n```\n\nList every possible output.",
+    "answer": "**ACBD** and **ACDB**.",
+    "explain": "A must precede C (S), C must precede B (T). After signal(T), B and D race. A script enumerating all interleavings finds exactly these two.",
+    "marks": 4
+  },
+  {
+    "id": "os-cs-24",
+    "type": "output",
+    "level": 2,
+    "q": "What does the POSIX bounded-buffer program in the lecture (producer puts 1…10 into a 5-slot buffer, consumer sums 10 items) print? Is the output deterministic?",
+    "answer": "`sum = 55`, every run.",
+    "explain": "Interleavings differ from run to run, but semaphores ensure each item is consumed exactly once, so the sum 1 + … + 10 = 55 is deterministic.",
+    "marks": 3
+  },
+  {
+    "id": "os-cs-25",
+    "type": "code",
+    "level": 2,
+    "q": "Write the producer and consumer for the bounded-buffer problem using semaphores `mutex`, `empty`, `full`. State the initial values.",
+    "answer": "Initial: `mutex = 1, empty = N, full = 0`.\n\n```c\nvoid producer(void) {\n    while (1) {\n        item = produce();\n        wait(empty);\n        wait(mutex);\n        buffer[in] = item; in = (in + 1) % N;\n        signal(mutex);\n        signal(full);\n    }\n}\nvoid consumer(void) {\n    while (1) {\n        wait(full);\n        wait(mutex);\n        item = buffer[out]; out = (out + 1) % N;\n        signal(mutex);\n        signal(empty);\n        consume(item);\n    }\n}\n```",
+    "explain": "Marks: initial values (1), correct order of waits (2), symmetric signals (2), circular indices (1). Taking mutex before empty/full loses the ordering marks because it can deadlock.",
+    "marks": 6
+  },
+  {
+    "id": "os-cs-26",
+    "type": "written",
+    "level": 3,
+    "q": "Present Peterson's solution to the two-process critical-section problem and prove that it satisfies mutual exclusion, progress and bounded waiting. Why can it fail on modern multiprocessors?",
+    "answer": "**Shared:** `int turn; boolean flag[2] = {false, false};`\n\n```c\n/* Pi, j = 1 - i */\nflag[i] = true;\nturn = j;\nwhile (flag[j] && turn == j) ;\n/* critical section */\nflag[i] = false;\n/* remainder */\n```\n\n**Mutual exclusion.** Suppose both are in the CS. Then flag[0] = flag[1] = true. Each passed its loop only because turn equalled its own id. turn has one value, so the process that wrote turn *last* wrote the other's id and must still be spinning. Contradiction.\n\n**Progress.** Pi can wait only while flag[j] && turn == j. If Pj is not interested (remainder), flag[j] is false, so Pi enters. If both are interested, turn is 0 or 1, so one enters; no deadlock.\n\n**Bounded waiting.** When Pj leaves it sets flag[j] = false; if it tries again it sets turn = i and then waits, so Pi enters after at most **one** entry by Pj.\n\n**Modern hardware:** processors and compilers may reorder the independent writes to flag[i] and turn or the read of flag[j]; then both may enter. A memory barrier is required, or hardware atomics should be used instead.",
+    "explain": "Marks: code (2), ME proof (3), progress (2), bounded waiting (2), reordering caveat (1).",
+    "marks": 10
+  },
+  {
+    "id": "os-cs-27",
+    "type": "written",
+    "level": 2,
+    "q": "What is a semaphore? Distinguish counting and binary semaphores, give the blocking implementation of wait() and signal(), and show how semaphores solve the first readers-writers problem.",
+    "answer": "A **semaphore** is an integer accessed (after initialisation) only through atomic `wait()` and `signal()`.\n\n| | Counting | Binary |\n|---|---|---|\n| Values | unrestricted / 0…N | 0, 1 |\n| Use | N identical resources | mutual exclusion, signalling |\n\n```c\nwait(S)   { S->value--; if (S->value < 0) { add to S->list; sleep(); } }\nsignal(S) { S->value++; if (S->value <= 0) { remove P from S->list; wakeup(P); } }\n```\n|value| when negative = number of waiting processes.\n\n**Readers-writers (readers preference):** `rw_mutex = 1, mutex = 1, read_count = 0`.\n\n```c\nwriter: wait(rw_mutex); write; signal(rw_mutex);\nreader: wait(mutex); if (++read_count == 1) wait(rw_mutex); signal(mutex);\n        read;\n        wait(mutex); if (--read_count == 0) signal(rw_mutex); signal(mutex);\n```\nFirst reader locks writers out, last reader lets them in. Writers can starve.",
+    "explain": "Marks: definition (2), table (2), implementation (3), readers-writers (3).",
+    "marks": 10
+  },
+  {
+    "id": "os-cs-28",
+    "type": "viva",
+    "level": 1,
+    "q": "What do P and V stand for?",
+    "answer": "Dutch words used by Dijkstra: **P = proberen** (to test) → `wait`; **V = verhogen** (to increment) → `signal`.",
+    "explain": "One-line answer; mention Dijkstra (1965)."
+  },
+  {
+    "id": "os-cs-29",
+    "type": "viva",
+    "level": 2,
+    "q": "Does progress imply bounded waiting?",
+    "answer": "No. Progress only guarantees that when the CS is free and someone wants it, *some* process enters without indefinite postponement. A particular process could still lose every time (starvation). Bounded waiting is the separate guarantee against that.",
+    "explain": "Classic trap: students merge the two."
+  },
+  {
+    "id": "os-cs-30",
+    "type": "viva",
+    "level": 3,
+    "q": "What is priority inversion and how is it solved?",
+    "answer": "A high-priority task waits for a lock held by a low-priority task, which is preempted by a medium-priority task; the high task effectively waits for the medium one. Fix: **priority inheritance**: the lock holder temporarily inherits the highest priority of its waiters. (Famous case: Mars Pathfinder, 1997.)",
+    "explain": "Mention inheritance; priority ceiling is an acceptable alternative."
+  },
+  {
+    "id": "os-cs-31",
+    "type": "demo",
+    "level": 2,
+    "q": "**Teaching demo (5 min):** show a class why `count++` is not safe and how a mutex fixes it.",
+    "answer": "1. Write `count++` as load/add/store on the board.\n2. Two student volunteers act as threads with \"registers\" (cards); start with count = 5, one does ++, one does --.\n3. Interleave: both load 5, ++ stores 6, -- stores 4 → result 4 (lost update). Ask what other results are possible: {4, 5, 6}.\n4. Introduce a \"lock token\": only the holder may touch count. Repeat → always 5.\n5. Connect to the three requirements: the token gives mutual exclusion; ask what happens if the holder never returns it (progress).",
+    "explain": "Examiners judge engagement: concrete props, a prediction question, and a link to the formal requirements."
+  }
+]

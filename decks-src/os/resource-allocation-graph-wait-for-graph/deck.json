@@ -1,0 +1,11 @@
+{
+  "title": "{{BRAND}} · Resource Allocation Graph & Wait-for Graph",
+  "lang": "en",
+  "id": "cp-os-rag",
+  "transition": "fade",
+  "transitionPicker": true,
+  "mockN": 10,
+  "mockMin": 12,
+  "mockBn": "সময় ধরে চ্যালেঞ্জ",
+  "mockEn": "Timed challenge"
+}

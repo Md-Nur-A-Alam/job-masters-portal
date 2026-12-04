@@ -1,0 +1,283 @@
+[
+ {
+  "id": "os-ctxsw-01",
+  "type": "mcq",
+  "level": 1,
+  "q": "During a context switch, the state of the outgoing process is saved in:",
+  "options": [
+   "Its own user stack only",
+   "Its Process Control Block",
+   "The PCB of the incoming process",
+   "The page table"
+  ],
+  "answer": 1,
+  "explain": "State save goes into the **old** process's PCB; state restore comes from the **new** process's PCB."
+ },
+ {
+  "id": "os-ctxsw-02",
+  "type": "mcq",
+  "level": 1,
+  "q": "Which scheduler controls the degree of multiprogramming?",
+  "options": [
+   "Short-term scheduler",
+   "Long-term scheduler",
+   "Dispatcher",
+   "I/O scheduler"
+  ],
+  "answer": 1,
+  "explain": "The long-term (job) scheduler decides how many processes are admitted to memory. The medium-term scheduler can *reduce* it by swapping, but the classic answer is long-term."
+ },
+ {
+  "id": "os-ctxsw-03",
+  "type": "mcq",
+  "level": 1,
+  "q": "Which scheduler is invoked most frequently?",
+  "options": [
+   "Long-term",
+   "Medium-term",
+   "Short-term",
+   "Job scheduler"
+  ],
+  "answer": 2,
+  "explain": "The short-term (CPU) scheduler runs at least every ~100 ms, often every few ms, so it must be very fast."
+ },
+ {
+  "id": "os-ctxsw-04",
+  "type": "mcq",
+  "level": 1,
+  "q": "The ready queue contains processes that are:",
+  "options": [
+   "On disk waiting to be admitted",
+   "In main memory and waiting for the CPU",
+   "Waiting for an I/O device",
+   "Terminated but not yet reaped"
+  ],
+  "answer": 1,
+  "explain": "Job queue = all processes; ready queue = in memory and ready; device queues = waiting for I/O."
+ },
+ {
+  "id": "os-ctxsw-05",
+  "type": "mcq",
+  "level": 2,
+  "q": "Round Robin uses a time quantum of 4 ms and every context switch takes 1 ms. What percentage of CPU time is wasted on switching?",
+  "options": [
+   "25%",
+   "20%",
+   "80%",
+   "4%"
+  ],
+  "answer": 1,
+  "explain": "Overhead = s/(q+s) = 1/5 = **20%**. 25% is the trap s/q; 80% is the efficiency."
+ },
+ {
+  "id": "os-ctxsw-06",
+  "type": "mcq",
+  "level": 2,
+  "q": "Which of the following always happens on a system call but does **not** necessarily cause a context switch?",
+  "options": [
+   "TLB flush",
+   "Mode switch (user → kernel)",
+   "Saving all registers in the PCB",
+   "Running the long-term scheduler"
+  ],
+  "answer": 1,
+  "explain": "Every system call switches to kernel mode; a context switch happens only if the kernel then runs a different process."
+ },
+ {
+  "id": "os-ctxsw-07",
+  "type": "mcq",
+  "level": 2,
+  "q": "Context switching between two threads of the **same** process is cheaper than between two processes mainly because:",
+  "options": [
+   "Threads have no registers",
+   "The address space (page tables) does not change, so no TLB flush is needed",
+   "Threads never block",
+   "The kernel is not involved"
+  ],
+  "answer": 1,
+  "explain": "Threads share the address space; only PC, registers and stack pointer (the TCB) are switched. Kernel threads still need the kernel."
+ },
+ {
+  "id": "os-ctxsw-08",
+  "type": "mcq",
+  "level": 2,
+  "q": "If every process in memory is I/O-bound, the most likely result is:",
+  "options": [
+   "The ready queue is long and devices are idle",
+   "The ready queue is almost always empty and the CPU is under-used",
+   "Thrashing",
+   "The long-term scheduler stops"
+  ],
+  "answer": 1,
+  "explain": "I/O-bound processes spend most time in device queues, so the CPU idles. All CPU-bound would leave devices idle. Hence the long-term scheduler should pick a mix."
+ },
+ {
+  "id": "os-ctxsw-09",
+  "type": "mcq",
+  "level": 2,
+  "q": "Each process spends 80% of its time waiting for I/O. Using $U = 1 - p^n$, CPU utilisation with 4 processes in memory is about:",
+  "options": [
+   "20%",
+   "41%",
+   "59%",
+   "80%"
+  ],
+  "answer": 2,
+  "explain": "1 − 0.8⁴ = 1 − 0.4096 = **0.5904 ≈ 59%**. 41% is p⁴ itself."
+ },
+ {
+  "id": "os-ctxsw-10",
+  "type": "mcq",
+  "level": 3,
+  "q": "Which hardware feature reduces context-switch time most directly?",
+  "options": [
+   "Larger hard disk",
+   "Multiple register sets so that switching changes only a register-set pointer",
+   "Higher screen refresh rate",
+   "More DMA channels"
+  ],
+  "answer": 1,
+  "explain": "With multiple register sets (e.g. SPARC register windows) the CPU just changes the pointer to the current set, if enough sets exist. ASID-tagged TLBs also help by avoiding flushes."
+ },
+ {
+  "id": "os-ctxsw-11",
+  "type": "truefalse",
+  "level": 1,
+  "q": "A context switch is useful work because it advances the execution of the next process.",
+  "answer": false,
+  "explain": "It is **pure overhead**: during the switch no user process makes progress."
+ },
+ {
+  "id": "os-ctxsw-12",
+  "type": "truefalse",
+  "level": 1,
+  "q": "The medium-term scheduler swaps processes out of memory and later swaps them back in.",
+  "answer": true,
+  "explain": "That is its definition; it temporarily reduces the degree of multiprogramming."
+ },
+ {
+  "id": "os-ctxsw-13",
+  "type": "truefalse",
+  "level": 2,
+  "q": "UNIX and Windows time-sharing systems rely on a strong long-term scheduler to limit the number of processes.",
+  "answer": false,
+  "explain": "Time-sharing systems usually have no or a minimal long-term scheduler; every new process is admitted."
+ },
+ {
+  "id": "os-ctxsw-14",
+  "type": "truefalse",
+  "level": 2,
+  "q": "Every interrupt causes a context switch.",
+  "answer": false,
+  "explain": "Every interrupt causes a mode switch; a context switch occurs only if the kernel decides to run a different process afterwards."
+ },
+ {
+  "id": "os-ctxsw-15",
+  "type": "truefalse",
+  "level": 3,
+  "q": "An I/O-bound process typically has many short CPU bursts.",
+  "answer": true,
+  "explain": "It computes briefly between I/O operations, so its CPU bursts are short and frequent; CPU-bound processes have few long bursts."
+ },
+ {
+  "id": "os-ctxsw-16",
+  "type": "short",
+  "level": 1,
+  "q": "List the steps the kernel performs during a context switch.",
+  "answer": "1. Save the CPU context (PC, registers, SP, PSW) into the PCB of the running process.\n2. Update that PCB: state (Ready/Waiting/Exit), accounting.\n3. Move the PCB to the appropriate queue.\n4. Select the next process (short-term scheduler).\n5. Update the selected PCB: state = Running.\n6. Update memory-management structures (page-table base, TLB).\n7. Restore the selected process's context from its PCB and resume it at its saved PC.",
+  "explain": "Order matters: save before select, memory map before resuming. Mentioning the memory-management step separates good answers."
+ },
+ {
+  "id": "os-ctxsw-17",
+  "type": "short",
+  "level": 2,
+  "q": "Differentiate between job queue, ready queue and device queue.",
+  "answer": "| Queue | Contains | Location |\n|---|---|---|\n| Job queue | All processes in the system (batch: jobs waiting for admission) | Disk / process table |\n| Ready queue | Processes in memory, ready, waiting for the CPU | Memory |\n| Device (wait) queue | Processes waiting for a specific device or event; one queue per device | Memory |\n\nAll are lists of PCBs; a state change moves a PCB between them.",
+  "explain": "One line per queue plus \"lists of PCBs\" gets full marks."
+ },
+ {
+  "id": "os-ctxsw-18",
+  "type": "short",
+  "level": 2,
+  "q": "Why must the short-term scheduler be fast? Give a numerical illustration.",
+  "answer": "It runs every few milliseconds, so its own running time is overhead on every scheduling decision. If it takes **10 ms** to choose a process that then runs for **100 ms**, then 10/(100 + 10) ≈ **9%** of the CPU is wasted just on scheduling.",
+  "explain": "This is Silberschatz's illustration; the denominator is 110 ms, not 100 ms."
+ },
+ {
+  "id": "os-ctxsw-19",
+  "type": "numerical",
+  "level": 2,
+  "marks": 4,
+  "q": "A Round Robin system has a context-switch time of 5 ms. Find the CPU efficiency and wasted fraction for (a) q = 20 ms, (b) q = 95 ms. (c) A system does 1000 context switches per second, each taking 5 μs: what percentage of CPU time is spent switching?",
+  "answer": "Efficiency = q/(q+s).\n\n(a) 20/25 = **80%** efficient, **20%** wasted.\n(b) 95/100 = **95%** efficient, **5%** wasted.\n(c) 1000 × 5 μs = 5 ms per second = **0.5%**.",
+  "explain": "A larger quantum reduces overhead but hurts response time; part (c) checks unit conversion (μs to ms)."
+ },
+ {
+  "id": "os-ctxsw-20",
+  "type": "numerical",
+  "level": 3,
+  "marks": 4,
+  "q": "Each process waits for I/O 80% of the time. Using $U = 1 - p^n$: (a) find CPU utilisation with 2 and 5 processes; (b) find the minimum number of processes for at least 90% utilisation.",
+  "answer": "(a) n = 2: 1 − 0.8² = 1 − 0.64 = **36%**. n = 5: 1 − 0.8⁵ = 1 − 0.32768 = **67.23%**.\n\n(b) 0.8ⁿ ≤ 0.1 → n ≥ ln 0.1 / ln 0.8 = 10.32 → **n = 11** (check: 1 − 0.8¹¹ ≈ 91.4%, 1 − 0.8¹⁰ ≈ 89.26%).",
+  "explain": "Round **up** in (b): n = 10 gives only 89.26%."
+ },
+ {
+  "id": "os-ctxsw-21",
+  "type": "numerical",
+  "level": 2,
+  "marks": 3,
+  "q": "P1 runs for 3 ms then requests disk I/O; a 1 ms context switch follows; P2 runs a full 10 ms quantum; another 1 ms switch follows. In the interval [0, 15) ms, what fraction of CPU time is useful work?",
+  "answer": "Useful = 3 + 10 = 13 ms; switching = 2 ms; total 15 ms. Fraction = 13/15 = **86.67%**.",
+  "explain": "Count every switch as overhead, including the one at the end of the window."
+ },
+ {
+  "id": "os-ctxsw-22",
+  "type": "written",
+  "level": 2,
+  "marks": 10,
+  "q": "Explain the three types of schedulers with a diagram. Compare them in a table and explain the role of each in controlling the degree of multiprogramming and the process mix.",
+  "answer": "~~~text\n            long-term                        short-term\n  job pool ----------> [ ready queue ] ---------------------> ( CPU ) --> end\n  (disk)                ^          |                             |\n                        | swap in  | swap out (medium-term)       |\n                        +--- [ swapped-out, partially executed ] |\n                        [ I/O waiting queues ] <-----------------+\n~~~\n\n- **Long-term (job) scheduler:** picks jobs from the job pool into memory (New → Ready). Runs rarely; controls the **degree of multiprogramming**; should choose a balanced mix of I/O-bound and CPU-bound jobs. Minimal or absent in time-sharing systems.\n- **Short-term (CPU) scheduler:** picks a ready process for the CPU; runs every few ms; must be fast (10 ms decision for 100 ms run wastes ≈9%).\n- **Medium-term scheduler (swapper):** swaps processes out to disk and back; reduces the degree of multiprogramming temporarily and can improve the mix.\n\n| | Long-term | Short-term | Medium-term |\n|---|---|---|---|\n| Selects from | job pool | ready queue | in-memory / swapped processes |\n| Frequency | low | very high | medium |\n| Speed | slow ok | very fast | medium |\n| Multiprogramming | controls | little effect | reduces |\n| Time-sharing OS | minimal | always | common |",
+  "explain": "Marks: diagram 2, three descriptions 4, table 3, multiprogramming/mix discussion 1."
+ },
+ {
+  "id": "os-ctxsw-23",
+  "type": "written",
+  "level": 3,
+  "marks": 10,
+  "q": "What is a context switch? Describe its steps with a figure, explain why it is overhead, list factors (hardware and software) that affect its cost, and distinguish it from a mode switch.",
+  "answer": "**Definition:** switching the CPU from one process to another by saving the state of the current process in its PCB and restoring the state of the next process from its PCB.\n\n~~~text\n P0 executing --interrupt/syscall--> save state into PCB0\n                                      reload state from PCB1 --> P1 executing\n                                      save state into PCB1  <--interrupt/syscall\n P0 executing <--------------------- reload state from PCB0\n~~~\n\n**Steps:** save context → update old PCB → move to queue → select next → update new PCB → switch memory map → restore context and jump to PC.\n\n**Overhead:** no user work is done during the switch; with quantum q and switch time s only q/(q+s) of CPU time is useful (q = 4, s = 1 → 20% wasted).\n\n**Factors:** number of registers (incl. FPU/vector state), memory speed, special save/restore instructions, multiple register sets, need to switch address space, TLB flush (ASID tagging avoids it), cache pollution, OS complexity.\n\n**Mode switch vs context switch:** a mode switch changes privilege level (user ↔ kernel) for the same process on every syscall/interrupt and saves little state; a context switch changes which process runs and saves full state.",
+  "explain": "Full marks need both directions (save/restore), at least four factors and the mode-switch distinction."
+ },
+ {
+  "id": "os-ctxsw-24",
+  "type": "viva",
+  "level": 1,
+  "q": "What is a context switch and when does it happen?",
+  "answer": "Saving the running process's state into its PCB and loading another process's state from its PCB. It happens after a timer interrupt (quantum over), an I/O interrupt that makes a higher-priority process ready, a blocking system call, or process exit.",
+  "explain": "Mention both save and restore and at least two triggers."
+ },
+ {
+  "id": "os-ctxsw-25",
+  "type": "viva",
+  "level": 2,
+  "q": "Who performs the context switch: the scheduler or the dispatcher?",
+  "answer": "The **scheduler** chooses the next process; the **dispatcher** gives it the CPU: it performs the context switch, switches to user mode and jumps to the right location in the program.",
+  "explain": "Students often say \"the scheduler\"; the precise answer separates choosing from switching."
+ },
+ {
+  "id": "os-ctxsw-26",
+  "type": "viva",
+  "level": 2,
+  "q": "Why should the long-term scheduler choose a mix of CPU-bound and I/O-bound processes?",
+  "answer": "If all are I/O-bound, the ready queue is nearly empty and the CPU idles; if all are CPU-bound, device queues are empty and I/O devices idle. A mix keeps both the CPU and the devices busy, maximising throughput.",
+  "explain": "The key word is \"balance\"."
+ },
+ {
+  "id": "os-ctxsw-27",
+  "type": "demo",
+  "level": 2,
+  "q": "Demo class (5 minutes): explain scheduling queues and the three schedulers using an analogy.",
+  "answer": "**Plan:**\n\n1. **Analogy (1 min):** a university admission office. Applicants in the city = job pool; students admitted to the hall = processes in memory (long-term scheduler = admission committee); the single exam hall seat = CPU; the queue at the seat = ready queue; students waiting at the library counter = device queue; students sent home temporarily when the hall is crowded = swapped out (medium-term).\n2. **Draw the queueing diagram (2 min):** ready queue → CPU → exit, with loops for I/O request, time slice expired, fork, wait for interrupt. Ask students to place a process that calls `read()`.\n3. **Table (1 min):** frequency and role of the three schedulers.\n4. **Check (1 min):** \"Which one must be the fastest? Which controls how many are in memory?\"",
+  "explain": "Look for a concrete analogy, a drawn diagram, student questions and a quick check within 5 minutes."
+ }
+]

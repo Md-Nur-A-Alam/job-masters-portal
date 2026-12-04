@@ -1,0 +1,738 @@
+<!-- 1 TITLE -->
+<section class="slide dark" data-t="Start">
+  <span class="blob" style="width:420px;height:420px;background:var(--accent);top:-140px;right:-90px;opacity:.35"></span>
+  <span class="blob" style="width:360px;height:360px;background:var(--primary);bottom:-170px;left:-110px;animation-delay:-4s;opacity:.5"></span>
+  <div class="inner"><div class="hero">
+    <div>
+      <span class="chip rv"><i></i><span class="inl"><span class="bn">অপারেটিং সিস্টেম · OS Structure</span><span class="en">Operating Systems · OS Structure</span></span></span>
+      <h1 style="margin-top:22px"><span class="bn words">API ও<br><em>System Call</em></span><span class="en words">API &amp;<br><em>System Call</em></span></h1>
+      <p class="lead rv d4" style="margin-top:18px"><span class="bn">User program kernel-এর কাছে কীভাবে <b>অনুরোধ</b> পাঠায়: API → trap → system-call table → kernel।</span><span class="en">How a user program <b>asks</b> the kernel for work: API → trap → system-call table → kernel.</span></p>
+      <div class="rv d5" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+        <button class="btn b-sun" data-go="1"><span class="bn">ক্লাস শুরু করি</span><span class="en">Start the class</span></button>
+        <button class="btn b-ghost" data-go="simslide"><span class="bn">strace সিমুলেটর</span><span class="en">strace simulator</span></button>
+        <button class="btn b-ghost" data-go="path"><span class="bn">সোজা চর্চায়</span><span class="en">Jump to practice</span></button>
+      </div>
+    </div>
+    <div class="orbitwrap rv-s d3" aria-hidden="true">
+      <div class="ring"><b style="left:50%;top:0">trap</b><b style="left:100%;top:50%">rax</b><b style="left:50%;top:100%">0/1</b><b style="left:0;top:50%">fd</b></div>
+      <div class="ring r2"><b style="left:15%;top:15%;color:#fff">open</b><b style="left:85%;top:85%;color:var(--accent)">write</b><b style="left:85%;top:15%;color:#fff">fork</b><b style="left:15%;top:85%;color:var(--accent)">errno</b></div>
+      <div class="core"><img data-icon alt=""></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>{{BRAND}} · Operating Systems</span><span class="sn"></span></div>
+</section>
+
+<!-- 2 AGENDA -->
+<section class="slide warm" data-t="Today">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">আজকের ক্লাস</span><span class="en">Today's class</span></span></span>
+    <h2 class="rv d1"><span class="bn">চারটি ভাগ, ৪৫ মিনিট</span><span class="en">Four parts, 45 minutes</span></h2>
+    <div class="agenda">
+      <button class="ag rv d1 bg-primary" data-go="s1"><span class="n">1</span><span><b><span class="bn">কেন ও কী</span><span class="en">Why and what</span></b><br><small><span class="bn">Dual mode, system call, API</span><span class="en">Dual mode, system call, API</span></small></span></button>
+      <button class="ag rv d2 bg-hot" data-go="s2"><span class="n">2</span><span><b><span class="bn">ভেতরের যাত্রা</span><span class="en">The journey inside</span></b><br><small><span class="bn">Figure, printf, parameter পাঠানো</span><span class="en">The figure, printf, passing parameters</span></small></span></button>
+      <button class="ag rv d3 bg-deep" data-go="s3"><span class="n">3</span><span><b><span class="bn">ধরন ও গণনা</span><span class="en">Types and counting</span></b><br><small><span class="bn">ছয় ধরন, file copy, errno, খরচ</span><span class="en">Six types, file copy, errno, cost</span></small></span></button>
+      <button class="ag rv d4 bg-accent" data-go="s4"><span class="n">4</span><span><b><span class="bn">পরীক্ষা ও চর্চা</span><span class="en">Exams and practice</span></b><br><small><span class="bn">প্রশ্নের ধরন, ভুল, viva</span><span class="en">Patterns, mistakes, viva</span></small></span></button>
+    </div>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 3 OBJECTIVES -->
+<section class="slide white" data-t="Objectives">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">ক্লাস শেষে তুমি পারবে</span><span class="en">By the end you can</span></span></span>
+    <h2 class="rv d1"><span class="bn">শেখার লক্ষ্য</span><span class="en">Learning objectives</span></h2>
+    <div class="steps4 rv d2">
+      <div class="st"><b><span class="bn">সংজ্ঞা</span><span class="en">Define</span></b><p><span class="bn">system call, API, system-call interface আর তাদের পার্থক্য</span><span class="en">system call, API and system-call interface, and how they differ</span></p></div>
+      <div class="st"><b><span class="bn">আঁকা ও ব্যাখ্যা</span><span class="en">Draw</span></b><p><span class="bn">application → API → interface → kernel figure, table ও mode switch সহ; printf/open trace</span><span class="en">application → API → interface → kernel, with table and mode switch; trace printf/open</span></p></div>
+      <div class="st"><b><span class="bn">শ্রেণিবিভাগ</span><span class="en">Classify</span></b><p><span class="bn">parameter পাঠানোর তিন উপায়; ছয় ধরন ও Windows/UNIX জোড়া</span><span class="en">three parameter methods; six types with Windows/UNIX pairs</span></p></div>
+      <div class="st"><b><span class="bn">গণনা</span><span class="en">Count</span></b><p><span class="bn">একটি program-এর system call গোনা, strace পড়া, return value ও errno</span><span class="en">system calls in a program, read strace, return values and errno</span></p></div>
+    </div>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 4 DIVIDER 1 -->
+<section class="slide dark divider" id="s1" data-t="1 Why and what">
+  <div class="inner"><div class="dv"><span class="big rv-s">1</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">প্রথম ভাগ</span><span class="en">Part one</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">Program কেন নিজে disk ছুঁতে পারে না?</span><span class="en words">Why can't a program touch the disk itself?</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 5 DUAL MODE -->
+<section class="slide warm" data-t="Dual mode">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">Dual-mode operation</span><span class="en">Dual-mode operation</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">CPU-র mode bit</span><span class="en">The CPU's mode bit</span></h2>
+      <table class="mx sm rv d2" style="margin-top:12px;width:100%">
+        <tr><th>Mode</th><th>Bit</th><th style="text-align:left"><span class="bn">কে চলে / কী চলে</span><span class="en">Who runs / what is allowed</span></th></tr>
+        <tr><td>User</td><td>1</td><td style="text-align:left;letter-spacing:0"><span class="bn">Application, library; শুধু সাধারণ instruction</span><span class="en">Applications, libraries; ordinary instructions only</span></td></tr>
+        <tr><td>Kernel</td><td>0</td><td style="text-align:left;letter-spacing:0"><span class="bn">OS kernel; সব instruction, <b>privileged</b> সহ (I/O, timer, interrupt, MMU, halt)</span><span class="en">The kernel; every instruction, incl. <b>privileged</b> ones (I/O, timer, interrupts, MMU, halt)</span></td></tr>
+      </table>
+      <div class="note coral rv d3" style="margin-top:12px"><span class="bn">User program privileged instruction চালালে hardware সেটা চালায় না, OS-এ <b>trap</b> করে; OS সাধারণত program বন্ধ করে দেয়।</span><span class="en">If a user program runs a privileged instruction, the hardware refuses and <b>traps</b> to the OS, which usually kills the program.</span></div>
+    </div>
+    <div class="card rv-s d2">
+      <span class="label"><i></i><span class="inl"><span class="bn">মূল ধারণা</span><span class="en">Key idea</span></span></span>
+      <p class="defn" style="margin-top:8px"><span class="bn"><mark>System call</mark> হলো kernel-এর কাছে privileged service-এর জন্য process-এর প্রোগ্রাম্যাটিক অনুরোধ।</span><span class="en">A <mark>system call</mark> is a programmatic request by a process for a service from the kernel.</span></p>
+      <p style="margin-top:8px"><span class="bn">একটি বিশেষ <b>trap / software interrupt</b> instruction: CPU kernel mode-এ যায় আর kernel-ঠিক-করা <b>নির্দিষ্ট entry point</b>-এ লাফ দেয়।</span><span class="en">A special <b>trap / software interrupt</b> instruction raises the CPU to kernel mode and jumps to a <b>fixed, kernel-chosen entry point</b>.</span></p>
+      <p class="eqline" style="margin-top:8px">x86-64: <b>syscall</b> · 32-bit Linux: <b>int 0x80</b> · ARM: <b>svc</b></p>
+      <p class="mut" style="margin-top:6px"><span class="bn">শুধু দরজায় টোকা দেওয়া যায়, kernel-এর মাঝখানে লাফ দেওয়া যায় না: এটাই protection।</span><span class="en">You can only knock on the official door, never jump into kernel code: that is the protection.</span></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>1 · Why and what</span><span class="sn"></span></div>
+</section>
+
+<!-- 6 WHAT IS AN API -->
+<section class="slide white" data-t="What is an API">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">সংজ্ঞা</span><span class="en">Definition</span></span></span>
+    <p class="defn rv d1" style="max-width:60ch"><span class="bn"><mark>API</mark> প্রোগ্রামারের জন্য function-এর একটি নির্দিষ্ট তালিকা, প্রতিটির <b>parameter</b> ও <b>return value</b> সহ।</span><span class="en">An <mark>API</mark> specifies a set of functions available to programmers, with the <b>parameters</b> each takes and the <b>values</b> it returns.</span></p>
+    <table class="mx rv d2" style="margin-top:12px">
+      <tr><th>API</th><th><span class="bn">কোথায়</span><span class="en">Used on</span></th><th><span class="bn">উদাহরণ</span><span class="en">Example</span></th><th><span class="bn">যে system call করে</span><span class="en">System call it invokes</span></th></tr>
+      <tr><td>Windows API</td><td style="letter-spacing:0">Windows</td><td style="letter-spacing:0">CreateFile(), ReadFile()</td><td style="letter-spacing:0">NtCreateFile, NtReadFile</td></tr>
+      <tr><td>POSIX API</td><td style="letter-spacing:0">UNIX, Linux, macOS</td><td style="letter-spacing:0">open(), read(), fork()</td><td style="letter-spacing:0">openat, read, clone/fork</td></tr>
+      <tr><td>Java API</td><td style="letter-spacing:0">JVM</td><td style="letter-spacing:0">FileInputStream.read()</td><td style="letter-spacing:0"><span class="bn">JVM → host OS API</span><span class="en">JVM → host OS API</span></td></tr>
+    </table>
+    <div class="note sun rv d3"><span class="bn">UNIX/Linux-এ API implement করে <b>C standard library</b> (libc, glibc); Windows-এ DLL (<b>kernel32.dll</b>, <b>ntdll.dll</b>)।</span><span class="en">On UNIX/Linux the API is implemented by the <b>C standard library</b> (libc, glibc); on Windows by DLLs (<b>kernel32.dll</b>, <b>ntdll.dll</b>).</span></div>
+  </div>
+  <div class="sf"><span>1 · Why and what</span><span class="sn"></span></div>
+</section>
+
+<!-- 7 WHY API -->
+<section class="slide lilac" data-t="Why the API">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিশ্চিত ৩–৫ নম্বর</span><span class="en">A guaranteed 3–5 marks</span></span></span>
+    <h2 class="rv d1"><span class="bn">কেন সরাসরি system call নয়, API?</span><span class="en">Why the API instead of raw system calls?</span></h2>
+    <div class="grid g2" style="margin-top:8px">
+      <div class="card rv d1"><h3>1 · Portability</h3><p><span class="bn">POSIX-এ লেখা program যেকোনো POSIX system-এ compile হয়, যদিও system-call নম্বর ও convention kernel ও CPU অনুযায়ী আলাদা।</span><span class="en">POSIX code compiles on any POSIX system, though call numbers and conventions differ by kernel and CPU.</span></p></div>
+      <div class="card rv d2"><h3><span class="bn">2 · সহজ ব্যবহার</span><span class="en">2 · Ease of use</span></h3><p><span class="bn">Raw call-এ নম্বর ও argument নির্দিষ্ট register-এ রাখতে হয়; API সেটা সাধারণ C function-এর পেছনে লুকায়।</span><span class="en">Raw calls need the number and arguments in specific registers; the API hides that behind a C function.</span></p></div>
+      <div class="card rv d3"><h3><span class="bn">3 · User space-এ বাড়তি কাজ</span><span class="en">3 · Extra work in user space</span></h3><p><span class="bn">printf() format ও <b>buffer</b> করে একটিমাত্র write(); malloc() heap চালায়, মাঝে মাঝে brk/mmap।</span><span class="en">printf() formats and <b>buffers</b>, then one write(); malloc() runs a heap, only sometimes calling brk/mmap.</span></p></div>
+      <div class="card rv d4"><h3><span class="bn">4 · Stability</span><span class="en">4 · Stability</span></h3><p><span class="bn">Kernel call যোগ, (architecture ভেদে) নম্বর বদল বা নতুন implement করতে পারে; API একই থাকে।</span><span class="en">The kernel may add, renumber (across architectures) or reimplement calls; the API stays the same.</span></p></div>
+    </div>
+  </div>
+  <div class="sf"><span>1 · Why and what</span><span class="sn"></span></div>
+</section>
+
+<!-- 8 ZERO ONE MANY -->
+<section class="slide white" data-t="0, 1 or many">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">সঠিক সম্পর্ক</span><span class="en">The exact relationship</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">এক API call → 0, 1 বা অনেক</span><span class="en">One API call → 0, 1 or many</span></h2>
+      <table class="mx sm rv d2" style="margin-top:10px;width:100%">
+        <tr><th>API function</th><th style="text-align:left"><span class="bn">System call</span><span class="en">System calls made</span></th></tr>
+        <tr><td style="letter-spacing:0">strlen(), abs(), sqrt()</td><td style="text-align:left;letter-spacing:0"><b><span class="bn">শূন্য</span><span class="en">zero</span></b></td></tr>
+        <tr><td style="letter-spacing:0">getpid(), write()</td><td style="text-align:left;letter-spacing:0"><b><span class="bn">একটি</span><span class="en">one</span></b></td></tr>
+        <tr><td style="letter-spacing:0">printf()</td><td style="text-align:left;letter-spacing:0"><span class="bn">0 (buffer-এ) বা flush-এ 1 write()</span><span class="en">0 (buffered) or 1 write() on flush</span></td></tr>
+        <tr><td style="letter-spacing:0">fopen() + fread()</td><td style="text-align:left;letter-spacing:0"><span class="bn">1 openat, প্রতি refill-এ 1 read</span><span class="en">1 openat, then 1 read per refill</span></td></tr>
+        <tr><td style="letter-spacing:0">system("ls")</td><td style="text-align:left;letter-spacing:0"><span class="bn">অনেক: clone/fork, execve, wait4…</span><span class="en">many: clone/fork, execve, wait4…</span></td></tr>
+      </table>
+    </div>
+    <div class="rv d3"><h3><span class="bn">কয়টি system call? চাপ দাও</span><span class="en">How many system calls? Tap</span></h3><div data-set="count" style="margin-top:8px"></div></div>
+  </div></div>
+  <div class="sf"><span>1 · Why and what</span><span class="sn"></span></div>
+</section>
+
+<!-- 9 DIVIDER 2 -->
+<section class="slide dark divider" id="s2" data-t="2 The journey">
+  <div class="inner"><div class="dv"><span class="big rv-s">2</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">দ্বিতীয় ভাগ</span><span class="en">Part two</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">open() ডাকলে ভেতরে কী হয়?</span><span class="en words">What happens inside when you call open()?</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 10 THE FIGURE -->
+<section class="slide white" data-t="The figure">
+  <div class="inner" style="justify-content:flex-start">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">"আঁকো ও ব্যাখ্যা করো"</span><span class="en">"Draw and explain"</span></span></span>
+    <h2 class="rv d1" style="font-size:clamp(1.5rem,2.4vw,2.2rem)"><span class="bn">Application → API → system-call interface → kernel</span><span class="en">Application → API → system-call interface → kernel</span></h2>
+    <svg class="fig rv-s d2" viewBox="0 0 1000 440" role="img" aria-label="User application calls open; libc wrapper traps; system-call interface indexes the table; sys_open runs; result returns">
+      <text x="20" y="28" font-size="17" font-weight="800" fill="var(--primary)">USER MODE (bit 1)</text>
+      <rect x="20" y="40" width="300" height="70" rx="14" fill="var(--paper)" stroke="var(--primary)" stroke-width="2.5"/>
+      <text x="40" y="68" font-size="16" font-weight="800" fill="var(--ink)">user application</text>
+      <text x="40" y="94" font-size="15" fill="var(--ink)" font-family="monospace">fd = open("data.txt", O_RDONLY)</text>
+      <rect x="380" y="40" width="330" height="90" rx="14" fill="var(--paper)" stroke="var(--primary)" stroke-width="2.5"/>
+      <text x="400" y="66" font-size="16" font-weight="800" fill="var(--ink)">API / libc: open() wrapper</text>
+      <text x="400" y="90" font-size="14" fill="var(--mut)">number → rax · args → rdi, rsi, …</text>
+      <text x="400" y="114" font-size="14" fill="var(--hot)" font-weight="700">trap: syscall / int 0x80</text>
+      <line x1="320" y1="75" x2="374" y2="75" stroke="var(--primary)" stroke-width="3" marker-end="url(#ah)"/>
+      <line x1="0" y1="165" x2="1000" y2="165" stroke="var(--hot)" stroke-width="3" stroke-dasharray="10 7"/>
+      <text x="740" y="155" font-size="15" font-weight="800" fill="var(--hot)">mode switch 1 → 0</text>
+      <text x="740" y="186" font-size="15" font-weight="800" fill="var(--ok)">return 0 → 1</text>
+      <line x1="545" y1="130" x2="545" y2="214" stroke="var(--hot)" stroke-width="3" marker-end="url(#ah2)"/>
+      <text x="20" y="200" font-size="17" font-weight="800" fill="var(--accent-ink)">KERNEL MODE (bit 0)</text>
+      <rect x="380" y="220" width="330" height="200" rx="14" fill="var(--soft)" stroke="var(--accent)" stroke-width="2.5"/>
+      <text x="400" y="246" font-size="16" font-weight="800" fill="var(--ink)">system-call interface</text>
+      <text x="400" y="268" font-size="14" fill="var(--mut)">save registers · validate number</text>
+      <rect x="400" y="280" width="290" height="128" rx="8" fill="var(--paper)" stroke="var(--line)"/>
+      <text x="415" y="300" font-size="13" font-weight="800" fill="var(--mut)">SYSTEM-CALL TABLE</text>
+      <text x="415" y="322" font-size="14" fill="var(--ink)" font-family="monospace">0  sys_read</text>
+      <text x="415" y="342" font-size="14" fill="var(--ink)" font-family="monospace">1  sys_write</text>
+      <rect x="408" y="348" width="160" height="22" rx="5" fill="var(--accent-soft)"/>
+      <text x="415" y="364" font-size="14" font-weight="800" fill="var(--hot)" font-family="monospace">2  sys_open  ← i</text>
+      <text x="415" y="386" font-size="14" fill="var(--ink)" font-family="monospace">3  sys_close  …</text>
+      <rect x="760" y="250" width="225" height="110" rx="14" fill="var(--paper)" stroke="var(--primary)" stroke-width="2.5"/>
+      <text x="775" y="276" font-size="15" font-weight="800" fill="var(--ink)">open() implementation</text>
+      <text x="775" y="300" font-size="13" fill="var(--mut)">permission check</text>
+      <text x="775" y="320" font-size="13" fill="var(--mut)">file system, fd allocation</text>
+      <text x="775" y="344" font-size="13" fill="var(--hot)" font-weight="700">result: fd or −errno</text>
+      <line x1="570" y1="359" x2="754" y2="310" stroke="var(--primary)" stroke-width="3" marker-end="url(#ah)"/>
+      <path d="M 870 250 C 870 160, 300 200, 170 112" fill="none" stroke="var(--ok)" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#ah3)"/>
+      <text x="40" y="140" font-size="14" fill="var(--ok)" font-weight="700">fd = 3 (or −1 + errno)</text>
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--primary)"/></marker>
+        <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--hot)"/></marker>
+        <marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ok)"/></marker>
+      </defs>
+    </svg>
+    <div class="note mint rv d3"><span class="bn">পরীক্ষায় ছবিতে <b>mode-switch দাগ</b> আর <b>system-call table</b> না থাকলে নম্বর কাটে।</span><span class="en">In the exam, a figure without the <b>mode-switch line</b> or the <b>system-call table</b> loses marks.</span></div>
+  </div>
+  <div class="sf"><span>2 · The journey</span><span class="sn"></span></div>
+</section>
+
+<!-- 11 WORKED EXAMPLE 1: TRACE OPEN -->
+<section class="slide warm" data-t="Trace open()">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">উদাহরণ ১ · ধাপে ধাপে</span><span class="en">Worked example 1 · step by step</span></span></span>
+    <h2 class="rv d1"><span class="bn">fd = open("data.txt", O_RDONLY) এর যাত্রা</span><span class="en">The journey of fd = open("data.txt", O_RDONLY)</span></h2>
+    <p class="mut rv d1"><span class="bn"><kbd>→</kbd> চাপলে একেকটি ধাপ</span><span class="en">Press <kbd>→</kbd> for each step</span></p>
+    <div style="display:grid;gap:8px;margin-top:6px">
+      <p class="eqline step"><b>1 · Application:</b> <span class="bn">সাধারণ C function-এর মতো open() ডাকে; নম্বর জানে না।</span><span class="en">calls open() like any C function; knows no numbers.</span></p>
+      <p class="eqline step"><b>2 · Wrapper:</b> <span class="bn">নম্বর rax-এ, argument rdi, rsi, rdx, r10, r8, r9-এ; তারপর <b>trap</b>।</span><span class="en">number in rax, arguments in rdi, rsi, rdx, r10, r8, r9; then the <b>trap</b>.</span></p>
+      <p class="eqline step"><b>3 · Mode switch:</b> <span class="bn">CPU kernel mode-এ, একমাত্র entry point-এ। সাধারণ function call নয়।</span><span class="en">CPU enters kernel mode at the single entry point. Not an ordinary call.</span></p>
+      <p class="eqline step"><b>4 · Interface:</b> <span class="bn">state save, নম্বর যাচাই, <b>system-call table</b> (function pointer-এর array) index।</span><span class="en">saves state, validates the number, indexes the <b>system-call table</b> (array of function pointers).</span></p>
+      <p class="eqline step"><b>5 · Kernel routine:</b> <span class="bn">permission, user pointer যাচাই, file system / driver-এর সাথে কাজ।</span><span class="en">checks permissions and user pointers, works with the file system / drivers.</span></p>
+      <p class="eqline step"><b>6 · Return:</b> <span class="bn">ফল register-এ, sysret/iret দিয়ে user mode; ভুল হলে wrapper −1 ফেরত দিয়ে errno সেট করে।</span><span class="en">result in a register, sysret/iret back to user mode; on error the wrapper returns −1 and sets errno.</span></p>
+    </div>
+  </div>
+  <div class="sf"><span>2 · The journey</span><span class="sn"></span></div>
+</section>
+
+<!-- 12 SYSCALL NUMBERS -->
+<section class="slide white" data-t="Real numbers">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">Linux x86-64, sys/syscall.h থেকে</span><span class="en">Linux x86-64, from sys/syscall.h</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">আসল system-call নম্বর</span><span class="en">Real system-call numbers</span></h2>
+      <table class="mx sm rv d2" style="margin-top:10px">
+        <tr><th>#</th><th>call</th><th>#</th><th>call</th></tr>
+        <tr><td>0</td><td style="letter-spacing:0">read</td><td>57</td><td style="letter-spacing:0">fork</td></tr>
+        <tr><td>1</td><td style="letter-spacing:0">write</td><td>59</td><td style="letter-spacing:0">execve</td></tr>
+        <tr><td>2</td><td style="letter-spacing:0">open</td><td>60</td><td style="letter-spacing:0">exit</td></tr>
+        <tr><td>3</td><td style="letter-spacing:0">close</td><td>61</td><td style="letter-spacing:0">wait4</td></tr>
+        <tr><td>39</td><td style="letter-spacing:0">getpid</td><td>62</td><td style="letter-spacing:0">kill</td></tr>
+        <tr><td colspan="2" style="letter-spacing:0">openat</td><td colspan="2">257</td></tr>
+      </table>
+    </div>
+    <div style="display:grid;gap:12px">
+      <div class="card rv d2"><h3><span class="bn">Register-এর কাজ</span><span class="en">Who goes where</span></h3><p class="eqline">rax ← <span class="bn">নম্বর</span><span class="en">number</span></p><p class="eqline">rdi, rsi, rdx, r10, r8, r9 ← <span class="bn">৬টি argument</span><span class="en">6 arguments</span></p></div>
+      <div class="note sun rv d3"><span class="bn">Linux x86-64-এ কয়েকশো system call। Windows-এও প্রায় ততগুলো, কিন্তু Microsoft সেগুলো <b>document করে না</b>: program-কে Win32 API-ই ব্যবহার করতে হবে।</span><span class="en">Linux x86-64 has a few hundred calls. Windows has a similar number but Microsoft does <b>not document</b> them: programs must use the Win32 API.</span></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>2 · The journey</span><span class="sn"></span></div>
+</section>
+
+<!-- 13 WORKED EXAMPLE 2: PRINTF BAC -->
+<section class="slide lilac" data-t="printf and BAC">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">উদাহরণ ২ · C library ও printf()</span><span class="en">Worked example 2 · the C library and printf()</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">Output কী হবে?</span><span class="en">What is the output?</span></h2>
+<pre class="code rv d2" style="margin-top:10px"><span class="k">#include</span> &lt;stdio.h&gt;
+<span class="k">#include</span> &lt;unistd.h&gt;
+int main(void) {
+    printf("A");        <span class="c">/* library call  */</span>
+    write(1, "B", 1);   <span class="c">/* system call   */</span>
+    printf("C\n");      <span class="c">/* newline flush */</span>
+    return 0;
+}</pre>
+      <p class="mut rv d3" style="margin-top:8px"><span class="bn">printf → libc format + buffer → write() → trap → terminal driver → screen</span><span class="en">printf → libc formats + buffers → write() → trap → terminal driver → screen</span></p>
+    </div>
+    <div class="card rv-s d2">
+      <p class="eqline step"><span class="bn">printf("A"): "A" যায় stdout-এর <b>buffer</b>-এ, screen-এ নয়</span><span class="en">printf("A"): "A" goes into stdout's <b>buffer</b>, not the screen</span></p>
+      <p class="eqline step"><span class="bn">write(1,"B",1): সরাসরি kernel → "B" এখনই screen-এ</span><span class="en">write(1,"B",1): straight to the kernel → "B" appears now</span></p>
+      <p class="eqline step"><span class="bn">printf("C\n"): buffer "AC\n"; newline-এ flush → একটি write</span><span class="en">printf("C\n"): buffer is "AC\n"; the newline flushes it → one write</span></p>
+      <pre class="code step" style="font-size:14px">write(1, "B", 1)     = 1
+write(1, "AC\n", 3)  = 3</pre>
+      <p class="eqline step zoom"><b><span class="bn">Output: BAC · ৩টি output statement, ২টি system call</span><span class="en">Output: BAC · 3 output statements, 2 system calls</span></b></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>2 · The journey</span><span class="sn"></span></div>
+</section>
+
+<!-- 14 TRY IT 1 -->
+<section class="slide white" data-t="Try it: output">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে করো ১</span><span class="en">Try it 1</span></span></span>
+    <p class="bigq rv d1" style="max-width:48ch"><span class="bn">Terminal-এ output কী, আর কয়টি write system call?</span><span class="en">On a terminal, what is printed, and how many write system calls?</span></p>
+<pre class="code rv d2" style="max-width:640px">printf("X\n");
+write(1, "Y", 1);
+printf("Z");
+return 0;        <span class="c">/* exit flushes stdout */</span></pre>
+    <div class="row rv d3"><button class="sm" data-reveal="#t1ans" data-fx="20"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answer</span></button></div>
+    <div id="t1ans" hidden class="note mint"><span class="bn">"X\n"-এর newline সাথে সাথে flush → write(1,"X\n",2); তারপর write(1,"Y",1); "Z" buffer-এ থাকে, exit-এ flush → write(1,"Z",1)। Output: <b>X</b> তারপর নতুন লাইনে <b>YZ</b>; <b>৩টি</b> write।</span><span class="en">The newline in "X\n" flushes at once → write(1,"X\n",2); then write(1,"Y",1); "Z" waits in the buffer and is flushed at exit → write(1,"Z",1). Output: <b>X</b>, then <b>YZ</b> on the next line; <b>3</b> writes.</span></div>
+  </div>
+  <div class="sf"><span>2 · The journey</span><span class="sn"></span></div>
+</section>
+
+<!-- 15 PARAMETER PASSING -->
+<section class="slide warm" data-t="Passing parameters">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">read(fd, buf, count) — ৩টি argument</span><span class="en">read(fd, buf, count) needs 3 arguments</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">Parameter পাঠানোর তিন উপায়</span><span class="en">Three ways to pass parameters</span></h2>
+      <table class="mx sm rv d2" style="margin-top:10px;width:100%">
+        <tr><th><span class="bn">পদ্ধতি</span><span class="en">Method</span></th><th style="text-align:left"><span class="bn">সুবিধা / অসুবিধা</span><span class="en">Pros / cons</span></th><th style="text-align:left"><span class="bn">কারা</span><span class="en">Used by</span></th></tr>
+        <tr><td>1 · Registers</td><td style="text-align:left;letter-spacing:0"><span class="bn">দ্রুততম; register সংখ্যায় সীমিত</span><span class="en">fastest; limited by register count</span></td><td style="text-align:left;letter-spacing:0">Linux x86-64 (≤ 6)</td></tr>
+        <tr><td>2 · Block</td><td style="text-align:left;letter-spacing:0"><span class="bn">যত খুশি/যত বড়; একটি বাড়তি memory access</span><span class="en">any number/size; one extra memory access</span></td><td style="text-align:left;letter-spacing:0">Linux, Solaris</td></tr>
+        <tr><td>3 · Stack</td><td style="text-align:left;letter-spacing:0"><span class="bn">Program push, OS pop; user stack নিরাপদে পড়তে হয়</span><span class="en">program pushes, OS pops; kernel must read the user stack safely</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">পুরনো x86, কিছু UNIX</span><span class="en">older x86, some UNIXes</span></td></tr>
+      </table>
+      <p class="mut rv d3" style="margin-top:8px"><span class="bn">বেশি বা বড় parameter (struct stat, sockaddr) → block বা stack; অনেক system মিশিয়ে ব্যবহার করে।</span><span class="en">Many or large parameters (struct stat, sockaddr) → block or stack; many systems mix methods.</span></p>
+    </div>
+    <div class="card rv-s d2">
+      <h3><span class="bn">Block পদ্ধতি (textbook ছবি)</span><span class="en">The block method (textbook figure)</span></h3>
+      <svg class="fig" viewBox="0 0 440 280" role="img" aria-label="Parameters stored in block X; register holds X; system call 13 reads the block">
+        <rect x="10" y="10" width="190" height="260" rx="14" fill="var(--paper)" stroke="var(--primary)" stroke-width="2.5"/>
+        <text x="24" y="34" font-size="14" font-weight="800" fill="var(--primary)">user program</text>
+        <rect x="40" y="50" width="130" height="90" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <text x="18" y="72" font-size="15" font-weight="800" fill="var(--hot)">X</text>
+        <text x="55" y="74" font-size="14" fill="var(--ink)">param 1</text><text x="55" y="100" font-size="14" fill="var(--ink)">param 2</text><text x="55" y="126" font-size="14" fill="var(--ink)">param 3</text>
+        <text x="24" y="190" font-size="14" fill="var(--ink)" font-family="monospace">load address X</text>
+        <text x="24" y="220" font-size="14" fill="var(--ink)" font-family="monospace">system call 13</text>
+        <rect x="250" y="40" width="180" height="50" rx="10" fill="var(--soft)" stroke="var(--primary)"/>
+        <text x="262" y="70" font-size="14" font-weight="700" fill="var(--ink)">register: X</text>
+        <rect x="250" y="150" width="180" height="90" rx="12" fill="var(--soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="262" y="176" font-size="14" font-weight="800" fill="var(--ink)">kernel: code for</text>
+        <text x="262" y="198" font-size="14" font-weight="800" fill="var(--ink)">system call 13</text>
+        <text x="262" y="222" font-size="13" fill="var(--mut)">reads params from X</text>
+        <line x1="150" y1="215" x2="244" y2="195" stroke="var(--hot)" stroke-width="3"/>
+        <text x="180" y="250" font-size="13" font-weight="800" fill="var(--hot)">trap</text>
+        <line x1="340" y1="90" x2="340" y2="146" stroke="var(--primary)" stroke-width="2.5"/>
+        <path d="M 250 65 C 215 65, 210 90, 172 92" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="5 4"/>
+      </svg>
+    </div>
+  </div></div>
+  <div class="sf"><span>2 · The journey</span><span class="sn"></span></div>
+</section>
+
+<!-- 16 ANSWER CARDS 1 -->
+<section class="slide lilac" data-t="Check 1">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">যাচাই করো</span><span class="en">Quick check</span></span></span>
+    <h2 class="rv d1"><span class="bn">উত্তর বেছে নাও</span><span class="en">Pick the answer</span></h2>
+    <div class="grid g2" style="align-items:start">
+      <div class="qa rv d2" data-q="lookup" data-n="1"></div>
+      <div class="qa rv d3" data-q="block" data-n="2"></div>
+    </div>
+  </div>
+  <div class="sf"><span>2 · The journey</span><span class="sn"></span></div>
+</section>
+
+<!-- 17 BOARD 1 -->
+<section class="slide white" id="board1" data-t="Board: draw it">
+  <div class="inner" style="justify-content:flex-start">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">বোর্ডে করি ১</span><span class="en">Work it out 1</span></span></span>
+    <p class="bigq rv d1" style="max-width:52ch"><span class="bn">n = read(fd, buf, 100) — পুরো যাত্রা আঁকো: mode, register, table index, return।</span><span class="en">n = read(fd, buf, 100): draw the whole journey: modes, registers, table index, return.</span></p>
+    <div class="row rv d2"><button class="sm" data-reveal="#b1ans" data-fx="30"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answer</span></button></div>
+    <div id="b1ans" hidden class="note mint"><span class="bn">User mode: wrapper rax ← 0 (read), rdi ← fd, rsi ← buf, rdx ← 100 → <b>syscall</b> ‖ mode 1→0 ‖ interface: state save, table[0] → sys_read; buf user-এর কিনা যাচাই (copy_to_user); file থেকে পড়ে → rax ← পড়া byte (≤ 100) বা −errno ‖ 0→1 ‖ wrapper: &lt; 0 হলে errno সেট, −1।</span><span class="en">User mode: wrapper rax ← 0 (read), rdi ← fd, rsi ← buf, rdx ← 100 → <b>syscall</b> ‖ mode 1→0 ‖ interface saves state, table[0] → sys_read; checks buf belongs to the caller (copy_to_user); reads → rax ← bytes read (≤ 100) or −errno ‖ 0→1 ‖ wrapper: if &lt; 0 set errno, return −1.</span></div>
+    <div class="workspace grid-bg rv d3"><span class="inl"><span class="bn"><kbd>D</kbd> চেপে এখানে আঁকো</span><span class="en">Press D and draw here</span></span></div>
+  </div>
+  <div class="sf"><span>2 · The journey</span><span class="sn"></span></div>
+</section>
+
+<!-- 18 DIVIDER 3 -->
+<section class="slide dark divider" id="s3" data-t="3 Types and counting">
+  <div class="inner"><div class="dv"><span class="big rv-s">3</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">তৃতীয় ভাগ</span><span class="en">Part three</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">ছয় ধরন, আর একটি copy program-এ কয়টি call?</span><span class="en words">Six types, and how many calls does a copy make?</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 19 SIX TYPES -->
+<section class="slide warm" data-t="Six types">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">Silberschatz-এর শ্রেণিবিভাগ</span><span class="en">Silberschatz's classification</span></span></span>
+    <h2 class="rv d1"><span class="bn">System call-এর ছয় ধরন</span><span class="en">Six types of system calls</span></h2>
+    <div class="grid g3" style="margin-top:6px">
+      <div class="card rv d1"><h3>1 · Process control</h3><p><span class="bn">create/terminate, load/execute, end/abort, attribute, wait time/event, memory allocate/free, dump, lock</span><span class="en">create/terminate, load/execute, end/abort, attributes, wait for time/event, allocate/free memory, dump, locks</span></p></div>
+      <div class="card rv d2"><h3>2 · File management</h3><p><span class="bn">create/delete, open/close, read/write/reposition (lseek), attribute get/set</span><span class="en">create/delete, open/close, read/write/reposition (lseek), get/set attributes</span></p></div>
+      <div class="card rv d3"><h3>3 · Device management</h3><p><span class="bn">request/release, read/write/reposition, attribute, attach/detach। UNIX-এ device = special file</span><span class="en">request/release, read/write/reposition, attributes, attach/detach. In UNIX devices are special files</span></p></div>
+      <div class="card rv d3"><h3>4 · Information maintenance</h3><p><span class="bn">time/date, system data, process/file/device attribute (getpid); debugging (ptrace)</span><span class="en">time/date, system data, process/file/device attributes (getpid); debugging (ptrace)</span></p></div>
+      <div class="card rv d4"><h3>5 · Communications</h3><p><span class="bn">connection create/delete, send/receive, status, remote device। দুই model: <b>message passing</b> ও <b>shared memory</b></span><span class="en">create/delete connection, send/receive, status, remote devices. Two models: <b>message passing</b> and <b>shared memory</b></span></p></div>
+      <div class="card rv d5"><h3>6 · Protection</h3><p><span class="bn">permission get/set (chmod, chown, umask), user access allow/deny</span><span class="en">get/set permissions (chmod, chown, umask), allow/deny user access</span></p></div>
+    </div>
+  </div>
+  <div class="sf"><span>3 · Types and counting</span><span class="sn"></span></div>
+</section>
+
+<!-- 20 WINDOWS UNIX TABLE -->
+<section class="slide white" data-t="Windows vs UNIX">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">মুখস্থ রাখো</span><span class="en">Memorise</span></span></span>
+    <h2 class="rv d1" style="font-size:clamp(1.5rem,2.4vw,2.2rem)"><span class="bn">Windows ↔ UNIX/Linux টেবিল</span><span class="en">The Windows ↔ UNIX/Linux table</span></h2>
+    <table class="mx sm rv d2" style="margin-top:8px;width:100%">
+      <tr><th><span class="bn">ধরন</span><span class="en">Category</span></th><th style="text-align:left">Windows</th><th style="text-align:left">UNIX / Linux</th></tr>
+      <tr><td style="letter-spacing:0">Process control</td><td style="text-align:left;letter-spacing:0">CreateProcess() · ExitProcess() · WaitForSingleObject()</td><td style="text-align:left;letter-spacing:0">fork() · exit() · wait()</td></tr>
+      <tr><td style="letter-spacing:0">File management</td><td style="text-align:left;letter-spacing:0">CreateFile() · ReadFile() · WriteFile() · CloseHandle()</td><td style="text-align:left;letter-spacing:0">open() · read() · write() · close()</td></tr>
+      <tr><td style="letter-spacing:0">Device management</td><td style="text-align:left;letter-spacing:0">SetConsoleMode() · ReadConsole() · WriteConsole()</td><td style="text-align:left;letter-spacing:0">ioctl() · read() · write()</td></tr>
+      <tr><td style="letter-spacing:0">Information</td><td style="text-align:left;letter-spacing:0">GetCurrentProcessID() · SetTimer() · Sleep()</td><td style="text-align:left;letter-spacing:0">getpid() · alarm() · sleep()</td></tr>
+      <tr><td style="letter-spacing:0">Communications</td><td style="text-align:left;letter-spacing:0">CreatePipe() · CreateFileMapping() · MapViewOfFile()</td><td style="text-align:left;letter-spacing:0">pipe() · shm_open() · mmap()</td></tr>
+      <tr><td style="letter-spacing:0">Protection</td><td style="text-align:left;letter-spacing:0">SetFileSecurity() · InitializeSecurityDescriptor() · SetSecurityDescriptorGroup()</td><td style="text-align:left;letter-spacing:0">chmod() · umask() · chown()</td></tr>
+    </table>
+    <div class="note sun rv d3"><span class="bn">অসমতা: CreateProcess() তৈরি <b>ও</b> নতুন program load একসাথে; UNIX ভাগ করে fork() (নকল) + exec() (image বদল)। Viva-র প্রিয় প্রশ্ন।</span><span class="en">Asymmetry: CreateProcess() creates <b>and</b> loads in one call; UNIX splits it into fork() (duplicate) + exec() (replace image). A viva favourite.</span></div>
+  </div>
+  <div class="sf"><span>3 · Types and counting</span><span class="sn"></span></div>
+</section>
+
+<!-- 21 TAP QUIZ CATEGORIES -->
+<section class="slide lilac" data-t="Which type?">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">যাচাই করো</span><span class="en">Quick check</span></span></span>
+    <h2 class="rv d1"><span class="bn">কোন ধরনের system call?</span><span class="en">Which type of system call?</span></h2>
+    <p class="mut rv d1">Proc · File · Dev · Info · Comm · Prot</p>
+    <div class="rv d2" data-set="cat"></div>
+  </div>
+  <div class="sf"><span>3 · Types and counting</span><span class="sn"></span></div>
+</section>
+
+<!-- 22 WORKED EXAMPLE 3: FILE COPY -->
+<section class="slide warm" data-t="Copy: count calls">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">উদাহরণ ৩ · Silberschatz-এর copy program</span><span class="en">Worked example 3 · the classic copy program</span></span></span>
+<pre class="code rv d1" style="margin-top:10px;font-size:13.5px">int in  = open(argv[1], O_RDONLY);
+if (in &lt; 0) { perror("open source"); return 1; }
+int out = open(argv[2], O_WRONLY|O_CREAT|O_TRUNC, 0644);
+if (out &lt; 0) { perror("open dest"); close(in); return 1; }
+<span class="k">while</span> ((n = read(in, buf, sizeof buf)) &gt; 0)
+    write(out, buf, n);
+close(in);
+close(out);            <span class="c">/* buf = 4096 bytes */</span></pre>
+      <p class="bigq rv d2" style="margin-top:10px;font-size:clamp(1.1rem,1.6vw,1.4rem)"><span class="bn">File 10,000 byte। open থেকে close পর্যন্ত কয়টি system call?</span><span class="en">The file is 10,000 bytes. How many system calls from open to close?</span></p>
+    </div>
+    <div class="card rv-s d2">
+      <p class="eqline step"><b>Reads:</b> 4096, 4096, 10000 − 8192 = 1808, <span style="color:var(--hot)">0 (EOF)</span></p>
+      <p class="eqline step">⌈10000/4096⌉ + 1 = 3 + 1 = <b>4</b></p>
+      <p class="eqline step"><b>Writes:</b> <span class="bn">প্রতি non-zero read-এ একটি</span><span class="en">one per non-zero read</span> = <b>3</b></p>
+      <p class="eqline step"><b>Open + close:</b> 2 + 2 = <b>4</b></p>
+      <p class="eqline step zoom"><b><span class="bn">মোট = 4 + 3 + 4 = 11</span><span class="en">Total = 4 + 3 + 4 = 11</span></b></p>
+      <div class="rulebig step" style="margin-top:6px"><span class="k">Σ</span><p class="defn" style="font-size:1.05rem">calls = (⌈S/B⌉ + 1) + ⌈S/B⌉ + 4</p></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>3 · Types and counting</span><span class="sn"></span></div>
+</section>
+
+<!-- 23 STRACE PROOF -->
+<section class="slide white" data-t="strace proof">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">strace প্রমাণ দেয়</span><span class="en">strace confirms it</span></span></span>
+<pre class="code rv d1" style="margin-top:10px;font-size:13.5px">openat(AT_FDCWD, "big.bin", O_RDONLY) = 3
+openat(AT_FDCWD, "o.bin", O_WRONLY|O_CREAT|O_TRUNC, 0644) = 4
+read(3, ..., 4096) = 4096   write(4, ..., 4096) = 4096
+read(3, ..., 4096) = 4096   write(4, ..., 4096) = 4096
+read(3, ..., 4096) = 1808   write(4, ..., 1808) = 1808
+read(3, "", 4096)  = 0
+close(3) = 0
+close(4) = 0</pre>
+      <div class="note sun rv d2" style="margin-top:10px"><span class="bn">(1) glibc-এর open() আসলে <b>openat</b> করে: API নাম ≠ system-call নাম। (2) main()-এর আগেই loader আরও অনেক call করে (execve, mmap, libc.so-র openat…)।</span><span class="en">(1) glibc's open() really issues <b>openat</b>: API name ≠ system-call name. (2) Before main() the loader makes many more calls (execve, mmap, openat of libc.so…).</span></div>
+    </div>
+    <div style="display:grid;gap:10px">
+      <span class="label rv d2"><i></i><span class="inl"><span class="bn">স্ব-পরীক্ষা</span><span class="en">Self-check</span></span></span>
+      <table class="mx sm rv d3">
+        <tr><th>S</th><th>B</th><th>reads</th><th>writes</th><th><span class="bn">মোট</span><span class="en">total</span></th></tr>
+        <tr><td>10,000</td><td>4096</td><td>4</td><td>3</td><td class="nd">11</td></tr>
+        <tr><td>8,192</td><td>4096</td><td>3</td><td>2</td><td class="nd">9</td></tr>
+        <tr><td>10,000</td><td>1</td><td>10,001</td><td>10,000</td><td class="nd">20,005</td></tr>
+      </table>
+      <div class="note mint rv d4"><span class="bn">Buffer বড় হলে call অনেক কম: 11 বনাম 20,005। তাই I/O performance-এ buffer size গুরুত্বপূর্ণ।</span><span class="en">A bigger buffer means far fewer calls: 11 vs 20,005. That is why buffer size matters for I/O.</span></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>3 · Types and counting</span><span class="sn"></span></div>
+</section>
+
+<!-- 24 SIMULATOR -->
+<section class="slide white" id="simslide" data-t="Simulator">
+  <div class="inner" style="justify-content:flex-start">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে চালাও</span><span class="en">Run it yourself</span></span></span>
+    <h2 class="rv d1" style="font-size:clamp(1.5rem,2.4vw,2.2rem)"><span class="bn">strace সিমুলেটর: S byte, B buffer</span><span class="en">strace simulator: S bytes, buffer B</span></h2>
+    <div id="tracer" class="tracer rv d2"></div>
+  </div>
+  <div class="sf"><span>3 · Types and counting</span><span class="sn"></span></div>
+</section>
+
+<!-- 25 TRY IT 2 -->
+<section class="slide lilac" data-t="Try it: 5000 bytes">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে করো ২</span><span class="en">Try it 2</span></span></span>
+    <p class="bigq rv d1" style="max-width:46ch"><span class="bn">5,000 byte file, buffer 1,024 byte, একই copy loop। reads, writes, মোট system call?</span><span class="en">A 5,000-byte file, a 1,024-byte buffer, the same copy loop. Reads, writes, total system calls?</span></p>
+    <div class="row rv d2"><button class="sm" data-reveal="#t2ans" data-fx="20"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answer</span></button></div>
+    <div id="t2ans" hidden class="note mint"><span class="bn">read ফেরত: 1024, 1024, 1024, 1024, 904, 0 → reads = ⌈5000/1024⌉ + 1 = 5 + 1 = <b>6</b>; writes = <b>5</b>; open/close = 4; মোট = <b>15</b>।</span><span class="en">read returns 1024, 1024, 1024, 1024, 904, 0 → reads = ⌈5000/1024⌉ + 1 = 5 + 1 = <b>6</b>; writes = <b>5</b>; open/close = 4; total = <b>15</b>.</span></div>
+    <div class="workspace rv d3" style="min-height:200px"><span class="inl"><span class="bn"><kbd>D</kbd> চেপে হিসাব করো</span><span class="en">Press D and work here</span></span></div>
+  </div>
+  <div class="sf"><span>3 · Types and counting</span><span class="sn"></span></div>
+</section>
+
+<!-- 26 TRY IT 3 -->
+<section class="slide white" data-t="Try it: 100,000 bytes">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে করো ৩</span><span class="en">Try it 3</span></span></span>
+    <p class="bigq rv d1" style="max-width:46ch"><span class="bn">100,000 byte file, buffer 8,192 byte। মোট system call? শেষ non-zero read কত byte ফেরত দেয়?</span><span class="en">A 100,000-byte file, an 8,192-byte buffer. Total system calls? How many bytes does the last non-zero read return?</span></p>
+    <div class="row rv d2"><button class="sm" data-reveal="#t3ans" data-fx="20"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answer</span></button></div>
+    <div id="t3ans" hidden class="note mint"><span class="bn">⌈100000/8192⌉ = 13 (12 × 8192 = 98,304; শেষ read <b>1,696</b> byte)। reads = 14, writes = 13, + 4 → মোট <b>31</b>।</span><span class="en">⌈100000/8192⌉ = 13 (12 × 8192 = 98,304; the last read returns <b>1,696</b> bytes). Reads = 14, writes = 13, + 4 → total <b>31</b>.</span></div>
+    <div class="workspace rv d3" style="min-height:200px"><span class="inl"><span class="bn"><kbd>D</kbd> চেপে হিসাব করো</span><span class="en">Press D and work here</span></span></div>
+  </div>
+  <div class="sf"><span>3 · Types and counting</span><span class="sn"></span></div>
+</section>
+
+<!-- 27 WORKED EXAMPLE 4: RETURN VALUES -->
+<section class="slide warm" data-t="Return values, errno">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">উদাহরণ ৪ · return value ও errno</span><span class="en">Worked example 4 · return values and errno</span></span></span>
+<pre class="code rv d1" style="margin-top:10px;font-size:13.5px">ssize_t n = write(1, "Hello, OS\n", 10);  <span class="c">/* wrapper */</span>
+printf("write returned %zd\n", n);
+long m = syscall(SYS_write, 1, "Raw call\n", 9);
+printf("syscall returned %ld\n", m);
+n = write(-1, "x", 1);                     <span class="c">/* bad fd */</span>
+perror("write to fd -1");
+printf("returned %zd\n", n);</pre>
+      <p class="mut rv d2" style="margin-top:8px"><span class="bn">POSIX নিয়ম: সফল → ≥ 0 (byte, fd, PID); ব্যর্থ → <b>−1</b>, কারণ <b>errno</b>-তে (EBADF, ENOENT, EACCES)।</span><span class="en">POSIX rule: success → ≥ 0 (bytes, fd, PID); failure → <b>−1</b>, reason in <b>errno</b> (EBADF, ENOENT, EACCES).</span></p>
+    </div>
+    <div class="card rv-s d2">
+      <h3><span class="bn">Terminal-এ output</span><span class="en">Output on a terminal</span></h3>
+      <pre class="code step" style="font-size:14px">Hello, OS
+write returned 10</pre>
+      <pre class="code step" style="font-size:14px">Raw call
+syscall returned 9</pre>
+      <pre class="code step" style="font-size:14px">write to fd -1: Bad file descriptor
+returned -1</pre>
+      <p class="step" style="margin-top:6px"><span class="bn">syscall(SYS_write, …) নম্বর দিয়ে wrapper এড়ায়, কিন্তু portable নয়। Windows: FALSE / INVALID_HANDLE_VALUE, তারপর <b>GetLastError()</b>।</span><span class="en">syscall(SYS_write, …) bypasses the wrapper by number but is unportable. Windows returns FALSE / INVALID_HANDLE_VALUE; call <b>GetLastError()</b>.</span></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>3 · Types and counting</span><span class="sn"></span></div>
+</section>
+
+<!-- 28 COST -->
+<section class="slide white" data-t="Cost of a call">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">কেন ধীর?</span><span class="en">Why is it slow?</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">Function call বনাম system call</span><span class="en">Function call vs system call</span></h2>
+      <table class="mx sm rv d2" style="margin-top:10px;width:100%">
+        <tr><th></th><th>Function call</th><th>System call</th></tr>
+        <tr><td style="letter-spacing:0">Instruction</td><td style="letter-spacing:0">call / ret</td><td style="letter-spacing:0">syscall·int·svc / sysret·iret</td></tr>
+        <tr><td style="letter-spacing:0">Privilege</td><td style="letter-spacing:0"><span class="bn">বদল নেই</span><span class="en">no change</span></td><td class="nd" style="letter-spacing:0">user → kernel → user</td></tr>
+        <tr><td style="letter-spacing:0">Entry</td><td style="letter-spacing:0"><span class="bn">যেকোনো address</span><span class="en">any address</span></td><td class="nd" style="letter-spacing:0"><span class="bn">kernel-নির্ধারিত</span><span class="en">fixed by kernel</span></td></tr>
+        <tr><td style="letter-spacing:0">Validation</td><td style="letter-spacing:0"><span class="bn">নেই</span><span class="en">none</span></td><td style="letter-spacing:0"><span class="bn">প্রতিটি pointer ও value</span><span class="en">every pointer and value</span></td></tr>
+        <tr><td style="letter-spacing:0">Cost</td><td style="letter-spacing:0"><span class="bn">কয়েক ns</span><span class="en">a few ns</span></td><td style="letter-spacing:0"><span class="bn">~100 ns থেকে কয়েক µs</span><span class="en">~100 ns to a few µs</span></td></tr>
+      </table>
+      <p class="mut rv d3" style="margin-top:6px"><span class="bn">Cache/TLB প্রভাবও আছে; Meltdown mitigation-এর পর আরও বেশি।</span><span class="en">Plus cache/TLB effects, worse since the Meltdown mitigations.</span></p>
+    </div>
+    <div style="display:grid;gap:10px">
+      <span class="label rv d2"><i></i><span class="inl"><span class="bn">খরচ কমানোর উপায়</span><span class="en">Ways to cut the cost</span></span></span>
+      <div class="card rv d2"><b>Buffering</b> · <span class="bn">printf, fwrite: কম কিন্তু বড় write</span><span class="en">printf, fwrite: fewer, larger writes</span></div>
+      <div class="card rv d3"><b><span class="bn">বড় buffer</span><span class="en">Bigger buffers</span></b> · <span class="bn">20,005 এর জায়গায় 11 call</span><span class="en">11 calls instead of 20,005</span></div>
+      <div class="card rv d4"><b>vDSO</b> · <span class="bn">gettimeofday(), clock_gettime() kernel-এ না ঢুকেই চলে</span><span class="en">gettimeofday(), clock_gettime() run without entering the kernel</span></div>
+      <div class="card rv d5"><b>Batching</b> · readv/writev, sendmmsg, io_uring</div>
+    </div>
+  </div></div>
+  <div class="sf"><span>3 · Types and counting</span><span class="sn"></span></div>
+</section>
+
+<!-- 29 SYSTEM PROGRAMS -->
+<section class="slide lilac" data-t="System programs">
+  <div class="inner"><div class="split">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">দ্রুত পার্থক্য</span><span class="en">Quick distinction</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">System program ≠ system call</span><span class="en">System programs ≠ system calls</span></h2>
+      <p class="rv d2" style="margin-top:10px"><span class="bn"><b>System program</b> (utility): OS-এর সাথে আসা সাধারণ user-mode program (file manager, ls, cp, compiler, shell)। এরা system call-এর <b>ওপর তৈরি</b>।</span><span class="en"><b>System programs</b> (utilities) are ordinary user-mode programs shipped with the OS (file managers, ls, cp, compilers, shells). They are <b>built on</b> system calls.</span></p>
+      <div class="note sun rv d3" style="margin-top:10px"><span class="bn">cp একটি system program; open, read, write তার ব্যবহার করা system call। বেশিরভাগ user OS দেখে system program দিয়ে।</span><span class="en">cp is a system program; open, read, write are the calls it uses. Most users see the OS through system programs.</span></div>
+    </div>
+    <svg class="fig rv-s d2" viewBox="0 0 420 360" role="img" aria-label="Layers: user, system program, API, system-call interface, kernel, hardware">
+      <g font-size="15" font-weight="700">
+        <rect x="20" y="10" width="380" height="48" rx="10" fill="var(--paper)" stroke="var(--line)"/><text x="36" y="40" fill="var(--ink)">User: types cp a.txt b.txt</text>
+        <rect x="20" y="68" width="380" height="48" rx="10" fill="var(--soft)" stroke="var(--primary)"/><text x="36" y="98" fill="var(--ink)">System program: cp</text>
+        <rect x="20" y="126" width="380" height="48" rx="10" fill="var(--soft)" stroke="var(--primary)"/><text x="36" y="156" fill="var(--ink)">API: open() read() write() in libc</text>
+        <line x1="10" y1="184" x2="410" y2="184" stroke="var(--hot)" stroke-width="3" stroke-dasharray="8 6"/>
+        <rect x="20" y="194" width="380" height="48" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="36" y="224" fill="var(--ink)">System-call interface: dispatcher + table</text>
+        <rect x="20" y="252" width="380" height="48" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="36" y="282" fill="var(--ink)">Kernel: file system, disk driver</text>
+        <rect x="20" y="310" width="380" height="44" rx="10" fill="var(--paper)" stroke="var(--line)"/><text x="36" y="338" fill="var(--ink)">Hardware: disk controller</text>
+      </g>
+    </svg>
+  </div></div>
+  <div class="sf"><span>3 · Types and counting</span><span class="sn"></span></div>
+</section>
+
+<!-- 30 BOARD 2 -->
+<section class="slide white" id="board2" data-t="Board: count">
+  <div class="inner" style="justify-content:flex-start">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">বোর্ডে করি ২</span><span class="en">Work it out 2</span></span></span>
+    <p class="bigq rv d1" style="max-width:54ch"><span class="bn">3,000 byte file, buffer 512 byte। প্রতিটি read-এর return value লেখো, তারপর reads, writes ও মোট system call। একটি 0 byte file হলে মোট কত?</span><span class="en">A 3,000-byte file, a 512-byte buffer. Write every read return value, then reads, writes and total calls. What is the total for an empty file?</span></p>
+    <div class="row rv d2"><button class="sm" data-reveal="#b2ans" data-fx="30"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answer</span></button></div>
+    <div id="b2ans" hidden class="note mint"><span class="bn">512 × 5 = 2,560, তারপর 440, তারপর 0 → reads = ⌈3000/512⌉ + 1 = 6 + 1 = <b>7</b>; writes = <b>6</b>; মোট = 7 + 6 + 4 = <b>17</b>। খালি file: 2 open + 1 read (0) + 2 close = <b>5</b>।</span><span class="en">512 five times (2,560), then 440, then 0 → reads = ⌈3000/512⌉ + 1 = 6 + 1 = <b>7</b>; writes = <b>6</b>; total = 7 + 6 + 4 = <b>17</b>. Empty file: 2 opens + 1 read (0) + 2 closes = <b>5</b>.</span></div>
+    <div class="workspace grid-bg rv d3"><span class="inl"><span class="bn"><kbd>D</kbd> চেপে এখানে সমাধান করো</span><span class="en">Press D and solve here</span></span></div>
+  </div>
+  <div class="sf"><span>3 · Types and counting</span><span class="sn"></span></div>
+</section>
+
+<!-- 31 DIVIDER 4 -->
+<section class="slide dark divider" id="s4" data-t="4 Exams">
+  <div class="inner"><div class="dv"><span class="big rv-s">4</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">চতুর্থ ভাগ</span><span class="en">Part four</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">পরীক্ষায় যেভাবে আসে</span><span class="en words">How exams ask it</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 32 EXAM PATTERNS -->
+<section class="slide warm" data-t="Exam patterns">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">লেকচারার, BCS, ব্যাংক IT</span><span class="en">Lecturer, BCS, bank IT</span></span></span>
+    <h2 class="rv d1"><span class="bn">প্রশ্নের ধরন ও কী লিখবে</span><span class="en">Question patterns and what to write</span></h2>
+    <table class="mx sm rv d2" style="margin-top:6px;width:100%">
+      <tr><th style="text-align:left"><span class="bn">প্রশ্ন</span><span class="en">Asked</span></th><th style="text-align:left"><span class="bn">লিখবে</span><span class="en">Write</span></th></tr>
+      <tr><td style="text-align:left;letter-spacing:0">Define + figure of open()</td><td style="text-align:left;letter-spacing:0"><span class="bn">সংজ্ঞা + figure + ছয় ধাপের ব্যাখ্যা</span><span class="en">definition + figure + the six steps</span></td></tr>
+      <tr><td style="text-align:left;letter-spacing:0">API vs system call</td><td style="text-align:left;letter-spacing:0"><span class="bn">তুলনা টেবিল + 0/1/অনেক + printf/write</span><span class="en">comparison table + 0/1/many + printf/write</span></td></tr>
+      <tr><td style="text-align:left;letter-spacing:0">Why prefer APIs?</td><td style="text-align:left;letter-spacing:0">portability, ease, stability, user-space extras</td></tr>
+      <tr><td style="text-align:left;letter-spacing:0">Parameter passing</td><td style="text-align:left;letter-spacing:0"><span class="bn">register, block (ছবি), stack</span><span class="en">registers, block (figure), stack</span></td></tr>
+      <tr><td style="text-align:left;letter-spacing:0">Classify with examples</td><td style="text-align:left;letter-spacing:0"><span class="bn">ছয় ধরন + Windows/UNIX টেবিল</span><span class="en">six types + Windows/UNIX table</span></td></tr>
+      <tr><td style="text-align:left;letter-spacing:0">Count calls / output / MCQ</td><td style="text-align:left;letter-spacing:0">(⌈S/B⌉+1) + ⌈S/B⌉ + 4 · <span class="bn">buffering-এ write আগে</span><span class="en">buffering puts write first</span> · printf, strlen, malloc <span class="bn">library</span><span class="en">are library</span></td></tr>
+    </table>
+  </div>
+  <div class="sf"><span>4 · Exams</span><span class="sn"></span></div>
+</section>
+
+<!-- 33 COMPARISON TABLE -->
+<section class="slide white" data-t="API vs system call">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">তুলনা টেবিল</span><span class="en">Comparison table</span></span></span>
+    <h2 class="rv d1" style="font-size:clamp(1.5rem,2.4vw,2.2rem)"><span class="bn">API বনাম system call</span><span class="en">API vs system call</span></h2>
+    <table class="mx sm rv d2" style="margin-top:6px;width:100%">
+      <tr><th><span class="bn">বিষয়</span><span class="en">Point</span></th><th style="text-align:left">API</th><th style="text-align:left">System call</th></tr>
+      <tr><td style="letter-spacing:0"><span class="bn">কী</span><span class="en">What</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">নির্দিষ্ট parameter/return সহ library function</span><span class="en">library functions with defined parameters/returns</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">kernel-এর কাছে privileged অনুরোধ</span><span class="en">request to the kernel for a privileged service</span></td></tr>
+      <tr><td style="letter-spacing:0"><span class="bn">চলে</span><span class="en">Runs in</span></td><td style="text-align:left;letter-spacing:0">user mode</td><td style="text-align:left;letter-spacing:0"><span class="bn">user-এ শুরু, <b>kernel mode-এ</b> চলে</span><span class="en">starts in user, executes <b>in kernel mode</b></span></td></tr>
+      <tr><td style="letter-spacing:0"><span class="bn">নির্ধারক</span><span class="en">Defined by</span></td><td style="text-align:left;letter-spacing:0">POSIX, Win32, Java</td><td style="text-align:left;letter-spacing:0"><span class="bn">kernel</span><span class="en">the kernel</span></td></tr>
+      <tr><td style="letter-spacing:0">Portability</td><td style="text-align:left;letter-spacing:0"><span class="bn">বেশি</span><span class="en">high</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">কম: OS ও CPU ভেদে আলাদা</span><span class="en">low: differs by OS and CPU</span></td></tr>
+      <tr><td style="letter-spacing:0">Mechanism</td><td style="text-align:left;letter-spacing:0"><span class="bn">সাধারণ function call</span><span class="en">ordinary function call</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">trap, mode switch সহ</span><span class="en">trap with mode switch</span></td></tr>
+      <tr><td style="letter-spacing:0"><span class="bn">সম্পর্ক</span><span class="en">Relation</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">0, 1 বা অনেক system call করে</span><span class="en">makes 0, 1 or many system calls</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">সাধারণত API wrapper দিয়ে পৌঁছায়</span><span class="en">usually reached via an API wrapper</span></td></tr>
+      <tr><td style="letter-spacing:0"><span class="bn">উদাহরণ</span><span class="en">Examples</span></td><td style="text-align:left;letter-spacing:0">printf, fopen, CreateFile, malloc</td><td style="text-align:left;letter-spacing:0">write, openat, NtCreateFile, brk/mmap</td></tr>
+    </table>
+  </div>
+  <div class="sf"><span>4 · Exams</span><span class="sn"></span></div>
+</section>
+
+<!-- 34 MISTAKES -->
+<section class="slide lilac" data-t="Common mistakes">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নম্বর কাটা যায় যেখানে</span><span class="en">Where marks are lost</span></span></span>
+    <h2 class="rv d1"><span class="bn">সাধারণ ভুল</span><span class="en">Common mistakes</span></h2>
+    <div class="grid g2" style="margin-top:6px">
+      <div class="note coral rv d1"><span class="bn">printf() বা malloc()-কে system call বলা (এরা write(), brk/mmap ব্যবহার করে)</span><span class="en">Calling printf() or malloc() a system call (they use write(), brk/mmap)</span></div>
+      <div class="note coral rv d2"><span class="bn">"Program সরাসরি kernel function ডাকে" বলা: আসলে trap দিয়ে নির্দিষ্ট entry point</span><span class="en">"The program calls a kernel function directly": it traps to a fixed entry point</span></div>
+      <div class="note coral rv d3"><span class="bn">ছবিতে mode-switch দাগ বা system-call table বাদ দেওয়া</span><span class="en">Leaving the mode-switch line or the system-call table out of the figure</span></div>
+      <div class="note coral rv d3"><span class="bn">শুধু file আর process লেখা: ছয়টি ধরন লাগবে</span><span class="en">Listing only file and process calls: six types are wanted</span></div>
+      <div class="note coral rv d4"><span class="bn">Windows/UNIX জোড়া গুলিয়ে ফেলা (CreateProcess ↔ fork, exec নয়)</span><span class="en">Mixing Windows/UNIX pairs (CreateProcess pairs with fork, not exec)</span></div>
+      <div class="note coral rv d5"><span class="bn">শেষের EOF read (0) গুনতে ভোলা; parameter "শুধু stack-এ" বলা</span><span class="en">Forgetting the final EOF read (0); saying parameters go "only on the stack"</span></div>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Exams</span><span class="sn"></span></div>
+</section>
+
+<!-- 35 VIVA 1 -->
+<section class="slide white" data-t="Viva 1">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">ভাইভা বোর্ড ১</span><span class="en">Viva board 1</span></span></span>
+    <h2 class="rv d1"><span class="bn">কার্ডে চাপ দিয়ে উত্তর দেখো</span><span class="en">Tap a card for the answer</span></h2>
+    <div class="reasons rv d2">
+      <button class="rs"><div class="in"><div class="f bg-primary"><span class="no">1</span><b><span class="bn">System call কী?</span><span class="en">What is a system call?</span></b></div><div class="b"><span class="bn">Kernel-এর কাছে privileged service-এর প্রোগ্রাম্যাটিক অনুরোধ, trap instruction দিয়ে kernel mode-এ।</span><span class="en">A programmatic request to the kernel for a privileged service, via a trap that switches to kernel mode.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-hot"><span class="no">2</span><b><span class="bn">API কী?</span><span class="en">What is an API?</span></b></div><div class="b"><span class="bn">Parameter ও return value সহ নির্দিষ্ট function-এর তালিকা: POSIX, Win32, Java API।</span><span class="en">A specified set of functions with parameters and return values: POSIX, Win32, Java API.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-deep"><span class="no">3</span><b><span class="bn">printf কি system call?</span><span class="en">Is printf a system call?</span></b></div><div class="b"><span class="bn">না, C library function; শেষে write() system call করে।</span><span class="en">No, a C library function; it eventually calls write().</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-accent"><span class="no">4</span><b><span class="bn">System-call interface কী?</span><span class="en">What is the system-call interface?</span></b></div><div class="b"><span class="bn">যে kernel স্তর trap নেয়, নম্বর দিয়ে table index করে সঠিক routine ডাকে।</span><span class="en">The kernel layer that takes the trap, indexes the table by number and invokes the routine.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-primary"><span class="no">5</span><b><span class="bn">Kernel কীভাবে জানে কোন service?</span><span class="en">How does the kernel know which service?</span></b></div><div class="b"><span class="bn">Register-এ রাখা system-call নম্বর (x86-64-এ rax)।</span><span class="en">By the system-call number in a register (rax on x86-64).</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-hot"><span class="no">6</span><b><span class="bn">Parameter পাঠানোর তিন উপায়?</span><span class="en">Three ways to pass parameters?</span></b></div><div class="b"><span class="bn">Register, memory block (address register-এ), stack।</span><span class="en">Registers, a memory block (address in a register), the stack.</span></div></div></button>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Exams</span><span class="sn"></span></div>
+</section>
+
+<!-- 36 VIVA 2 -->
+<section class="slide warm" data-t="Viva 2">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">ভাইভা বোর্ড ২</span><span class="en">Viva board 2</span></span></span>
+    <h2 class="rv d1"><span class="bn">আরও ছয়টি প্রিয় প্রশ্ন</span><span class="en">Six more favourites</span></h2>
+    <div class="reasons rv d2">
+      <button class="rs"><div class="in"><div class="f bg-deep"><span class="no">7</span><b><span class="bn">ছয় ধরন?</span><span class="en">The six types?</span></b></div><div class="b">Process control, file, device, information maintenance, communications, protection.</div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-accent"><span class="no">8</span><b><span class="bn">fork()-এর Windows জোড়া?</span><span class="en">Windows equivalent of fork()?</span></b></div><div class="b"><span class="bn">CreateProcess(), যা নতুন program load-ও করে।</span><span class="en">CreateProcess(), which also loads the new program.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-primary"><span class="no">9</span><b><span class="bn">Function call-এর চেয়ে ধীর কেন?</span><span class="en">Why slower than a function call?</span></b></div><div class="b"><span class="bn">Mode switch, state save, argument যাচাই, cache/TLB প্রভাব।</span><span class="en">Mode switch, saving state, argument validation, cache/TLB effects.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-hot"><span class="no">10</span><b><span class="bn">System call কি interrupt?</span><span class="en">Is a system call an interrupt?</span></b></div><div class="b"><span class="bn">Software interrupt / trap: program নিজে ইচ্ছা করে ঘটায়, তাই synchronous।</span><span class="en">A software interrupt / trap: caused deliberately by the program, so synchronous.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-deep"><span class="no">11</span><b><span class="bn">User pointer কেন যাচাই?</span><span class="en">Why check user pointers?</span></b></div><div class="b"><span class="bn">নইলে program kernel address দিয়ে kernel-কে নিজেকে overwrite করাতে পারত। Linux: copy_from_user / copy_to_user।</span><span class="en">Otherwise a program could pass a kernel address and make the kernel overwrite itself. Linux: copy_from_user / copy_to_user.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-accent"><span class="no">12</span><b><span class="bn">Kernel-এ না ঢুকে কোন call?</span><span class="en">A call with no kernel entry?</span></b></div><div class="b"><span class="bn">vDSO দিয়ে gettimeofday() / clock_gettime()। আর API কেন: portability, সহজ, stable, buffering।</span><span class="en">gettimeofday() / clock_gettime() via the vDSO. And why APIs: portability, ease, stability, buffering.</span></div></div></button>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Exams</span><span class="sn"></span></div>
+</section>
+
+<!-- 37 ANSWER CARDS 2 -->
+<section class="slide lilac" data-t="Try it: numbers">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে করো</span><span class="en">Try it yourself</span></span></span>
+    <h2 class="rv d1"><span class="bn">উত্তর লিখে যাচাই করো</span><span class="en">Type and check</span></h2>
+    <div class="grid g2" style="align-items:start">
+      <div class="qa rv d2" data-q="cp1m" data-n="1"></div>
+      <div class="qa rv d3" data-q="mib1k" data-n="2"></div>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Practice</span><span class="sn"></span></div>
+</section>
+
+<!-- 38 LEARNING PATH -->
+<section class="slide lilac" id="path" data-t="Learning path">
+  <div class="inner" style="justify-content:flex-start;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+      <div><span class="label"><i></i><span class="inl"><span class="bn">লার্নিং পাথ</span><span class="en">Learning path</span></span></span>
+      <h2 style="font-size:clamp(1.5rem,2.6vw,2.3rem);margin-top:6px"><span class="bn">শেখো → উদাহরণ → চর্চা</span><span class="en">Learn → Example → Practice</span></h2></div>
+      <div class="row"><button class="sm" id="unlockAll"><span class="bn">শিক্ষক মোড: সব খোলো</span><span class="en">Teacher: unlock all</span></button><button class="sm" id="reset"><span class="bn">রিসেট</span><span class="en">Reset</span></button></div>
+    </div>
+    <div class="ws"><nav class="levels" id="levels" data-scroll aria-label="Levels"></nav><div class="panel" id="panel"></div></div>
+  </div>
+</section>
+
+<!-- 39 TIMED CHALLENGE -->
+<section class="slide dark" data-t="Challenge">
+  <div class="inner" id="mockbox"></div>
+  <div class="sf"><span>4 · Practice</span><span class="sn"></span></div>
+</section>
+
+<!-- 40 SUMMARY -->
+<section class="slide white" data-t="Summary">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">এক নজরে</span><span class="en">At a glance</span></span></span>
+    <h2 class="rv d1"><span class="bn">সারাংশ</span><span class="en">Summary</span></h2>
+    <div class="recap rv d2">
+      <div class="bg-primary"><i>⇅</i><b><span class="bn">System call = trap দিয়ে kernel-এ নিয়ন্ত্রিত প্রবেশ</span><span class="en">System call = controlled kernel entry via a trap</span></b></div>
+      <div class="bg-hot"><i>{ }</i><b><span class="bn">API (POSIX, Win32, Java) → 0, 1 বা অনেক call</span><span class="en">API (POSIX, Win32, Java) → 0, 1 or many calls</span></b></div>
+      <div class="bg-deep"><i>#</i><b><span class="bn">Wrapper → trap → table[নম্বর] → routine → return</span><span class="en">Wrapper → trap → table[number] → routine → return</span></b></div>
+      <div class="bg-accent"><i>3</i><b><span class="bn">Parameter: register, block, stack</span><span class="en">Parameters: registers, block, stack</span></b></div>
+      <div class="bg-primary"><i>6</i><b><span class="bn">ছয় ধরন + Windows/UNIX জোড়া</span><span class="en">Six types + Windows/UNIX pairs</span></b></div>
+      <div class="bg-hot"><i>Σ</i><b>(⌈S/B⌉+1) + ⌈S/B⌉ + 4 · BAC</b></div>
+    </div>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 41 CLOSE -->
+<section class="slide dark" data-t="Thanks">
+  <span class="blob" style="width:480px;height:480px;background:var(--accent);top:-170px;left:30%;opacity:.25"></span>
+  <div class="inner" style="align-items:center;text-align:center">
+    <div class="close-logo rv-s"><img data-logo alt=""></div>
+    <h2 style="margin-top:24px"><span class="bn words">কোনো প্রশ্ন? ধন্যবাদ!</span><span class="en words">Any questions? Thank you!</span></h2>
+    <p class="lead rv d4" style="margin:0 auto"><span class="bn">পরের ক্লাস: OS service ও interrupt (system call = trap)</span><span class="en">Next class: OS services and interrupts (a system call is a trap)</span></p>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>

@@ -1,0 +1,1113 @@
+<!-- 1 TITLE -->
+<section class="slide dark" data-t="Start">
+  <span class="blob" style="width:420px;height:420px;background:var(--accent);top:-140px;right:-90px;opacity:.35"></span>
+  <span class="blob" style="width:360px;height:360px;background:var(--primary);bottom:-170px;left:-110px;animation-delay:-4s;opacity:.5"></span>
+  <div class="inner"><div class="hero">
+    <div>
+      <span class="chip rv"><i></i><span class="inl"><span class="bn">অপারেটিং সিস্টেম · Advanced systems</span><span class="en">Operating Systems · Advanced systems</span></span></span>
+      <h1 style="margin-top:22px"><span class="bn words">Virtualisation, Cloud<br><em>ও Multiprocessor</em></span><span class="en words">Virtualisation, Cloud<br><em>&amp; Multiprocessors</em></span></h1>
+      <p class="lead rv d4" style="margin-top:18px"><span class="bn">এক machine-কে <b>অনেক</b> বানানো, আর অনেক machine-কে <b>এক</b>: hypervisor, container, IaaS/PaaS/SaaS, SMP, Flynn ও Amdahl।</span><span class="en">One machine as <b>many</b>, many machines as <b>one</b>: hypervisors, containers, IaaS/PaaS/SaaS, SMP, Flynn and Amdahl.</span></p>
+      <div class="rv d5" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+        <button class="btn b-sun" data-go="1"><span class="bn">ক্লাস শুরু করি</span><span class="en">Start the class</span></button>
+        <button class="btn b-ghost" data-go="amdslide"><span class="bn">Amdahl সিমুলেটর</span><span class="en">Amdahl simulator</span></button>
+        <button class="btn b-ghost" data-go="path"><span class="bn">সোজা চর্চায়</span><span class="en">Jump to practice</span></button>
+      </div>
+    </div>
+    <div class="orbitwrap rv-s d3" aria-hidden="true">
+      <div class="ring"><b style="left:50%;top:0">VM</b><b style="left:100%;top:50%">☁</b><b style="left:50%;top:100%">1/S</b><b style="left:0;top:50%">⧉</b></div>
+      <div class="ring r2"><b style="left:15%;top:15%;color:#fff">SaaS</b><b style="left:85%;top:85%;color:var(--accent)">SMP</b><b style="left:85%;top:15%;color:#fff">SIMD</b><b style="left:15%;top:85%;color:var(--accent)">KVM</b></div>
+      <div class="core"><img data-icon alt=""></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>{{BRAND}} · Operating Systems</span><span class="sn"></span></div>
+</section>
+
+<!-- 2 AGENDA -->
+<section class="slide warm" data-t="Today">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">আজকের ক্লাস</span><span class="en">Today's class</span></span></span>
+    <h2 class="rv d1"><span class="bn">চারটি ভাগ, ৫০ মিনিট</span><span class="en">Four parts, 50 minutes</span></h2>
+    <div class="agenda">
+      <button class="ag rv d1 bg-primary" data-go="s1"><span class="n">1</span><span><b><span class="bn">Virtualisation</span><span class="en">Virtualisation</span></b><br><small><span class="bn">ধারণা, কৌশল, Type 1 / Type 2</span><span class="en">Idea, techniques, Type 1 / Type 2</span></small></span></button>
+      <button class="ag rv d2 bg-hot" data-go="s2"><span class="n">2</span><span><b><span class="bn">Container ও cloud</span><span class="en">Containers &amp; cloud</span></b><br><small>IaaS · PaaS · SaaS, NIST</small></span></button>
+      <button class="ag rv d3 bg-deep" data-go="s3"><span class="n">3</span><span><b><span class="bn">Multiprocessor</span><span class="en">Multiprocessors</span></b><br><small><span class="bn">SMP/AMP, NUMA, distributed</span><span class="en">SMP/AMP, NUMA, distributed</span></small></span></button>
+      <button class="ag rv d4 bg-accent" data-go="s4"><span class="n">4</span><span><b><span class="bn">Flynn, Amdahl ও পরীক্ষা</span><span class="en">Flynn, Amdahl &amp; exams</span></b><br><small><span class="bn">Speed-up অংক, viva, চর্চা</span><span class="en">Speed-up maths, viva, practice</span></small></span></button>
+    </div>
+    <div class="note sun rv d5"><span class="bn">এই topic মূলত তত্ত্ব: সংজ্ঞা, diagram আর তুলনার টেবিল। টেবিলগুলো মুখস্থ নয়, <b>বুঝে</b> শেখো; ৫–১০ নম্বরের "differentiate" প্রশ্ন এখান থেকেই।</span><span class="en">This topic is mostly theory: definitions, diagrams and comparison tables. Learn the tables by <b>understanding</b> them; 5–10-mark "differentiate" questions come from here.</span></div>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 3 OBJECTIVES -->
+<section class="slide white" data-t="Objectives">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">ক্লাস শেষে তুমি পারবে</span><span class="en">By the end you can</span></span></span>
+    <h2 class="rv d1"><span class="bn">শেখার লক্ষ্য</span><span class="en">Learning objectives</span></h2>
+    <div class="grid g3" style="margin-top:4px">
+      <div class="card rv d1"><b>1 · </b><span class="bn">Virtualisation-এর সংজ্ঞা ও শ্রেণি: full, para, hardware-assisted; resource অনুযায়ী</span><span class="en">Define and classify virtualisation: full, para-, hardware-assisted; by resource</span></div>
+      <div class="card rv d2"><b>2 · </b><span class="bn">Type 1 বনাম Type 2; trap-and-emulate, binary translation, Popek–Goldberg</span><span class="en">Type 1 vs Type 2; trap-and-emulate, binary translation, Popek–Goldberg</span></div>
+      <div class="card rv d3"><b>3 · </b><span class="bn">Container বনাম VM: isolation, start-up, আকার, ব্যবহার</span><span class="en">Containers vs VMs: isolation, start-up, size, use</span></div>
+      <div class="card rv d3"><b>4 · </b><span class="bn">IaaS/PaaS/SaaS, deployment model, NIST-এর পাঁচ বৈশিষ্ট্য</span><span class="en">IaaS/PaaS/SaaS, deployment models, NIST's five characteristics</span></div>
+      <div class="card rv d4"><b>5 · </b><span class="bn">SMP/AMP, UMA/NUMA, multiprocessor/multicomputer/distributed</span><span class="en">SMP/AMP, UMA/NUMA, multiprocessor/multicomputer/distributed</span></div>
+      <div class="card rv d5"><b>6 · </b><span class="bn">Flynn-এর শ্রেণিবিভাগ, Amdahl's law দিয়ে speed-up</span><span class="en">Flynn's taxonomy; speed-up with Amdahl's law</span></div>
+    </div>
+    <p class="mut rv d5"><span class="bn">আগের সাথে যোগ: user/kernel mode, paging (EPT), CPU scheduling, synchronisation-এর lock।</span><span class="en">Builds on: user/kernel mode, paging (EPT), CPU scheduling, and the locks of synchronisation.</span></p>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 4 DIVIDER 1 -->
+<section class="slide dark divider" id="s1" data-t="1 Virtualisation">
+  <div class="inner"><div class="dv"><span class="big rv-s">1</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">প্রথম ভাগ</span><span class="en">Part one</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">এক machine, অনেক computer</span><span class="en words">One machine, many computers</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 5 THE IDEA -->
+<section class="slide white" data-t="The idea">
+  <div class="inner"><div class="split">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">সংজ্ঞা</span><span class="en">Definition</span></span></span>
+      <p class="defn rv d1" style="margin-top:10px"><span class="bn"><mark>Virtualisation</mark> একটি computer-এর hardware (CPU, memory, disk, network)-কে কয়েকটি <b>execution environment</b>-এ ভাগ করে; প্রত্যেকে ভাবে সে পুরো machine পেয়েছে।</span><span class="en"><mark>Virtualisation</mark> abstracts one computer's hardware (CPU, memory, disk, network) into several <b>execution environments</b>, each believing it has its own machine.</span></p>
+      <ul class="rv d2" style="margin-top:10px;line-height:1.6">
+        <li><span class="bn"><b>Hypervisor / VMM</b>: যে software ভাগ ও আলাদা করে</span><span class="en"><b>Hypervisor / VMM</b>: the software that multiplexes and isolates</span></li>
+        <li><span class="bn"><b>VM</b>-এ চলে <b>guest OS</b>; আসল machine হলো <b>host</b></span><span class="en">Each <b>VM</b> runs a <b>guest OS</b>; the real machine is the <b>host</b></span></li>
+      </ul>
+      <div class="note sun rv d3" style="margin-top:10px"><span class="bn"><b>ইতিহাস:</b> IBM VM/370 (1972) → VMware x86-এ binary translation (1998) → Intel VT-x ও AMD-V (2005–06)।</span><span class="en"><b>History:</b> IBM VM/370 (1972) → VMware on x86 with binary translation (1998) → Intel VT-x and AMD-V (2005–06).</span></div>
+    </div>
+    <div class="card rv-s d2">
+      <svg class="fig" viewBox="0 0 420 300" role="img" aria-label="Three VMs, each app on a guest OS, on a hypervisor on hardware">
+        <g font-size="15" font-weight="700" text-anchor="middle">
+          <rect x="10" y="10" width="126" height="50" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="73" y="41" fill="var(--ink)">App A</text>
+          <rect x="147" y="10" width="126" height="50" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="210" y="41" fill="var(--ink)">App B</text>
+          <rect x="284" y="10" width="126" height="50" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="347" y="41" fill="var(--ink)">App C</text>
+          <rect x="10" y="68" width="126" height="58" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/><text x="73" y="93" fill="var(--ink)">Guest OS</text><text x="73" y="113" font-size="13" fill="var(--mut)">Linux</text>
+          <rect x="147" y="68" width="126" height="58" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/><text x="210" y="93" fill="var(--ink)">Guest OS</text><text x="210" y="113" font-size="13" fill="var(--mut)">Windows</text>
+          <rect x="284" y="68" width="126" height="58" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/><text x="347" y="93" fill="var(--ink)">Guest OS</text><text x="347" y="113" font-size="13" fill="var(--mut)">BSD</text>
+          <rect x="10" y="140" width="400" height="60" rx="12" fill="var(--primary)"/><text x="210" y="168" fill="#fff" font-size="17">Hypervisor / VMM</text><text x="210" y="188" fill="#fff" font-size="13">multiplexes · isolates</text>
+          <rect x="10" y="212" width="400" height="60" rx="12" fill="var(--deep)"/><text x="210" y="247" fill="#fff" font-size="17">Hardware (CPU, RAM, I/O)</text>
+        </g>
+        <text x="210" y="294" text-anchor="middle" font-size="13" fill="var(--mut)">each VM: virtual CPU, memory, disk, NIC</text>
+      </svg>
+    </div>
+  </div></div>
+  <div class="sf"><span>1 · Virtualisation</span><span class="sn"></span></div>
+</section>
+
+<!-- 6 BENEFITS + WORKED EXAMPLE 1 -->
+<section class="slide warm" data-t="Benefits">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">কেন virtualise করি</span><span class="en">Why virtualise</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">পাঁচটি সুবিধা</span><span class="en">Five benefits</span></h2>
+      <ul class="rv d2" style="margin-top:10px;line-height:1.6">
+        <li><span class="bn"><b>Isolation:</b> এক VM-এর crash বা virus অন্যকে ছোঁয় না (sandbox)</span><span class="en"><b>Isolation:</b> a crash or virus in one VM does not reach others (sandboxes)</span></li>
+        <li><span class="bn"><b>Consolidation:</b> কম host, কম বিদ্যুৎ, জায়গা ও খরচ</span><span class="en"><b>Consolidation:</b> fewer hosts; less power, space and cost</span></li>
+        <li><span class="bn"><b>Snapshot, clone, live migration</b></span><span class="en"><b>Snapshots, cloning, live migration</b></span></li>
+        <li><span class="bn">এক machine-এ <b>কয়েকটি OS</b>: testing, legacy, ল্যাব</span><span class="en"><b>Several OSs</b> on one machine: testing, legacy software, labs</span></li>
+        <li><span class="bn"><b>Cloud computing</b>-এর ভিত্তি</span><span class="en">The foundation of <b>cloud computing</b></span></li>
+      </ul>
+    </div>
+    <div class="card rv-s d2">
+      <span class="label"><i></i><span class="inl"><span class="bn">উদাহরণ ১ · Consolidation</span><span class="en">Worked example 1 · Consolidation</span></span></span>
+      <h3 style="margin-top:6px"><span class="bn">20 টি server, প্রতিটি 10% ব্যস্ত। প্রতি host সর্বোচ্চ 70%। কয়টি host?</span><span class="en">20 servers, each 10% busy. Each host at most 70%. How many hosts?</span></h3>
+      <p class="eqline step"><span class="bn">মোট load = 20 × 0.10 = 2.0 server-সমান</span><span class="en">Total load = 20 × 0.10 = 2.0 server-equivalents</span></p>
+      <p class="eqline step">2.0 / 0.70 = 2.86</p>
+      <p class="eqline step"><span class="bn">Host সবসময় <b>উপরের দিকে</b> round: ⌈2.86⌉</span><span class="en">Always round hosts <b>up</b>: ⌈2.86⌉</span></p>
+      <p class="eqline step zoom"><b>= 3 hosts</b> <span class="pill-ok"><span class="bn">20 → 3</span><span class="en">20 → 3</span></span></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>1 · Virtualisation</span><span class="sn"></span></div>
+</section>
+
+<!-- 7 POPEK-GOLDBERG -->
+<section class="slide lilac" data-t="Popek–Goldberg">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">Popek ও Goldberg (1974)</span><span class="en">Popek and Goldberg (1974)</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">VMM-এর তিনটি গুণ</span><span class="en">Three properties of a VMM</span></h2>
+      <div class="grid g3 rv d2" style="margin-top:10px">
+        <div class="card"><h3>Fidelity</h3><p class="mini"><span class="bn">আসল hardware-এর মতোই আচরণ</span><span class="en">Programs behave as on real hardware</span></p></div>
+        <div class="card"><h3>Performance</h3><p class="mini"><span class="bn">বেশিরভাগ instruction সরাসরি CPU-তে</span><span class="en">Most instructions run directly on the CPU</span></p></div>
+        <div class="card"><h3>Safety</h3><p class="mini"><span class="bn">সব resource VMM-এর নিয়ন্ত্রণে</span><span class="en">The VMM controls all resources</span></p></div>
+      </div>
+      <div class="rulebig rv d3" style="margin-top:12px"><span class="k">⊆</span><p class="defn"><span class="bn"><mark>sensitive ⊆ privileged</mark> হলে trap-and-emulate দিয়ে দক্ষভাবে virtualise করা যায়।</span><span class="en">If <mark>sensitive ⊆ privileged</mark>, the machine can be virtualised efficiently by trap-and-emulate.</span></p></div>
+      <div class="note coral rv d4" style="margin-top:10px"><span class="bn"><b>পুরোনো x86 এই শর্ত ভাঙত:</b> user mode-এ <code>POPF</code> interrupt flag-এর বদল চুপচাপ উপেক্ষা করত, trap করত না। তাই binary translation লাগল।</span><span class="en"><b>Classic x86 broke it:</b> in user mode <code>POPF</code> silently ignored the interrupt-flag change instead of trapping. Hence binary translation.</span></div>
+    </div>
+    <div class="card rv-s d2">
+      <svg class="fig" viewBox="0 0 360 260" role="img" aria-label="Sets of instructions: sensitive should sit inside privileged; POPF is sensitive but not privileged">
+        <rect x="6" y="6" width="348" height="248" rx="20" fill="var(--paper)" stroke="var(--line-2)" stroke-width="2"/>
+        <text x="22" y="32" font-size="14" font-weight="700" fill="var(--mut)">all instructions</text>
+        <ellipse cx="170" cy="140" rx="140" ry="92" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="3"/>
+        <text x="66" y="92" font-size="16" font-weight="800" fill="var(--ok)">privileged (trap)</text>
+        <ellipse cx="190" cy="160" rx="78" ry="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="3"/>
+        <text x="190" y="165" text-anchor="middle" font-size="15" font-weight="800" fill="var(--accent-ink)">sensitive ✓</text>
+        <circle cx="322" cy="214" r="22" fill="var(--no-soft)" stroke="var(--no)" stroke-width="3"/>
+        <text x="322" y="219" text-anchor="middle" font-size="11" font-weight="800" fill="var(--no)">POPF</text>
+        <text x="296" y="246" text-anchor="end" font-size="12" fill="var(--no)">sensitive, no trap ✗</text>
+      </svg>
+    </div>
+  </div></div>
+  <div class="sf"><span>1 · Virtualisation</span><span class="sn"></span></div>
+</section>
+
+<!-- 8 TECHNIQUES -->
+<section class="slide white" data-t="By technique">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">CPU কীভাবে virtualise হয়</span><span class="en">How the CPU is virtualised</span></span></span>
+    <h2 class="rv d1"><span class="bn">কৌশল অনুযায়ী প্রকারভেদ</span><span class="en">Types by technique</span></h2>
+    <table class="mx tx rv d2" style="width:100%">
+      <tr><th><span class="bn">কৌশল</span><span class="en">Technique</span></th><th><span class="bn">কীভাবে কাজ করে</span><span class="en">How it works</span></th><th><span class="bn">Guest বদলায়?</span><span class="en">Guest changed?</span></th><th><span class="bn">উদাহরণ</span><span class="en">Example</span></th></tr>
+      <tr><td>Full · trap-and-emulate</td><td><span class="bn">Guest kernel user mode-এ; privileged instruction <b>trap</b> করে, VMM <b>emulate</b> করে</span><span class="en">Guest kernel in user mode; privileged instructions <b>trap</b>, the VMM <b>emulates</b></span></td><td><span class="pill-ok">No</span></td><td>IBM VM/370</td></tr>
+      <tr><td>Full · binary translation</td><td><span class="bn">VMM guest kernel code পড়ে সমস্যার instruction rewrite করে, cache রাখে</span><span class="en">VMM scans guest kernel code, rewrites troublesome instructions, caches them</span></td><td><span class="pill-ok">No</span></td><td><span class="bn">পুরোনো VMware</span><span class="en">Early VMware</span></td></tr>
+      <tr><td>Paravirtualisation</td><td><span class="bn">Guest OS বদলে সরাসরি <b>hypercall</b></span><span class="en">Guest OS modified to make <b>hypercalls</b></span></td><td><span class="pill-no">Yes</span></td><td>Xen, virtio</td></tr>
+      <tr><td>Hardware-assisted</td><td><span class="bn">VMX root/non-root ("ring −1"); sensitive instruction → <b>VM exit</b>; <b>EPT/NPT</b></span><span class="en">VMX root/non-root ("ring −1"); sensitive instructions → <b>VM exit</b>; <b>EPT/NPT</b></span></td><td><span class="pill-ok">No</span></td><td>KVM, Hyper-V</td></tr>
+      <tr><td>Emulation</td><td><span class="bn"><b>ভিন্ন</b> CPU architecture-এর প্রতিটি instruction interpret</span><span class="en">Every instruction interpreted for a <b>different</b> CPU architecture</span></td><td><span class="pill-ok">No</span></td><td>QEMU (TCG)</td></tr>
+    </table>
+    <div class="note sun rv d3"><span class="bn"><b>Virtualisation বনাম emulation:</b> একই ISA-তে native চলে (দ্রুত) বনাম ভিন্ন ISA অনুবাদ (ধীর কিন্তু portable)।</span><span class="en"><b>Virtualisation vs emulation:</b> same ISA, runs natively (fast) vs a different ISA, translated (slow but portable).</span></div>
+  </div>
+  <div class="sf"><span>1 · Virtualisation</span><span class="sn"></span></div>
+</section>
+
+<!-- 9 TAP QUIZ TECHNIQUE -->
+<section class="slide lilac" data-t="Quiz: technique">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">যাচাই করো</span><span class="en">Quick check</span></span></span>
+    <h2 class="rv d1"><span class="bn">কোন কৌশল?</span><span class="en">Which technique?</span></h2>
+    <div class="rv d2" data-set="technique"></div>
+  </div>
+  <div class="sf"><span>1 · Virtualisation</span><span class="sn"></span></div>
+</section>
+
+<!-- 10 BY RESOURCE -->
+<section class="slide white" data-t="By resource">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">কী virtualise হচ্ছে</span><span class="en">What is virtualised</span></span></span>
+      <table class="mx tx sm rv d1" style="margin-top:10px;width:100%">
+        <tr><th><span class="bn">ধরন</span><span class="en">Kind</span></th><th><span class="bn">যা abstract হয়</span><span class="en">Abstracted</span></th><th><span class="bn">উদাহরণ</span><span class="en">Example</span></th></tr>
+        <tr><td>Server</td><td><span class="bn">পুরো machine</span><span class="en">Whole machine</span></td><td>ESXi, KVM</td></tr>
+        <tr><td>OS-level</td><td><span class="bn">Kernel-এর দৃশ্য</span><span class="en">The kernel's view</span></td><td>Docker, LXC, jails</td></tr>
+        <tr><td>Storage</td><td><span class="bn">অনেক disk এক pool</span><span class="en">Many disks, one pool</span></td><td>SAN, LVM, RAID, Ceph</td></tr>
+        <tr><td>Network</td><td><span class="bn">Virtual switch, VLAN</span><span class="en">Virtual switches, VLANs</span></td><td>Open vSwitch, SDN</td></tr>
+        <tr><td>Desktop</td><td><span class="bn">Data centre-এ desktop</span><span class="en">Desktop in the data centre</span></td><td>VDI: Citrix</td></tr>
+        <tr><td>Application</td><td><span class="bn">Process-level VM</span><span class="en">Process-level VM</span></td><td>JVM, .NET CLR</td></tr>
+        <tr><td>Memory</td><td><span class="bn">RAM নিজেই</span><span class="en">RAM itself</span></td><td>Paging</td></tr>
+      </table>
+    </div>
+    <div style="display:grid;gap:12px">
+      <div class="card rv d2"><h3><span class="bn">System VM বনাম process VM</span><span class="en">System VM vs process VM</span></h3>
+        <p class="mini"><span class="bn"><b>System VM</b> পুরো machine নকল করে, একটি পুরো OS চালায়। <b>Process VM</b> (JVM) একটি program-কে abstract machine-এ চালায়, program শেষ হলে নিজেও শেষ।</span><span class="en">A <b>system VM</b> imitates a full machine and runs a whole OS. A <b>process VM</b> (JVM) runs one program on an abstract machine and ends with it.</span></p></div>
+      <div class="note mint rv d3"><span class="bn"><b>প্রশ্ন:</b> virtual memory কি virtualisation? <b>হ্যাঁ</b>, এটি RAM-কে virtualise করে।</span><span class="en"><b>Ask:</b> is virtual memory virtualisation? <b>Yes</b>: it virtualises RAM.</span></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>1 · Virtualisation</span><span class="sn"></span></div>
+</section>
+
+<!-- 11 TYPE 1 vs TYPE 2 FIGURE -->
+<section class="slide warm" data-t="Type 1 vs Type 2">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">দুই ধরনের hypervisor</span><span class="en">Two kinds of hypervisor</span></span></span>
+    <h2 class="rv d1"><span class="bn">Type 1 (bare-metal) বনাম Type 2 (hosted)</span><span class="en">Type 1 (bare-metal) vs Type 2 (hosted)</span></h2>
+    <div class="split" style="align-items:center">
+      <div class="card rv-s d2">
+        <svg class="fig" viewBox="0 0 560 250" role="img" aria-label="Type 1: VMs on hypervisor on hardware. Type 2: VMs on hypervisor app on host OS on hardware">
+          <g font-size="14" font-weight="700" text-anchor="middle">
+            <text x="130" y="18" fill="var(--primary)" font-size="16">Type 1</text>
+            <rect x="10" y="30" width="76" height="46" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/><text x="48" y="58" fill="var(--ink)">VM 1</text>
+            <rect x="92" y="30" width="76" height="46" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/><text x="130" y="58" fill="var(--ink)">VM 2</text>
+            <rect x="174" y="30" width="76" height="46" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/><text x="212" y="58" fill="var(--ink)">VM 3</text>
+            <rect x="10" y="84" width="240" height="50" rx="10" fill="var(--primary)"/><text x="130" y="114" fill="#fff">Hypervisor</text>
+            <rect x="10" y="142" width="240" height="50" rx="10" fill="var(--deep)"/><text x="130" y="172" fill="#fff">Hardware</text>
+            <text x="400" y="18" fill="var(--hot)" font-size="16">Type 2</text>
+            <rect x="290" y="30" width="80" height="46" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/><text x="330" y="58" fill="var(--ink)">VM 1</text>
+            <rect x="376" y="30" width="80" height="46" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/><text x="416" y="58" fill="var(--ink)">VM 2</text>
+            <rect x="462" y="30" width="88" height="104" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="506" y="78" fill="var(--ink)" font-size="12">other</text><text x="506" y="94" fill="var(--ink)" font-size="12">host apps</text>
+            <rect x="290" y="84" width="166" height="50" rx="10" fill="var(--hot)"/><text x="373" y="114" fill="#fff">Hypervisor (app)</text>
+            <rect x="290" y="142" width="260" height="50" rx="10" fill="var(--primary)"/><text x="420" y="172" fill="#fff">Host OS</text>
+            <rect x="290" y="200" width="260" height="46" rx="10" fill="var(--deep)"/><text x="420" y="228" fill="#fff">Hardware</text>
+          </g>
+        </svg>
+      </div>
+      <div style="display:grid;gap:10px">
+        <div class="card rv d3"><h3 style="color:var(--primary)">Type 1</h3><p class="mini">VMware ESXi · Microsoft Hyper-V · Xen · KVM</p><p class="mini mut"><span class="bn">Data centre ও cloud</span><span class="en">Data centres and cloud</span></p></div>
+        <div class="card rv d4"><h3 style="color:var(--hot)">Type 2</h3><p class="mini">Oracle VirtualBox · VMware Workstation / Fusion · Parallels Desktop · QEMU <span class="bn">(KVM ছাড়া)</span><span class="en">(without KVM)</span></p><p class="mini mut"><span class="bn">ছাত্র, developer-এর laptop</span><span class="en">Students' and developers' laptops</span></p></div>
+      </div>
+    </div>
+  </div>
+  <div class="sf"><span>1 · Hypervisors</span><span class="sn"></span></div>
+</section>
+
+<!-- 12 TYPE 1 vs TYPE 2 TABLE -->
+<section class="slide white" data-t="Hypervisor table">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">পরীক্ষার টেবিল</span><span class="en">The exam table</span></span></span>
+    <h2 class="rv d1"><span class="bn">পাঁচটি পার্থক্য</span><span class="en">Five differences</span></h2>
+    <table class="mx tx rv d2" style="width:100%">
+      <tr><th></th><th>Type 1 (bare-metal)</th><th>Type 2 (hosted)</th></tr>
+      <tr><td><span class="bn">চলে</span><span class="en">Runs on</span></td><td><span class="bn">সরাসরি hardware-এ</span><span class="en">Directly on hardware</span></td><td><span class="bn">Host OS-এর উপর app হিসেবে</span><span class="en">A host OS, as an application</span></td></tr>
+      <tr><td>Performance</td><td><span class="bn">বেশি (host OS স্তর নেই)</span><span class="en">Higher (no host OS layer)</span></td><td><span class="bn">কম (request host OS ঘুরে যায়)</span><span class="en">Lower (requests pass through the host OS)</span></td></tr>
+      <tr><td>Security</td><td><span class="bn">শক্ত, ছোট attack surface</span><span class="en">Stronger; smaller attack surface</span></td><td><span class="bn">Host OS-এর উপর নির্ভর</span><span class="en">Depends on the host OS</span></td></tr>
+      <tr><td>Drivers</td><td><span class="bn">নিজের, বা privileged VM (Xen dom0)</span><span class="en">Its own, or a privileged VM (Xen dom0)</span></td><td><span class="bn">Host OS-এর driver</span><span class="en">The host OS's drivers</span></td></tr>
+      <tr><td><span class="bn">ব্যবহার</span><span class="en">Use</span></td><td><span class="bn">Data centre, cloud</span><span class="en">Data centres, cloud</span></td><td><span class="bn">Desktop, ছাত্র, developer</span><span class="en">Desktops, students, developers</span></td></tr>
+    </table>
+    <div class="note sun rv d3"><span class="bn"><b>KVM কোন type?</b> সাধারণত Type 1: hypervisor Linux kernel module, সরাসরি hardware-এ VT-x/AMD-V দিয়ে চলে। কেউ hybrid বলে, কারণ Linux সাধারণ OS-ও আর QEMU user space-এ device emulate করে। পরীক্ষায় এই বিতর্ক উল্লেখ করো।</span><span class="en"><b>Which type is KVM?</b> Usually Type 1: the hypervisor is a Linux kernel module running on the hardware with VT-x/AMD-V. Some call it hybrid, since Linux is also a general-purpose OS and QEMU emulates devices in user space. Mention the debate.</span></div>
+  </div>
+  <div class="sf"><span>1 · Hypervisors</span><span class="sn"></span></div>
+</section>
+
+<!-- 13 SORT LAB HYPERVISORS -->
+<section class="slide lilac" data-t="Sort: hypervisors">
+  <div class="inner" style="justify-content:flex-start">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">সাজাও</span><span class="en">Sort them</span></span></span>
+    <h2 class="rv d1" style="font-size:clamp(1.5rem,2.4vw,2.2rem)"><span class="bn">প্রতিটি কার্ড ঠিক বাক্সে পাঠাও</span><span class="en">Send each card to the right bin</span></h2>
+    <div class="card rv d2" data-lab="sort" data-sort="hyp"></div>
+  </div>
+  <div class="sf"><span>1 · Hypervisors</span><span class="sn"></span></div>
+</section>
+
+<!-- 14 INSIDE: CPU & MEMORY -->
+<section class="slide white" data-t="CPU & memory">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">Hypervisor-এর ভেতরে ১</span><span class="en">Inside the hypervisor 1</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">CPU ও memory</span><span class="en">CPU and memory</span></h2>
+      <ul class="rv d2" style="margin-top:10px;line-height:1.6">
+        <li><span class="bn"><b>vCPU</b> physical core-এ thread-এর মতো schedule হয়</span><span class="en"><b>vCPUs</b> are scheduled onto physical cores like threads</span></li>
+        <li><span class="bn"><b>Overcommit:</b> core-এর চেয়ে বেশি vCPU; সমস্যা: lock-holder preemption, steal time</span><span class="en"><b>Overcommit:</b> more vCPUs than cores; issues: lock-holder preemption, steal time</span></li>
+        <li><span class="bn">দুই ধাপের অনুবাদ: software-এ <b>shadow page table</b>, hardware-এ <b>EPT/NPT</b></span><span class="en">Two-level translation: <b>shadow page tables</b> in software or <b>EPT/NPT</b> in hardware</span></li>
+        <li><span class="bn"><b>Ballooning:</b> guest-এর driver "ফুলে" page নেয়, guest memory ছাড়ে</span><span class="en"><b>Ballooning:</b> a guest driver inflates, so the guest gives memory back</span></li>
+        <li><span class="bn"><b>Page sharing</b> (একই page একবার), hypervisor swapping</span><span class="en"><b>Page sharing</b> (identical pages stored once), hypervisor swapping</span></li>
+      </ul>
+    </div>
+    <div class="card rv-s d2">
+      <svg class="fig" viewBox="0 0 360 250" role="img" aria-label="Guest virtual to guest physical by guest page table, then to host physical by EPT">
+        <g font-size="15" font-weight="700" text-anchor="middle">
+          <rect x="60" y="8" width="240" height="46" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="180" y="37" fill="var(--ink)">Guest virtual</text>
+          <rect x="60" y="100" width="240" height="46" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/><text x="180" y="129" fill="var(--ink)">Guest physical</text>
+          <rect x="60" y="192" width="240" height="46" rx="10" fill="var(--primary)"/><text x="180" y="221" fill="#fff">Host physical</text>
+        </g>
+        <g stroke="var(--hot)" stroke-width="3" fill="none"><path d="M180 56 V96"/><path d="M180 148 V188"/></g>
+        <g fill="var(--hot)"><path d="M172 88 L180 100 L188 88 Z"/><path d="M172 180 L180 192 L188 180 Z"/></g>
+        <text x="194" y="82" font-size="13" fill="var(--mut)">guest page table</text>
+        <text x="194" y="174" font-size="13" fill="var(--mut)">EPT / NPT (hardware)</text>
+      </svg>
+    </div>
+  </div></div>
+  <div class="sf"><span>1 · Hypervisors</span><span class="sn"></span></div>
+</section>
+
+<!-- 15 INSIDE: I/O, MIGRATION + WORKED EXAMPLE 2 -->
+<section class="slide warm" data-t="I/O & migration">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">Hypervisor-এর ভেতরে ২</span><span class="en">Inside the hypervisor 2</span></span></span>
+      <h3 class="rv d1" style="margin-top:8px">I/O</h3>
+      <ul class="rv d1 mini" style="line-height:1.55">
+        <li><span class="bn"><b>Emulated</b> device: ধীর কিন্তু compatible</span><span class="en"><b>Emulated</b> devices: slow but compatible</span></li>
+        <li><span class="bn"><b>Paravirtual</b> driver: virtio</span><span class="en"><b>Paravirtual</b> drivers: virtio</span></li>
+        <li><span class="bn"><b>Pass-through</b> (IOMMU, SR-IOV): প্রায় native গতি</span><span class="en"><b>Pass-through</b> (IOMMU, SR-IOV): near-native speed</span></li>
+      </ul>
+      <h3 class="rv d2" style="margin-top:8px">Live migration (pre-copy)</h3>
+      <svg class="fig rv d2" viewBox="0 0 420 92" role="img" aria-label="Pre-copy rounds then a short stop-and-copy" style="max-height:20vh">
+        <g font-size="12" font-weight="700" text-anchor="middle">
+          <rect x="4" y="20" width="150" height="38" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/><text x="79" y="44" fill="var(--ink)">copy all pages</text>
+          <rect x="160" y="20" width="110" height="38" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="215" y="44" fill="var(--ink)">re-send dirty</text>
+          <rect x="276" y="20" width="70" height="38" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="311" y="44" fill="var(--ink)">dirty</text>
+          <rect x="352" y="20" width="64" height="38" rx="8" fill="var(--no-soft)" stroke="var(--no)" stroke-width="2"/><text x="384" y="44" fill="var(--no)">stop</text>
+          <text x="200" y="80" fill="var(--mut)" font-weight="600">VM keeps running ……………… brief pause, resume on destination</text>
+        </g>
+      </svg>
+    </div>
+    <div class="card rv-s d2">
+      <span class="label"><i></i><span class="inl"><span class="bn">উদাহরণ ২ · VM sizing</span><span class="en">Worked example 2 · VM sizing</span></span></span>
+      <h3 style="margin-top:6px"><span class="bn">64 GB host, 4 GB hypervisor-এর জন্য রাখা। Overcommit ছাড়া কয়টি 4 GB VM?</span><span class="en">A 64 GB host reserves 4 GB for the hypervisor. How many 4 GB VMs without overcommitment?</span></h3>
+      <p class="eqline step"><span class="bn">VM-এর জন্য বাকি = 64 − 4 = 60 GB</span><span class="en">Left for VMs = 64 − 4 = 60 GB</span></p>
+      <p class="eqline step">60 / 4 = 15</p>
+      <p class="eqline step zoom"><b>= 15 VMs</b></p>
+      <p class="mut step mini"><span class="bn">Ballooning বা page sharing দিয়ে overcommit করলে বেশি ধরানো যায়, ঝুঁকিসহ।</span><span class="en">With ballooning or page sharing you could overcommit and fit more, at a risk.</span></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>1 · Hypervisors</span><span class="sn"></span></div>
+</section>
+
+<!-- 16 TRY IT 1 -->
+<section class="slide white" data-t="Try it: sizing">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">অনুশীলন ১</span><span class="en">Exercise 1</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">তুমি data centre-এর engineer</span><span class="en">You run the data centre</span></h2>
+      <p class="rv d2" style="margin-top:10px"><span class="bn"><b>(a)</b> 50 টি server, প্রতিটি গড়ে 8% ব্যস্ত। প্রতি host-এ লক্ষ্য 60%। কয়টি host লাগবে?</span><span class="en"><b>(a)</b> 50 servers, each 8% busy on average. Target 60% per host. How many hosts?</span></p>
+      <p class="rv d3" style="margin-top:10px"><span class="bn"><b>(b)</b> 128 GB host, 8 GB hypervisor-এর জন্য রাখা। Overcommit ছাড়া কয়টি 6 GB VM?</span><span class="en"><b>(b)</b> A 128 GB host reserves 8 GB for the hypervisor. How many 6 GB VMs without overcommitment?</span></p>
+      <button class="sm rv d4" data-reveal="#ex1" data-fx="20" style="margin-top:12px"><span class="bn">উত্তর</span><span class="en">Answer</span></button>
+    </div>
+    <div id="ex1" hidden class="card">
+      <p class="eqline">(a) 50 × 0.08 = 4.0</p>
+      <p class="eqline">4.0 / 0.6 = 6.67 → ⌈6.67⌉ = <b>7 hosts</b></p>
+      <p class="eqline">(b) (128 − 8) / 6 = 120 / 6 = <b>20 VMs</b></p>
+      <p class="mut"><span class="bn">ফাঁদ: 6.67 কে 6 লিখলে host 66.7% ছাড়িয়ে যায়। সবসময় উপরের দিকে round।</span><span class="en">Trap: writing 6 hosts runs each at 66.7%, above target. Always round up.</span></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>1 · Practice</span><span class="sn"></span></div>
+</section>
+
+<!-- 17 ANSWER CARDS 1 -->
+<section class="slide lilac" data-t="Quick answers 1">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">দ্রুত যাচাই</span><span class="en">Quick check</span></span></span>
+    <h2 class="rv d1"><span class="bn">উত্তর বেছে যাচাই করো</span><span class="en">Pick and check</span></h2>
+    <div class="grid g2" style="align-items:start">
+      <div class="qa rv d2" data-q="type1" data-n="1"></div>
+      <div class="qa rv d3" data-q="popek" data-n="2"></div>
+    </div>
+  </div>
+  <div class="sf"><span>1 · Practice</span><span class="sn"></span></div>
+</section>
+
+<!-- 18 DIVIDER 2 -->
+<section class="slide dark divider" id="s2" data-t="2 Containers & cloud">
+  <div class="inner"><div class="dv"><span class="big rv-s">2</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">দ্বিতীয় ভাগ</span><span class="en">Part two</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">Container আর cloud</span><span class="en words">Containers and the cloud</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 19 CONTAINERS -->
+<section class="slide white" data-t="Containers">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">OS-level virtualisation</span><span class="en">OS-level virtualisation</span></span></span>
+      <p class="defn rv d1" style="margin-top:10px"><span class="bn"><mark>Container</mark> হলো process-এর একটি আলাদা দল যা <b>host kernel ভাগ করে</b>।</span><span class="en">A <mark>container</mark> is an isolated group of processes that <b>shares the host kernel</b>.</span></p>
+      <ul class="rv d2" style="margin-top:10px;line-height:1.55">
+        <li><span class="bn"><b>Namespaces</b> = কী <b>দেখবে</b>: PID, mount, network, UTS, IPC, user, cgroup</span><span class="en"><b>Namespaces</b> = what it can <b>see</b>: PID, mount, network, UTS, IPC, user, cgroup</span></li>
+        <li><span class="bn"><b>cgroups</b> = কতটা <b>ব্যবহার</b> করবে: CPU, memory, I/O</span><span class="en"><b>cgroups</b> = what it can <b>use</b>: CPU, memory, I/O</span></li>
+        <li><span class="bn">Image: স্তরে স্তরে union FS (OverlayFS), base layer ভাগ হয়</span><span class="en">Images: layered union FS (OverlayFS); base layers are shared</span></li>
+        <li><span class="bn"><b>Docker</b> চালায়; <b>Kubernetes</b> অনেক machine-এ orchestrate করে</span><span class="en"><b>Docker</b> runs them; <b>Kubernetes</b> orchestrates across machines</span></li>
+      </ul>
+    </div>
+    <div class="card rv-s d2">
+      <svg class="fig" viewBox="0 0 440 270" role="img" aria-label="VMs each with a guest OS on a hypervisor, versus containers on one engine and one host kernel">
+        <g font-size="12" font-weight="700" text-anchor="middle">
+          <text x="105" y="14" font-size="15" fill="var(--primary)">VMs</text>
+          <rect x="4" y="22" width="64" height="40" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="36" y="38" fill="var(--ink)">App</text><text x="36" y="54" fill="var(--mut)">Bins</text>
+          <rect x="72" y="22" width="64" height="40" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="104" y="38" fill="var(--ink)">App</text><text x="104" y="54" fill="var(--mut)">Bins</text>
+          <rect x="140" y="22" width="64" height="40" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="172" y="38" fill="var(--ink)">App</text><text x="172" y="54" fill="var(--mut)">Bins</text>
+          <rect x="4" y="66" width="64" height="36" rx="6" fill="var(--ok-soft)" stroke="var(--ok)"/><text x="36" y="89" fill="var(--ink)">Guest OS</text>
+          <rect x="72" y="66" width="64" height="36" rx="6" fill="var(--ok-soft)" stroke="var(--ok)"/><text x="104" y="89" fill="var(--ink)">Guest OS</text>
+          <rect x="140" y="66" width="64" height="36" rx="6" fill="var(--ok-soft)" stroke="var(--ok)"/><text x="172" y="89" fill="var(--ink)">Guest OS</text>
+          <rect x="4" y="108" width="200" height="40" rx="8" fill="var(--primary)"/><text x="104" y="133" fill="#fff">Hypervisor</text>
+          <rect x="4" y="154" width="200" height="40" rx="8" fill="var(--soft)" stroke="var(--line-2)"/><text x="104" y="179" fill="var(--ink)">Host OS (optional)</text>
+          <rect x="4" y="200" width="200" height="40" rx="8" fill="var(--deep)"/><text x="104" y="225" fill="#fff">Hardware</text>
+          <text x="335" y="14" font-size="15" fill="var(--hot)">Containers</text>
+          <rect x="234" y="22" width="64" height="80" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="266" y="58" fill="var(--ink)">App</text><text x="266" y="74" fill="var(--mut)">Bins</text>
+          <rect x="302" y="22" width="64" height="80" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="334" y="58" fill="var(--ink)">App</text><text x="334" y="74" fill="var(--mut)">Bins</text>
+          <rect x="370" y="22" width="64" height="80" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="402" y="58" fill="var(--ink)">App</text><text x="402" y="74" fill="var(--mut)">Bins</text>
+          <rect x="234" y="108" width="200" height="40" rx="8" fill="var(--hot)"/><text x="334" y="133" fill="#fff">Container engine</text>
+          <rect x="234" y="154" width="200" height="40" rx="8" fill="var(--primary)"/><text x="334" y="179" fill="#fff">Host OS (one kernel)</text>
+          <rect x="234" y="200" width="200" height="40" rx="8" fill="var(--deep)"/><text x="334" y="225" fill="#fff">Hardware</text>
+        </g>
+        <text x="220" y="262" text-anchor="middle" font-size="12" fill="var(--mut)">VM: own kernel each · container: one shared kernel</text>
+      </svg>
+    </div>
+  </div></div>
+  <div class="sf"><span>2 · Containers</span><span class="sn"></span></div>
+</section>
+
+<!-- 20 VM vs CONTAINER TABLE -->
+<section class="slide warm" data-t="VM vs container">
+  <div class="inner"><div class="split" style="align-items:start">
+    <table class="mx tx sm rv d1" style="width:100%">
+      <tr><th></th><th>Virtual machine</th><th>Container</th></tr>
+      <tr><td>Virtualises</td><td>Hardware</td><td><span class="bn">OS (kernel-এর দৃশ্য)</span><span class="en">The OS (kernel view)</span></td></tr>
+      <tr><td>Kernel</td><td><span class="bn"><b>নিজের</b></span><span class="en"><b>Own</b> kernel</span></td><td><span class="bn">Host-এর সাথে <b>ভাগ</b></span><span class="en"><b>Shares</b> the host's</span></td></tr>
+      <tr><td><span class="bn">ভিন্ন OS?</span><span class="en">Other OS?</span></td><td><span class="bn">হ্যাঁ (Linux-এ Windows)</span><span class="en">Yes (Windows on Linux)</span></td><td><span class="bn">শুধু একই kernel family</span><span class="en">Same kernel family only</span></td></tr>
+      <tr><td><span class="bn">আকার</span><span class="en">Size</span></td><td>GB</td><td>MB</td></tr>
+      <tr><td>Start-up</td><td><span class="bn">দশ second থেকে মিনিট</span><span class="en">Tens of seconds to minutes</span></td><td><span class="bn">ms থেকে কয়েক second</span><span class="en">ms to seconds</span></td></tr>
+      <tr><td>Isolation</td><td><span class="bn"><b>শক্ত</b></span><span class="en"><b>Strong</b></span></td><td><span class="bn">দুর্বল (kernel bug সবাইকে ছোঁয়)</span><span class="en">Weaker (a kernel bug hits all)</span></td></tr>
+      <tr><td>Density</td><td><span class="bn">host-প্রতি দশটি</span><span class="en">Tens per host</span></td><td><span class="bn">শত বা বেশি</span><span class="en">Hundreds or more</span></td></tr>
+      <tr><td><span class="bn">ব্যবহার</span><span class="en">Use</span></td><td><span class="bn">Multi-tenant cloud, mixed OS</span><span class="en">Multi-tenant cloud, mixed OSs</span></td><td>Microservices, CI/CD</td></tr>
+    </table>
+    <div style="display:grid;gap:12px">
+      <div class="rulebig rv d2"><span class="k">★</span><p class="defn"><span class="bn">VM <mark>hardware</mark> virtualise করে; container <mark>OS</mark> virtualise করে।</span><span class="en">A VM virtualises the <mark>hardware</mark>; a container virtualises the <mark>OS</mark>.</span></p></div>
+      <div class="card rv d3"><h3><span class="bn">মাঝামাঝি</span><span class="en">Hybrids</span></h3><p class="mini"><span class="bn"><b>Firecracker</b> microVM, <b>Kata Containers</b>: container-এর গতি + VM-এর isolation। <b>gVisor</b>: user-space kernel। Cloud-এ container প্রায়ই VM-এর <b>ভেতরে</b> চলে।</span><span class="en"><b>Firecracker</b> microVMs, <b>Kata Containers</b>: container speed with VM isolation. <b>gVisor</b>: a user-space kernel. In the cloud containers often run <b>inside</b> VMs.</span></p></div>
+      <div class="note coral rv d4"><span class="bn">Windows-এ Docker Desktop আসলে একটি Linux VM চালায়।</span><span class="en">Docker Desktop on Windows actually runs a Linux VM.</span></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>2 · Containers</span><span class="sn"></span></div>
+</section>
+
+<!-- 21 TAP QUIZ VM/CONTAINER -->
+<section class="slide white" data-t="Quiz: VM or container">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">যাচাই করো</span><span class="en">Quick check</span></span></span>
+    <h2 class="rv d1"><span class="bn">VM নাকি container?</span><span class="en">VM or container?</span></h2>
+    <div class="rv d2" data-set="vmct"></div>
+  </div>
+  <div class="sf"><span>2 · Containers</span><span class="sn"></span></div>
+</section>
+
+<!-- 22 CLOUD NIST -->
+<section class="slide lilac" data-t="Cloud: NIST">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">NIST SP 800-145</span><span class="en">NIST SP 800-145</span></span></span>
+    <p class="defn rv d1"><span class="bn"><mark>Cloud computing</mark>: network-এর মাধ্যমে চাহিদামতো, configurable resource-এর <b>shared pool</b> (network, server, storage, application, service), যা দ্রুত দেওয়া ও ফেরত নেওয়া যায়, ন্যূনতম ব্যবস্থাপনায়।</span><span class="en"><mark>Cloud computing</mark>: convenient, on-demand network access to a <b>shared pool</b> of configurable resources (networks, servers, storage, applications, services), provisioned and released quickly with minimal management effort.</span></p>
+    <h3 class="rv d2"><span class="bn">পাঁচটি অপরিহার্য বৈশিষ্ট্য</span><span class="en">Five essential characteristics</span></h3>
+    <div class="grid g4 rv d2" style="grid-template-columns:repeat(5,minmax(0,1fr))">
+      <div class="card bg-primary" style="color:#fff"><b>1</b><p class="mini"><span class="bn"><b>On-demand self-service:</b> মানুষের সাহায্য ছাড়াই resource</span><span class="en"><b>On-demand self-service:</b> no human at the provider</span></p></div>
+      <div class="card bg-hot" style="color:#fff"><b>2</b><p class="mini"><span class="bn"><b>Broad network access:</b> phone, laptop থেকে</span><span class="en"><b>Broad network access:</b> from phones, laptops</span></p></div>
+      <div class="card bg-deep" style="color:#fff"><b>3</b><p class="mini"><span class="bn"><b>Resource pooling:</b> multi-tenant, অবস্থান গোপন</span><span class="en"><b>Resource pooling:</b> multi-tenant; location abstracted</span></p></div>
+      <div class="card bg-accent"><b>4</b><p class="mini"><span class="bn"><b>Rapid elasticity:</b> দ্রুত বাড়ানো-কমানো</span><span class="en"><b>Rapid elasticity:</b> scale out and in fast</span></p></div>
+      <div class="card bg-ok" style="color:#fff"><b>5</b><p class="mini"><span class="bn"><b>Measured service:</b> মাপা, pay-as-you-go</span><span class="en"><b>Measured service:</b> metered, pay-as-you-go</span></p></div>
+    </div>
+    <p class="mut rv d3"><span class="bn">মনে রাখার উপায়: "<b>O-B-R-R-M</b>" · On-demand, Broad, Resource pooling, Rapid, Measured</span><span class="en">Memory aid: "<b>O-B-R-R-M</b>" · On-demand, Broad, Resource pooling, Rapid, Measured</span></p>
+  </div>
+  <div class="sf"><span>2 · Cloud</span><span class="sn"></span></div>
+</section>
+
+<!-- 23 RESPONSIBILITY STACK -->
+<section class="slide white" data-t="Who manages what">
+  <div class="inner"><div class="split" style="align-items:center">
+    <div class="card rv-s d1">
+      <svg class="fig" viewBox="0 0 470 330" role="img" aria-label="Responsibility stack: on-premises you manage all nine layers; IaaS provider manages from virtualisation down; PaaS provider manages up to runtime; SaaS provider manages everything">
+        <g font-size="12" font-weight="700" text-anchor="middle">
+          <text x="170" y="16" fill="var(--ink)">On-prem</text><text x="250" y="16" fill="var(--ink)">IaaS</text><text x="330" y="16" fill="var(--ink)">PaaS</text><text x="410" y="16" fill="var(--ink)">SaaS</text>
+        </g>
+        <g font-size="12" font-weight="600" fill="var(--ink)" text-anchor="end">
+          <text x="124" y="43">Application</text><text x="124" y="76">Data</text><text x="124" y="109">Runtime</text><text x="124" y="142">Middleware</text><text x="124" y="175">OS</text><text x="124" y="208">Virtualisation</text><text x="124" y="241">Servers</text><text x="124" y="274">Storage</text><text x="124" y="307">Networking</text>
+        </g>
+        <!-- column on-prem: all you -->
+        <g fill="var(--accent-soft)" stroke="var(--accent)">
+          <rect x="134" y="26" width="72" height="28" rx="5"/><rect x="134" y="59" width="72" height="28" rx="5"/><rect x="134" y="92" width="72" height="28" rx="5"/><rect x="134" y="125" width="72" height="28" rx="5"/><rect x="134" y="158" width="72" height="28" rx="5"/><rect x="134" y="191" width="72" height="28" rx="5"/><rect x="134" y="224" width="72" height="28" rx="5"/><rect x="134" y="257" width="72" height="28" rx="5"/><rect x="134" y="290" width="72" height="28" rx="5"/>
+          <!-- IaaS: you top 5 -->
+          <rect x="214" y="26" width="72" height="28" rx="5"/><rect x="214" y="59" width="72" height="28" rx="5"/><rect x="214" y="92" width="72" height="28" rx="5"/><rect x="214" y="125" width="72" height="28" rx="5"/><rect x="214" y="158" width="72" height="28" rx="5"/>
+          <!-- PaaS: you top 2 -->
+          <rect x="294" y="26" width="72" height="28" rx="5"/><rect x="294" y="59" width="72" height="28" rx="5"/>
+        </g>
+        <g fill="var(--primary)">
+          <rect x="214" y="191" width="72" height="28" rx="5"/><rect x="214" y="224" width="72" height="28" rx="5"/><rect x="214" y="257" width="72" height="28" rx="5"/><rect x="214" y="290" width="72" height="28" rx="5"/>
+          <rect x="294" y="92" width="72" height="28" rx="5"/><rect x="294" y="125" width="72" height="28" rx="5"/><rect x="294" y="158" width="72" height="28" rx="5"/><rect x="294" y="191" width="72" height="28" rx="5"/><rect x="294" y="224" width="72" height="28" rx="5"/><rect x="294" y="257" width="72" height="28" rx="5"/><rect x="294" y="290" width="72" height="28" rx="5"/>
+          <rect x="374" y="26" width="72" height="28" rx="5"/><rect x="374" y="59" width="72" height="28" rx="5"/><rect x="374" y="92" width="72" height="28" rx="5"/><rect x="374" y="125" width="72" height="28" rx="5"/><rect x="374" y="158" width="72" height="28" rx="5"/><rect x="374" y="191" width="72" height="28" rx="5"/><rect x="374" y="224" width="72" height="28" rx="5"/><rect x="374" y="257" width="72" height="28" rx="5"/><rect x="374" y="290" width="72" height="28" rx="5"/>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">দায়িত্বের স্তর</span><span class="en">The responsibility stack</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">কে কী সামলায়?</span><span class="en">Who manages what?</span></h2>
+      <p class="rv d2" style="margin-top:10px"><span style="display:inline-block;width:16px;height:16px;border-radius:4px;background:var(--accent-soft);border:1px solid var(--accent);vertical-align:middle"></span> <span class="bn">তুমি</span><span class="en">You</span> &nbsp; <span style="display:inline-block;width:16px;height:16px;border-radius:4px;background:var(--primary);vertical-align:middle"></span> Provider</p>
+      <p class="eqline step"><span class="bn">IaaS: provider virtualisation পর্যন্ত; OS থেকে তুমি</span><span class="en">IaaS: provider up to virtualisation; you from the OS up</span></p>
+      <p class="eqline step"><span class="bn">PaaS: provider runtime পর্যন্ত; তুমি app + data</span><span class="en">PaaS: provider up to the runtime; you bring app + data</span></p>
+      <p class="eqline step"><span class="bn">SaaS: সব provider-এর; তুমি শুধু data ও setting</span><span class="en">SaaS: the provider runs it all; you own only data and settings</span></p>
+      <div class="note sun step"><span class="bn"><b>IaaS → PaaS → SaaS</b>: প্রতিটি ধাপে provider বেশি সামলায়, তোমার নিয়ন্ত্রণ কমে।</span><span class="en"><b>IaaS → PaaS → SaaS</b>: at each step the provider manages more and you control less.</span></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>2 · Cloud</span><span class="sn"></span></div>
+</section>
+
+<!-- 24 SERVICE MODELS TABLE -->
+<section class="slide warm" data-t="IaaS PaaS SaaS">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">Service model</span><span class="en">Service models</span></span></span>
+    <table class="mx tx rv d1" style="width:100%">
+      <tr><th>Model</th><th><span class="bn">তুমি পাও</span><span class="en">You get</span></th><th><span class="bn">তুমি সামলাও</span><span class="en">You manage</span></th><th><span class="bn">উদাহরণ</span><span class="en">Examples</span></th><th><span class="bn">ব্যবহারকারী</span><span class="en">Typical user</span></th></tr>
+      <tr><td>IaaS</td><td><span class="bn">VM, storage, network</span><span class="en">VMs, storage, networks</span></td><td>OS, runtime, apps, data</td><td>AWS EC2, Google Compute Engine, Azure VMs, DigitalOcean</td><td><span class="bn">System admin</span><span class="en">System administrators</span></td></tr>
+      <tr><td>PaaS</td><td><span class="bn">Code deploy-এর platform</span><span class="en">A platform to deploy code</span></td><td><span class="bn">শুধু app ও data</span><span class="en">Apps and data only</span></td><td>Google App Engine, Heroku, Azure App Service, Elastic Beanstalk</td><td>Developers</td></tr>
+      <tr><td>SaaS</td><td><span class="bn">তৈরি application</span><span class="en">A finished application</span></td><td><span class="bn">শুধু data ও setting</span><span class="en">Only data and settings</span></td><td>Gmail, Google Docs, Microsoft 365, Salesforce, Zoom</td><td>End users</td></tr>
+    </table>
+    <div class="note sun rv d2"><span class="bn"><b>মনে রাখো:</b> IaaS = <b>জমি ভাড়া</b> (বাড়ি/OS নিজে বানাও) · PaaS = <b>সাজানো ফ্ল্যাট</b> (শুধু code আনো) · SaaS = <b>হোটেল</b> (শুধু ব্যবহার করো)</span><span class="en"><b>Memory aid:</b> IaaS = renting a <b>plot of land</b> (build the house/OS yourself) · PaaS = a <b>furnished flat</b> (bring only your code) · SaaS = a <b>hotel</b> (just use it)</span></div>
+    <p class="mut rv d3"><span class="bn">নতুন নাম: <b>FaaS / serverless</b> (AWS Lambda: function upload, প্রতি call-এ টাকা; PaaS-এর কাছাকাছি), <b>CaaS</b>, <b>DBaaS</b>।</span><span class="en">Newer labels: <b>FaaS / serverless</b> (AWS Lambda: upload a function, pay per call; closest to PaaS), <b>CaaS</b>, <b>DBaaS</b>.</span></p>
+  </div>
+  <div class="sf"><span>2 · Cloud</span><span class="sn"></span></div>
+</section>
+
+<!-- 25 SORT LAB CLOUD -->
+<section class="slide lilac" data-t="Sort: cloud">
+  <div class="inner" style="justify-content:flex-start">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">সাজাও</span><span class="en">Sort them</span></span></span>
+    <h2 class="rv d1" style="font-size:clamp(1.5rem,2.4vw,2.2rem)"><span class="bn">IaaS, PaaS নাকি SaaS?</span><span class="en">IaaS, PaaS or SaaS?</span></h2>
+    <div class="card rv d2" data-lab="sort" data-sort="cloud"></div>
+  </div>
+  <div class="sf"><span>2 · Cloud</span><span class="sn"></span></div>
+</section>
+
+<!-- 26 DEPLOYMENT MODELS -->
+<section class="slide white" data-t="Deployment models">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">কোথায়, কার জন্য</span><span class="en">Where, and for whom</span></span></span>
+    <h2 class="rv d1"><span class="bn">চারটি deployment model</span><span class="en">Four deployment models</span></h2>
+    <div class="grid g4">
+      <div class="card rv d1"><h3>Public</h3><p class="mini"><span class="bn">যে কেউ; provider-এর মালিকানা। AWS, Azure, Google Cloud</span><span class="en">Anyone; the provider owns it. AWS, Azure, Google Cloud</span></p></div>
+      <div class="card rv d2"><h3>Private</h3><p class="mini"><span class="bn">একটি প্রতিষ্ঠান (নিজের জায়গায় বা বাইরে)। ব্যাংকের OpenStack cloud</span><span class="en">One organisation (on or off premises). A bank's OpenStack cloud</span></p></div>
+      <div class="card rv d3"><h3>Community</h3><p class="mini"><span class="bn">একই চিন্তার কয়েকটি প্রতিষ্ঠান। বিশ্ববিদ্যালয়গুলোর shared cloud</span><span class="en">Several organisations with shared concerns. A cloud shared by universities</span></p></div>
+      <div class="card rv d4"><h3>Hybrid</h3><p class="mini"><span class="bn">দুই বা বেশির মিশ্রণ, portability-সহ। সংবেদনশীল data private, চাপ বাড়লে public</span><span class="en">Two or more mixed, with portability. Sensitive data private, bursts public</span></p></div>
+    </div>
+    <div class="grid g2">
+      <div class="note mint rv d4"><span class="bn"><b>সুবিধা:</b> capital খরচ নেই, elasticity, বিশ্বজুড়ে পৌঁছানো, managed reliability</span><span class="en"><b>Advantages:</b> no capital cost, elasticity, global reach, managed reliability</span></div>
+      <div class="note coral rv d5"><span class="bn"><b>চিন্তা:</b> security ও data sovereignty, vendor lock-in, network নির্ভরতা, অনিশ্চিত bill, multi-tenancy side channel</span><span class="en"><b>Concerns:</b> security and data sovereignty, vendor lock-in, network dependence, unpredictable bills, multi-tenancy side channels</span></div>
+    </div>
+    <p class="mut rv d5"><span class="bn"><b>সম্পর্কিত:</b> edge/fog computing হিসাব user-এর কাছে আনে; grid computing অনেক প্রতিষ্ঠানের computer যুক্ত করে বড় কাজ করে।</span><span class="en"><b>Related:</b> edge/fog computing moves computation closer to users; grid computing links many organisations' computers for large jobs.</span></p>
+  </div>
+  <div class="sf"><span>2 · Cloud</span><span class="sn"></span></div>
+</section>
+
+<!-- 27 BOARD 1 -->
+<section class="slide white" data-t="Board: the bank">
+  <div class="inner" style="justify-content:flex-start">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">বোর্ডে করি ১</span><span class="en">Work it out 1</span></span></span>
+    <p class="bigq rv d1" style="max-width:60ch;font-size:clamp(1.1rem,1.8vw,1.6rem)"><span class="bn">একটি ব্যাংক: core banking data নিজের data centre-এর OpenStack-এ; ঈদের ভিড়ে website বাড়তি load public cloud-এ পাঠায়; কর্মীরা Microsoft 365 ব্যবহার করে; developer-রা loan app Heroku-তে deploy করে; batch job চলে EC2 VM-এ। Deployment model আর প্রতিটির service model কী?</span><span class="en">A bank keeps core-banking data on its own OpenStack cloud; at Eid its website bursts onto a public cloud; staff use Microsoft 365; developers deploy a loan app to Heroku; batch jobs run on EC2 VMs. Name the deployment model and each service model.</span></p>
+    <div class="row rv d2"><button class="sm" data-reveal="#bd1" data-fx="30"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answer</span></button></div>
+    <div id="bd1" hidden class="note mint"><span class="bn">Private + public একসাথে, portability-সহ → <b>Hybrid</b>। Microsoft 365 → <b>SaaS</b>; Heroku → <b>PaaS</b> (নিজের code); EC2 → <b>IaaS</b> (OS নিজে চালায়)। Private রাখার কারণ: data sovereignty ও regulation।</span><span class="en">Private plus public with portability → <b>Hybrid</b>. Microsoft 365 → <b>SaaS</b>; Heroku → <b>PaaS</b> (their own code); EC2 → <b>IaaS</b> (they run the OS). Why private: data sovereignty and regulation.</span></div>
+    <div class="workspace grid-bg rv d3"><span class="inl"><span class="bn"><kbd>D</kbd> চেপে এখানে সমাধান করো</span><span class="en">Press D and solve here</span></span></div>
+  </div>
+  <div class="sf"><span>2 · Practice</span><span class="sn"></span></div>
+</section>
+
+<!-- 28 DIVIDER 3 -->
+<section class="slide dark divider" id="s3" data-t="3 Multiprocessors">
+  <div class="inner"><div class="dv"><span class="big rv-s">3</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">তৃতীয় ভাগ</span><span class="en">Part three</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">অনেক CPU, এক কাজ</span><span class="en words">Many CPUs, one job</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 29 MULTIPROCESSOR + SMP/AMP FIGURE -->
+<section class="slide white" data-t="SMP & AMP">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">Tightly coupled</span><span class="en">Tightly coupled</span></span></span>
+      <p class="defn rv d1" style="margin-top:10px"><span class="bn"><mark>Multiprocessor</mark> (parallel) system: দুই বা বেশি CPU একটি OS-এর অধীনে <b>memory, bus</b> আর সাধারণত clock ও I/O ভাগ করে।</span><span class="en">A <mark>multiprocessor</mark> (parallel) system: two or more CPUs sharing <b>memory, the bus</b> and usually the clock and I/O, under one OS.</span></p>
+      <div class="grid g3 rv d2" style="margin-top:10px">
+        <div class="card"><h3 class="mini"><b>Throughput ↑</b></h3><p class="mini"><span class="bn">বেশি কাজ একই সময়ে</span><span class="en">More work per unit time</span></p></div>
+        <div class="card"><h3 class="mini"><b>Economy of scale</b></h3><p class="mini"><span class="bn">peripheral, power supply ভাগ</span><span class="en">Shared peripherals and power</span></p></div>
+        <div class="card"><h3 class="mini"><b>Reliability ↑</b></h3><p class="mini"><span class="bn">Graceful degradation</span><span class="en">Graceful degradation</span></p></div>
+      </div>
+      <p class="mut rv d3" style="margin-top:10px"><span class="bn">দুইভাবে সাজানো যায়: <b>SMP</b> (সবাই সমান) বা <b>AMP</b> (master–slave)।</span><span class="en">Two ways to organise them: <b>SMP</b> (all equal) or <b>AMP</b> (master–slave).</span></p>
+    </div>
+    <div class="card rv-s d2">
+      <svg class="fig" viewBox="0 0 400 300" role="img" aria-label="SMP: three peer CPUs with own registers and cache on shared memory. AMP: master CPU running OS assigns work to two slave CPUs">
+        <g font-size="12" font-weight="700" text-anchor="middle">
+          <text x="110" y="14" font-size="15" fill="var(--primary)">SMP (symmetric)</text>
+          <rect x="10" y="24" width="60" height="62" rx="8" fill="var(--primary)"/><text x="40" y="44" fill="#fff">CPU0</text><text x="40" y="61" fill="#fff" font-weight="500">regs</text><text x="40" y="77" fill="#fff" font-weight="500">cache</text>
+          <rect x="80" y="24" width="60" height="62" rx="8" fill="var(--primary)"/><text x="110" y="44" fill="#fff">CPU1</text><text x="110" y="61" fill="#fff" font-weight="500">regs</text><text x="110" y="77" fill="#fff" font-weight="500">cache</text>
+          <rect x="150" y="24" width="60" height="62" rx="8" fill="var(--primary)"/><text x="180" y="44" fill="#fff">CPU2</text><text x="180" y="61" fill="#fff" font-weight="500">regs</text><text x="180" y="77" fill="#fff" font-weight="500">cache</text>
+          <path d="M40 86 V104 M110 86 V104 M180 86 V104" stroke="var(--ink)" stroke-width="2"/>
+          <rect x="10" y="104" width="200" height="34" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/><text x="110" y="126" fill="var(--ink)">shared memory</text>
+          <text x="300" y="14" font-size="13" fill="var(--mut)">each runs OS + user</text>
+          <text x="200" y="172" font-size="15" fill="var(--hot)">AMP (asymmetric, master–slave)</text>
+          <rect x="10" y="184" width="100" height="62" rx="8" fill="var(--hot)"/><text x="60" y="206" fill="#fff">Master</text><text x="60" y="224" fill="#fff" font-weight="500">runs the OS</text>
+          <rect x="200" y="184" width="80" height="62" rx="8" fill="var(--primary)" opacity=".75"/><text x="240" y="208" fill="#fff">CPU1</text><text x="240" y="226" fill="#fff" font-weight="500">user code</text>
+          <rect x="300" y="184" width="80" height="62" rx="8" fill="var(--primary)" opacity=".75"/><text x="340" y="208" fill="#fff">CPU2</text><text x="340" y="226" fill="#fff" font-weight="500">user code</text>
+          <path d="M112 200 H196" stroke="var(--hot)" stroke-width="3"/><path d="M188 194 L198 200 L188 206 Z" fill="var(--hot)"/>
+          <text x="154" y="194" font-size="11" fill="var(--hot)">assigns</text>
+          <path d="M60 246 V262 M240 246 V262 M340 246 V262" stroke="var(--ink)" stroke-width="2"/>
+          <rect x="10" y="262" width="370" height="32" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/><text x="195" y="283" fill="var(--ink)">shared memory</text>
+        </g>
+      </svg>
+    </div>
+  </div></div>
+  <div class="sf"><span>3 · Multiprocessors</span><span class="sn"></span></div>
+</section>
+
+<!-- 30 SMP vs AMP TABLE -->
+<section class="slide warm" data-t="SMP vs AMP">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">পরীক্ষার টেবিল</span><span class="en">The exam table</span></span></span>
+    <h2 class="rv d1">SMP vs AMP</h2>
+    <table class="mx tx rv d2" style="width:100%">
+      <tr><th></th><th>SMP (symmetric)</th><th>AMP (asymmetric)</th></tr>
+      <tr><td><span class="bn">CPU-র ভূমিকা</span><span class="en">CPU roles</span></td><td><span class="bn">সবাই <b>peer</b>; প্রত্যেকে OS ও user process চালায়</span><span class="en">All <b>peers</b>; each runs the OS and user processes</span></td><td><span class="bn">একটি <b>master</b> OS চালায়; <b>slave</b> নির্দিষ্ট কাজ করে</span><span class="en">One <b>master</b> runs the OS; <b>slaves</b> run assigned jobs</span></td></tr>
+      <tr><td>Scheduling</td><td><span class="bn">প্রতিটি CPU নিজে (common বা per-CPU queue)</span><span class="en">Each CPU self-schedules (common or per-CPU queues)</span></td><td><span class="bn">Master সবার হয়ে ঠিক করে</span><span class="en">The master decides for all</span></td></tr>
+      <tr><td>Kernel data</td><td><span class="bn">অনেক CPU একসাথে → <b>lock</b> লাগে</span><span class="en">Many CPUs at once → needs <b>locks</b></span></td><td><span class="bn">শুধু master → সহজ</span><span class="en">Only the master → simple</span></td></tr>
+      <tr><td><span class="bn">দুর্বলতা</span><span class="en">Weak point</span></td><td><span class="bn">একক bottleneck নেই</span><span class="en">No single bottleneck</span></td><td><span class="bn">Master bottleneck ও single point of failure</span><span class="en">Master is a bottleneck and single point of failure</span></td></tr>
+      <tr><td><span class="bn">উদাহরণ</span><span class="en">Examples</span></td><td><span class="bn">Multicore PC-তে Windows, Linux, macOS</span><span class="en">Windows, Linux, macOS on multicore PCs</span></td><td><span class="bn">পুরোনো multiprocessor; embedded SoC; CPU-নিয়ন্ত্রিত GPU</span><span class="en">Early multiprocessors; embedded SoCs; GPUs driven by a CPU</span></td></tr>
+    </table>
+    <div class="note mint rv d3"><span class="bn"><b>Multicore:</b> এক chip-এ কয়েকটি core, OS-এর কাছে প্রতিটি CPU · <b>Hyper-threading (SMT):</b> এক core দুটি logical CPU · <b>big.LITTLE:</b> heterogeneous, দ্রুত + সাশ্রয়ী core</span><span class="en"><b>Multicore:</b> several cores on one chip, each a CPU to the OS · <b>Hyper-threading (SMT):</b> one core shows two logical CPUs · <b>big.LITTLE:</b> heterogeneous fast plus efficient cores</span></div>
+  </div>
+  <div class="sf"><span>3 · Multiprocessors</span><span class="sn"></span></div>
+</section>
+
+<!-- 31 UMA vs NUMA -->
+<section class="slide lilac" data-t="UMA vs NUMA">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">Memory কতক্ষণে পৌঁছায়</span><span class="en">How long memory takes</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px">UMA vs NUMA</h2>
+      <ul class="rv d2" style="margin-top:10px;line-height:1.6">
+        <li><span class="bn"><b>UMA:</b> প্রতিটি CPU সব memory-তে <b>সমান সময়ে</b>; সহজ, কিন্তু shared bus কয়েকটি CPU-তেই আটকায়</span><span class="en"><b>UMA:</b> every CPU reaches all memory in the <b>same time</b>; simple, but the shared bus limits it to a few CPUs</span></li>
+        <li><span class="bn"><b>NUMA:</b> memory <b>node</b>-এ ভাগ; local দ্রুত, remote (UPI, Infinity Fabric পেরিয়ে) ধীর; বেশি scale করে</span><span class="en"><b>NUMA:</b> memory split into <b>nodes</b>; local is fast, remote (across UPI or Infinity Fabric) slower; scales further</span></li>
+        <li><span class="bn">OS thread-কে তার memory-র <b>কাছে</b> রাখে (NUMA-aware scheduling)</span><span class="en">The OS keeps a thread <b>near its memory</b> (NUMA-aware scheduling)</span></li>
+        <li><span class="bn"><b>Cache coherence</b> (MESI) cache-গুলো মিলিয়ে রাখে; <b>cc-NUMA</b> = hardware coherence-সহ NUMA</span><span class="en"><b>Cache coherence</b> (MESI) keeps caches consistent; <b>cc-NUMA</b> = NUMA with hardware coherence</span></li>
+      </ul>
+    </div>
+    <div class="card rv-s d2">
+      <svg class="fig" viewBox="0 0 380 270" role="img" aria-label="Two NUMA nodes, each with CPUs and local memory, joined by an interconnect; local access fast, remote slow">
+        <g font-size="13" font-weight="700" text-anchor="middle">
+          <rect x="8" y="20" width="160" height="190" rx="14" fill="var(--paper)" stroke="var(--primary)" stroke-width="2"/><text x="88" y="14" fill="var(--primary)">Node 0 (socket 0)</text>
+          <rect x="212" y="20" width="160" height="190" rx="14" fill="var(--paper)" stroke="var(--hot)" stroke-width="2"/><text x="292" y="14" fill="var(--hot)">Node 1 (socket 1)</text>
+          <rect x="24" y="36" width="56" height="40" rx="8" fill="var(--primary)"/><text x="52" y="61" fill="#fff">CPU</text>
+          <rect x="96" y="36" width="56" height="40" rx="8" fill="var(--primary)"/><text x="124" y="61" fill="#fff">CPU</text>
+          <rect x="228" y="36" width="56" height="40" rx="8" fill="var(--hot)"/><text x="256" y="61" fill="#fff">CPU</text>
+          <rect x="300" y="36" width="56" height="40" rx="8" fill="var(--hot)"/><text x="328" y="61" fill="#fff">CPU</text>
+          <rect x="24" y="140" width="128" height="54" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/><text x="88" y="172" fill="var(--ink)">local memory</text>
+          <rect x="228" y="140" width="128" height="54" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/><text x="292" y="172" fill="var(--ink)">local memory</text>
+          <path d="M52 78 V138" stroke="var(--ok)" stroke-width="4"/><text x="70" y="114" fill="var(--ok)" font-size="12" text-anchor="start">fast</text>
+          <path d="M124 78 C170 100 220 120 240 138" stroke="var(--no)" stroke-width="3" stroke-dasharray="6 4" fill="none"/>
+          <text x="190" y="102" fill="var(--no)" font-size="12">remote: slower</text>
+          <rect x="120" y="222" width="140" height="34" rx="8" fill="var(--deep)"/><text x="190" y="244" fill="#fff" font-size="12">interconnect (UPI)</text>
+          <path d="M168 210 V222 M212 210 V222" stroke="var(--deep)" stroke-width="3"/>
+        </g>
+      </svg>
+      <p class="mut mini" style="text-align:center"><span class="bn">প্রশ্ন: socket 0-এর thread-এর memory কোথায় দেবে? → Node 0-এ।</span><span class="en">Ask: where should memory for a thread on socket 0 go? → Node 0.</span></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>3 · Multiprocessors</span><span class="sn"></span></div>
+</section>
+
+<!-- 32 MULTIPROCESSOR SCHEDULING (WORKED EXAMPLE) -->
+<section class="slide white" data-t="MP scheduling">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">Multiprocessor scheduling</span><span class="en">Multiprocessor scheduling</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">চারটি বিষয়</span><span class="en">Four issues</span></h2>
+      <ul class="rv d2" style="margin-top:10px;line-height:1.55">
+        <li><span class="bn"><b>Common queue বনাম per-CPU queue:</b> per-CPU-তে lock-এর ঝগড়া নেই, কিন্তু <b>load balancing</b> লাগে</span><span class="en"><b>Common vs per-CPU ready queues:</b> per-CPU avoids lock contention but needs <b>load balancing</b></span></li>
+        <li><span class="bn"><b>Push migration</b> (kernel task ভারী CPU থেকে সরায়) ও <b>pull migration</b> (খালি CPU কাজ টেনে নেয়)</span><span class="en"><b>Push migration</b> (a kernel task moves work off busy CPUs) and <b>pull migration</b> (an idle CPU takes work)</span></li>
+        <li><span class="bn"><b>Processor affinity:</b> একই CPU-তে রাখো, <b>warm cache</b>; soft (পছন্দ) বনাম hard (<code>sched_setaffinity</code>)</span><span class="en"><b>Processor affinity:</b> stay on one CPU for a <b>warm cache</b>; soft (preferred) vs hard (<code>sched_setaffinity</code>)</span></li>
+        <li><span class="bn"><b>Gang scheduling:</b> এক program-এর সম্পর্কিত thread একসাথে আলাদা CPU-তে</span><span class="en"><b>Gang scheduling:</b> related threads of one program run together on different CPUs</span></li>
+      </ul>
+    </div>
+    <div class="card rv-s d2">
+      <span class="label"><i></i><span class="inl"><span class="bn">উদাহরণ ৩ · দ্বন্দ্ব</span><span class="en">Worked example 3 · The conflict</span></span></span>
+      <h3 style="margin-top:6px"><span class="bn">CPU0-এ 5 টি process, CPU1 খালি। P অনেকক্ষণ CPU0-এ চলেছে। সরাবে?</span><span class="en">CPU0 has 5 processes; CPU1 is idle. P has run on CPU0 for a long time. Move it?</span></h3>
+      <p class="eqline step"><span class="bn">Load balancing: CPU1 খালি → P-কে <b>pull</b> করো</span><span class="en">Load balancing: CPU1 is idle → <b>pull</b> P over</span></p>
+      <p class="eqline step"><span class="bn">Affinity: P-এর data CPU0-এর cache-এ → সরালে cache ঠান্ডা</span><span class="en">Affinity: P's data is in CPU0's cache → moving makes it cold</span></p>
+      <p class="eqline step"><span class="bn">NUMA হলে remote memory → affinity আরও জোরালো</span><span class="en">On NUMA, memory becomes remote → affinity matters even more</span></p>
+      <p class="note sun step"><span class="bn"><b>উত্তর:</b> scheduler-কে trade-off করতে হয়; সাধারণত ভারসাম্যহীনতা বড় হলে তবেই সরায়।</span><span class="en"><b>Answer:</b> the scheduler trades one against the other; it usually migrates only when the imbalance is large.</span></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>3 · Multiprocessors</span><span class="sn"></span></div>
+</section>
+
+<!-- 33 TANENBAUM 3 PANELS -->
+<section class="slide warm" data-t="Three kinds">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">Tanenbaum-এর তিন প্যানেল</span><span class="en">Tanenbaum's three panels</span></span></span>
+    <h2 class="rv d1"><span class="bn">Tightly থেকে loosely coupled</span><span class="en">From tightly to loosely coupled</span></h2>
+    <div class="card rv-s d2">
+      <svg class="fig" viewBox="0 0 900 250" role="img" aria-label="(a) CPUs on shared memory; (b) CPU-memory nodes joined by fast interconnect; (c) complete computers joined over the Internet">
+        <g font-size="14" font-weight="700" text-anchor="middle">
+          <text x="140" y="18" fill="var(--primary)">(a) Shared-memory multiprocessor</text>
+          <rect x="30" y="40" width="44" height="40" rx="6" fill="var(--primary)"/><text x="52" y="65" fill="#fff">C</text>
+          <rect x="88" y="40" width="44" height="40" rx="6" fill="var(--primary)"/><text x="110" y="65" fill="#fff">C</text>
+          <rect x="146" y="40" width="44" height="40" rx="6" fill="var(--primary)"/><text x="168" y="65" fill="#fff">C</text>
+          <rect x="204" y="40" width="44" height="40" rx="6" fill="var(--primary)"/><text x="226" y="65" fill="#fff">C</text>
+          <path d="M52 80 V110 M110 80 V110 M168 80 V110 M226 80 V110" stroke="var(--ink)" stroke-width="2"/>
+          <rect x="30" y="110" width="218" height="44" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/><text x="139" y="137" fill="var(--ink)">shared M</text>
+          <text x="140" y="190" fill="var(--mut)" font-weight="600">one OS · ns access</text>
+
+          <text x="450" y="18" fill="var(--hot)">(b) Message-passing multicomputer</text>
+          <rect x="330" y="60" width="66" height="50" rx="8" fill="var(--hot)"/><text x="363" y="90" fill="#fff">C M</text>
+          <rect x="417" y="60" width="66" height="50" rx="8" fill="var(--hot)"/><text x="450" y="90" fill="#fff">C M</text>
+          <rect x="504" y="60" width="66" height="50" rx="8" fill="var(--hot)"/><text x="537" y="90" fill="#fff">C M</text>
+          <path d="M396 85 H417 M483 85 H504" stroke="var(--ink)" stroke-width="4"/>
+          <text x="450" y="140" fill="var(--ink)" font-weight="600">fast interconnect</text>
+          <text x="450" y="190" fill="var(--mut)" font-weight="600">own memory &amp; OS copy · µs</text>
+
+          <text x="760" y="18" fill="var(--deep)">(c) Wide-area distributed system</text>
+          <rect x="640" y="60" width="90" height="56" rx="8" fill="var(--deep)"/><text x="685" y="92" fill="#fff">C M OS</text>
+          <rect x="790" y="60" width="90" height="56" rx="8" fill="var(--deep)"/><text x="835" y="92" fill="#fff">C M OS</text>
+          <path d="M730 88 Q745 72 760 88 T790 88" stroke="var(--accent)" stroke-width="3" fill="none"/>
+          <text x="760" y="140" fill="var(--ink)" font-weight="600">Internet</text>
+          <text x="760" y="190" fill="var(--mut)" font-weight="600">complete computers · ms</text>
+        </g>
+        <path d="M30 222 H870" stroke="var(--line-2)" stroke-width="2"/><path d="M862 216 L874 222 L862 228 Z" fill="var(--line-2)"/>
+        <text x="30" y="244" font-size="13" fill="var(--mut)">tightly coupled</text><text x="870" y="244" font-size="13" fill="var(--mut)" text-anchor="end">loosely coupled</text>
+      </svg>
+    </div>
+    <p class="note sun rv d3"><span class="bn">Multicomputer-কে Tanenbaum বলেন <b>COW</b> (cluster of workstations): CPU–memory জোড়ার distributed-memory machine।</span><span class="en">Tanenbaum calls multicomputers <b>COWs</b> (clusters of workstations): distributed-memory machines of CPU–memory pairs.</span></p>
+  </div>
+  <div class="sf"><span>3 · Distributed</span><span class="sn"></span></div>
+</section>
+
+<!-- 34 COMPARISON TABLE -->
+<section class="slide white" data-t="Comparison">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">১০ নম্বরের টেবিল</span><span class="en">The 10-mark table</span></span></span>
+    <table class="mx tx rv d1" style="width:100%">
+      <tr><th></th><th>Multiprocessor</th><th>Multicomputer (cluster)</th><th>Distributed system</th></tr>
+      <tr><td>Coupling</td><td>Tightly</td><td><span class="bn">Loosely, কিন্তু কাছাকাছি</span><span class="en">Loosely, but nodes close</span></td><td><span class="bn">খুব loosely</span><span class="en">Very loosely</span></td></tr>
+      <tr><td>Memory</td><td><b>Shared</b> <span class="bn">(একটি address space)</span><span class="en">(one address space)</span></td><td><b>Private</b> <span class="bn">প্রতি node</span><span class="en">per node</span></td><td><span class="bn">প্রতি machine private</span><span class="en">Private per machine</span></td></tr>
+      <tr><td><span class="bn">যোগাযোগ</span><span class="en">Communication</span></td><td>Load/store</td><td><span class="bn">Message passing (InfiniBand)</span><span class="en">Message passing (InfiniBand)</span></td><td><span class="bn">LAN/WAN/Internet-এ message</span><span class="en">Messages over LAN/WAN/Internet</span></td></tr>
+      <tr><td>Latency</td><td>ns</td><td>µs</td><td>ms</td></tr>
+      <tr><td>OS</td><td><b><span class="bn">একটি OS</span><span class="en">One OS</span></b></td><td><span class="bn">প্রতি node-এ OS-এর কপি</span><span class="en">An OS copy per node</span></td><td><span class="bn">নিজস্ব, ভিন্নও হতে পারে + middleware</span><span class="en">Own, possibly different, + middleware</span></td></tr>
+      <tr><td><span class="bn">ভূগোল</span><span class="en">Geography</span></td><td><span class="bn">এক বাক্স</span><span class="en">One box</span></td><td><span class="bn">এক ঘর / rack</span><span class="en">One room / rack</span></td><td><span class="bn">সারা পৃথিবী</span><span class="en">Possibly worldwide</span></td></tr>
+      <tr><td><span class="bn">উদাহরণ</span><span class="en">Examples</span></td><td><span class="bn">Multicore PC, SMP server</span><span class="en">Multicore PC, SMP server</span></td><td>Beowulf, supercomputer, Hadoop</td><td>Web, DNS, email, blockchain</td></tr>
+    </table>
+    <div class="note coral rv d2"><span class="bn">মূল পার্থক্য এক কথায়: <b>shared বনাম private memory</b>। Multiprocessor আর multicomputer সমার্থক নয়।</span><span class="en">The one-line difference: <b>shared vs private memory</b>. Multiprocessor and multicomputer are not synonyms.</span></div>
+  </div>
+  <div class="sf"><span>3 · Distributed</span><span class="sn"></span></div>
+</section>
+
+<!-- 35 DISTRIBUTED SYSTEMS -->
+<section class="slide lilac" data-t="Distributed systems">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">Tanenbaum-এর সংজ্ঞা</span><span class="en">Tanenbaum's definition</span></span></span>
+      <p class="defn rv d1" style="margin-top:10px"><span class="bn">স্বাধীন computer-এর সমষ্টি যা user-এর কাছে <mark>একটি সুসংগত system</mark> মনে হয়।</span><span class="en">A collection of independent computers that appears to its users as <mark>a single coherent system</mark>.</span></p>
+      <h3 class="rv d2" style="margin-top:12px"><span class="bn">কেন বানাই</span><span class="en">Why build one</span></h3>
+      <div class="grid g2 rv d2">
+        <div class="card mini"><b>Resource sharing</b> <span class="bn">(file, printer, data)</span><span class="en">(files, printers, data)</span></div>
+        <div class="card mini"><b>Speed-up</b> <span class="bn">(কাজ ভাগ)</span><span class="en">(split the job)</span></div>
+        <div class="card mini"><b>Reliability</b> <span class="bn">(এক site নষ্ট, বাকিরা চলে)</span><span class="en">(one site fails, the rest run)</span></div>
+        <div class="card mini"><b>Communication</b> <span class="bn">(user ও process-এর মধ্যে)</span><span class="en">(between users and processes)</span></div>
+      </div>
+    </div>
+    <div style="display:grid;gap:10px">
+      <div class="card rv d3"><h3>Transparency</h3><p class="mini"><span class="bn">access, location, migration, replication, concurrency, failure, performance</span><span class="en">access, location, migration, replication, concurrency, failure, performance</span></p></div>
+      <div class="card rv d3"><h3>Middleware</h3><p class="mini"><span class="bn">ভিন্ন machine-এর উপর একরকম স্তর: RPC, gRPC, message queue, CORBA, Java RMI</span><span class="en">A uniform layer over different machines: RPC, gRPC, message queues, CORBA, Java RMI</span></p></div>
+      <div class="note coral rv d4"><span class="bn"><b>কঠিন সমস্যা:</b> global clock নেই (Lamport logical clock), partial failure, replica-র consistency, mutual exclusion ও election, <b>CAP</b> (partition হলে consistency নাকি availability)।</span><span class="en"><b>Hard problems:</b> no global clock (Lamport logical clocks), partial failure, consistency of replicas, mutual exclusion and election, <b>CAP</b> (under a partition, choose consistency or availability).</span></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>3 · Distributed</span><span class="sn"></span></div>
+</section>
+
+<!-- 36 NOS vs DOS -->
+<section class="slide white" data-t="Network OS vs distributed OS">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">মূল শব্দ: transparency</span><span class="en">Key word: transparency</span></span></span>
+    <h2 class="rv d1"><span class="bn">Network OS বনাম distributed OS</span><span class="en">Network OS vs distributed OS</span></h2>
+    <table class="mx tx rv d2" style="width:100%">
+      <tr><th></th><th>Network OS</th><th>Distributed OS</th></tr>
+      <tr><td><span class="bn">User জানে?</span><span class="en">User awareness</span></td><td><span class="bn">অন্য machine জানে, নিজে ঢোকে (ssh, FTP, shared folder)</span><span class="en">Users know the other machines and reach them explicitly (ssh, FTP, shared folders)</span></td><td><span class="bn">একটি system দেখে; অবস্থান গোপন</span><span class="en">Users see one system; location is hidden</span></td></tr>
+      <tr><td>Migration</td><td><span class="bn">হাতে</span><span class="en">Manual</span></td><td><span class="bn">Data, computation, process migration OS করে</span><span class="en">Data, computation and process migration by the OS</span></td></tr>
+      <tr><td>Autonomy</td><td><span class="bn">প্রতিটি machine নিজের OS</span><span class="en">Each machine runs its own OS</span></td><td><span class="bn">সব machine জুড়ে একীভূত OS</span><span class="en">A tightly integrated OS across machines</span></td></tr>
+      <tr><td><span class="bn">উদাহরণ</span><span class="en">Examples</span></td><td>Windows Server, Linux + NFS/SMB</td><td><span class="bn">Amoeba, Plan 9, LOCUS (গবেষণা)</span><span class="en">Amoeba, Plan 9, LOCUS (research)</span></td></tr>
+    </table>
+    <div class="grid g2 rv d3">
+      <div class="note sun"><span class="bn">আধুনিক cluster সাধারণত <b>network OS + middleware</b>; প্রতিটি cluster-কে distributed OS বলা ভুল।</span><span class="en">Modern clusters are usually a <b>network OS + middleware</b>; calling every cluster a distributed OS is wrong.</span></div>
+      <div class="note mint"><span class="bn">গঠন: <b>client–server</b> ও <b>peer-to-peer</b> (BitTorrent)।</span><span class="en">Architectures: <b>client–server</b> and <b>peer-to-peer</b> (BitTorrent).</span></div>
+    </div>
+  </div>
+  <div class="sf"><span>3 · Distributed</span><span class="sn"></span></div>
+</section>
+
+<!-- 37 SORT LAB ARCH -->
+<section class="slide lilac" data-t="Sort: systems">
+  <div class="inner" style="justify-content:flex-start">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">সাজাও</span><span class="en">Sort them</span></span></span>
+    <h2 class="rv d1" style="font-size:clamp(1.5rem,2.4vw,2.2rem)"><span class="bn">কোন ধরনের system?</span><span class="en">Which kind of system?</span></h2>
+    <div class="card rv d2" data-lab="sort" data-sort="arch"></div>
+  </div>
+  <div class="sf"><span>3 · Practice</span><span class="sn"></span></div>
+</section>
+
+<!-- 38 DIVIDER 4 -->
+<section class="slide dark divider" id="s4" data-t="4 Flynn & Amdahl">
+  <div class="inner"><div class="dv"><span class="big rv-s">4</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">চতুর্থ ভাগ</span><span class="en">Part four</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">শ্রেণি, গতি আর পরীক্ষা</span><span class="en words">Classes, speed and exams</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 39 FLYNN -->
+<section class="slide white" data-t="Flynn">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">Michael Flynn (1966)</span><span class="en">Michael Flynn (1966)</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">Instruction stream × data stream</span><span class="en">Instruction streams × data streams</span></h2>
+      <table class="mx tx rv d2" style="margin-top:10px;width:100%">
+        <tr><th></th><th>Single data</th><th>Multiple data</th></tr>
+        <tr><td>Single instr.</td><td><b>SISD</b>: <span class="bn">সাধারণ uniprocessor (von Neumann)</span><span class="en">classic uniprocessor (von Neumann)</span></td><td><b>SIMD</b>: <span class="bn">vector processor, GPU, SSE/AVX/NEON</span><span class="en">vector processors, GPUs, SSE/AVX/NEON</span></td></tr>
+        <tr><td>Multiple instr.</td><td><b>MISD</b>: <span class="bn"><b>বিরল</b>; fault-tolerant flight computer, কখনো systolic array</span><span class="en"><b>rare</b>; fault-tolerant flight computers, sometimes systolic arrays</span></td><td><b>MIMD</b>: <span class="bn">multicore, SMP, cluster, distributed</span><span class="en">multicores, SMP, clusters, distributed systems</span></td></tr>
+      </table>
+    </div>
+    <div style="display:grid;gap:12px">
+      <div class="card rv d3"><h3><span class="bn">MIMD-এর দুই ভাগ</span><span class="en">MIMD splits in two</span></h3>
+        <p class="mini"><span class="bn"><b>Shared-memory MIMD</b> = multiprocessor<br><b>Distributed-memory MIMD</b> = multicomputer ও distributed system</span><span class="en"><b>Shared-memory MIMD</b> = multiprocessors<br><b>Distributed-memory MIMD</b> = multicomputers and distributed systems</span></p></div>
+      <div class="card rv d4"><h3>SIMT</h3><p class="mini"><span class="bn">GPU-কে প্রায়ই SIMT (single instruction, multiple threads) বলা হয়, SIMD-এর একটি রূপ।</span><span class="en">GPUs are often described as SIMT (single instruction, multiple threads), a SIMD variant.</span></p></div>
+      <div class="note coral rv d5"><span class="bn">ফাঁদ: MISD-কে সাধারণ বলা। এটি সবচেয়ে বিরল শ্রেণি।</span><span class="en">Trap: calling MISD common. It is the rarest class.</span></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>4 · Flynn</span><span class="sn"></span></div>
+</section>
+
+<!-- 40 AMDAHL WORKED EXAMPLE 4 -->
+<section class="slide warm" data-t="Amdahl's law">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">কতটা দ্রুত হবে?</span><span class="en">How much faster?</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px">Amdahl's law</h2>
+      <div class="rulebig rv d2" style="margin-top:10px"><span class="k">S</span><p class="defn"><mark>Speed-up ≤ 1 / (S + (1 − S)/N)</mark></p></div>
+      <p class="rv d3" style="margin-top:10px"><span class="bn">S = program-এর <b>serial</b> অংশ, N = processor সংখ্যা, বাকিটা নিখুঁতভাবে parallel।</span><span class="en">S = the <b>serial</b> fraction, N = processors; the rest parallelises perfectly.</span></p>
+      <div class="rulebig rv d3" style="margin-top:10px"><span class="k">∞</span><p class="defn"><span class="bn">N → ∞ হলে speed-up → <mark>1/S</mark></span><span class="en">As N → ∞, speed-up → <mark>1/S</mark></span></p></div>
+      <p class="mut rv d4" style="margin-top:8px"><span class="bn">Efficiency = speed-up / N</span><span class="en">Efficiency = speed-up / N</span></p>
+    </div>
+    <div class="card rv-s d2">
+      <span class="label"><i></i><span class="inl"><span class="bn">উদাহরণ ৪ · 25% serial, 8 core</span><span class="en">Worked example 4 · 25% serial, 8 cores</span></span></span>
+      <p class="eqline step">S = 0.25, 1 − S = 0.75, N = 8</p>
+      <p class="eqline step">0.75 / 8 = 0.09375</p>
+      <p class="eqline step">0.25 + 0.09375 = 0.34375</p>
+      <p class="eqline step zoom">Speed-up = 1 / 0.34375 = <b>2.909</b></p>
+      <p class="eqline step">Efficiency = 2.909 / 8 = <b>36.4%</b></p>
+      <p class="eqline step">N → ∞: 1 / 0.25 = <b>4</b></p>
+      <p class="note sun step"><span class="bn">1000 core দিলেও লাভ সামান্য: সীমা 4×।</span><span class="en">Even 1,000 cores barely help: the limit is 4×.</span></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>4 · Amdahl</span><span class="sn"></span></div>
+</section>
+
+<!-- 41 AMDAHL TABLE + WORKED EXAMPLE 5 -->
+<section class="slide white" data-t="Diminishing returns">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">ক্রমহ্রাসমান লাভ</span><span class="en">Diminishing returns</span></span></span>
+      <table class="mx rv d1" style="margin-top:10px">
+        <tr><th>S</th><th>N</th><th>Speed-up</th><th>Efficiency</th></tr>
+        <tr><td>0.25</td><td>8</td><td><b>2.909</b></td><td>36.4%</td></tr>
+        <tr><td>0.25</td><td>∞</td><td><b>4.000</b></td><td>→ 0%</td></tr>
+        <tr><td>0.10</td><td>4</td><td><b>3.077</b></td><td>76.9%</td></tr>
+        <tr><td>0.10</td><td>16</td><td><b>6.400</b></td><td>40.0%</td></tr>
+        <tr><td>0.05</td><td>64</td><td><b>15.422</b></td><td>24.1%</td></tr>
+      </table>
+      <div class="note mint rv d2" style="margin-top:10px"><span class="bn"><b>স্ব-পরীক্ষা:</b> speed-up কখনো 1/S ছাড়ায় না, N-ও ছাড়ায় না। <i>Gustafson's law</i>: সমস্যার আকার N-এর সাথে বাড়লে ছবি আশাবাদী।</span><span class="en"><b>Self-check:</b> speed-up never exceeds 1/S, nor N. <i>Gustafson's law</i> is more optimistic when problem size grows with N.</span></div>
+    </div>
+    <div class="card rv-s d2">
+      <span class="label"><i></i><span class="inl"><span class="bn">উদাহরণ ৫ · 10% serial: 4 নাকি 16 core?</span><span class="en">Worked example 5 · 10% serial: 4 or 16 cores?</span></span></span>
+      <p class="eqline step">N = 4: 1 / (0.1 + 0.9/4) = 1 / 0.325 = <b>3.077</b></p>
+      <p class="eqline step"><span class="bn">Efficiency 3.077/4 = 76.9%</span><span class="en">Efficiency 3.077/4 = 76.9%</span></p>
+      <p class="eqline step">N = 16: 1 / (0.1 + 0.9/16) = 1 / 0.15625 = <b>6.4</b></p>
+      <p class="eqline step"><span class="bn">Efficiency 6.4/16 = 40%</span><span class="en">Efficiency 6.4/16 = 40%</span></p>
+      <p class="eqline step zoom"><span class="bn">4× core → মাত্র 6.4/3.077 ≈ <b>2.1×</b> গতি; efficiency প্রায় অর্ধেক</span><span class="en">4× the cores → only 6.4/3.077 ≈ <b>2.1×</b> faster; efficiency roughly halves</span></p>
+      <p class="mut step"><span class="bn">সীমা 1/0.1 = 10।</span><span class="en">The limit is 1/0.1 = 10.</span></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>4 · Amdahl</span><span class="sn"></span></div>
+</section>
+
+<!-- 42 AMDAHL SIMULATOR -->
+<section class="slide lilac" id="amdslide" data-t="Amdahl simulator">
+  <div class="inner" style="justify-content:flex-start">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে চালাও</span><span class="en">Try it live</span></span></span>
+    <h2 class="rv d1" style="font-size:clamp(1.5rem,2.4vw,2.2rem)"><span class="bn">Amdahl explorer: S আর N বদলাও</span><span class="en">Amdahl explorer: change S and N</span></h2>
+    <div id="amdahl" class="amd rv d2"></div>
+  </div>
+  <div class="sf"><span>4 · Amdahl</span><span class="sn"></span></div>
+</section>
+
+<!-- 43 TRY IT 2 -->
+<section class="slide white" data-t="Try it: Amdahl">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">অনুশীলন ২</span><span class="en">Exercise 2</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">Speed-up হিসাব করো</span><span class="en">Work out the speed-up</span></h2>
+      <p class="rv d2" style="margin-top:10px"><span class="bn"><b>(a)</b> 20% serial, 4 core: speed-up, efficiency, সীমা?</span><span class="en"><b>(a)</b> 20% serial on 4 cores: speed-up, efficiency, limit?</span></p>
+      <p class="rv d3" style="margin-top:10px"><span class="bn"><b>(b)</b> 25% serial program-এ 3× speed-up পেতে ন্যূনতম কত core?</span><span class="en"><b>(b)</b> A program is 25% serial. Fewest cores for a 3× speed-up?</span></p>
+      <p class="rv d3" style="margin-top:10px"><span class="bn"><b>(c)</b> 10% serial হলে 5× পেতে?</span><span class="en"><b>(c)</b> And 5× for a 10% serial program?</span></p>
+      <button class="sm rv d4" data-reveal="#ex2" data-fx="20" style="margin-top:12px"><span class="bn">উত্তর</span><span class="en">Answer</span></button>
+    </div>
+    <div id="ex2" hidden class="card">
+      <p class="eqline">(a) 1 / (0.2 + 0.8/4) = 1 / 0.4 = <b>2.5</b></p>
+      <p class="eqline"><span class="bn">Efficiency 2.5/4 = <b>62.5%</b>; সীমা 1/0.2 = <b>5</b></span><span class="en">Efficiency 2.5/4 = <b>62.5%</b>; limit 1/0.2 = <b>5</b></span></p>
+      <p class="eqline">(b) 0.25 + 0.75/N = 1/3 → 0.75/N = 1/12 → N = <b>9</b></p>
+      <p class="eqline">(c) 0.1 + 0.9/N = 0.2 → 0.9/N = 0.1 → N = <b>9</b></p>
+      <p class="mut"><span class="bn">লক্ষ্য 1/S-এর সমান বা বেশি হলে কোনো N-এই সম্ভব নয় (যেমন 25% serial-এ 4×)।</span><span class="en">If the target is 1/S or more, no N works (e.g. 4× at 25% serial).</span></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>4 · Practice</span><span class="sn"></span></div>
+</section>
+
+<!-- 44 TRY IT 3 CLASSIFY -->
+<section class="slide warm" data-t="Try it: classify">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">অনুশীলন ৩</span><span class="en">Exercise 3</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">প্রতিটিকে শ্রেণিতে ফেলো</span><span class="en">Classify each one</span></h2>
+      <div class="tiles rv d2" style="margin-top:12px;flex-wrap:wrap">
+        <span class="tile"><b style="font-size:16px">VirtualBox</b></span><span class="tile"><b style="font-size:16px">Docker</b></span><span class="tile"><b style="font-size:16px">Google Docs</b></span><span class="tile"><b style="font-size:16px">Heroku</b></span><span class="tile"><b style="font-size:16px">ESXi</b></span><span class="tile"><b style="font-size:16px">GPU</b></span><span class="tile"><b style="font-size:16px">Beowulf</b></span>
+      </div>
+      <p class="mut rv d3" style="margin-top:10px"><span class="bn">শ্রেণি: hypervisor type, virtualisation-এর ধরন, cloud model বা Flynn/system class।</span><span class="en">Classes: hypervisor type, kind of virtualisation, cloud model, or Flynn/system class.</span></p>
+      <button class="sm rv d4" data-reveal="#ex3" data-fx="20" style="margin-top:12px"><span class="bn">উত্তর</span><span class="en">Answer</span></button>
+    </div>
+    <div id="ex3" hidden class="card">
+      <table class="mx tx sm" style="width:100%">
+        <tr><td>VirtualBox</td><td><span class="bn">Type 2 hypervisor</span><span class="en">Type 2 hypervisor</span></td></tr>
+        <tr><td>Docker</td><td><span class="bn">OS-level virtualisation (container)</span><span class="en">OS-level virtualisation (containers)</span></td></tr>
+        <tr><td>Google Docs</td><td>SaaS</td></tr>
+        <tr><td>Heroku</td><td>PaaS</td></tr>
+        <tr><td>ESXi</td><td><span class="bn">Type 1 hypervisor</span><span class="en">Type 1 hypervisor</span></td></tr>
+        <tr><td>GPU</td><td>SIMD (SIMT)</td></tr>
+        <tr><td>Beowulf</td><td><span class="bn">Multicomputer (distributed-memory MIMD)</span><span class="en">Multicomputer (distributed-memory MIMD)</span></td></tr>
+      </table>
+    </div>
+  </div></div>
+  <div class="sf"><span>4 · Practice</span><span class="sn"></span></div>
+</section>
+
+<!-- 45 BOARD 2 -->
+<section class="slide white" data-t="Board: 64 cores">
+  <div class="inner" style="justify-content:flex-start">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">বোর্ডে করি ২</span><span class="en">Work it out 2</span></span></span>
+    <p class="bigq rv d1" style="max-width:56ch"><span class="bn">একটি program 5% serial। 64 core-এ speed-up ও efficiency কত? সীমা কত? 64 থেকে 1000 core-এ গেলে লাভ হবে কি?</span><span class="en">A program is 5% serial. Find the speed-up and efficiency on 64 cores, and the limit. Is moving from 64 to 1,000 cores worth it?</span></p>
+    <div class="row rv d2"><button class="sm" data-reveal="#bd2" data-fx="30"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answer</span></button></div>
+    <div id="bd2" hidden class="note mint"><span class="bn">1 / (0.05 + 0.95/64) = 1 / 0.06484 = <b>15.422</b>; efficiency 15.422/64 = <b>24.1%</b>; সীমা 1/0.05 = <b>20</b>। 64 core-এই সীমার 77% পাওয়া গেছে; 1000 core-এ speed-up মাত্র 19.6 (প্রায় 27% বেশি), অথচ efficiency 2%-এরও নিচে। লাভ নেই বললেই চলে।</span><span class="en">1 / (0.05 + 0.95/64) = 1 / 0.06484 = <b>15.422</b>; efficiency 15.422/64 = <b>24.1%</b>; limit 1/0.05 = <b>20</b>. 64 cores already reach 77% of the limit; 1,000 cores give only 19.6 (about 27% more) with efficiency under 2%: poor value.</span></div>
+    <div class="workspace grid-bg rv d3"><span class="inl"><span class="bn"><kbd>D</kbd> চেপে এখানে সমাধান করো</span><span class="en">Press D and solve here</span></span></div>
+  </div>
+  <div class="sf"><span>4 · Practice</span><span class="sn"></span></div>
+</section>
+
+<!-- 46 EXAM PATTERNS -->
+<section class="slide lilac" data-t="Exam patterns">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">লেকচারার, M.Sc., BCS, ব্যাংক IT</span><span class="en">Lecturer, M.Sc., BCS, bank IT</span></span></span>
+    <h2 class="rv d1"><span class="bn">যা জিজ্ঞেস করে, যা লিখবে</span><span class="en">What is asked, what to write</span></h2>
+    <table class="mx tx sm rv d2" style="width:100%">
+      <tr><th><span class="bn">প্রশ্ন</span><span class="en">Asked</span></th><th><span class="bn">লিখবে</span><span class="en">Write</span></th></tr>
+      <tr><td><span class="bn">সংজ্ঞা ও সুবিধা</span><span class="en">Define virtualisation; benefits</span></td><td><span class="bn">সংজ্ঞা + 4–5 সুবিধা</span><span class="en">Definition + 4–5 benefits</span></td></tr>
+      <tr><td><span class="bn">Virtualisation-এর প্রকার</span><span class="en">Types of virtualisation</span></td><td><span class="bn">কৌশল <b>এবং</b> resource, দুভাবেই</span><span class="en">By technique <b>and</b> by resource</span></td></tr>
+      <tr><td>Type 1 vs Type 2</td><td><span class="bn">টেবিল + diagram + উদাহরণ</span><span class="en">Table + diagram + examples</span></td></tr>
+      <tr><td>Containers vs VMs</td><td><span class="bn">টেবিল + "VM hardware, container OS"</span><span class="en">Table + "VM virtualises hardware, container the OS"</span></td></tr>
+      <tr><td>IaaS, PaaS, SaaS</td><td><span class="bn">দায়িত্বের স্তর + উদাহরণ</span><span class="en">Responsibility stack + examples</span></td></tr>
+      <tr><td>SMP vs AMP; UMA vs NUMA</td><td><span class="bn">দুটি টেবিল + diagram</span><span class="en">Two tables + diagrams</span></td></tr>
+      <tr><td><span class="bn">Multiprocessor / multicomputer / distributed</span><span class="en">Multiprocessor / multicomputer / distributed</span></td><td><span class="bn">তিন প্যানেল figure + টেবিল</span><span class="en">Three-panel figure + table</span></td></tr>
+      <tr><td>Network OS vs distributed OS</td><td><span class="bn">Transparency-ভিত্তিক টেবিল</span><span class="en">Transparency-based table</span></td></tr>
+      <tr><td>Flynn's taxonomy</td><td><span class="bn">2×2 টেবিল, প্রতি ঘরে উদাহরণ</span><span class="en">2×2 table with an example per cell</span></td></tr>
+      <tr><td><span class="bn">p% serial, N core-এ speed-up</span><span class="en">Speed-up with p% serial on N cores</span></td><td><span class="bn">Amdahl-এর সূত্র, ধাপসহ</span><span class="en">Amdahl's formula, every step shown</span></td></tr>
+    </table>
+  </div>
+  <div class="sf"><span>4 · Exams</span><span class="sn"></span></div>
+</section>
+
+<!-- 47 MISTAKES -->
+<section class="slide white" data-t="Common mistakes">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নম্বর কাটা যায় যেখানে</span><span class="en">Where marks are lost</span></span></span>
+    <h2 class="rv d1"><span class="bn">আটটি সাধারণ ভুল</span><span class="en">Eight common mistakes</span></h2>
+    <div class="grid g2" style="margin-top:4px">
+      <div class="note coral rv d1"><span class="bn">VirtualBox-কে Type 1, বা ESXi-কে Type 2 বলা</span><span class="en">Calling VirtualBox Type 1, or ESXi Type 2</span></div>
+      <div class="note coral rv d1"><span class="bn">Container-এর নিজস্ব kernel আছে বলা; Linux container Windows kernel-এ native চলে বলা</span><span class="en">Saying containers have their own kernel, or that Linux containers run natively on a Windows kernel</span></div>
+      <div class="note coral rv d2"><span class="bn">PaaS ও SaaS গুলিয়ে ফেলা: <b>নিজের code</b> deploy = PaaS/IaaS; শুধু <b>ব্যবহার</b> = SaaS</span><span class="en">Mixing PaaS and SaaS: deploy <b>your own code</b> = PaaS/IaaS; only <b>use</b> an app = SaaS</span></div>
+      <div class="note coral rv d2"><span class="bn">Paravirtualisation-এ guest বদলাতে হয় না বলা (এটাই তো সংজ্ঞা)</span><span class="en">Saying paravirtualisation needs no guest changes (that is its definition)</span></div>
+      <div class="note coral rv d3"><span class="bn">Multicomputer ও multiprocessor-কে সমার্থক ধরা</span><span class="en">Treating multicomputer and multiprocessor as synonyms</span></div>
+      <div class="note coral rv d3"><span class="bn">প্রতিটি cluster-কে distributed OS বলা</span><span class="en">Calling every cluster a distributed OS</span></div>
+      <div class="note coral rv d4"><span class="bn">MISD-কে সাধারণ বলা; এটি সবচেয়ে বিরল</span><span class="en">Writing MISD as common; it is the rarest</span></div>
+      <div class="note coral rv d4"><span class="bn">Amdahl-এ S-এর জায়গায় <b>parallel</b> অংশ বসানো</span><span class="en">Putting the <b>parallel</b> fraction in Amdahl's S</span></div>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Exams</span><span class="sn"></span></div>
+</section>
+
+<!-- 48 VIVA 1 -->
+<section class="slide warm" data-t="Viva 1">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">ভাইভা বোর্ড ১</span><span class="en">Viva board 1</span></span></span>
+    <h2 class="rv d1"><span class="bn">কার্ডে চাপ দিয়ে উত্তর দেখো</span><span class="en">Tap a card for the answer</span></h2>
+    <div class="reasons rv d2">
+      <button class="rs"><div class="in"><div class="f bg-primary"><span class="no">1</span><b><span class="bn">Hypervisor কী?</span><span class="en">What is a hypervisor?</span></b></div><div class="b"><span class="bn">যে software VM তৈরি ও চালায় এবং আসল hardware তাদের মধ্যে ভাগ করে।</span><span class="en">Software that creates and runs VMs and multiplexes the real hardware among them.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-hot"><span class="no">2</span><b>Type 1 vs Type 2?</b></div><div class="b"><span class="bn">Hardware-এ bare-metal (ESXi, Hyper-V, Xen, KVM) বনাম OS-এর উপর hosted (VirtualBox, Workstation)।</span><span class="en">Bare-metal on hardware (ESXi, Hyper-V, Xen, KVM) vs hosted on an OS (VirtualBox, Workstation).</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-deep"><span class="no">3</span><b>Paravirtualisation?</b></div><div class="b"><span class="bn">Guest OS বদলে sensitive instruction-এর বদলে hypercall করে।</span><span class="en">The guest OS is modified to make hypercalls instead of sensitive instructions.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-accent"><span class="no">4</span><b><span class="bn">VT-x/AMD-V কী যোগ করে?</span><span class="en">What do VT-x/AMD-V add?</span></b></div><div class="b"><span class="bn">Guest execution mode, যেখানে sensitive instruction VM exit ঘটায়; সাথে nested page table।</span><span class="en">A guest mode where sensitive instructions cause VM exits, plus nested page tables.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-primary"><span class="no">5</span><b>Container vs VM?</b></div><div class="b"><span class="bn">Container host kernel ভাগ করে, namespaces ও cgroups দিয়ে আলাদা; VM virtual hardware-এ নিজের kernel চালায়।</span><span class="en">A container shares the host kernel, isolated by namespaces and cgroups; a VM runs its own kernel on virtual hardware.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-hot"><span class="no">6</span><b>Gmail? Heroku? EC2?</b></div><div class="b">SaaS, PaaS, IaaS</div></div></button>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Viva</span><span class="sn"></span></div>
+</section>
+
+<!-- 49 VIVA 2 -->
+<section class="slide white" data-t="Viva 2">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">ভাইভা বোর্ড ২</span><span class="en">Viva board 2</span></span></span>
+    <h2 class="rv d1"><span class="bn">আরও ছয়টি</span><span class="en">Six more</span></h2>
+    <div class="reasons rv d2">
+      <button class="rs"><div class="in"><div class="f bg-primary"><span class="no">7</span><b><span class="bn">NIST-এর পাঁচ বৈশিষ্ট্য?</span><span class="en">NIST's five characteristics?</span></b></div><div class="b"><span class="bn">On-demand self-service, broad network access, resource pooling, rapid elasticity, measured service।</span><span class="en">On-demand self-service, broad network access, resource pooling, rapid elasticity, measured service.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-hot"><span class="no">8</span><b>SMP vs AMP?</b></div><div class="b"><span class="bn">সব CPU peer, সবাই OS চালায় বনাম একটি master OS চালায়।</span><span class="en">All CPUs are peers running the OS vs one master runs the OS.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-deep"><span class="no">9</span><b>NUMA?</b></div><div class="b"><span class="bn">Memory access-এর সময় নির্ভর করে কোন node-এ memory আছে তার উপর।</span><span class="en">Memory access time depends on which node holds the memory.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-accent"><span class="no">10</span><b><span class="bn">Multiprocessor vs multicomputer?</span><span class="en">Multiprocessor vs multicomputer?</span></b></div><div class="b"><span class="bn">Shared memory বনাম private memory + message passing।</span><span class="en">Shared memory vs private memory with message passing.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-primary"><span class="no">11</span><b>Distributed system?</b></div><div class="b"><span class="bn">স্বাধীন computer, যা user-এর কাছে একটি সুসংগত system মনে হয়।</span><span class="en">Independent computers that appear to users as one coherent system.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-hot"><span class="no">12</span><b><span class="bn">GPU ও multicore-এর Flynn class?</span><span class="en">Flynn class: GPU? multicore PC?</span></b></div><div class="b">SIMD (SIMT); MIMD</div></div></button>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Viva</span><span class="sn"></span></div>
+</section>
+
+<!-- 50 VIVA DEEP: x86 + live migration -->
+<section class="slide lilac" data-t="Viva: deeper">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">বড় viva প্রশ্ন</span><span class="en">Longer viva questions</span></span></span>
+    <h2 class="rv d1"><span class="bn">ধাপে ধাপে উত্তর</span><span class="en">Answer step by step</span></h2>
+    <div class="grid g2" style="align-items:start">
+      <div class="card rv d2"><h3><span class="bn">পুরোনো x86 কেন trap-and-emulate দিয়ে হয় না?</span><span class="en">Why couldn't classic x86 use pure trap-and-emulate?</span></h3>
+        <p class="step mini"><span class="bn">কিছু sensitive instruction privileged ছিল না।</span><span class="en">Some sensitive instructions were not privileged.</span></p>
+        <p class="step mini"><span class="bn">User mode-এ POPF interrupt flag-এর বদল চুপচাপ উপেক্ষা করে, trap করে না; VMM দেখতেই পায় না।</span><span class="en">In user mode POPF silently ignores the interrupt-flag change instead of trapping; the VMM never sees it.</span></p>
+        <p class="step mini"><span class="bn">Popek–Goldberg শর্ত ভাঙে। সমাধান: binary translation (VMware), paravirtualisation (Xen), পরে VT-x/AMD-V।</span><span class="en">This breaks Popek–Goldberg. Fixes: binary translation (VMware), paravirtualisation (Xen), later VT-x/AMD-V.</span></p></div>
+      <div class="card rv d3"><h3><span class="bn">Live migration কীভাবে কাজ করে?</span><span class="en">How does live migration work?</span></h3>
+        <p class="step mini"><span class="bn"><b>Pre-copy:</b> VM চলতে চলতেই memory destination-এ কপি হয়।</span><span class="en"><b>Pre-copy:</b> memory is copied to the destination while the VM keeps running.</span></p>
+        <p class="step mini"><span class="bn">এর মধ্যে বদলানো (<b>dirty</b>) page বারবার আবার পাঠানো হয়।</span><span class="en">Pages <b>dirtied</b> meanwhile are re-sent, round after round.</span></p>
+        <p class="step mini"><span class="bn">Dirty set ছোট হলে অল্প সময় থামিয়ে শেষ page ও CPU state কপি (<b>stop-and-copy</b>), তারপর destination-এ চালু। Shared storage ও একই subnet লাগে।</span><span class="en">When the dirty set is small, a brief pause copies the last pages and CPU state (<b>stop-and-copy</b>), then it resumes on the destination. Needs shared storage and the same subnet.</span></p></div>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Viva</span><span class="sn"></span></div>
+</section>
+
+<!-- 51 ANSWER CARDS 2 -->
+<section class="slide white" data-t="Quick answers 2">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে করো</span><span class="en">Try it yourself</span></span></span>
+    <h2 class="rv d1"><span class="bn">উত্তর লিখে যাচাই করো</span><span class="en">Type and check</span></h2>
+    <div class="grid g2" style="align-items:start">
+      <div class="qa rv d2" data-q="amdmax" data-n="3"></div>
+      <div class="qa rv d3" data-q="hosts" data-n="4"></div>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Practice</span><span class="sn"></span></div>
+</section>
+
+<!-- 53 LEARNING PATH -->
+<section class="slide lilac" id="path" data-t="Learning path">
+  <div class="inner" style="justify-content:flex-start;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+      <div><span class="label"><i></i><span class="inl"><span class="bn">লার্নিং পাথ</span><span class="en">Learning path</span></span></span>
+      <h2 style="font-size:clamp(1.5rem,2.6vw,2.3rem);margin-top:6px"><span class="bn">শেখো → উদাহরণ → চর্চা</span><span class="en">Learn → Example → Practice</span></h2></div>
+      <div class="row"><button class="sm" id="unlockAll"><span class="bn">শিক্ষক মোড: সব খোলো</span><span class="en">Teacher: unlock all</span></button><button class="sm" id="reset"><span class="bn">রিসেট</span><span class="en">Reset</span></button></div>
+    </div>
+    <div class="ws"><nav class="levels" id="levels" data-scroll aria-label="Levels"></nav><div class="panel" id="panel"></div></div>
+  </div>
+</section>
+
+<!-- 54 TIMED CHALLENGE -->
+<section class="slide dark" data-t="Challenge">
+  <div class="inner" id="mockbox"></div>
+  <div class="sf"><span>4 · Practice</span><span class="sn"></span></div>
+</section>
+
+<!-- 55 SUMMARY -->
+<section class="slide white" data-t="Summary">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">এক নজরে</span><span class="en">At a glance</span></span></span>
+    <h2 class="rv d1"><span class="bn">সারাংশ</span><span class="en">Summary</span></h2>
+    <div class="recap rv d2">
+      <div class="bg-primary"><i>⧉</i><b><span class="bn">Hypervisor hardware ভাগ করে; sensitive ⊆ privileged</span><span class="en">Hypervisor multiplexes hardware; sensitive ⊆ privileged</span></b></div>
+      <div class="bg-hot"><i>▤</i><b><span class="bn">Full, para, HW-assisted; Type 1 hardware-এ, Type 2 OS-এর উপর</span><span class="en">Full, para, HW-assisted; Type 1 on hardware, Type 2 on an OS</span></b></div>
+      <div class="bg-deep"><i>◫</i><b><span class="bn">Container kernel ভাগ করে; VM-এর নিজের kernel</span><span class="en">Containers share the kernel; VMs have their own</span></b></div>
+      <div class="bg-accent"><i>☁</i><b><span class="bn">IaaS → PaaS → SaaS; public, private, community, hybrid</span><span class="en">IaaS → PaaS → SaaS; public, private, community, hybrid</span></b></div>
+      <div class="bg-primary"><i>⚙</i><b><span class="bn">SMP peer, AMP master; shared বনাম private memory</span><span class="en">SMP peers, AMP master; shared vs private memory</span></b></div>
+      <div class="bg-hot"><i>÷</i><b><span class="bn">Flynn: SISD/SIMD/MISD/MIMD · Amdahl: 25% serial, 8 core → 2.909×, সীমা 4×</span><span class="en">Flynn: SISD/SIMD/MISD/MIMD · Amdahl: 25% serial, 8 cores → 2.909×, limit 4×</span></b></div>
+    </div>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 56 CLOSE -->
+<section class="slide dark" data-t="Thanks">
+  <span class="blob" style="width:480px;height:480px;background:var(--accent);top:-170px;left:30%;opacity:.25"></span>
+  <div class="inner" style="align-items:center;text-align:center">
+    <div class="close-logo rv-s"><img data-logo alt=""></div>
+    <h2 style="margin-top:24px"><span class="bn words">কোনো প্রশ্ন? ধন্যবাদ!</span><span class="en words">Any questions? Thank you!</span></h2>
+    <p class="lead rv d4" style="margin:0 auto"><span class="bn">আরও পড়ো: Silberschatz (Virtual Machines, Distributed Systems), Tanenbaum &amp; Bos (Virtualization and the Cloud, Multiple Processor Systems), NIST SP 800-145</span><span class="en">Further reading: Silberschatz (Virtual Machines, Distributed Systems), Tanenbaum &amp; Bos (Virtualization and the Cloud, Multiple Processor Systems), NIST SP 800-145</span></p>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>

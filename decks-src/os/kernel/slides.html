@@ -1,0 +1,717 @@
+<!-- 1 TITLE -->
+<section class="slide dark" data-t="Start">
+  <span class="blob" style="width:420px;height:420px;background:var(--accent);top:-140px;right:-90px;opacity:.35"></span>
+  <span class="blob" style="width:360px;height:360px;background:var(--primary);bottom:-170px;left:-110px;animation-delay:-4s;opacity:.5"></span>
+  <div class="inner"><div class="hero">
+    <div>
+      <span class="chip rv"><i></i><span class="inl"><span class="bn">অপারেটিং সিস্টেম · Kernel</span><span class="en">Operating Systems · The kernel</span></span></span>
+      <h1 style="margin-top:22px"><span class="bn words">Kernel:<br><em>OS-এর হৃদপিণ্ড</em></span><span class="en words">The Kernel:<br><em>heart of the OS</em></span></h1>
+      <p class="lead rv d4" style="margin-top:18px"><span class="bn">Dual mode, system call, DMA, buffering, spooling, caching ও socket — সব kernel-এর কাজ।</span><span class="en">Dual mode, system calls, DMA, buffering, spooling, caching and sockets: all the kernel's job.</span></p>
+      <div class="rv d5" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+        <button class="btn b-sun" data-go="1"><span class="bn">ক্লাস শুরু করি</span><span class="en">Start the class</span></button>
+        <button class="btn b-ghost" data-go="traceslide"><span class="bn">সিমুলেটর</span><span class="en">Simulator</span></button>
+        <button class="btn b-ghost" data-go="path"><span class="bn">সোজা চর্চায়</span><span class="en">Jump to practice</span></button>
+      </div>
+    </div>
+    <div class="orbitwrap rv-s d3" aria-hidden="true">
+      <div class="ring"><b style="left:50%;top:0">0/1</b><b style="left:100%;top:50%">DMA</b><b style="left:50%;top:100%">trap</b><b style="left:0;top:50%">IRQ</b></div>
+      <div class="ring r2"><b style="left:15%;top:15%;color:#fff">Ring 0</b><b style="left:85%;top:85%;color:var(--accent)">Buffer</b><b style="left:85%;top:15%;color:#fff">Socket</b><b style="left:15%;top:85%;color:var(--accent)">Cache</b></div>
+      <div class="core"><img data-icon alt=""></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>{{BRAND}} · Operating Systems</span><span class="sn"></span></div>
+</section>
+
+<!-- 2 AGENDA -->
+<section class="slide warm" data-t="Today">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">আজকের ক্লাস</span><span class="en">Today's class</span></span></span>
+    <h2 class="rv d1"><span class="bn">চারটি ভাগ, ৫০ মিনিট</span><span class="en">Four parts, 50 minutes</span></h2>
+    <div class="agenda">
+      <button class="ag rv d1 bg-primary" data-go="s1"><span class="n">1</span><span><b><span class="bn">Kernel ও dual mode</span><span class="en">Kernel &amp; dual mode</span></b><br><small><span class="bn">Mode bit, privileged instruction, timer</span><span class="en">Mode bit, privileged instructions, timer</span></small></span></button>
+      <button class="ag rv d2 bg-hot" data-go="s2"><span class="n">2</span><span><b><span class="bn">System call</span><span class="en">System calls</span></b><br><small><span class="bn">Mode switch বনাম context switch</span><span class="en">Mode switch vs context switch</span></small></span></button>
+      <button class="ag rv d3 bg-deep" data-go="s3"><span class="n">3</span><span><b><span class="bn">I/O ও DMA</span><span class="en">I/O &amp; DMA</span></b><br><small><span class="bn">তিন কৌশল, CPU খরচের অংক</span><span class="en">Three techniques, CPU-cost sums</span></small></span></button>
+      <button class="ag rv d4 bg-accent" data-go="s4"><span class="n">4</span><span><b><span class="bn">Buffer, cache, spool, socket</span><span class="en">Buffer, cache, spool, socket</span></b><br><small><span class="bn">সূত্র, EAT, client–server call</span><span class="en">Formulas, EAT, client–server calls</span></small></span></button>
+    </div>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 3 OBJECTIVES -->
+<section class="slide white" data-t="Objectives">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">ক্লাস শেষে তুমি পারবে</span><span class="en">By the end you can</span></span></span>
+    <h2 class="rv d1"><span class="bn">শেখার লক্ষ্য</span><span class="en">Learning objectives</span></h2>
+    <div class="grid g3" style="margin-top:6px">
+      <div class="card rv d1"><b>1</b> · <span class="bn">Kernel-এর সংজ্ঞা ও দায়িত্ব</span><span class="en">Define the kernel and list its responsibilities</span></div>
+      <div class="card rv d2"><b>2</b> · <span class="bn">Dual mode, mode bit, privileged instruction ব্যাখ্যা</span><span class="en">Explain dual mode, the mode bit and privileged instructions</span></div>
+      <div class="card rv d3"><b>3</b> · <span class="bn">System call trace; mode বনাম context switch</span><span class="en">Trace a system call; mode vs context switch</span></div>
+      <div class="card rv d3"><b>4</b> · <span class="bn">Programmed, interrupt-driven I/O ও DMA-র CPU খরচ</span><span class="en">CPU cost of programmed, interrupt-driven I/O and DMA</span></div>
+      <div class="card rv d4"><b>5</b> · <span class="bn">Buffering, spooling, caching-এর অংক</span><span class="en">Buffering, spooling and caching sums</span></div>
+      <div class="card rv d5"><b>6</b> · <span class="bn">Socket ও server/client system call ক্রম</span><span class="en">Sockets and the server/client call sequence</span></div>
+    </div>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 4 DIVIDER 1 -->
+<section class="slide dark divider" id="s1" data-t="1 Kernel & modes">
+  <div class="inner"><div class="dv"><span class="big rv-s">1</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">প্রথম ভাগ</span><span class="en">Part one</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">ডাউনলোড করা game কেন Windows মুছতে পারে না?</span><span class="en words">Why can't a downloaded game delete Windows?</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 5 WHAT IS THE KERNEL -->
+<section class="slide white" data-t="What is the kernel">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">সংজ্ঞা</span><span class="en">Definition</span></span></span>
+      <p class="defn rv d1" style="margin-top:10px"><span class="bn"><mark>Kernel</mark> হলো OS-এর সেই অংশ যা boot-এ memory-তে load হয়, <b>সবসময় থাকে</b>, এবং privileged <b>kernel mode</b>-এ চলে। এটি CPU, memory ও device manage করে।</span><span class="en">The <mark>kernel</mark> is the part of the OS loaded at boot that <b>stays resident</b> and runs in privileged <b>kernel mode</b>. It manages the CPU, memory and devices.</span></p>
+      <p class="rv d2" style="margin-top:10px"><span class="bn">Silberschatz: "কম্পিউটারে সবসময় চলা একমাত্র program"। Shell, compiler, GUI, application — সব user mode-এ।</span><span class="en">Silberschatz: "the one program running at all times". Shell, compilers, GUI and applications all run in user mode.</span></p>
+    </div>
+    <table class="mx mini rv d2">
+      <tr><th style="text-align:left"><span class="bn">দায়িত্ব</span><span class="en">Responsibility</span></th><th style="text-align:left"><span class="bn">কী করে</span><span class="en">What it does</span></th></tr>
+      <tr><td style="text-align:left">Process</td><td style="text-align:left">create/destroy, schedule, context switch</td></tr>
+      <tr><td style="text-align:left">Memory</td><td style="text-align:left">frames, page tables, isolation</td></tr>
+      <tr><td style="text-align:left">Devices</td><td style="text-align:left">drivers, interrupts, I/O scheduling, DMA</td></tr>
+      <tr><td style="text-align:left">File system</td><td style="text-align:left">files → blocks, block cache, permissions</td></tr>
+      <tr><td style="text-align:left">IPC &amp; network</td><td style="text-align:left">pipes, queues, shared memory, TCP/IP, sockets</td></tr>
+      <tr><td style="text-align:left">Protection</td><td style="text-align:left">dual mode, timer, memory bounds</td></tr>
+      <tr><td style="text-align:left">System-call interface</td><td style="text-align:left">entry for every user request</td></tr>
+    </table>
+  </div></div>
+  <div class="sf"><span>1 · Kernel &amp; modes</span><span class="sn"></span></div>
+</section>
+
+<!-- 6 KERNEL SPACE / USER SPACE -->
+<section class="slide lilac" data-t="Address space">
+  <div class="inner"><div class="split">
+    <div class="card rv-s d1">
+      <svg class="fig" viewBox="0 0 420 330" role="img" aria-label="Process address space: kernel space at the top, user space with stack, heap, data and text below">
+        <g font-weight="800" text-anchor="middle">
+          <rect x="80" y="10" width="220" height="80" rx="8" fill="var(--primary)"/>
+          <text x="190" y="42" font-size="15" fill="#fff">kernel space</text><text x="190" y="64" font-size="12" fill="#fff" opacity=".85">code, data, page tables, drivers</text>
+          <line x1="70" y1="96" x2="310" y2="96" stroke="var(--hot)" stroke-width="3" stroke-dasharray="8 5"/>
+          <rect x="80" y="102" width="220" height="44" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="190" y="129" font-size="13" fill="var(--accent-ink)">stack ↓</text>
+          <rect x="80" y="152" width="220" height="44" rx="6" fill="var(--paper)" stroke="var(--line-2)" stroke-width="2" stroke-dasharray="4 4"/><text x="190" y="179" font-size="13" fill="var(--mut)">…free…</text>
+          <rect x="80" y="202" width="220" height="36" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="190" y="225" font-size="13" fill="var(--accent-ink)">heap ↑</text>
+          <rect x="80" y="244" width="220" height="32" rx="6" fill="var(--soft)" stroke="var(--line-2)" stroke-width="2"/><text x="190" y="265" font-size="13" fill="var(--ink)">data / bss</text>
+          <rect x="80" y="282" width="220" height="32" rx="6" fill="var(--soft)" stroke="var(--line-2)" stroke-width="2"/><text x="190" y="303" font-size="13" fill="var(--ink)">text (code)</text>
+          <text x="320" y="20" text-anchor="start" font-size="11" fill="var(--mut)">high</text><text x="320" y="312" text-anchor="start" font-size="11" fill="var(--mut)">low</text>
+          <text x="40" y="55" font-size="12" fill="var(--hot)" transform="rotate(-90 40 55)">KERNEL ONLY</text>
+          <text x="40" y="210" font-size="12" fill="var(--ok)" transform="rotate(-90 40 210)">USER SPACE</text>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">Kernel space বনাম user space</span><span class="en">Kernel space vs user space</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">প্রতিটি process-এর address space দুই ভাগে</span><span class="en">Every process's address space is split</span></h2>
+      <ul class="rv d2" style="margin-top:10px;line-height:1.7">
+        <li><span class="bn">উপরের kernel অংশ <b>প্রতিটি</b> process-এ map করা</span><span class="en">The kernel half is mapped into <b>every</b> process</span></li>
+        <li><span class="bn">কিন্তু শুধু kernel mode-এ ব্যবহার করা যায়</span><span class="en">but is usable only in kernel mode</span></li>
+        <li><span class="bn">User mode থেকে ছুঁলে → fault → process শেষ</span><span class="en">Touching it from user mode → fault → process killed</span></li>
+      </ul>
+    </div>
+  </div></div>
+  <div class="sf"><span>1 · Kernel &amp; modes</span><span class="sn"></span></div>
+</section>
+
+<!-- 7 DUAL MODE TABLE -->
+<section class="slide white" data-t="Dual mode">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">Hardware-এর সাহায্য</span><span class="en">Help from the hardware</span></span></span>
+    <h2 class="rv d1"><span class="bn">Dual-mode operation</span><span class="en">Dual-mode operation</span></h2>
+    <table class="mx mini rv d2" style="margin-top:8px;width:100%">
+      <tr><th></th><th><span class="bn">Kernel mode (supervisor, system, privileged, monitor)</span><span class="en">Kernel mode (supervisor, system, privileged, monitor)</span></th><th>User mode</th></tr>
+      <tr><td style="text-align:left"><span class="bn">কে চলে</span><span class="en">Who runs</span></td><td>kernel (+ drivers in monolithic)</td><td>apps, shell, libraries</td></tr>
+      <tr class="ok"><td style="text-align:left">Mode bit</td><td><b>0</b></td><td><b>1</b></td></tr>
+      <tr><td style="text-align:left">Instructions</td><td><span class="bn">সব, privileged সহ</span><span class="en">all, incl. privileged</span></td><td><span class="bn">শুধু non-privileged</span><span class="en">non-privileged only</span></td></tr>
+      <tr><td style="text-align:left">Memory</td><td><span class="bn">পুরো memory</span><span class="en">all memory</span></td><td><span class="bn">শুধু নিজের user space</span><span class="en">own user space only</span></td></tr>
+      <tr><td style="text-align:left">On a fault</td><td><span class="bn">পুরো সিস্টেম crash</span><span class="en">may crash the system</span></td><td><span class="bn">শুধু process মারা যায়</span><span class="en">only the process dies</span></td></tr>
+      <tr><td style="text-align:left">x86 / ARMv8</td><td>Ring 0 / EL1</td><td>Ring 3 / EL0</td></tr>
+    </table>
+    <div class="note coral rv d3"><span class="bn"><b>ফাঁদ:</b> mode bit 1 = kernel লেখা। Silberschatz-এ <b>0 = kernel, 1 = user</b>।</span><span class="en"><b>Trap:</b> writing 1 = kernel. In Silberschatz <b>0 = kernel, 1 = user</b>.</span></div>
+  </div>
+  <div class="sf"><span>1 · Kernel &amp; modes</span><span class="sn"></span></div>
+</section>
+
+<!-- 8 PRIVILEGED INSTRUCTIONS + TAP QUIZ -->
+<section class="slide warm" data-t="Privileged instructions">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">Privileged instruction</span><span class="en">Privileged instructions</span></span></span>
+      <p class="rv d1" style="margin-top:8px"><span class="bn">User mode-এ চালাতে গেলে hardware চালায় না → <b>trap</b> → OS সাধারণত process শেষ করে।</span><span class="en">Tried in user mode, the hardware refuses → <b>trap</b> → the OS normally kills the process.</span></p>
+      <ul class="rv d2" style="margin-top:8px;line-height:1.6">
+        <li><span class="bn">Kernel mode-এ যাওয়া (mode bit set)</span><span class="en">Switch to kernel mode (set the mode bit)</span></li>
+        <li><span class="bn">I/O instruction (in/out), device register</span><span class="en">I/O instructions (in/out), device registers</span></li>
+        <li><span class="bn"><b>Timer</b> set করা</span><span class="en">Set the <b>timer</b></span></li>
+        <li><span class="bn">Base/limit, page-table base (CR3), TLB</span><span class="en">Base/limit, page-table base (CR3), TLB</span></li>
+        <li><span class="bn">Interrupt বন্ধ/চালু (cli/sti), HLT</span><span class="en">Disable/enable interrupts (cli/sti), HLT</span></li>
+      </ul>
+      <div class="note mint rv d3"><span class="bn"><b>Privileged নয়:</b> trap/system call instruction নিজেই — নইলে কেউ service চাইতে পারত না।</span><span class="en"><b>Not privileged:</b> the trap/system-call instruction itself, or nobody could ask for service.</span></div>
+    </div>
+    <div class="rv d3"><h3><span class="bn">চাপ দিয়ে উত্তর দাও</span><span class="en">Tap your answer</span></h3><div data-set="priv"></div></div>
+  </div></div>
+  <div class="sf"><span>1 · Kernel &amp; modes</span><span class="sn"></span></div>
+</section>
+
+<!-- 9 MODE TRANSITIONS -->
+<section class="slide white" data-t="Mode changes">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div class="card rv-s d1">
+      <svg class="fig" viewBox="0 0 460 240" role="img" aria-label="State diagram: user mode to kernel mode on interrupt, trap or exception; back on return-from-trap">
+        <defs><marker id="km" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--hot)"/></marker>
+        <marker id="um" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs>
+        <rect x="10" y="80" width="140" height="80" rx="16" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="3"/>
+        <text x="80" y="115" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ok)">USER MODE</text><text x="80" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">mode bit = 1</text>
+        <rect x="310" y="80" width="140" height="80" rx="16" fill="var(--no-soft)" stroke="var(--hot)" stroke-width="3"/>
+        <text x="380" y="115" text-anchor="middle" font-size="17" font-weight="800" fill="var(--hot)">KERNEL MODE</text><text x="380" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">mode bit = 0</text>
+        <path d="M120 78 C 180 10, 280 10, 340 78" fill="none" stroke="var(--hot)" stroke-width="3" marker-end="url(#km)"/>
+        <text x="230" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="var(--hot)">interrupt · trap · syscall · exception</text>
+        <text x="230" y="48" text-anchor="middle" font-size="12" fill="var(--mut)">hardware sets bit = 0</text>
+        <path d="M340 162 C 280 230, 180 230, 120 162" fill="none" stroke="var(--ok)" stroke-width="3" marker-end="url(#um)"/>
+        <text x="230" y="212" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ok)">return-from-trap (iret / sysret / eret)</text>
+        <text x="230" y="230" text-anchor="middle" font-size="12" fill="var(--mut)">kernel sets bit = 1 (privileged)</text>
+      </svg>
+    </div>
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">Mode কীভাবে বদলায়</span><span class="en">How the mode changes</span></span></span>
+      <ul class="rv d2" style="margin-top:10px;line-height:1.65">
+        <li><span class="bn">User → kernel শুধু নিয়ন্ত্রিত দরজা দিয়ে; hardware <b>interrupt vector</b>-এ লাফায়, user ঠিকানা বাছতে পারে না</span><span class="en">User → kernel only through a controlled entry; hardware jumps via the <b>interrupt vector</b>, the user cannot choose the address</span></li>
+        <li><span class="bn">Boot-এ hardware kernel mode-এ শুরু</span><span class="en">At boot the hardware starts in kernel mode</span></li>
+        <li><span class="bn"><b>Timer:</b> user-কে CPU দেওয়ার আগে kernel timer set করে; শেষ হলে interrupt → kernel আবার নিয়ন্ত্রণে</span><span class="en"><b>Timer:</b> set before handing the CPU to a user program; on expiry an interrupt returns control</span></li>
+        <li><span class="bn">দুইয়ের বেশি mode: x86 ring 0–3 (ব্যবহার 0 ও 3), virtualisation-এর VMM mode</span><span class="en">More than two: x86 rings 0–3 (only 0 and 3 used), a VMM mode for virtualisation</span></li>
+      </ul>
+    </div>
+  </div></div>
+  <div class="sf"><span>1 · Kernel &amp; modes</span><span class="sn"></span></div>
+</section>
+
+<!-- 10 DIVIDER 2 -->
+<section class="slide dark divider" id="s2" data-t="2 System calls">
+  <div class="inner"><div class="dv"><span class="big rv-s">2</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">দ্বিতীয় ভাগ</span><span class="en">Part two</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">read() ডাকলে ভেতরে কী হয়?</span><span class="en words">What happens inside read()?</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 11 WORKED EXAMPLE 1: SYSCALL TRACE -->
+<section class="slide white" data-t="Trace read()">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">উদাহরণ ১ · read(fd, buf, n) ধাপে ধাপে</span><span class="en">Worked example 1 · read(fd, buf, n) step by step</span></span></span>
+    <div class="grid g3" style="margin-top:8px;align-items:start">
+      <div class="card rv d1"><h3><span class="bn">User process</span><span class="en">User process</span></h3><p class="step" data-step="1">read(fd, buf, n) <span class="bn">ডাকে</span><span class="en">is called</span></p><p class="step" data-step="9"><span class="bn">ফলাফল নিয়ে চলতে থাকে</span><span class="en">continues with the result</span></p></div>
+      <div class="card rv d2"><h3><span class="bn">C library (user mode)</span><span class="en">C library (user mode)</span></h3><p class="step" data-step="2"><span class="bn">Syscall number + argument register-এ</span><span class="en">Syscall number + args in registers</span></p><p class="step" data-step="3"><span class="bn"><code>syscall</code> (trap) চালায়</span><span class="en">executes <code>syscall</code> (trap)</span></p><p class="step" data-step="8"><span class="bn">caller-কে ফেরত</span><span class="en">returns to the caller</span></p></div>
+      <div class="card rv d3 bg-primary" style="color:#fff"><h3 style="color:#fff">Kernel (kernel mode)</h3><p class="step" data-step="4">mode bit = 0</p><p class="step" data-step="5">sys_call_table[n]</p><p class="step" data-step="6">sys_read(): <span class="bn">fd যাচাই, data buf-এ copy</span><span class="en">check fd, copy data to buf</span></p><p class="step" data-step="7">sysret: mode bit = 1</p></div>
+    </div>
+    <div class="note sun step" data-step="10"><span class="bn"><b>প্রতিটি system call = 2 mode switch</b> (user→kernel, kernel→user)। 3 টি call = 6 mode switch।</span><span class="en"><b>Every system call = 2 mode switches</b> (user→kernel, kernel→user). 3 calls = 6 mode switches.</span></div>
+  </div>
+  <div class="sf"><span>2 · System calls</span><span class="sn"></span></div>
+</section>
+
+<!-- 12 MODE VS CONTEXT -->
+<section class="slide lilac" data-t="Mode vs context switch">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">সবচেয়ে বেশি গুলিয়ে যায়</span><span class="en">Most often confused</span></span></span>
+    <h2 class="rv d1"><span class="bn">Mode switch বনাম context switch</span><span class="en">Mode switch vs context switch</span></h2>
+    <table class="mx mini rv d2" style="margin-top:8px;width:100%">
+      <tr><th></th><th>Mode switch</th><th>Context switch</th></tr>
+      <tr><td style="text-align:left"><span class="bn">কী বদলায়</span><span class="en">What changes</span></td><td><span class="bn">শুধু privilege level</span><span class="en">privilege level only</span></td><td><span class="bn">চলমান process/thread</span><span class="en">the running process/thread</span></td></tr>
+      <tr><td style="text-align:left"><span class="bn">যা save হয়</span><span class="en">State saved</span></td><td><span class="bn">কয়েকটি register (SP, PC, flags)</span><span class="en">a few registers (SP, PC, flags)</span></td><td><span class="bn">পুরো CPU state → PCB; page table, TLB</span><span class="en">full CPU state → PCB; page tables, TLB</span></td></tr>
+      <tr><td style="text-align:left"><span class="bn">খরচ</span><span class="en">Cost</span></td><td><span class="pill-ok">small</span></td><td><span class="pill-no">larger</span></td></tr>
+      <tr><td style="text-align:left"><span class="bn">কখন</span><span class="en">When</span></td><td><span class="bn">প্রতিটি system call/interrupt</span><span class="en">every system call/interrupt</span></td><td><span class="bn">Scheduling: slice শেষ, blocking I/O</span><span class="en">scheduling: slice expiry, blocking I/O</span></td></tr>
+      <tr><td style="text-align:left"><span class="bn">একসাথে?</span><span class="en">Together?</span></td><td><span class="bn">Context switch ছাড়াই হতে পারে</span><span class="en">can happen without a context switch</span></td><td><span class="bn">সবসময় kernel mode-এ হয়</span><span class="en">always involves kernel mode</span></td></tr>
+    </table>
+  </div>
+  <div class="sf"><span>2 · System calls</span><span class="sn"></span></div>
+</section>
+
+<!-- 13 SIMULATOR -->
+<section class="slide white" id="traceslide" data-t="Simulator">
+  <div class="inner" style="justify-content:flex-start">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে চালাও</span><span class="en">Run it yourself</span></span></span>
+    <h2 class="rv d1" style="font-size:clamp(1.5rem,2.4vw,2.2rem)"><span class="bn">System-call tracer: mode bit ও switch গোনো</span><span class="en">System-call tracer: watch the mode bit, count the switches</span></h2>
+    <div id="trace" class="sim rv d2"></div>
+  </div>
+  <div class="sf"><span>2 · System calls</span><span class="sn"></span></div>
+</section>
+
+<!-- 14 TRY IT 1 -->
+<section class="slide warm" data-t="Try it: count switches">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে করো ১</span><span class="en">Try it 1</span></span></span>
+    <h2 class="rv d1"><span class="bn">কতগুলো mode switch ও context switch?</span><span class="en">How many mode and context switches?</span></h2>
+    <div class="grid g3" style="margin-top:8px">
+      <div class="card rv d1"><h3>a</h3><p><span class="bn">open(), read() ×2, write(), close(); কোনোটি block করে না</span><span class="en">open(), read() ×2, write(), close(); none blocks</span></p></div>
+      <div class="card rv d2"><h3>b</h3><p><span class="bn">getpid() তিনবার</span><span class="en">getpid() three times</span></p></div>
+      <div class="card rv d3"><h3>c</h3><p><span class="bn">একটি server-এর accept() block করে, অন্য process চলে</span><span class="en">A server's accept() blocks and another process runs</span></p></div>
+    </div>
+    <div class="row rv d4"><button class="sm" data-reveal="#try1" data-fx="20"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answers</span></button></div>
+    <div id="try1" hidden class="note mint"><span class="bn"><b>a</b> 5 × 2 = <b>10</b> mode, <b>0</b> context · <b>b</b> <b>6</b> mode, 0 context · <b>c</b> trap ও return-এ mode switch, আর block করায় অন্তত <b>একটি context switch</b> (অন্য process-এ)</span><span class="en"><b>a</b> 5 × 2 = <b>10</b> mode, <b>0</b> context · <b>b</b> <b>6</b> mode, 0 context · <b>c</b> mode switches on trap and return, plus at least <b>one context switch</b> because it blocks</span></div>
+  </div>
+  <div class="sf"><span>2 · System calls</span><span class="sn"></span></div>
+</section>
+
+<!-- 15 ANSWER CARDS 1 -->
+<section class="slide lilac" data-t="Check: modes">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">উত্তর দাও</span><span class="en">Answer cards</span></span></span>
+    <h2 class="rv d1"><span class="bn">Mode যাচাই</span><span class="en">Check the modes</span></h2>
+    <div class="grid g2" style="align-items:start">
+      <div class="qa rv d2" data-q="notpriv" data-n="1"></div>
+      <div class="qa rv d3" data-q="getpid" data-n="2"></div>
+    </div>
+  </div>
+  <div class="sf"><span>2 · System calls</span><span class="sn"></span></div>
+</section>
+
+<!-- 16 DIVIDER 3 -->
+<section class="slide dark divider" id="s3" data-t="3 I/O & DMA">
+  <div class="inner"><div class="dv"><span class="big rv-s">3</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">তৃতীয় ভাগ</span><span class="en">Part three</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">Data কে সরায়: CPU নাকি DMA?</span><span class="en words">Who moves the data: the CPU or DMA?</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 17 THREE I/O TECHNIQUES -->
+<section class="slide white" data-t="I/O techniques">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">Stallings-এর তিন কৌশল</span><span class="en">Stallings' three techniques</span></span></span>
+    <h2 class="rv d1"><span class="bn">Programmed · Interrupt-driven · DMA</span><span class="en">Programmed · Interrupt-driven · DMA</span></h2>
+    <table class="mx rv d2" style="margin-top:8px;width:100%">
+      <tr><th style="text-align:left"><span class="bn">কৌশল</span><span class="en">Technique</span></th><th><span class="bn">কে data সরায়</span><span class="en">Who moves data</span></th><th><span class="bn">CPU অপেক্ষা?</span><span class="en">CPU waits?</span></th><th>Interrupts</th><th><span class="bn">উপযুক্ত</span><span class="en">Best for</span></th></tr>
+      <tr><td style="text-align:left;letter-spacing:0">Programmed (polling)</td><td style="letter-spacing:0">CPU, word by word</td><td style="letter-spacing:0"><span class="pill-no">busy-waits</span></td><td style="letter-spacing:0">none</td><td style="letter-spacing:0">simple devices</td></tr>
+      <tr><td style="text-align:left;letter-spacing:0">Interrupt-driven</td><td style="letter-spacing:0">CPU, word by word</td><td style="letter-spacing:0"><span class="pill-ok">no</span></td><td style="letter-spacing:0">one per byte/word</td><td style="letter-spacing:0">slow (keyboard)</td></tr>
+      <tr class="ok"><td style="text-align:left;letter-spacing:0">DMA</td><td style="letter-spacing:0">DMA controller, block</td><td style="letter-spacing:0"><span class="pill-ok">no</span></td><td style="letter-spacing:0"><b>one per block</b></td><td style="letter-spacing:0">disk, NIC</td></tr>
+    </table>
+    <div class="note sun rv d3"><span class="bn">মূল কথা: interrupt-driven-এর খরচ <b>byte</b> অনুযায়ী, DMA-র খরচ <b>block</b> অনুযায়ী।</span><span class="en">Key point: interrupt-driven cost scales with <b>bytes</b>; DMA cost scales with <b>blocks</b>.</span></div>
+  </div>
+  <div class="sf"><span>3 · I/O &amp; DMA</span><span class="sn"></span></div>
+</section>
+
+<!-- 18 DMA STEPS + FIGURE -->
+<section class="slide lilac" data-t="How DMA works">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div class="card rv-s d1">
+      <svg class="fig" viewBox="0 0 460 290" role="img" aria-label="DMA: CPU programs the controller, data moves device to memory over the bus, one interrupt at the end">
+        <defs><marker id="da" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--hot)"/></marker>
+        <marker id="db" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker>
+        <marker id="dc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--primary)"/></marker></defs>
+        <g font-weight="800" text-anchor="middle">
+          <rect x="20" y="20" width="110" height="60" rx="10" fill="var(--primary)"/><text x="75" y="56" font-size="18" fill="#fff">CPU</text>
+          <rect x="300" y="20" width="140" height="60" rx="10" fill="var(--accent)"/><text x="370" y="47" font-size="14" fill="var(--on-accent)">DMA</text><text x="370" y="66" font-size="14" fill="var(--on-accent)">controller</text>
+          <path d="M132 40 H 296" stroke="var(--primary)" stroke-width="3" marker-end="url(#dc)"/><text x="214" y="33" font-size="12" fill="var(--primary)">(1) address, count, dir</text>
+          <path d="M298 66 H 134" stroke="var(--hot)" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#da)"/><text x="214" y="88" font-size="12" fill="var(--hot)">(4) one interrupt</text>
+          <rect x="10" y="130" width="440" height="14" rx="7" fill="var(--line-2)"/><text x="230" y="125" font-size="12" fill="var(--mut)">system bus</text>
+          <line x1="75" y1="80" x2="75" y2="130" stroke="var(--mut)" stroke-width="3"/><line x1="370" y1="80" x2="370" y2="130" stroke="var(--mut)" stroke-width="3"/>
+          <rect x="20" y="200" width="130" height="66" rx="10" fill="var(--soft)" stroke="var(--line-2)" stroke-width="2"/><text x="85" y="238" font-size="15" fill="var(--ink)">memory</text>
+          <rect x="300" y="200" width="140" height="66" rx="10" fill="var(--soft)" stroke="var(--line-2)" stroke-width="2"/><text x="370" y="230" font-size="14" fill="var(--ink)">device</text><text x="370" y="250" font-size="14" fill="var(--ink)">controller</text>
+          <line x1="85" y1="144" x2="85" y2="200" stroke="var(--mut)" stroke-width="3"/><line x1="370" y1="144" x2="370" y2="200" stroke="var(--mut)" stroke-width="3"/>
+          <path d="M296 220 C 240 180, 200 180, 154 220" fill="none" stroke="var(--ok)" stroke-width="4" marker-end="url(#db)"/><text x="225" y="172" font-size="12" fill="var(--ok)">(3) block moves directly</text>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">DMA-র চার ধাপ</span><span class="en">DMA in four steps</span></span></span>
+      <p class="eqline step"><span class="bn">1 · Driver (kernel) controller-কে বলে: device, read/write, buffer-এর <b>memory address</b>, <b>byte count</b></span><span class="en">1 · The driver (kernel) programs the controller: device, read/write, buffer <b>address</b>, <b>byte count</b></span></p>
+      <p class="eqline step"><span class="bn">2 · CPU অন্য কাজে ফেরে</span><span class="en">2 · The CPU goes back to other work</span></p>
+      <p class="eqline step"><span class="bn">3 · Controller block সরায়, দরকারে bus নেয় (<b>cycle stealing</b>: CPU দেরি পায়, interrupt নয়)</span><span class="en">3 · The controller moves the block, taking the bus when needed (<b>cycle stealing</b>: CPU delayed, not interrupted)</span></p>
+      <p class="eqline step"><span class="bn">4 · Count 0 হলে <b>একটি interrupt</b>; handler process জাগায়</span><span class="en">4 · Count reaches 0 → <b>one interrupt</b>; the handler wakes the process</span></p>
+      <div class="note coral step"><span class="bn">DMA set-up শুধু kernel করে: physical address ব্যবহার করে, user পারলে যেকোনো memory মুছে দিত।</span><span class="en">Only the kernel sets up DMA: it uses physical addresses, so a user could overwrite any memory.</span></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>3 · I/O &amp; DMA</span><span class="sn"></span></div>
+</section>
+
+<!-- 19 WORKED EXAMPLE 2: DMA NUMBERS -->
+<section class="slide white" data-t="Interrupt vs DMA cost">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">উদাহরণ ২ · Device 100,000 byte/s</span><span class="en">Worked example 2 · Device at 100,000 bytes/s</span></span></span>
+      <h3 class="rv d1" style="margin-top:10px"><span class="bn">Interrupt-driven: প্রতি byte-এ 4 µs</span><span class="en">Interrupt-driven: 4 µs per byte</span></h3>
+      <p class="eqline step">100,000 × 4 µs = 0.4 s <span class="bn">প্রতি সেকেন্ডে</span><span class="en">per second</span></p>
+      <p class="eqline step zoom">= <b>40%</b> <span class="bn">CPU শুধু এই device-এ</span><span class="en">of the CPU on this device alone</span></p>
+      <h3 class="rv d2" style="margin-top:14px"><span class="bn">DMA: 4,096-byte block, প্রতি block-এ 20 µs</span><span class="en">DMA: 4,096-byte blocks, 20 µs per block</span></h3>
+      <p class="eqline step">100,000 / 4,096 = 24.414 block/s</p>
+      <p class="eqline step">24.414 × 20 µs = 488.3 µs</p>
+      <p class="eqline step zoom">= <b>0.0488%</b> <span class="bn">CPU</span><span class="en">of the CPU</span></p>
+    </div>
+    <div style="display:grid;gap:12px">
+      <div class="card rv d3"><h3><span class="bn">দ্রুত device-এ interrupt ব্যর্থ</span><span class="en">Why interrupts fail for fast devices</span></h3>
+        <p class="step">2,000,000 B/s × 2 µs = <b>4 s</b> <span class="bn">কাজ প্রতি 1 s-এ — অসম্ভব</span><span class="en">of work every 1 s: impossible</span></p></div>
+      <div class="note mint step"><span class="bn"><b>যাচাই:</b> অনুপাত প্রায় 800 : 1 (byte বনাম block)। দ্রুত device-এ DMA অপরিহার্য।</span><span class="en"><b>Self-check:</b> the ratio is about 800 : 1 (bytes vs blocks). Fast devices must use DMA.</span></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>3 · I/O &amp; DMA</span><span class="sn"></span></div>
+</section>
+
+<!-- 20 TRY IT 2 -->
+<section class="slide warm" data-t="Try it: CPU cost">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে করো ২</span><span class="en">Try it 2</span></span></span>
+    <h2 class="rv d1"><span class="bn">Device 20,000 byte/s</span><span class="en">A device at 20,000 bytes/s</span></h2>
+    <div class="grid g2" style="margin-top:8px;align-items:start">
+      <div class="card rv d2"><h3>(a)</h3><p><span class="bn">Interrupt-driven, প্রতি byte-এ 5 µs। CPU-র কত %?</span><span class="en">Interrupt-driven, 5 µs per byte. What % of the CPU?</span></p></div>
+      <div class="card rv d3"><h3>(b)</h3><p><span class="bn">DMA, 512-byte block, প্রতি block-এ 16 µs। CPU-র কত %?</span><span class="en">DMA, 512-byte blocks, 16 µs per block. What % of the CPU?</span></p></div>
+    </div>
+    <div class="row rv d4"><button class="sm" data-reveal="#try2" data-fx="20"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answers</span></button></div>
+    <div id="try2" hidden class="note mint"><span class="bn">(a) 20,000 × 5 µs = 0.1 s → <b>10%</b> · (b) 20,000 / 512 = 39.0625 block/s × 16 µs = 625 µs → <b>0.0625%</b></span><span class="en">(a) 20,000 × 5 µs = 0.1 s → <b>10%</b> · (b) 20,000 / 512 = 39.0625 blocks/s × 16 µs = 625 µs → <b>0.0625%</b></span></div>
+  </div>
+  <div class="sf"><span>3 · I/O &amp; DMA</span><span class="sn"></span></div>
+</section>
+
+<!-- 21 BOARD PROBLEM 1 -->
+<section class="slide white" id="board1" data-t="Board: DMA sum">
+  <div class="inner" style="justify-content:flex-start">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">বোর্ডে করি ১ · পরীক্ষার অংক</span><span class="en">Board problem 1 · Exam sum</span></span></span>
+    <p class="bigq rv d1" style="max-width:54ch"><span class="bn">Device 50,000 byte/s। (a) Interrupt-driven, প্রতি byte-এ 10 µs — CPU-র কত %? (b) DMA, 1,024-byte block, প্রতি block-এ 25 µs — কত %? (c) 10% সীমা ও 4 µs/byte হলে সর্বোচ্চ rate?</span><span class="en">Device at 50,000 bytes/s. (a) Interrupt-driven, 10 µs per byte: % of CPU? (b) DMA, 1,024-byte blocks, 25 µs per block: %? (c) With a 10% cap and 4 µs per byte, maximum rate?</span></p>
+    <div class="row rv d2"><button class="sm" data-reveal="#b1ans" data-fx="30"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answer</span></button></div>
+    <div id="b1ans" hidden class="note mint"><span class="bn">(a) 50,000 × 10 µs = 0.5 s → <b>50%</b> · (b) 48.828 block/s × 25 µs = 1,220.7 µs → <b>0.122%</b> · (c) 0.1 s / 4 µs = <b>25,000 byte/s</b></span><span class="en">(a) 50,000 × 10 µs = 0.5 s → <b>50%</b> · (b) 48.828 blocks/s × 25 µs = 1,220.7 µs → <b>0.122%</b> · (c) 0.1 s / 4 µs = <b>25,000 bytes/s</b></span></div>
+    <div class="workspace grid-bg rv d3"><span class="inl"><span class="bn"><kbd>D</kbd> চেপে এখানে সমাধান করো</span><span class="en">Press D and solve here</span></span></div>
+  </div>
+  <div class="sf"><span>3 · I/O &amp; DMA</span><span class="sn"></span></div>
+</section>
+
+<!-- 22 DIVIDER 4 -->
+<section class="slide dark divider" id="s4" data-t="4 Buffer, cache, socket">
+  <div class="inner"><div class="dv"><span class="big rv-s">4</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">চতুর্থ ভাগ</span><span class="en">Part four</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">Buffer, spool, cache, socket</span><span class="en words">Buffers, spools, caches, sockets</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 23 WHY BUFFER + KINDS -->
+<section class="slide white" data-t="Buffering">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">Buffer = transfer চলাকালীন data রাখার memory</span><span class="en">Buffer = memory holding data in transit</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">Kernel buffer করে তিন কারণে</span><span class="en">Three reasons the kernel buffers</span></h2>
+      <div class="steps4 rv d2" style="margin-top:10px">
+        <div class="st"><b>Speed mismatch</b><p><span class="bn">ধীর modem, দ্রুত disk</span><span class="en">slow modem, fast disk</span></p></div>
+        <div class="st"><b>Size mismatch</b><p><span class="bn">Packet ভেঙে আবার message</span><span class="en">packets reassembled into messages</span></p></div>
+        <div class="st"><b>Copy semantics</b><p><span class="bn">write(buf)-এর পরে buf বদলালেও data ঠিক</span><span class="en">changing buf after write() does not change the data</span></p></div>
+      </div>
+    </div>
+    <div class="card rv-s d2">
+      <svg class="fig" viewBox="0 0 420 250" role="img" aria-label="No buffer, single buffer, double buffer and circular buffer">
+        <g font-size="12" font-weight="800">
+          <text x="0" y="18" fill="var(--mut)">none</text><rect x="70" y="4" width="60" height="22" rx="5" fill="var(--deep)"/><text x="100" y="20" text-anchor="middle" fill="#fff">device</text><line x1="130" y1="15" x2="330" y2="15" stroke="var(--mut)" stroke-width="2"/><rect x="330" y="4" width="80" height="22" rx="5" fill="var(--primary)"/><text x="370" y="20" text-anchor="middle" fill="#fff">process</text>
+          <text x="0" y="78" fill="var(--mut)">single</text><rect x="70" y="64" width="60" height="22" rx="5" fill="var(--deep)"/><text x="100" y="80" text-anchor="middle" fill="#fff">device</text><rect x="180" y="64" width="80" height="22" rx="5" fill="var(--accent)"/><text x="220" y="80" text-anchor="middle" fill="var(--on-accent)">OS buf</text><line x1="130" y1="75" x2="180" y2="75" stroke="var(--mut)" stroke-width="2"/><line x1="260" y1="75" x2="330" y2="75" stroke="var(--hot)" stroke-width="2"/><text x="295" y="68" text-anchor="middle" fill="var(--hot)">M</text><rect x="330" y="64" width="80" height="22" rx="5" fill="var(--primary)"/><text x="370" y="80" text-anchor="middle" fill="#fff">process</text>
+          <text x="0" y="146" fill="var(--mut)">double</text><rect x="70" y="134" width="60" height="22" rx="5" fill="var(--deep)"/><text x="100" y="150" text-anchor="middle" fill="#fff">device</text><rect x="180" y="120" width="80" height="22" rx="5" fill="var(--accent)"/><text x="220" y="136" text-anchor="middle" fill="var(--on-accent)">buf A</text><rect x="180" y="148" width="80" height="22" rx="5" fill="var(--hot)"/><text x="220" y="164" text-anchor="middle" fill="#fff">buf B</text><line x1="130" y1="145" x2="180" y2="131" stroke="var(--mut)" stroke-width="2"/><line x1="260" y1="159" x2="330" y2="145" stroke="var(--mut)" stroke-width="2"/><rect x="330" y="134" width="80" height="22" rx="5" fill="var(--primary)"/><text x="370" y="150" text-anchor="middle" fill="#fff">process</text>
+          <text x="0" y="218" fill="var(--mut)">circular</text><rect x="70" y="206" width="60" height="22" rx="5" fill="var(--deep)"/><text x="100" y="222" text-anchor="middle" fill="#fff">device</text>
+          <rect x="150" y="206" width="36" height="22" rx="4" fill="var(--accent)"/><rect x="190" y="206" width="36" height="22" rx="4" fill="var(--accent)"/><rect x="230" y="206" width="36" height="22" rx="4" fill="var(--accent-soft)" stroke="var(--accent)"/><rect x="270" y="206" width="36" height="22" rx="4" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="228" y="245" text-anchor="middle" fill="var(--mut)">B1 B2 … Bn (ring)</text><rect x="330" y="206" width="80" height="22" rx="5" fill="var(--primary)"/><text x="370" y="222" text-anchor="middle" fill="#fff">process</text>
+        </g>
+      </svg>
+    </div>
+  </div></div>
+  <div class="sf"><span>4 · Buffering</span><span class="sn"></span></div>
+</section>
+
+<!-- 24 WORKED EXAMPLE 3: BUFFER FORMULAS -->
+<section class="slide lilac" data-t="Buffer formulas">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">T = input/block · C = compute/block · M = move</span><span class="en">T = input per block · C = compute · M = move</span></span></span>
+      <table class="mx rv d1" style="margin-top:10px">
+        <tr><th>Scheme</th><th><span class="bn">প্রতি block</span><span class="en">Per block</span></th></tr>
+        <tr><td>None</td><td>T + C</td></tr>
+        <tr><td>Single</td><td>max(C, T) + M</td></tr>
+        <tr class="ok"><td>Double</td><td>max(C, T)</td></tr>
+      </table>
+      <div class="note sun rv d2" style="margin-top:10px"><span class="bn">Circular buffer হঠাৎ burst সামলায়, কিন্তু দীর্ঘমেয়াদি rate mismatch ঠিক করে না।</span><span class="en">A circular buffer smooths bursts but cannot fix a long-term rate mismatch.</span></div>
+    </div>
+    <div class="card rv-s d2">
+      <h3><span class="bn">উদাহরণ ৩ · T = 10, C = 6, M = 1 ms, 100 block</span><span class="en">Worked example 3 · T = 10, C = 6, M = 1 ms, 100 blocks</span></h3>
+      <table class="mx sm" style="margin-top:8px">
+        <tr><th></th><th><span class="bn">প্রতি block</span><span class="en">Per block</span></th><th>100 blocks</th></tr>
+        <tr class="step"><td>None</td><td>10 + 6 = 16</td><td>1,600 ms</td></tr>
+        <tr class="step"><td>Single</td><td>10 + 1 = 11</td><td>1,100 ms</td></tr>
+        <tr class="step ok"><td>Double</td><td>10</td><td><b>1,000 ms</b></td></tr>
+      </table>
+      <p class="step" style="margin-top:8px"><span class="bn">C &lt; T → <b>I/O bound</b>; double buffering device-এর গতিতে চলে।</span><span class="en">C &lt; T → <b>I/O bound</b>; double buffering runs at device speed.</span></p>
+      <p class="eqline step"><span class="bn">T = 4, C = 6 (compute bound): 10 → 7 → 6 ms</span><span class="en">T = 4, C = 6 (compute bound): 10 → 7 → 6 ms</span></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>4 · Buffering</span><span class="sn"></span></div>
+</section>
+
+<!-- 25 TRY IT 3 -->
+<section class="slide warm" data-t="Try it: buffering">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে করো ৩</span><span class="en">Try it 3</span></span></span>
+    <p class="bigq rv d1" style="max-width:50ch"><span class="bn">T = 8, C = 8, M = 2 ms, 20 block। তিনটি scheme-এ প্রতি block ও মোট সময়?</span><span class="en">T = 8, C = 8, M = 2 ms, 20 blocks. Time per block and total for all three schemes?</span></p>
+    <div class="row rv d2"><button class="sm" data-reveal="#try3" data-fx="20"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answer</span></button></div>
+    <div id="try3" hidden class="note mint"><span class="bn">None 8 + 8 = 16 → <b>320 ms</b> · Single max(8,8) + 2 = 10 → <b>200 ms</b> · Double 8 → <b>160 ms</b></span><span class="en">None 8 + 8 = 16 → <b>320 ms</b> · Single max(8,8) + 2 = 10 → <b>200 ms</b> · Double 8 → <b>160 ms</b></span></div>
+    <div class="note coral rv d3"><span class="bn">ভুল দুটো: single-এ M ভুলে যাওয়া, double-এ M যোগ করা।</span><span class="en">Two classic slips: forgetting M in single, adding M in double.</span></div>
+  </div>
+  <div class="sf"><span>4 · Buffering</span><span class="sn"></span></div>
+</section>
+
+<!-- 26 BOARD PROBLEM 2 -->
+<section class="slide white" id="board2" data-t="Board: buffering">
+  <div class="inner" style="justify-content:flex-start">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">বোর্ডে করি ২</span><span class="en">Board problem 2</span></span></span>
+    <p class="bigq rv d1" style="max-width:52ch"><span class="bn">একটি process 50 block পড়ে। T = 20 ms, C = 12 ms, M = 2 ms। No, single ও double buffering-এ মোট সময়? Process কি I/O bound?</span><span class="en">A process reads 50 blocks. T = 20 ms, C = 12 ms, M = 2 ms. Total time with no, single and double buffering? Is it I/O bound?</span></p>
+    <div class="row rv d2"><button class="sm" data-reveal="#b2ans" data-fx="30"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answer</span></button></div>
+    <div id="b2ans" hidden class="note mint"><span class="bn">None 32 → <b>1,600 ms</b> · Single 22 → <b>1,100 ms</b> · Double 20 → <b>1,000 ms</b>। C &lt; T, তাই I/O bound।</span><span class="en">None 32 → <b>1,600 ms</b> · Single 22 → <b>1,100 ms</b> · Double 20 → <b>1,000 ms</b>. C &lt; T, so I/O bound.</span></div>
+    <div class="workspace grid-bg rv d3"><span class="inl"><span class="bn"><kbd>D</kbd> চেপে এখানে সমাধান করো</span><span class="en">Press D and solve here</span></span></div>
+  </div>
+  <div class="sf"><span>4 · Buffering</span><span class="sn"></span></div>
+</section>
+
+<!-- 27 SPOOLING + BUFFER VS CACHE -->
+<section class="slide lilac" data-t="Spool vs cache">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">Spooling ও caching</span><span class="en">Spooling and caching</span></span></span>
+      <p class="rv d1" style="margin-top:8px"><span class="bn"><b>Spooling</b> (Simultaneous Peripheral Operations On-Line): printer-এর মতো যে device interleave করা data নিতে পারে না, তার জন্য disk-এ spool। প্রতিটি app-এর আলাদা spool file; daemon একটা একটা করে পাঠায়।</span><span class="en"><b>Spooling</b> (Simultaneous Peripheral Operations On-Line): a disk spool for a device that cannot accept interleaved streams, like a printer. Each app gets a spool file; a daemon sends them one at a time.</span></p>
+      <table class="mx mini rv d2" style="margin-top:10px">
+        <tr><th></th><th>Buffer</th><th>Cache</th></tr>
+        <tr><td>Holds</td><td><span class="bn">একমাত্র কপি (চলার পথে)</span><span class="en">the only copy, in transit</span></td><td><span class="bn">অন্যত্র থাকা data-র কপি</span><span class="en">a copy of data elsewhere</span></td></tr>
+        <tr><td>Purpose</td><td><span class="bn">speed/size mismatch, copy semantics</span><span class="en">speed/size mismatch, copy semantics</span></td><td><span class="bn">বারবার access দ্রুত</span><span class="en">faster repeated access</span></td></tr>
+        <tr><td>Example</td><td>keyboard, NIC receive</td><td>disk-block cache, L1</td></tr>
+      </table>
+      <p class="mut rv d3" style="margin-top:6px"><span class="bn">Unix buffer cache দুটোই করে।</span><span class="en">Unix's buffer cache does both.</span></p>
+    </div>
+    <div class="rv d3"><h3><span class="bn">Buffer, cache নাকি spool?</span><span class="en">Buffer, cache or spool?</span></h3><div data-set="bsc"></div></div>
+  </div></div>
+  <div class="sf"><span>4 · Caching</span><span class="sn"></span></div>
+</section>
+
+<!-- 28 WORKED EXAMPLE 4: EAT -->
+<section class="slide white" data-t="Cache EAT">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">উদাহরণ ৪ · Cache 10 ns, memory 100 ns, h = 0.9</span><span class="en">Worked example 4 · Cache 10 ns, memory 100 ns, h = 0.9</span></span></span>
+      <h3 class="rv d1" style="margin-top:10px">Sequential: <span class="bn">miss হলে আগে cache, তারপর memory</span><span class="en">a miss checks cache, then memory</span></h3>
+      <p class="eqline step">EAT = 0.9(10) + 0.1(10 + 100)</p>
+      <p class="eqline step">= 9 + 11 = <b>20 ns</b></p>
+      <h3 class="rv d2" style="margin-top:12px">Parallel: <span class="bn">দুটো একসাথে খোঁজা</span><span class="en">both searched together</span></h3>
+      <p class="eqline step">EAT = 0.9(10) + 0.1(100) = <b>19 ns</b></p>
+    </div>
+    <div style="display:grid;gap:12px">
+      <div class="card rv d3"><h3><span class="bn">আরও দুটো</span><span class="en">Two more</span></h3>
+        <p class="eqline step">h = 0.98: 0.98(10) + 0.02(110) = <b>12 ns</b></p>
+        <p class="eqline step"><span class="bn">EAT = 15 চাই: 10 + (1 − h)100 = 15 → <b>h = 0.95</b></span><span class="en">Want EAT = 15: 10 + (1 − h)100 = 15 → <b>h = 0.95</b></span></p></div>
+      <div class="note sun rv d4"><span class="bn">উত্তরে লিখবে কোন model (sequential না parallel) নিয়েছ।</span><span class="en">Always state which model (sequential or parallel) you used.</span></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>4 · Caching</span><span class="sn"></span></div>
+</section>
+
+<!-- 29 SOCKETS -->
+<section class="slide warm" data-t="Sockets">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">যোগাযোগের endpoint</span><span class="en">An endpoint for communication</span></span></span>
+      <p class="defn rv d1" style="margin-top:10px"><span class="bn"><mark>Socket</mark> = IP address + port, যেমন <b>161.25.19.8:1625</b>। প্রতিটি যোগাযোগকারী process-এর একটি।</span><span class="en">A <mark>socket</mark> = IP address + port, e.g. <b>161.25.19.8:1625</b>. One per communicating process.</span></p>
+      <p class="rv d2" style="margin-top:10px"><span class="bn">TCP connection চেনা যায় 4-tuple দিয়ে: (src IP, src port, dst IP, dst port)।</span><span class="en">A TCP connection is identified by the 4-tuple (src IP, src port, dst IP, dst port).</span></p>
+      <div class="note sun rv d3" style="margin-top:10px"><span class="bn"><b>Kernel topic কেন?</b> TCP/IP stack, send/receive buffer, NIC driver সব kernel-এ; app দেখে একটি <b>file descriptor</b>।</span><span class="en"><b>Why a kernel topic?</b> The TCP/IP stack, send/receive buffers and NIC driver live in the kernel; the app sees a <b>file descriptor</b>.</span></div>
+    </div>
+    <table class="mx mini rv d2">
+      <tr><th>Type</th><th>Protocol</th><th style="text-align:left"><span class="bn">বৈশিষ্ট্য</span><span class="en">Property</span></th></tr>
+      <tr><td>SOCK_STREAM</td><td>TCP</td><td style="text-align:left">connection, reliable, ordered</td></tr>
+      <tr><td>SOCK_DGRAM</td><td>UDP</td><td style="text-align:left">connectionless, no guarantee</td></tr>
+      <tr><td>SOCK_RAW</td><td>IP</td><td style="text-align:left">privileged; used by ping</td></tr>
+      <tr><td>AF_UNIX</td><td>local</td><td style="text-align:left">IPC on one machine</td></tr>
+      <tr><td colspan="3" style="text-align:left"><span class="bn">Port &lt; 1024 well-known: HTTP 80, SSH 22, HTTPS 443</span><span class="en">Ports &lt; 1024 are well-known: HTTP 80, SSH 22, HTTPS 443</span></td></tr>
+    </table>
+  </div></div>
+  <div class="sf"><span>4 · Sockets</span><span class="sn"></span></div>
+</section>
+
+<!-- 30 SOCKET CALL SEQUENCE -->
+<section class="slide white" data-t="Server & client calls">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div class="card rv-s d1">
+      <svg class="fig" viewBox="0 0 440 320" role="img" aria-label="TCP server and client system-call sequence">
+        <defs><marker id="sa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--hot)"/></marker></defs>
+        <g font-size="13" font-weight="800" text-anchor="middle">
+          <text x="90" y="18" fill="var(--primary)">SERVER</text><text x="350" y="18" fill="var(--accent-ink)">CLIENT</text>
+          <rect x="30" y="28" width="120" height="28" rx="6" fill="var(--primary)"/><text x="90" y="47" fill="#fff">socket()</text>
+          <rect x="30" y="62" width="120" height="28" rx="6" fill="var(--primary)"/><text x="90" y="81" fill="#fff">bind(IP, port)</text>
+          <rect x="30" y="96" width="120" height="28" rx="6" fill="var(--primary)"/><text x="90" y="115" fill="#fff">listen(5)</text>
+          <rect x="30" y="140" width="120" height="28" rx="6" fill="var(--hot)"/><text x="90" y="159" fill="#fff">accept() ⏸</text>
+          <rect x="30" y="196" width="120" height="28" rx="6" fill="var(--primary)"/><text x="90" y="215" fill="#fff">read()</text>
+          <rect x="30" y="236" width="120" height="28" rx="6" fill="var(--primary)"/><text x="90" y="255" fill="#fff">write()</text>
+          <rect x="30" y="280" width="120" height="28" rx="6" fill="var(--deep)"/><text x="90" y="299" fill="#fff">close()</text>
+          <rect x="290" y="28" width="120" height="28" rx="6" fill="var(--accent)"/><text x="350" y="47" fill="var(--on-accent)">socket()</text>
+          <rect x="290" y="140" width="120" height="28" rx="6" fill="var(--accent)"/><text x="350" y="159" fill="var(--on-accent)">connect()</text>
+          <rect x="290" y="196" width="120" height="28" rx="6" fill="var(--accent)"/><text x="350" y="215" fill="var(--on-accent)">write()</text>
+          <rect x="290" y="236" width="120" height="28" rx="6" fill="var(--accent)"/><text x="350" y="255" fill="var(--on-accent)">read()</text>
+          <rect x="290" y="280" width="120" height="28" rx="6" fill="var(--deep)"/><text x="350" y="299" fill="#fff">close()</text>
+          <path d="M288 154 H 154" stroke="var(--hot)" stroke-width="2.5" marker-end="url(#sa)"/><text x="220" y="146" font-size="11" fill="var(--hot)">3-way handshake</text>
+          <path d="M288 210 H 154" stroke="var(--mut)" stroke-width="2" marker-end="url(#sa)"/><text x="220" y="204" font-size="11" fill="var(--mut)">request</text>
+          <path d="M152 250 H 286" stroke="var(--mut)" stroke-width="2" marker-end="url(#sa)"/><text x="220" y="244" font-size="11" fill="var(--mut)">reply</text>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">TCP: server ও client</span><span class="en">TCP: server and client</span></span></span>
+      <p class="eqline step"><span class="bn">Server: socket → bind → listen → accept (block করে) → read/write → close</span><span class="en">Server: socket → bind → listen → accept (blocks) → read/write → close</span></p>
+      <p class="eqline step"><span class="bn">Client: socket → connect → write/read → close</span><span class="en">Client: socket → connect → write/read → close</span></p>
+      <p class="eqline step"><span class="bn">Handshake হয় connect() ও accept()-এর মাঝে</span><span class="en">The handshake happens between connect() and accept()</span></p>
+      <div class="note mint step"><span class="bn">প্রতিটি call একটি <b>system call</b> → user→kernel→user। accept() block করলে <b>context switch</b>।</span><span class="en">Every call is a <b>system call</b> → user→kernel→user. A blocking accept() causes a <b>context switch</b>.</span></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>4 · Sockets</span><span class="sn"></span></div>
+</section>
+
+<!-- 31 C SERVER -->
+<section class="slide lilac" data-t="C server">
+  <div class="inner"><div class="split" style="align-items:start">
+<pre class="code rv d1"><span class="k">int</span> main(<span class="k">void</span>) {
+  <span class="k">int</span> s = socket(AF_INET, SOCK_STREAM, 0); <span class="c">/* kernel object → fd */</span>
+  <span class="k">struct</span> sockaddr_in a = {0};
+  a.sin_family = AF_INET;
+  a.sin_addr.s_addr = htonl(INADDR_ANY);
+  a.sin_port = htons(6013);
+  bind(s, (<span class="k">struct</span> sockaddr *)&amp;a, <span class="k">sizeof</span> a); <span class="c">/* IP:port */</span>
+  listen(s, 5);                     <span class="c">/* queue of 5 */</span>
+  <span class="k">for</span> (;;) {
+    <span class="k">int</span> c = accept(s, NULL, NULL); <span class="c">/* blocks */</span>
+    <span class="k">const char</span> *msg = <span class="k">"hello from kernel-managed socket\n"</span>;
+    write(c, msg, strlen(msg));      <span class="c">/* → kernel send buffer */</span>
+    close(c);
+  }
+}</pre>
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">কোডে লিখলে</span><span class="en">In code</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">ছোট TCP server (C)</span><span class="en">A minimal TCP server in C</span></h2>
+      <ul class="rv d2" style="margin-top:10px;line-height:1.7">
+        <li><span class="bn"><code>nc localhost 6013</code> চালালে প্রতিবার বার্তাটি দেখায়</span><span class="en"><code>nc localhost 6013</code> prints the message once per connection</span></li>
+        <li><span class="bn">socket, bind, listen, accept, write, close — সব system call</span><span class="en">socket, bind, listen, accept, write, close are all system calls</span></li>
+        <li><span class="bn">write() data kernel-এর send buffer-এ copy করে (copy semantics)</span><span class="en">write() copies data into the kernel send buffer (copy semantics)</span></li>
+      </ul>
+      <div class="note sun rv d3"><span class="bn">Error check জায়গা বাঁচাতে বাদ; header: stdio, string, unistd, arpa/inet।</span><span class="en">Error checks omitted for space; headers: stdio, string, unistd, arpa/inet.</span></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>4 · Sockets</span><span class="sn"></span></div>
+</section>
+
+<!-- 32 KERNEL I/O SUBSYSTEM + EXAM PATTERNS -->
+<section class="slide white" data-t="Exam patterns">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">Kernel I/O subsystem এক নজরে</span><span class="en">The kernel I/O subsystem at a glance</span></span></span>
+      <table class="mx mini rv d1" style="margin-top:8px">
+        <tr><td style="text-align:left">I/O scheduling</td><td style="text-align:left"><span class="bn">request সাজিয়ে throughput বাড়ানো</span><span class="en">reorder requests for throughput</span></td></tr>
+        <tr><td style="text-align:left">Buffering · caching · spooling</td><td style="text-align:left"><span class="bn">উপরে দেখা</span><span class="en">as above</span></td></tr>
+        <tr><td style="text-align:left">Device reservation</td><td style="text-align:left"><span class="bn">একটি process-কে exclusive device</span><span class="en">exclusive device for one process</span></td></tr>
+        <tr><td style="text-align:left">Error handling</td><td style="text-align:left">retry, error codes, logging</td></tr>
+        <tr><td style="text-align:left">Protection</td><td style="text-align:left"><span class="bn">সব I/O instruction privileged</span><span class="en">all I/O instructions privileged</span></td></tr>
+      </table>
+    </div>
+    <div>
+      <span class="label rv d2"><i></i><span class="inl"><span class="bn">পরীক্ষায় যেভাবে আসে</span><span class="en">How exams ask it</span></span></span>
+      <table class="mx mini rv d2" style="margin-top:8px">
+        <tr><td style="text-align:left">Dual mode / mode bit</td><td style="text-align:left"><span class="bn">টেবিল + transition figure</span><span class="en">table + transition figure</span></td></tr>
+        <tr><td style="text-align:left">Privileged?</td><td style="text-align:left"><span class="bn">timer, I/O, cli; trap নয়</span><span class="en">timer, I/O, cli; not the trap</span></td></tr>
+        <tr><td style="text-align:left">DMA figure / CPU %</td><td style="text-align:left">rate × overhead; blocks/s × overhead</td></tr>
+        <tr><td style="text-align:left">Buffering time</td><td style="text-align:left">T+C · max(C,T)+M · max(C,T)</td></tr>
+        <tr><td style="text-align:left">EAT</td><td style="text-align:left"><span class="bn">model লিখে</span><span class="en">state the model</span></td></tr>
+        <tr><td style="text-align:left">Socket calls</td><td style="text-align:left"><span class="bn">IP:port + ক্রম</span><span class="en">IP:port + sequence</span></td></tr>
+      </table>
+    </div>
+  </div></div>
+  <div class="sf"><span>4 · Exams</span><span class="sn"></span></div>
+</section>
+
+<!-- 33 COMMON MISTAKES -->
+<section class="slide warm" data-t="Common mistakes">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নম্বর কাটা যায় যেখানে</span><span class="en">Where marks are lost</span></span></span>
+    <h2 class="rv d1"><span class="bn">সাধারণ ভুল</span><span class="en">Common mistakes</span></h2>
+    <div class="grid g2" style="margin-top:6px">
+      <div class="note coral rv d1"><span class="bn">Mode bit 1 = kernel লেখা (আসলে 0 = kernel)</span><span class="en">Writing mode bit 1 = kernel (it is 0)</span></div>
+      <div class="note coral rv d2"><span class="bn">"System call instruction privileged" বলা</span><span class="en">Saying the system-call instruction is privileged</span></div>
+      <div class="note coral rv d3"><span class="bn">Mode switch আর context switch এক ভাবা</span><span class="en">Equating a mode switch with a context switch</span></div>
+      <div class="note coral rv d3"><span class="bn">"DMA-তে CPU কিছুই করে না" — set-up, interrupt, cycle stealing আছে</span><span class="en">"The CPU does nothing in DMA": it sets up, handles the interrupt, loses bus cycles</span></div>
+      <div class="note coral rv d4"><span class="bn">Single-এ M বাদ, double-এ M যোগ; buffer ও cache এক বলা</span><span class="en">Dropping M in single, adding it in double; calling buffer and cache the same</span></div>
+      <div class="note coral rv d5"><span class="bn">Socket-কে শুধু "port" বলা (আসলে IP + port, kernel object)</span><span class="en">Calling a socket "a port" (it is IP + port, a kernel object)</span></div>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Exams</span><span class="sn"></span></div>
+</section>
+
+<!-- 34 VIVA -->
+<section class="slide white" data-t="Viva">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">ভাইভা বোর্ড</span><span class="en">Viva board</span></span></span>
+    <h2 class="rv d1"><span class="bn">কার্ডে চাপ দিয়ে উত্তর দেখো</span><span class="en">Tap a card for the answer</span></h2>
+    <div class="reasons rv d2">
+      <button class="rs"><div class="in"><div class="f bg-primary"><span class="no">1</span><b><span class="bn">দুটি mode কেন?</span><span class="en">Why two modes?</span></b></div><div class="b"><span class="bn">User program যেন সিস্টেম বা অন্য program-এর ক্ষতি করা instruction চালাতে না পারে।</span><span class="en">So user programs cannot run instructions that damage the system or other programs.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-hot"><span class="no">2</span><b><span class="bn">"Set timer" privileged কেন?</span><span class="en">Why is "set timer" privileged?</span></b></div><div class="b"><span class="bn">নইলে program preemption বন্ধ করে CPU চিরকাল রাখত।</span><span class="en">Otherwise a program could stop preemption and keep the CPU forever.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-deep"><span class="no">3</span><b><span class="bn">User কেন I/O instruction চালাতে পারে না?</span><span class="en">Why no direct I/O for users?</span></b></div><div class="b"><span class="bn">অন্যের file পড়া, disk নষ্ট করা যেত; kernel আগে permission দেখে।</span><span class="en">They could read others' files or corrupt the disk; the kernel checks permissions first.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-accent"><span class="no">4</span><b><span class="bn">DMA কী বাঁচায়?</span><span class="en">What does DMA save?</span></b></div><div class="b"><span class="bn">প্রতি byte-এ না, প্রতি block-এ একটি interrupt; CPU data copy করে না।</span><span class="en">One interrupt per block instead of per byte; the CPU does not copy data.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-primary"><span class="no">5</span><b><span class="bn">x86-এ ৪টি ring, ব্যবহার ২টি কেন?</span><span class="en">x86 has 4 rings; why use 2?</span></b></div><div class="b"><span class="bn">Portability ও সরলতা: অনেক CPU-তে মাত্র দুটি level; hypervisor-এর জন্য আলাদা virtualisation mode।</span><span class="en">Portability and simplicity: many CPUs have only two levels; hypervisors use separate virtualisation modes.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-hot"><span class="no">6</span><b><span class="bn">Driver কি kernel-এর অংশ?</span><span class="en">Is a driver part of the kernel?</span></b></div><div class="b"><span class="bn">Monolithic-এ হ্যাঁ (kernel mode); microkernel-এ user-mode server।</span><span class="en">In monolithic kernels yes (kernel mode); in microkernels a user-mode server.</span></div></div></button>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Exams</span><span class="sn"></span></div>
+</section>
+
+<!-- 35 ANSWER CARDS 2 -->
+<section class="slide lilac" data-t="Type and check">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে করো</span><span class="en">Try it yourself</span></span></span>
+    <h2 class="rv d1"><span class="bn">উত্তর লিখে যাচাই করো</span><span class="en">Type and check</span></h2>
+    <div class="grid g2" style="align-items:start">
+      <div class="qa rv d2" data-q="rate" data-n="1"></div>
+      <div class="qa rv d3" data-q="hit" data-n="2"></div>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Practice</span><span class="sn"></span></div>
+</section>
+
+<!-- 36 LEARNING PATH -->
+<section class="slide lilac" id="path" data-t="Learning path">
+  <div class="inner" style="justify-content:flex-start;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+      <div><span class="label"><i></i><span class="inl"><span class="bn">লার্নিং পাথ</span><span class="en">Learning path</span></span></span>
+      <h2 style="font-size:clamp(1.5rem,2.6vw,2.3rem);margin-top:6px"><span class="bn">শেখো → উদাহরণ → চর্চা</span><span class="en">Learn → Example → Practice</span></h2></div>
+      <div class="row"><button class="sm" id="unlockAll"><span class="bn">শিক্ষক মোড: সব খোলো</span><span class="en">Teacher: unlock all</span></button><button class="sm" id="reset"><span class="bn">রিসেট</span><span class="en">Reset</span></button></div>
+    </div>
+    <div class="ws"><nav class="levels" id="levels" data-scroll aria-label="Levels"></nav><div class="panel" id="panel"></div></div>
+  </div>
+</section>
+
+<!-- 37 TIMED CHALLENGE -->
+<section class="slide dark" data-t="Challenge">
+  <div class="inner" id="mockbox"></div>
+  <div class="sf"><span>4 · Practice</span><span class="sn"></span></div>
+</section>
+
+<!-- 38 SUMMARY -->
+<section class="slide white" data-t="Summary">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">এক নজরে</span><span class="en">At a glance</span></span></span>
+    <h2 class="rv d1"><span class="bn">সারাংশ</span><span class="en">Summary</span></h2>
+    <div class="recap rv d2">
+      <div class="bg-primary"><i>K</i><b><span class="bn">Resident, privileged core; ঢোকা শুধু syscall/interrupt/trap দিয়ে</span><span class="en">Resident, privileged core; entered only via syscalls, interrupts, traps</span></b></div>
+      <div class="bg-hot"><i>0</i><b><span class="bn">Mode bit 0 = kernel, 1 = user; timer নিয়ন্ত্রণ ফেরায়</span><span class="en">Mode bit 0 = kernel, 1 = user; the timer returns control</span></b></div>
+      <div class="bg-deep"><i>⇅</i><b><span class="bn">System call = 2 mode switch; context switch = অন্য process</span><span class="en">System call = 2 mode switches; context switch = another process</span></b></div>
+      <div class="bg-accent"><i>⇄</i><b><span class="bn">DMA: block-এ একটি interrupt · 40% → 0.0488%</span><span class="en">DMA: one interrupt per block · 40% → 0.0488%</span></b></div>
+      <div class="bg-primary"><i>▥</i><b>T+C → max(C,T)+M → max(C,T) · 16 → 11 → 10</b></div>
+      <div class="bg-hot"><i>⌁</i><b><span class="bn">Spool printer-এর জন্য · EAT 20/19 ns · socket = IP + port</span><span class="en">Spool for printers · EAT 20/19 ns · socket = IP + port</span></b></div>
+    </div>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 39 CLOSE -->
+<section class="slide dark" data-t="Thanks">
+  <span class="blob" style="width:480px;height:480px;background:var(--accent);top:-170px;left:30%;opacity:.25"></span>
+  <div class="inner" style="align-items:center;text-align:center">
+    <div class="close-logo rv-s"><img data-logo alt=""></div>
+    <h2 style="margin-top:24px"><span class="bn words">কোনো প্রশ্ন? ধন্যবাদ!</span><span class="en words">Any questions? Thank you!</span></h2>
+    <p class="lead rv d4" style="margin:0 auto"><span class="bn">পরের ক্লাস: Microkernel বনাম monolithic kernel</span><span class="en">Next class: microkernel vs monolithic kernel</span></p>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>

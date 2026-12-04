@@ -1,0 +1,11 @@
+{
+  "title": "{{BRAND}} · Process State Diagram",
+  "lang": "en",
+  "id": "cp-os-pstate",
+  "transition": "fade",
+  "transitionPicker": true,
+  "mockN": 10,
+  "mockMin": 10,
+  "mockBn": "সময় ধরে চ্যালেঞ্জ",
+  "mockEn": "Timed challenge"
+}

@@ -1,0 +1,292 @@
+[
+ {
+  "id": "os-schedbasic-01",
+  "type": "mcq",
+  "level": 1,
+  "q": "Which module gives control of the CPU to the process selected by the short-term scheduler?",
+  "options": [
+   "Long-term scheduler",
+   "Dispatcher",
+   "Medium-term scheduler",
+   "Swapper"
+  ],
+  "answer": 1,
+  "explain": "The dispatcher switches context, switches to user mode and jumps to the proper location. The scheduler only chooses."
+ },
+ {
+  "id": "os-schedbasic-02",
+  "type": "mcq",
+  "level": 1,
+  "q": "The time taken by the dispatcher to stop one process and start another is called:",
+  "options": [
+   "Turnaround time",
+   "Response time",
+   "Dispatch latency",
+   "Seek time"
+  ],
+  "answer": 2,
+  "explain": "Definition of dispatch latency (Silberschatz)."
+ },
+ {
+  "id": "os-schedbasic-03",
+  "type": "mcq",
+  "level": 1,
+  "q": "Which criterion should be **maximised**?",
+  "options": [
+   "Waiting time",
+   "Turnaround time",
+   "Throughput",
+   "Response time"
+  ],
+  "answer": 2,
+  "explain": "Maximise CPU utilisation and throughput; minimise turnaround, waiting and response time."
+ },
+ {
+  "id": "os-schedbasic-04",
+  "type": "mcq",
+  "level": 1,
+  "q": "Turnaround time is:",
+  "options": [
+   "CT − BT",
+   "CT − AT",
+   "TAT − BT",
+   "First run − AT"
+  ],
+  "answer": 1,
+  "explain": "TAT = completion − arrival. CT − BT is a common wrong formula for waiting time (it forgets AT); TAT − BT is waiting time; first run − AT is response time."
+ },
+ {
+  "id": "os-schedbasic-05",
+  "type": "mcq",
+  "level": 2,
+  "q": "Scheduling that takes place **only** when a process switches from running to waiting or terminates is:",
+  "options": [
+   "Preemptive",
+   "Non-preemptive",
+   "Round robin",
+   "Real-time"
+  ],
+  "answer": 1,
+  "explain": "Cases 1 and 4 only → non-preemptive (cooperative). If decisions also occur at interrupts (running → ready) or wake-ups (waiting → ready) it is preemptive."
+ },
+ {
+  "id": "os-schedbasic-06",
+  "type": "mcq",
+  "level": 2,
+  "q": "Which of the following is **not** a function of the dispatcher?",
+  "options": [
+   "Switching context",
+   "Switching to user mode",
+   "Jumping to the proper location in the user program",
+   "Selecting which process should run next"
+  ],
+  "answer": 3,
+  "explain": "Selection is the job of the short-term scheduler; the dispatcher implements the decision."
+ },
+ {
+  "id": "os-schedbasic-07",
+  "type": "mcq",
+  "level": 2,
+  "q": "A CPU scheduling algorithm can directly affect only:",
+  "options": [
+   "Burst time",
+   "I/O time",
+   "Waiting time in the ready queue",
+   "Program size"
+  ],
+  "answer": 2,
+  "explain": "Execution and I/O times are fixed by the program; the algorithm only changes how long a process waits in the ready queue."
+ },
+ {
+  "id": "os-schedbasic-08",
+  "type": "mcq",
+  "level": 2,
+  "q": "Which hardware feature is **required** for preemptive (time-sliced) scheduling?",
+  "options": [
+   "DMA controller",
+   "Timer interrupt",
+   "Cache memory",
+   "MMU with TLB"
+  ],
+  "answer": 1,
+  "explain": "Without a timer interrupt the OS cannot regain the CPU from a running process that never blocks."
+ },
+ {
+  "id": "os-schedbasic-09",
+  "type": "mcq",
+  "level": 3,
+  "q": "Four processes complete in 25 ms; the CPU executes user code for 22 ms and spends 3 ms in dispatching. CPU utilisation and throughput are:",
+  "options": [
+   "100%, 4/22 per ms",
+   "88%, 0.16 per ms",
+   "88%, 0.18 per ms",
+   "12%, 0.16 per ms"
+  ],
+  "answer": 1,
+  "explain": "Utilisation = 22/25 = **88%**; throughput = 4/25 = **0.16** processes/ms. Dividing by 22 (burst sum) is the trap."
+ },
+ {
+  "id": "os-schedbasic-10",
+  "type": "mcq",
+  "level": 3,
+  "q": "For any **non-preemptive** algorithm, which equality always holds for each process?",
+  "options": [
+   "TAT = WT",
+   "RT = WT",
+   "RT = TAT",
+   "CT = BT"
+  ],
+  "answer": 1,
+  "explain": "A process waits only once, before its single run, so the first response comes after exactly its waiting time. Under preemption RT ≤ WT."
+ },
+ {
+  "id": "os-schedbasic-11",
+  "type": "truefalse",
+  "level": 1,
+  "q": "The dispatcher should be as fast as possible because it is invoked during every process switch.",
+  "answer": true,
+  "explain": "Every switch pays the dispatch latency, so it is pure overhead to minimise."
+ },
+ {
+  "id": "os-schedbasic-12",
+  "type": "truefalse",
+  "level": 1,
+  "q": "FCFS is a preemptive scheduling algorithm.",
+  "answer": false,
+  "explain": "FCFS is non-preemptive: a process keeps the CPU until it blocks or ends."
+ },
+ {
+  "id": "os-schedbasic-13",
+  "type": "truefalse",
+  "level": 2,
+  "q": "Time during which the CPU is idle because no process has arrived is counted as waiting time for the next arriving process.",
+  "answer": false,
+  "explain": "Waiting time is time spent in the ready queue after arrival. Idle time lowers CPU utilisation but is nobody's waiting time."
+ },
+ {
+  "id": "os-schedbasic-14",
+  "type": "truefalse",
+  "level": 2,
+  "q": "Preemptive scheduling can cause race conditions when processes share data.",
+  "answer": true,
+  "explain": "A process can be preempted in the middle of updating shared data, letting another process see an inconsistent state."
+ },
+ {
+  "id": "os-schedbasic-15",
+  "type": "truefalse",
+  "level": 3,
+  "q": "A preemptive CPU scheduler implies that the kernel itself is preemptive.",
+  "answer": false,
+  "explain": "Older UNIX kernels scheduled user processes preemptively but did not preempt kernel code until a system call finished or blocked. Linux became a preemptive kernel in 2.6."
+ },
+ {
+  "id": "os-schedbasic-16",
+  "type": "short",
+  "level": 1,
+  "q": "List the four circumstances in which CPU-scheduling decisions may take place, and say which make scheduling non-preemptive.",
+  "answer": "1. Running → waiting (I/O request, wait()).\n2. Running → ready (interrupt, quantum expiry).\n3. Waiting → ready (I/O completion).\n4. Process terminates.\n\nIf scheduling occurs **only in 1 and 4**, it is **non-preemptive**; otherwise it is preemptive.",
+  "explain": "Cases 1 and 4 force a choice; 2 and 3 offer one."
+ },
+ {
+  "id": "os-schedbasic-17",
+  "type": "short",
+  "level": 2,
+  "q": "Differentiate between the CPU scheduler and the dispatcher.",
+  "answer": "| | Scheduler | Dispatcher |\n|---|---|---|\n| Role | decides which ready process runs next | gives the CPU to that process |\n| Nature | policy (FCFS, SJF, RR…) | mechanism: context switch, user mode, jump |\n| Cost measure | algorithm time | dispatch latency |",
+  "explain": "\"Chooses vs hands over\" is the key distinction."
+ },
+ {
+  "id": "os-schedbasic-18",
+  "type": "short",
+  "level": 2,
+  "q": "Define turnaround time, waiting time and response time and give their formulas.",
+  "answer": "- **Turnaround time:** from arrival to completion. TAT = CT − AT.\n- **Waiting time:** total time in the ready queue. WT = TAT − BT (CPU-only processes).\n- **Response time:** from arrival to the first time the process gets the CPU (first response). RT = ST − AT.",
+  "explain": "Response time is about the first response, not the completion of output."
+ },
+ {
+  "id": "os-schedbasic-19",
+  "type": "numerical",
+  "level": 2,
+  "marks": 5,
+  "q": "Using FCFS, find CT, TAT, WT for each process, the averages, throughput and CPU utilisation.\n\n| Process | AT | BT |\n|---|---|---|\n| P1 | 0 | 5 |\n| P2 | 1 | 3 |\n| P3 | 2 | 8 |\n| P4 | 3 | 6 |",
+  "answer": "Gantt: `| P1 0–5 | P2 5–8 | P3 8–16 | P4 16–22 |`\n\n| P | CT | TAT | WT |\n|---|---|---|---|\n| P1 | 5 | 5 | 0 |\n| P2 | 8 | 7 | 4 |\n| P3 | 16 | 14 | 6 |\n| P4 | 22 | 19 | 13 |\n\nAvg TAT = 45/4 = **11.25**; avg WT = 23/4 = **5.75** (check: 45 − 22 = 23 ✓).\nThroughput = 4/22 ≈ **0.1818** per unit; utilisation **100%** (no idle time).",
+  "explain": "Marks: Gantt 1, table 2, averages 1, throughput/utilisation 1."
+ },
+ {
+  "id": "os-schedbasic-20",
+  "type": "numerical",
+  "level": 3,
+  "marks": 6,
+  "q": "For the processes below, draw the SRTF (preemptive SJF) Gantt chart and find average TAT, WT and RT.\n\n| Process | AT | BT |\n|---|---|---|\n| P1 | 0 | 7 |\n| P2 | 2 | 4 |\n| P3 | 4 | 1 |\n| P4 | 5 | 4 |",
+  "answer": "Gantt: `| P1 0–2 | P2 2–4 | P3 4–5 | P2 5–7 | P4 7–11 | P1 11–16 |`\n\n| P | CT | TAT | WT | RT |\n|---|---|---|---|---|\n| P1 | 16 | 16 | 9 | 0 |\n| P2 | 7 | 5 | 1 | 0 |\n| P3 | 5 | 1 | 0 | 0 |\n| P4 | 11 | 6 | 2 | 2 |\n\nAvg TAT = 28/4 = **7**; avg WT = 12/4 = **3**; avg RT = 2/4 = **0.5**. Check: ΣTAT − ΣBT = 28 − 16 = 12 ✓.",
+  "explain": "At t = 2 P2 (4) beats P1's remaining 5; at t = 4 P3 (1) beats P2's remaining 2; at t = 5 P2 (2) beats P4 (4) and P1 (5). RT < WT shows the effect of preemption."
+ },
+ {
+  "id": "os-schedbasic-21",
+  "type": "numerical",
+  "level": 2,
+  "marks": 4,
+  "q": "FCFS with idle time: P1 (AT 2, BT 3), P2 (AT 3, BT 2), P3 (AT 10, BT 4). Measuring from t = 0, find average TAT, average WT, CPU utilisation and throughput.",
+  "answer": "Gantt: `| idle 0–2 | P1 2–5 | P2 5–7 | idle 7–10 | P3 10–14 |`\n\n| P | CT | TAT | WT |\n|---|---|---|---|\n| P1 | 5 | 3 | 0 |\n| P2 | 7 | 4 | 2 |\n| P3 | 14 | 4 | 0 |\n\nAvg TAT = 11/3 ≈ **3.67**; avg WT = 2/3 ≈ **0.67**.\nBusy = 9 of 14 → utilisation **64.29%**; throughput = 3/14 ≈ **0.2143** per unit.",
+  "explain": "Idle gaps are not waiting time. If the question measures from the first arrival (t = 2), utilisation is 9/12 = 75%; state your assumption."
+ },
+ {
+  "id": "os-schedbasic-22",
+  "type": "numerical",
+  "level": 3,
+  "marks": 4,
+  "q": "Three processes arrive at time 0 in the order P1 (BT 6), P2 (BT 4), P3 (BT 2). FCFS is used and each switch from one process to another costs 1 unit of dispatch latency (none before the first). Find average WT, average TAT and CPU utilisation.",
+  "answer": "Gantt: `| P1 0–6 | d 6–7 | P2 7–11 | d 11–12 | P3 12–14 |`\n\n| P | CT | TAT | WT |\n|---|---|---|---|\n| P1 | 6 | 6 | 0 |\n| P2 | 11 | 11 | 7 |\n| P3 | 14 | 14 | 12 |\n\nAvg WT = 19/3 ≈ **6.33**; avg TAT = 31/3 ≈ **10.33**; utilisation = 12/14 = **85.71%**.",
+  "explain": "The 2 units of dispatch latency raise waiting time and lower utilisation from 100% to 85.71%."
+ },
+ {
+  "id": "os-schedbasic-23",
+  "type": "written",
+  "level": 2,
+  "marks": 10,
+  "q": "Explain preemptive and non-preemptive scheduling with the four scheduling decision points. What is a dispatcher and dispatch latency? List the scheduling criteria with their optimisation goals.",
+  "answer": "**Decision points:** (1) running → waiting, (2) running → ready, (3) waiting → ready, (4) termination. Scheduling only at 1 and 4 is **non-preemptive**: a process keeps the CPU until it blocks or exits (FCFS, non-preemptive SJF). Scheduling also at 2 and 3 is **preemptive**: the OS can take the CPU on a timer interrupt or when a more deserving process becomes ready (RR, SRTF); it needs a timer, improves response, but causes more switches and risks race conditions on shared data.\n\n**Dispatcher:** module that gives the CPU to the selected process: switches context, switches to user mode, jumps to the proper location. **Dispatch latency:** time to stop one process and start another; it must be small because it occurs on every switch.\n\n~~~text\n| P0 runs | save P0 | scheduler picks P1 | load P1, user mode, jump | P1 runs |\n          |<--------------- dispatch latency ---------------->|\n~~~\n\n**Criteria:** maximise CPU utilisation and throughput; minimise turnaround time (CT − AT), waiting time (TAT − BT) and response time (first run − AT).",
+  "explain": "Marks: decision points 2, preemptive vs non-preemptive 3, dispatcher/latency 3, criteria 2."
+ },
+ {
+  "id": "os-schedbasic-24",
+  "type": "written",
+  "level": 3,
+  "marks": 10,
+  "q": "\"Response time, waiting time and turnaround time are the same thing measured differently.\" Critically evaluate this statement with definitions, formulas and a numerical example in which they differ.",
+  "answer": "The statement is **false**. They measure different intervals:\n\n- **TAT = CT − AT**: whole stay in the system.\n- **WT = TAT − BT**: time in the ready queue only.\n- **RT = ST − AT**: time until the first CPU allocation.\n\nRelationships: WT ≤ TAT; RT ≤ WT; RT = WT only for non-preemptive scheduling.\n\n**Example (SRTF):** P1 (AT 0, BT 5), P2 (AT 1, BT 3), P3 (AT 2, BT 8), P4 (AT 3, BT 6). Gantt `| P1 0–1 | P2 1–4 | P1 4–8 | P4 8–14 | P3 14–22 |`.\n\nFor P1: CT = 8 → **TAT = 8**, **WT = 8 − 5 = 3**, **RT = 0 − 0 = 0**. Three different values.\n\nAverages for this set: TAT 10.5, WT 5, RT 4.25, while FCFS gives 11.25, 5.75, 5.75 (RT = WT there because FCFS is non-preemptive).\n\nInteractive systems care most about response time, batch systems about turnaround and throughput.",
+  "explain": "High marks need the inequality RT ≤ WT ≤ TAT, a preemptive example where all three differ, and the link to system type."
+ },
+ {
+  "id": "os-schedbasic-25",
+  "type": "viva",
+  "level": 1,
+  "q": "What are the three functions of the dispatcher?",
+  "answer": "Switching context, switching to user mode, and jumping to the proper location in the user program to restart it.",
+  "explain": "All three are expected; \"context switch\" alone is incomplete."
+ },
+ {
+  "id": "os-schedbasic-26",
+  "type": "viva",
+  "level": 2,
+  "q": "Which scheduling criteria matter most for batch, interactive and real-time systems?",
+  "answer": "Batch: throughput, turnaround time, CPU utilisation. Interactive: response time (and its predictability), proportionality. Real-time: meeting deadlines and predictability.",
+  "explain": "Tanenbaum's classification; one or two per system is enough."
+ },
+ {
+  "id": "os-schedbasic-27",
+  "type": "viva",
+  "level": 2,
+  "q": "Why do we compare algorithms mainly by waiting time?",
+  "answer": "Because the algorithm cannot change a process's CPU burst or I/O time; it only changes how long the process waits in the ready queue. Waiting time isolates the effect of the scheduling policy.",
+  "explain": "Shows understanding of what the scheduler controls."
+ },
+ {
+  "id": "os-schedbasic-28",
+  "type": "demo",
+  "level": 2,
+  "q": "Demo class (5 minutes): teach the scheduling criteria and the formulas TAT, WT, RT.",
+  "answer": "**Plan:**\n\n1. **Hook (30 s):** a single ticket counter; ask what \"good service\" means: short queue, quick first reply, many customers served.\n2. **Map (1 min):** utilisation (counter busy), throughput (customers per hour), turnaround, waiting, response; mark max/min.\n3. **Formulas (1 min):** write TAT = CT − AT, WT = TAT − BT, RT = ST − AT on the board.\n4. **Mini-example (2 min):** FCFS P1 (0,4), P2 (1,3), P3 (2,1): Gantt 0–4–7–8; students fill CT 4, 7, 8, TAT 4, 6, 6, WT 0, 3, 5; averages 5.33 and 2.67.\n5. **Check (30 s):** ΣTAT − ΣBT = 16 − 8 = 8 = ΣWT ✓.",
+  "explain": "Assessors look for an analogy, formulas on the board, students computing, and a self-check within 5 minutes."
+ }
+]

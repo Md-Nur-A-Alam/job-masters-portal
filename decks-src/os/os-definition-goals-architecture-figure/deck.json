@@ -1,0 +1,11 @@
+{
+  "title": "{{BRAND}} · OS Definition, Goals & Architecture",
+  "lang": "en",
+  "id": "cp-os-intro",
+  "transition": "fade",
+  "transitionPicker": true,
+  "mockN": 9,
+  "mockMin": 12,
+  "mockBn": "সময় ধরে চ্যালেঞ্জ",
+  "mockEn": "Timed challenge"
+}

@@ -1,0 +1,180 @@
+[
+  {
+    "id": "os-kernel-01", "type": "mcq", "level": 1,
+    "q": "In Silberschatz's convention, the mode bit value for **kernel mode** is:",
+    "options": ["0", "1", "2", "3"],
+    "answer": 0,
+    "explain": "Mode bit **0 = kernel (monitor/supervisor) mode**, **1 = user mode**. 3 is a distractor from x86 ring 3 (user)."
+  },
+  {
+    "id": "os-kernel-02", "type": "mcq", "level": 1,
+    "q": "Which of the following instructions should **not** be privileged?",
+    "options": ["Set value of the timer", "Turn off interrupts", "Issue a trap (system call) instruction", "Access an I/O device directly"],
+    "answer": 2,
+    "explain": "The trap/system-call instruction must be usable in user mode; it is the only legal door into the kernel. The others could let a user program take over the machine."
+  },
+  {
+    "id": "os-kernel-03", "type": "mcq", "level": 1,
+    "q": "DMA (Direct Memory Access) is mainly used to:",
+    "options": ["Increase the size of main memory", "Transfer blocks of data between I/O devices and memory without CPU copying each byte", "Allow user programs to access kernel memory", "Replace the cache"],
+    "answer": 1,
+    "explain": "The DMA controller moves whole blocks and interrupts the CPU once per block, freeing the CPU from per-byte work."
+  },
+  {
+    "id": "os-kernel-04", "type": "mcq", "level": 2,
+    "q": "The DMA controller occasionally takes the memory bus from the CPU for a cycle. This is called:",
+    "options": ["Polling", "Spooling", "Cycle stealing", "Thrashing"],
+    "answer": 2,
+    "explain": "**Cycle stealing**: the CPU is delayed for a bus cycle but is not interrupted. Polling is programmed I/O; spooling is a disk queue."
+  },
+  {
+    "id": "os-kernel-05", "type": "mcq", "level": 2,
+    "q": "Which technique holds output for a printer on disk so that several programs can \"print\" at once while the printer handles one job at a time?",
+    "options": ["Caching", "Spooling", "Double buffering", "Paging"],
+    "answer": 1,
+    "explain": "Spooling (Simultaneous Peripheral Operations On-Line) queues whole jobs for a device that cannot interleave streams."
+  },
+  {
+    "id": "os-kernel-06", "type": "mcq", "level": 2,
+    "q": "A **socket** is best defined as:",
+    "options": ["A port number only", "An endpoint for communication identified by an IP address and a port number", "A hardware network card", "A type of pipe that works only on one machine"],
+    "answer": 1,
+    "explain": "Socket = IP address + port (e.g. 161.25.19.8:1625). Saying \"a port\" alone is the common half-answer; UNIX-domain sockets are a special local case."
+  },
+  {
+    "id": "os-kernel-07", "type": "mcq", "level": 2,
+    "q": "The key difference between a **buffer** and a **cache** is that a buffer:",
+    "options": ["Is always faster than a cache", "May hold the only existing copy of a data item, while a cache holds a copy of data stored elsewhere", "Is used only by the CPU", "Is stored on disk while a cache is in RAM"],
+    "answer": 1,
+    "explain": "Silberschatz's distinction: buffer = data in transit (possibly the only copy); cache = an extra fast copy."
+  },
+  {
+    "id": "os-kernel-08", "type": "mcq", "level": 3,
+    "q": "With T = input time per block, C = compute time per block and M = move time, the steady-state time per block with **single buffering** is:",
+    "options": ["T + C", "max(C, T)", "max(C, T) + M", "T + C + M"],
+    "answer": 2,
+    "explain": "Single buffer overlaps input of the next block with computation, plus the move M. No buffer = T + C; double buffer = max(C, T)."
+  },
+  {
+    "id": "os-kernel-09", "type": "mcq", "level": 3,
+    "q": "A process executes `getpid()` and continues running. What happened?",
+    "options": ["A context switch but no mode switch", "Two mode switches but no context switch", "Neither a mode switch nor a context switch", "A context switch and a page fault"],
+    "answer": 1,
+    "explain": "A system call goes user→kernel→user (two mode switches). The same process keeps running, so no context switch is needed."
+  },
+  {
+    "id": "os-kernel-10", "type": "mcq", "level": 2,
+    "q": "Which socket type provides a reliable, connection-oriented byte stream?",
+    "options": ["SOCK_DGRAM", "SOCK_STREAM", "SOCK_RAW", "SOCK_SEQ_UDP"],
+    "answer": 1,
+    "explain": "SOCK_STREAM uses TCP. SOCK_DGRAM is UDP (connectionless); SOCK_RAW bypasses transport protocols; the last option does not exist."
+  },
+  {
+    "id": "os-kernel-11", "type": "truefalse", "level": 1,
+    "q": "When an interrupt or system call occurs, the hardware switches from user mode to kernel mode.",
+    "answer": true,
+    "explain": "The hardware sets the mode bit to 0 and jumps to the kernel-defined handler address."
+  },
+  {
+    "id": "os-kernel-12", "type": "truefalse", "level": 2,
+    "q": "Every mode switch is also a context switch.",
+    "answer": false,
+    "explain": "A mode switch only changes privilege level; a context switch changes the running process. A system call that does not block causes no context switch."
+  },
+  {
+    "id": "os-kernel-13", "type": "truefalse", "level": 2,
+    "q": "In DMA transfer the CPU takes no part at all.",
+    "answer": false,
+    "explain": "The CPU (kernel driver) programs the controller with address, count and direction, handles the completion interrupt, and may lose bus cycles to cycle stealing."
+  },
+  {
+    "id": "os-kernel-14", "type": "truefalse", "level": 2,
+    "q": "Loading a value into the timer should be a privileged instruction.",
+    "answer": true,
+    "explain": "Otherwise a user program could disable or extend the timer and keep the CPU forever, defeating preemption."
+  },
+  {
+    "id": "os-kernel-15", "type": "short", "level": 1, "marks": 2,
+    "q": "Define the kernel. Name four of its responsibilities.",
+    "answer": "The kernel is the core of the OS that is loaded at boot, stays resident in memory and runs in privileged kernel mode; it is the only software with direct access to the hardware.\n\nResponsibilities: process/CPU management, memory management, device management (drivers, interrupts, DMA), file-system support, IPC and networking, protection.",
+    "explain": "Must mention **resident** and **privileged mode**; any four responsibilities earn the second mark."
+  },
+  {
+    "id": "os-kernel-16", "type": "short", "level": 2, "marks": 3,
+    "q": "Why does the kernel buffer data? Give the three reasons.",
+    "answer": "1. **Speed mismatch** between producer and consumer (slow device, fast disk or vice versa).\n2. **Transfer-size mismatch** between devices (packets fragmented and reassembled into messages).\n3. **Copy semantics**: the kernel copies the application's data at `write()` time so later changes to the application buffer do not alter what is written.",
+    "explain": "Silberschatz's three reasons. Copy semantics is the one most students forget."
+  },
+  {
+    "id": "os-kernel-17", "type": "short", "level": 2, "marks": 3,
+    "q": "Write the sequence of socket system calls used by a TCP server and a TCP client.",
+    "answer": "**Server:** `socket()` → `bind()` → `listen()` → `accept()` (blocks) → `read()/recv()` and `write()/send()` → `close()`.\n\n**Client:** `socket()` → `connect()` → `write()/send()` and `read()/recv()` → `close()`.\n\nThe TCP three-way handshake happens between `connect()` and `accept()`.",
+    "explain": "Common error: putting `bind()`/`listen()` on the client, or `connect()` on the server."
+  },
+  {
+    "id": "os-kernel-18", "type": "written", "level": 2, "marks": 10,
+    "q": "Explain dual-mode operation. What is the mode bit? List privileged instructions and explain how the CPU switches between modes. Why is a timer needed?",
+    "answer": "**Dual-mode operation:** the hardware supports at least two modes so the OS can protect itself and users from faulty programs. **Kernel mode** can execute every instruction and access all memory; **user mode** can run only non-privileged instructions in its own address space.\n\n**Mode bit:** a hardware bit showing the current mode: **0 = kernel, 1 = user**.\n\n**Privileged instructions:** set timer, I/O instructions, enable/disable interrupts, load base/limit or page-table registers, halt, switch to kernel mode. Executing one in user mode causes a trap to the OS.\n\n**Switching:**\n```text\nUSER (1) --interrupt / trap / system call / exception--> KERNEL (0)\n         <---------- return-from-trap (iret) -----------\n```\nUser→kernel happens only through controlled entries; the hardware sets the bit and jumps to a kernel-chosen handler. The kernel returns with a privileged instruction that sets the bit to 1.\n\n**Timer:** before giving the CPU to a user program, the kernel sets a timer; when it expires an interrupt returns control to the kernel, so no program can loop forever and monopolise the CPU. Loading the timer is privileged.",
+    "explain": "Marks: definition 2, mode bit 1, privileged list 2, switching with figure 3, timer 2. Reversing the bit values costs a mark."
+  },
+  {
+    "id": "os-kernel-19", "type": "written", "level": 3, "marks": 10,
+    "q": "Compare programmed I/O, interrupt-driven I/O and DMA. Describe the steps of a DMA transfer with a figure and explain why high-speed devices need DMA.",
+    "answer": "| | Programmed I/O | Interrupt-driven | DMA |\n|---|---|---|---|\n| Data mover | CPU | CPU | DMA controller |\n| CPU waits? | Busy-waits | No | No |\n| Interrupts | None | Per byte/word | Per block |\n| Best for | Very simple devices | Slow devices (keyboard) | Fast block devices (disk, NIC) |\n\n**DMA steps:** (1) the driver writes memory address, byte count and direction into the DMA controller; (2) the CPU resumes other work; (3) the controller moves the block between device and memory, stealing bus cycles; (4) at count = 0 it raises one interrupt; the handler wakes the waiting process.\n\n```text\nCPU --(addr,count,dir)--> DMA ctrl <--> device\n  ^                          |\n  +------ interrupt ---------+\n memory <==== block via bus ==== DMA ctrl\n```\n\n**Why needed:** interrupt cost grows with bytes. At 2 MB/s with 2 µs per byte-interrupt the CPU would need 4 s of work per second, which is impossible; DMA needs only one interrupt per block.",
+    "explain": "Table 4 marks, steps + figure 4 marks, quantitative justification 2 marks."
+  },
+  {
+    "id": "os-kernel-20", "type": "numerical", "level": 2, "marks": 4,
+    "q": "A device transfers 50,000 bytes/s. (a) With interrupt-driven I/O, each byte causes an interrupt costing 10 µs of CPU. What fraction of the CPU is used? (b) With DMA, 1,024-byte blocks and 25 µs of CPU per block, what fraction is used?",
+    "answer": "(a) 50,000 × 10 µs = 0.5 s per second → **50%** of the CPU.\n\n(b) Blocks/s = 50,000 / 1,024 = 48.828; CPU time = 48.828 × 25 µs = 1,220.7 µs per second → **0.122%** of the CPU.",
+    "explain": "Interrupt cost scales with bytes, DMA cost with blocks. Do not forget to divide by the block size."
+  },
+  {
+    "id": "os-kernel-21", "type": "numerical", "level": 2, "marks": 4,
+    "q": "A process reads 50 blocks. Input time per block T = 20 ms, computation per block C = 12 ms, move time M = 2 ms. Find total time with no buffering, single buffering and double buffering (steady-state formulas).",
+    "answer": "| Scheme | Per block | 50 blocks |\n|---|---|---|\n| None: T + C | 32 ms | **1,600 ms** |\n| Single: max(C,T) + M | 22 ms | **1,100 ms** |\n| Double: max(C,T) | 20 ms | **1,000 ms** |\n\nC < T, so the process is I/O bound; double buffering reaches the device speed.",
+    "explain": "Use Stallings' per-block formulas; mention I/O bound vs compute bound for the last mark."
+  },
+  {
+    "id": "os-kernel-22", "type": "numerical", "level": 2, "marks": 3,
+    "q": "Cache access time 10 ns, memory access time 100 ns. (a) Find EAT for hit ratio 0.9 under the sequential model. (b) What hit ratio gives EAT = 15 ns (sequential)?",
+    "answer": "(a) EAT = 0.9 × 10 + 0.1 × (10 + 100) = 9 + 11 = **20 ns**. (Parallel model would give 0.9 × 10 + 0.1 × 100 = 19 ns.)\n\n(b) Sequential EAT = 10 + (1 − h) × 100 = 15 → 1 − h = 0.05 → **h = 0.95**.",
+    "explain": "Always state the model. In the sequential model a miss costs cache + memory time."
+  },
+  {
+    "id": "os-kernel-23", "type": "numerical", "level": 3, "marks": 2,
+    "q": "Each byte-interrupt costs 4 µs of CPU. If at most 10% of the CPU may be spent on one device, what is the maximum data rate interrupt-driven I/O can support?",
+    "answer": "0.10 s of CPU per second / 4 µs per byte = **25,000 bytes/s**.",
+    "explain": "Rearrange rate × overhead ≤ budget. Anything faster should use DMA."
+  },
+  {
+    "id": "os-kernel-24", "type": "output", "level": 2, "marks": 2,
+    "q": "A program calls `open()`, then `read()` twice, then `write()` once, then `close()`, and none of the calls blocks. How many mode switches and how many context switches does this cause (ignoring timer interrupts)?",
+    "answer": "5 system calls × 2 = **10 mode switches**; **0 context switches**, because the same process continues after each call.",
+    "explain": "Each system call is a user→kernel and kernel→user pair. Context switches happen only if a call blocks or the scheduler preempts the process."
+  },
+  {
+    "id": "os-kernel-25", "type": "viva", "level": 1,
+    "q": "Why can't a user program execute I/O instructions directly?",
+    "answer": "I/O instructions are privileged. If user programs could issue them they could read other users' files, corrupt the disk or hang a device. They must ask the kernel through system calls, which checks permissions first.",
+    "explain": "Link to protection and dual mode."
+  },
+  {
+    "id": "os-kernel-26", "type": "viva", "level": 2,
+    "q": "Why must the kernel, not the application, program the DMA controller?",
+    "answer": "DMA uses physical memory addresses and writes memory without going through the CPU's protection checks. A user program that could program DMA could overwrite the kernel or other processes. Only the kernel knows the correct physical frames and can pin them.",
+    "explain": "Shows you understand that DMA bypasses the MMU (unless an IOMMU is present)."
+  },
+  {
+    "id": "os-kernel-27", "type": "viva", "level": 3,
+    "q": "x86 has four rings but Linux and Windows use only two. Why?",
+    "answer": "Portability and simplicity: many architectures provide only two privilege levels, so the OS is designed around kernel/user only (ring 0 and ring 3). Rings 1 and 2 were also slower and less supported; hypervisors now use separate hardware virtualisation modes instead.",
+    "explain": "Good answers mention portability across CPUs."
+  },
+  {
+    "id": "os-kernel-28", "type": "demo", "level": 2,
+    "q": "**Teaching demo (5 min):** explain kernel mode vs user mode to a second-year class.",
+    "answer": "1. **Hook (30 s):** \"Why can't a game you download delete Windows?\"\n2. **Analogy (1 min):** bank: customers (user mode) fill forms at the counter; only staff (kernel) enter the vault. The counter window is the system call.\n3. **Board (2 min):** draw two boxes, USER (bit 1) and KERNEL (bit 0); arrows: interrupt/trap/syscall up, return-from-trap down. List 3 privileged instructions.\n4. **Trace (1 min):** `read()` → trap → kernel → return: two mode switches.\n5. **Check (30 s):** \"Should the syscall instruction be privileged?\" (No.)",
+    "explain": "Assessed on clarity, a correct analogy, a correct figure with bit values, and an interactive check."
+  }
+]

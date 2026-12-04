@@ -1,0 +1,279 @@
+[
+  {
+    "id": "os-sync-01",
+    "type": "mcq",
+    "level": 1,
+    "q": "A situation where several processes access and manipulate shared data concurrently and the outcome depends on the order of access is called:",
+    "options": [
+      "Deadlock",
+      "Starvation",
+      "Race condition",
+      "Convoy effect"
+    ],
+    "answer": 2,
+    "explain": "That is the textbook definition of a race condition. Deadlock is no progress; starvation is indefinite waiting."
+  },
+  {
+    "id": "os-sync-02",
+    "type": "mcq",
+    "level": 1,
+    "q": "A process that can affect or be affected by other processes executing in the system is a/an:",
+    "options": [
+      "Independent process",
+      "Cooperating process",
+      "Zombie process",
+      "Orphan process"
+    ],
+    "answer": 1,
+    "explain": "Cooperating processes share data (or communicate); independent processes do not and are deterministic."
+  },
+  {
+    "id": "os-sync-03",
+    "type": "mcq",
+    "level": 1,
+    "q": "Which is **not** a reason for allowing process cooperation (Silberschatz)?",
+    "options": [
+      "Information sharing",
+      "Computation speed-up",
+      "Modularity",
+      "Deadlock prevention"
+    ],
+    "answer": 3,
+    "explain": "The four reasons are information sharing, computation speed-up, modularity and convenience. Cooperation actually creates the risk of deadlock."
+  },
+  {
+    "id": "os-sync-04",
+    "type": "mcq",
+    "level": 2,
+    "q": "Shared counter = 5. A producer executes `counter++` and a consumer `counter--` concurrently (each compiled to LOAD, operate, STORE). Which set contains **all** possible final values?",
+    "options": [
+      "{5}",
+      "{4, 6}",
+      "{4, 5, 6}",
+      "{3, 4, 5, 6, 7}"
+    ],
+    "answer": 2,
+    "explain": "Enumerating all 20 interleavings: 4 (9 ways), 5 (2 ways, the serial orders), 6 (9 ways)."
+  },
+  {
+    "id": "os-sync-05",
+    "type": "mcq",
+    "level": 2,
+    "q": "x = 0 initially. Thread T1 executes `x = x + 1` and T2 executes `x = x + 2` concurrently (non-atomic). Possible final values of x are:",
+    "options": [
+      "{3}",
+      "{1, 3}",
+      "{2, 3}",
+      "{1, 2, 3}"
+    ],
+    "answer": 3,
+    "explain": "3 if serial; 1 if both load 0 and T1 stores last; 2 if both load 0 and T2 stores last."
+  },
+  {
+    "id": "os-sync-06",
+    "type": "mcq",
+    "level": 3,
+    "q": "Two threads each execute `x++` **n** times (n ≥ 2) on a shared x = 0, with no synchronisation. The **minimum** possible final value is:",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "n"
+    ],
+    "answer": 2,
+    "explain": "A schedule with stale reads at the start and end of each thread can lose all but two updates. Brute force for n = 2, 3, 4 gives outcomes 2..2n. \"n\" is the common wrong answer."
+  },
+  {
+    "id": "os-sync-07",
+    "type": "mcq",
+    "level": 2,
+    "q": "The `test_and_set` instruction:",
+    "options": [
+      "Atomically returns the old value of a word and sets it to true",
+      "Sets a word to false and returns true",
+      "Compares two registers",
+      "Disables interrupts"
+    ],
+    "answer": 0,
+    "explain": "Read-old-value and set-true happen as one indivisible operation; this closes the gap between test and set."
+  },
+  {
+    "id": "os-sync-08",
+    "type": "mcq",
+    "level": 2,
+    "q": "`compare_and_swap(*v, expected, new)` returns:",
+    "options": [
+      "The new value always",
+      "true if the swap happened",
+      "The original value of *v, whether or not it was swapped",
+      "expected"
+    ],
+    "answer": 2,
+    "explain": "CAS always returns the original value; the caller compares it with `expected` to know whether it succeeded."
+  },
+  {
+    "id": "os-sync-09",
+    "type": "mcq",
+    "level": 3,
+    "q": "A simple spinlock built with test_and_set satisfies which critical-section requirements?",
+    "options": [
+      "All three",
+      "Mutual exclusion and progress, but not bounded waiting",
+      "Only bounded waiting",
+      "Progress and bounded waiting, but not mutual exclusion"
+    ],
+    "answer": 1,
+    "explain": "Whoever wins the atomic instruction enters, so ME and progress hold; but an unlucky process can keep losing, so waiting is not bounded. A waiting[] array fixes this."
+  },
+  {
+    "id": "os-sync-10",
+    "type": "truefalse",
+    "level": 1,
+    "q": "The C statement `counter++` is always executed atomically by the CPU.",
+    "answer": false,
+    "explain": "It compiles to LOAD, ADD, STORE; a context switch (or another core) can intervene between them."
+  },
+  {
+    "id": "os-sync-11",
+    "type": "truefalse",
+    "level": 2,
+    "q": "Disabling interrupts is an adequate solution to the critical-section problem on a multiprocessor.",
+    "answer": false,
+    "explain": "Other CPUs keep running; disabling interrupts everywhere is slow, and giving user code this power is unsafe."
+  },
+  {
+    "id": "os-sync-12",
+    "type": "truefalse",
+    "level": 2,
+    "q": "Declaring a C variable `volatile` makes `x++` on it atomic.",
+    "answer": false,
+    "explain": "`volatile` only forces memory reads/writes instead of register caching; the read-modify-write is still three separate steps. Use `_Atomic`/`atomic_fetch_add` or a lock."
+  },
+  {
+    "id": "os-sync-13",
+    "type": "truefalse",
+    "level": 1,
+    "q": "An independent process always produces the same output for the same input.",
+    "answer": true,
+    "explain": "Its state is not shared with others, so its execution is deterministic and reproducible."
+  },
+  {
+    "id": "os-sync-14",
+    "type": "numerical",
+    "level": 2,
+    "marks": 4,
+    "q": "counter = 5. Producer: `counter++`; consumer: `counter--`; each is LOAD → operate → STORE. (a) How many interleavings exist? (b) Show one interleaving giving 4. (c) How many interleavings give the correct value?",
+    "answer": "**(a)** C(6, 3) = **20**.\n\n**(b)**\n\n| Step | Who | Action | r1 | r2 | counter |\n|---|---|---|---|---|---|\n| T0 | P | r1 = counter | 5 | | 5 |\n| T1 | P | r1 = r1 + 1 | 6 | | 5 |\n| T2 | C | r2 = counter | 6 | 5 | 5 |\n| T3 | C | r2 = r2 − 1 | 6 | 4 | 5 |\n| T4 | P | counter = r1 | 6 | 4 | 6 |\n| T5 | C | counter = r2 | 6 | 4 | **4** |\n\n**(c)** Only the **2** serial orders give 5 (9 give 4, 9 give 6).",
+    "explain": "Counts verified by enumerating all interleavings. The lost update happens whenever both LOADs precede both STOREs."
+  },
+  {
+    "id": "os-sync-15",
+    "type": "numerical",
+    "level": 3,
+    "marks": 5,
+    "q": "x = 1. T1: `x = x + 1`; T2: `x = x * 2`; run concurrently without synchronisation. (a) List all possible final values. (b) Which value(s) would be impossible if each statement were atomic?",
+    "answer": "**(a)** {**2, 3, 4**}.\n- 4: T1 fully, then T2 ((1+1)·2).\n- 3: T2 fully, then T1 (1·2+1).\n- 2: both load 1; whichever stores last writes 2.\n\n**(b)** With atomic statements only 3 and 4 are possible; **2** comes only from interleaving inside the statements.",
+    "explain": "Enumeration of all 20 interleavings: 2 occurs in 18, 3 and 4 in one each."
+  },
+  {
+    "id": "os-sync-16",
+    "type": "numerical",
+    "level": 3,
+    "marks": 4,
+    "q": "x = 0. T1 executes `x++; x++;` and T2 executes `x++;` (each `x++` is LOAD, ADD, STORE). Give all possible final values and the total number of interleavings.",
+    "answer": "Interleavings: C(9, 3) = **84**. Final values: **{1, 2, 3}** (1 in 18 interleavings, 2 in 63, 3 in 3).\n\nExample for 1: T2 loads 0; T1 performs both increments (x = 2); T2 stores 1.",
+    "explain": "Value 3 needs every increment to see the previous one; the minimum 1 arises when T2's stale write overwrites both of T1's updates."
+  },
+  {
+    "id": "os-sync-17",
+    "type": "numerical",
+    "level": 2,
+    "marks": 3,
+    "q": "Two processes use the entry code `while (lock == 1); lock = 1;` and exit with `lock = 0`. Treat (read lock, set lock, enter) as three steps per process, starting with lock = 0. Out of all interleavings, how many let both processes be in the critical section together?",
+    "answer": "Total interleavings C(6, 3) = 20; **12** of them put both processes in the CS (whenever both reads happen before either set). Example: P0 reads 0, P1 reads 0, P0 sets 1 and enters, P1 sets 1 and enters.",
+    "explain": "Verified by enumeration. With an atomic test_and_set the count drops to 0."
+  },
+  {
+    "id": "os-sync-18",
+    "type": "short",
+    "level": 1,
+    "q": "Distinguish independent and cooperating processes.",
+    "answer": "| Independent | Cooperating |\n|---|---|\n| Cannot affect or be affected by others | Can affect or be affected by others |\n| Shares no data | Shares data / communicates |\n| Deterministic, reproducible | May be non-deterministic |\n| No synchronisation needed | Needs synchronisation |\n\nReasons to cooperate: information sharing, speed-up, modularity, convenience.",
+    "explain": "A table plus the four reasons earns full marks."
+  },
+  {
+    "id": "os-sync-19",
+    "type": "short",
+    "level": 2,
+    "q": "State the three requirements of a solution to the critical-section problem.",
+    "answer": "1. **Mutual exclusion:** at most one process in its CS at a time.\n2. **Progress:** if no process is in its CS, the choice of the next entrant involves only processes not in their remainder sections and cannot be postponed indefinitely.\n3. **Bounded waiting:** a bound exists on how many times others enter after a process requests entry and before it is granted.",
+    "explain": "Also state the assumption: non-zero speed, no assumption about relative speeds."
+  },
+  {
+    "id": "os-sync-20",
+    "type": "short",
+    "level": 2,
+    "q": "Why does a simple lock variable fail to provide mutual exclusion?",
+    "answer": "Testing (`lock == 1`) and setting (`lock = 1`) are separate steps. Both processes can read 0 before either sets it, so both enter the CS. The lock itself suffers from a race condition. Atomic test_and_set or CAS closes the gap.",
+    "explain": "Show the four-step trace for full marks."
+  },
+  {
+    "id": "os-sync-21",
+    "type": "written",
+    "level": 2,
+    "marks": 10,
+    "q": "What is a race condition? Explain with the producer–consumer counter example how `counter++` and `counter--` can produce incorrect results. How can the problem be solved?",
+    "answer": "**Race condition:** concurrent access to shared data where the result depends on the order of execution.\n\n**Machine level:** `counter++` = r1 = counter; r1 = r1 + 1; counter = r1 (similarly for `--`).\n\n**Trace** (counter = 5): P loads 5, adds → 6; C loads 5, subtracts → 4; P stores 6; C stores **4** (or swapping the stores gives **6**). Out of 20 interleavings 9 give 4, 9 give 6, only 2 give 5.\n\n**Solution:** treat the update as a **critical section** and guarantee mutual exclusion, progress and bounded waiting: e.g. hardware atomic instructions (test_and_set, compare_and_swap, `atomic_fetch_add`), mutex locks, semaphores or monitors; disabling interrupts only on a uniprocessor kernel.",
+    "explain": "Marks: definition 2, machine code 2, trace 3, solution 3."
+  },
+  {
+    "id": "os-sync-22",
+    "type": "written",
+    "level": 3,
+    "marks": 10,
+    "q": "Explain hardware support for synchronisation. Describe test_and_set and compare_and_swap with code, show how they implement mutual exclusion, and discuss their limitations.",
+    "answer": "**test_and_set** (atomic):\n```c\nbool test_and_set(bool *t){ bool rv = *t; *t = true; return rv; }\nwhile (test_and_set(&lock)) ; /* CS */ lock = false;\n```\n\n**compare_and_swap** (atomic):\n```c\nint cas(int *v,int e,int n){ int t=*v; if(*v==e) *v=n; return t; }\nwhile (cas(&lock,0,1) != 0) ; /* CS */ lock = 0;\n```\n\n**Why they work:** read and modify are one indivisible operation; simultaneous executions on different CPUs are serialised, so exactly one process sees the lock free.\n\n**Limitations:** busy waiting (spinlocks waste CPU), no bounded waiting in the simple form (fix: waiting[] array handing the lock to the next waiter, entry within n − 1 turns), complex for application programmers (so OSs build mutexes, semaphores on top), and on CAS-based lock-free code the ABA problem.\n\n**Also:** disabling interrupts works only on uniprocessors.",
+    "explain": "Code + atomicity argument + at least two limitations for full marks."
+  },
+  {
+    "id": "os-sync-23",
+    "type": "output",
+    "level": 2,
+    "marks": 4,
+    "q": "Two pthreads each run `for (i = 0; i < 1000000; i++) counter++;` on a shared `long counter = 0` without any lock, and `main` prints counter after joining both. What can be printed? What changes if the loop body is protected by a mutex?",
+    "answer": "Without a lock the output is **non-deterministic**: on a multicore machine it is usually **less than 2000000** and varies between runs; in theory any value from **2 to 2000000** is possible. With a mutex (or `atomic_fetch_add`) it always prints **2000000**.",
+    "explain": "Do not quote one specific number; the point is that lost updates make the result timing-dependent."
+  },
+  {
+    "id": "os-sync-24",
+    "type": "viva",
+    "level": 1,
+    "q": "Why is `counter++` not safe in a multithreaded program?",
+    "answer": "It is three machine instructions (LOAD, ADD, STORE). If another thread runs between the LOAD and STORE, both may read the same old value and one update is lost.",
+    "explain": "Use the phrase \"lost update\"."
+  },
+  {
+    "id": "os-sync-25",
+    "type": "viva",
+    "level": 2,
+    "q": "What is an atomic operation?",
+    "answer": "An operation that appears to the rest of the system to happen all at once: no other process can observe or interfere with an intermediate state. Hardware provides atomic read-modify-write instructions such as test_and_set and compare_and_swap.",
+    "explain": "Follow-up: name a language feature (C11 `_Atomic`, Java `AtomicInteger`)."
+  },
+  {
+    "id": "os-sync-26",
+    "type": "viva",
+    "level": 2,
+    "q": "When would you prefer a spinlock over a blocking mutex?",
+    "answer": "On a multiprocessor when the lock is held for a very short time (less than the cost of two context switches): spinning avoids putting the thread to sleep and waking it. On a uniprocessor spinning is pointless, since the holder cannot run while you spin.",
+    "explain": "Shows understanding beyond definitions."
+  },
+  {
+    "id": "os-sync-27",
+    "type": "demo",
+    "level": 2,
+    "q": "Demo class (5 minutes): teach what a race condition is using `counter++`.",
+    "answer": "1. **Hook (30 s):** \"Two ATMs, one balance of 10,000, two withdrawals of 1,000. Final balance?\"\n2. **Break it down (1 min):** write counter++ as LOAD, ADD, STORE.\n3. **Act it out (2 min):** two volunteers, each with a sticky note as a register; counter = 5 on the board. Follow the T0–T5 schedule: final 4.\n4. **Generalise (1 min):** 20 interleavings, only 2 correct; define race condition.\n5. **Check (30 s):** \"What must be true of the three instructions to fix this?\" → they must execute atomically (critical section).",
+    "explain": "Panels reward a concrete hook, student participation, a written trace and a precise definition at the end."
+  }
+]

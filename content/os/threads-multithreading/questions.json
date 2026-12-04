@@ -1,0 +1,331 @@
+[
+  {
+    "id": "os-threads-01",
+    "type": "mcq",
+    "level": 1,
+    "q": "Which of the following is **not shared** by threads of the same process?",
+    "options": [
+      "Code section",
+      "Data section",
+      "Open files",
+      "Stack"
+    ],
+    "answer": 3,
+    "explain": "Each thread has its own **stack**, registers, PC and thread ID. Code, data (globals) and OS resources such as open files are shared."
+  },
+  {
+    "id": "os-threads-02",
+    "type": "mcq",
+    "level": 1,
+    "q": "A thread is often called a:",
+    "options": [
+      "Heavyweight process",
+      "Lightweight process",
+      "Daemon process",
+      "Zombie process"
+    ],
+    "answer": 1,
+    "explain": "Threads carry little private state, so they are cheap to create and switch: lightweight processes (LWP)."
+  },
+  {
+    "id": "os-threads-03",
+    "type": "mcq",
+    "level": 2,
+    "q": "In the **many-to-one** model, what happens if one user thread makes a blocking system call?",
+    "options": [
+      "Only that thread blocks",
+      "The entire process blocks",
+      "The kernel creates a new kernel thread",
+      "The call is converted to non-blocking automatically"
+    ],
+    "answer": 1,
+    "explain": "All user threads share one kernel thread, so when it blocks the whole process blocks; the model also cannot use multiple cores."
+  },
+  {
+    "id": "os-threads-04",
+    "type": "mcq",
+    "level": 2,
+    "q": "Linux and Windows implement which multithreading model?",
+    "options": [
+      "Many-to-one",
+      "One-to-one",
+      "Many-to-many",
+      "Two-level"
+    ],
+    "answer": 1,
+    "explain": "Each user thread maps to its own kernel thread (Linux tasks created via clone()). Many-to-many was used by Solaris before version 9."
+  },
+  {
+    "id": "os-threads-05",
+    "type": "mcq",
+    "level": 2,
+    "q": "Which multithreading model allows a user thread to be **bound** to a kernel thread while also multiplexing others?",
+    "options": [
+      "Many-to-one",
+      "One-to-one",
+      "Two-level",
+      "Green threads"
+    ],
+    "answer": 2,
+    "explain": "The two-level model is many-to-many plus binding (IRIX, HP-UX, Tru64, Solaris 8 and earlier)."
+  },
+  {
+    "id": "os-threads-06",
+    "type": "mcq",
+    "level": 2,
+    "q": "An application is 25 % serial. By Amdahl's law, its speed-up on 4 cores is about:",
+    "options": [
+      "4.00",
+      "3.20",
+      "2.29",
+      "1.60"
+    ],
+    "answer": 2,
+    "explain": "1/(0.25 + 0.75/4) = 1/0.4375 ≈ **2.29**. 1.60 is the 2-core value; 4.00 is the limit with infinitely many cores. Verified by script."
+  },
+  {
+    "id": "os-threads-07",
+    "type": "mcq",
+    "level": 3,
+    "q": "A program is 80 % parallel. What is the **maximum** speed-up achievable with any number of cores?",
+    "options": [
+      "4",
+      "5",
+      "8",
+      "80"
+    ],
+    "answer": 1,
+    "explain": "Maximum = 1/S = 1/0.2 = **5**, reached only as N → ∞."
+  },
+  {
+    "id": "os-threads-08",
+    "type": "mcq",
+    "level": 2,
+    "q": "Running several threads on a **single core** by interleaving them is an example of:",
+    "options": [
+      "Parallelism without concurrency",
+      "Concurrency without parallelism",
+      "Data parallelism",
+      "Task parallelism on multiple cores"
+    ],
+    "answer": 1,
+    "explain": "Interleaving lets all tasks make progress (concurrency) but only one executes at any instant (no parallelism)."
+  },
+  {
+    "id": "os-threads-09",
+    "type": "mcq",
+    "level": 3,
+    "q": "In POSIX, when a thread in a multithreaded process calls `fork()`, the child process contains:",
+    "options": [
+      "All threads of the parent",
+      "Only the thread that called fork()",
+      "No threads until exec() is called",
+      "One thread per CPU core"
+    ],
+    "answer": 1,
+    "explain": "POSIX fork() duplicates only the calling thread. exec() replaces the entire process, including all threads."
+  },
+  {
+    "id": "os-threads-10",
+    "type": "mcq",
+    "level": 2,
+    "q": "Which Pthreads call makes a thread wait for another thread to terminate?",
+    "options": [
+      "pthread_exit()",
+      "pthread_create()",
+      "pthread_join()",
+      "pthread_self()"
+    ],
+    "answer": 2,
+    "explain": "pthread_join() is the thread equivalent of wait() for processes."
+  },
+  {
+    "id": "os-threads-11",
+    "type": "truefalse",
+    "level": 1,
+    "q": "Kernel-level threads of one process can run in parallel on different cores.",
+    "answer": true,
+    "explain": "The kernel schedules each kernel thread independently, so they can run on different cores simultaneously."
+  },
+  {
+    "id": "os-threads-12",
+    "type": "truefalse",
+    "level": 1,
+    "q": "Creating a thread is generally more expensive than creating a process.",
+    "answer": false,
+    "explain": "The reverse: Silberschatz cites Solaris where process creation is about 30× slower than thread creation."
+  },
+  {
+    "id": "os-threads-13",
+    "type": "truefalse",
+    "level": 2,
+    "q": "By Amdahl's law, doubling the number of cores always doubles the speed-up.",
+    "answer": false,
+    "explain": "The serial part does not shrink; e.g. 25 % serial gives 2.29 on 4 cores but only 2.91 on 8 cores."
+  },
+  {
+    "id": "os-threads-14",
+    "type": "truefalse",
+    "level": 2,
+    "q": "Deferred cancellation is the default cancellation type in Pthreads.",
+    "answer": true,
+    "explain": "The target thread checks for cancellation at cancellation points, so it can release locks and exit safely."
+  },
+  {
+    "id": "os-threads-15",
+    "type": "short",
+    "level": 1,
+    "marks": 2,
+    "q": "Define a thread. What does each thread have of its own?",
+    "answer": "A thread is a basic unit of CPU utilisation within a process. Each thread has its own **thread ID, program counter, register set and stack**, and shares the code section, data section and OS resources (open files, signals) with the other threads of its process.",
+    "explain": "All four private items are needed for full marks."
+  },
+  {
+    "id": "os-threads-16",
+    "type": "short",
+    "level": 2,
+    "marks": 3,
+    "q": "State the four benefits of multithreaded programming.",
+    "answer": "1. **Responsiveness:** a program keeps running even if part of it is blocked.\n2. **Resource sharing:** threads share memory and resources of the process by default.\n3. **Economy:** creating and context-switching threads is cheaper than processes.\n4. **Scalability:** threads can run in parallel on multiple cores.",
+    "explain": "One example each (GUI, web server, Solaris 30×/5× figures, multicore) strengthens the answer."
+  },
+  {
+    "id": "os-threads-17",
+    "type": "short",
+    "level": 2,
+    "marks": 3,
+    "q": "Differentiate user-level and kernel-level threads.",
+    "answer": "| | User-level | Kernel-level |\n|---|---|---|\n| Managed by | thread library in user space | OS kernel |\n| Kernel aware | no | yes |\n| Switch cost | low (no mode switch) | higher |\n| Blocking call | blocks whole process | blocks only that thread |\n| Multicore | no parallelism | parallel |\n| Example | GNU Portable Threads | Linux, Windows threads |",
+    "explain": "Three correct differences earn full marks."
+  },
+  {
+    "id": "os-threads-18",
+    "type": "written",
+    "level": 2,
+    "marks": 10,
+    "q": "Differentiate between a process and a thread. Explain the many-to-one, one-to-one and many-to-many multithreading models with diagrams, advantages, disadvantages and examples.",
+    "answer": "**Process vs thread**\n\n| | Process | Thread |\n|---|---|---|\n| Role | unit of resource ownership | unit of scheduling |\n| Address space | own | shared within process |\n| Private state | everything | ID, PC, registers, stack |\n| Creation / switch | costly | cheap |\n| Communication | IPC | shared variables |\n| Isolation | strong | weak |\n\n**Many-to-one:** many user threads → one kernel thread. Efficient user-space management; but a blocking call blocks the whole process and no parallelism on multicore. Examples: Solaris Green Threads, GNU Portable Threads.\n\n**One-to-one:** each user thread → its own kernel thread. More concurrency, parallel on multicore, one blocking thread does not stop others; but each user thread needs a kernel thread, so the number of threads is often limited. Examples: Linux, Windows.\n\n**Many-to-many:** n user threads → m ≤ n kernel threads. Create as many user threads as needed while still running in parallel and tolerating blocking; but complex to implement (scheduler activations, LWPs). Examples: Solaris before 9, Windows ThreadFiber. **Two-level** variant also allows binding (IRIX, HP-UX, Tru64).\n\n```text\nM:1  U U U U -> K      1:1  U-K U-K U-K      M:N  U U U U U -> K K K\n```",
+    "explain": "Marks: comparison 3, each model with figure, pro/con and example 2 each, two-level mention 1."
+  },
+  {
+    "id": "os-threads-19",
+    "type": "written",
+    "level": 3,
+    "marks": 10,
+    "q": "Explain concurrency vs parallelism and data vs task parallelism. State Amdahl's law and use it to show why adding cores has diminishing returns, with a numerical example.",
+    "answer": "**Concurrency:** several tasks make progress (possibly interleaved on one core). **Parallelism:** several tasks execute at the same instant on different cores.\n\n**Data parallelism:** same operation on different subsets of data (each core sums half an array). **Task parallelism:** different operations distributed across cores (one thread finds the mean, another the standard deviation).\n\n**Amdahl's law:** speed-up ≤ 1 / (S + (1−S)/N), S = serial fraction, N = cores; max = 1/S.\n\n**Example (S = 0.25):**\n\n| N | Speed-up | Efficiency |\n|---|---|---|\n| 2 | 1.600 | 0.800 |\n| 4 | 2.286 | 0.571 |\n| 8 | 2.909 | 0.364 |\n| ∞ | 4 | → 0 |\n\nEach doubling of cores gives a smaller gain, and the speed-up can never exceed 4, because the 25 % serial part always runs on one core. (Gustafson's law: if problem size grows with N, scaled speed-up = N − S(N−1).)",
+    "explain": "Marks: definitions 4, law 2, worked table 3, conclusion about the 1/S limit 1. Values verified by script."
+  },
+  {
+    "id": "os-threads-20",
+    "type": "numerical",
+    "level": 2,
+    "marks": 4,
+    "q": "An application has a **40 % serial** component. Using Amdahl's law find the speed-up and efficiency on 4 and 8 cores, and the maximum speed-up.",
+    "answer": "S = 0.4, parallel = 0.6.\n\n- N = 4: 1/(0.4 + 0.6/4) = 1/0.55 ≈ **1.818**; efficiency ≈ **0.455**\n- N = 8: 1/(0.4 + 0.6/8) = 1/0.475 ≈ **2.105**; efficiency ≈ **0.263**\n- Max: 1/0.4 = **2.5**",
+    "explain": "Doubling cores from 4 to 8 adds only about 0.29. Computed by script."
+  },
+  {
+    "id": "os-threads-21",
+    "type": "numerical",
+    "level": 2,
+    "marks": 3,
+    "q": "A program runs in **100 s** on one core: 20 s is serial and 80 s can be perfectly parallelised. Find the run time and speed-up on 4 cores.",
+    "answer": "T₄ = 20 + 80/4 = **40 s**. Speed-up = 100/40 = **2.5**. (Formula: 1/(0.2 + 0.8/4) = 1/0.4 = 2.5.)",
+    "explain": "Working with times is often easier than with fractions; both must agree. Maximum speed-up = 1/0.2 = 5."
+  },
+  {
+    "id": "os-threads-22",
+    "type": "numerical",
+    "level": 3,
+    "marks": 4,
+    "q": "(a) What fraction of a program must be parallel to get a speed-up of **3 on 4 cores**? (b) A program is 80 % parallel; how many cores are needed for a speed-up of **4**?",
+    "answer": "(a) 1/3 = (1−P) + P/4 → P(1 − 1/4) = 1 − 1/3 → P = (2/3)/(3/4) = 8/9 ≈ **0.8889** (88.9 %).\n\n(b) 1/4 = 0.2 + 0.8/N → 0.8/N = 0.05 → N = **16** cores.",
+    "explain": "Rearranged Amdahl: P = (1 − 1/Sₜ)/(1 − 1/N); N = P/(1/Sₜ − (1−P)). A speed-up of 5 would be impossible for 80 % parallel. Verified by script."
+  },
+  {
+    "id": "os-threads-23",
+    "type": "numerical",
+    "level": 2,
+    "marks": 3,
+    "q": "A program is **95 % parallel**. Find the speed-up on 8 and 16 cores and the maximum speed-up.",
+    "answer": "- N = 8: 1/(0.05 + 0.95/8) = 1/0.16875 ≈ **5.926**\n- N = 16: 1/(0.05 + 0.95/16) = 1/0.109375 ≈ **9.143**\n- Max: 1/0.05 = **20**",
+    "explain": "Even a 5 % serial part limits 16 cores to about 9×. Computed by script."
+  },
+  {
+    "id": "os-threads-24",
+    "type": "output",
+    "level": 2,
+    "marks": 3,
+    "q": "What does this program print? Explain.\n\n```c\nint value = 0;\nvoid *runner(void *p) { value = 5; pthread_exit(0); }\nint main(void) {\n    pid_t pid = fork();\n    if (pid == 0) {\n        pthread_t tid;\n        pthread_create(&tid, NULL, runner, NULL);\n        pthread_join(tid, NULL);\n        printf(\"CHILD: value = %d\\n\", value);\n    } else if (pid > 0) {\n        wait(NULL);\n        printf(\"PARENT: value = %d\\n\", value);\n    }\n    return 0;\n}\n```",
+    "answer": "```text\nCHILD: value = 5\nPARENT: value = 0\n```\nThe thread shares the child's address space, so the child sees 5. After fork() the parent has a separate copy of value, which nobody changed, so it prints 0. wait() makes the child line appear first.",
+    "explain": "Verified on Linux. Tests both ideas: threads share memory, processes do not."
+  },
+  {
+    "id": "os-threads-25",
+    "type": "output",
+    "level": 3,
+    "marks": 3,
+    "q": "How many unique **processes** and unique **threads** are created by this code (count the original process)?\n\n```c\npid_t pid = fork();\nif (pid == 0) {\n    fork();\n    thread_create(...);\n}\nfork();\n```",
+    "answer": "**6 processes, 2 threads.**\n\nFirst fork → 2 processes. Only the child enters the if: its fork makes a third process; both of these call thread_create → 2 threads. The final fork is executed by all 3 processes → 6 processes. Forked children copy only the calling thread.",
+    "explain": "Checked by a simulation script. A classic Silberschatz exercise; the trap is counting the thread copies created by the last fork."
+  },
+  {
+    "id": "os-threads-26",
+    "type": "output",
+    "level": 2,
+    "marks": 3,
+    "q": "Two threads each execute `counter++` 1,000,000 times on a shared global `long counter = 0`, then main joins both and prints counter. What is printed (a) with no synchronisation, (b) with a pthread mutex around the increment?",
+    "answer": "(a) **Nondeterministic**, at most 2,000,000 and usually less (real runs: 1110177, 1137950, 1047598 …), because counter++ is load–add–store and updates are lost.\n\n(b) Always **2000000**.",
+    "explain": "Verified on Linux. A fixed number for (a) gets no marks; the explanation of the lost update does."
+  },
+  {
+    "id": "os-threads-27",
+    "type": "code",
+    "level": 2,
+    "marks": 5,
+    "q": "Write a Pthreads program in which a thread computes the sum 1 + 2 + … + n (n given on the command line) into a global variable and main prints it after the thread finishes. What is printed for n = 10?",
+    "answer": "```c\n#include <pthread.h>\n#include <stdio.h>\n#include <stdlib.h>\nint sum;\nvoid *runner(void *param) {\n    int upper = atoi(param);\n    sum = 0;\n    for (int i = 1; i <= upper; i++) sum += i;\n    pthread_exit(0);\n}\nint main(int argc, char *argv[]) {\n    pthread_t tid;\n    pthread_create(&tid, NULL, runner, argv[1]);\n    pthread_join(tid, NULL);\n    printf(\"sum = %d\\n\", sum);\n    return 0;\n}\n```\nFor n = 10: **`sum = 55`** (n = 100 → 5050). Compile with `gcc sum.c -pthread`.",
+    "explain": "Marks: correct create/join 2, shared global 1, loop 1, output 1. Without pthread_join the output is not guaranteed."
+  },
+  {
+    "id": "os-threads-28",
+    "type": "viva",
+    "level": 1,
+    "q": "Why is a context switch between threads of the same process cheaper than between processes?",
+    "answer": "Threads share the address space, so the OS saves and restores only registers, PC and stack pointer; it does not switch page tables or flush the TLB, as a process switch must.",
+    "explain": "Key words: same address space, no page-table/TLB change."
+  },
+  {
+    "id": "os-threads-29",
+    "type": "viva",
+    "level": 2,
+    "q": "State Amdahl's law in one sentence and give its implication.",
+    "answer": "Speed-up on N cores is at most 1/(S + (1−S)/N) where S is the serial fraction; therefore the maximum speed-up is 1/S no matter how many cores are added.",
+    "explain": "Examiners often follow up: \"25 % serial, maximum speed-up?\" → 4."
+  },
+  {
+    "id": "os-threads-30",
+    "type": "viva",
+    "level": 2,
+    "q": "What is a thread pool and why is it used?",
+    "answer": "A set of threads created at start-up that wait for work. A request is served by an existing thread (faster than creating one) and the pool size bounds the number of concurrent threads, protecting the system from overload.",
+    "explain": "Link to web servers handling socket connections."
+  },
+  {
+    "id": "os-threads-31",
+    "type": "viva",
+    "level": 3,
+    "q": "What does exec() do in a multithreaded process, and when is duplicating all threads in fork() unnecessary?",
+    "answer": "exec() replaces the entire process, including all its threads, with the new program. Duplicating all threads in fork() is unnecessary when the child calls exec() immediately afterwards, which is why POSIX fork() copies only the calling thread.",
+    "explain": "Shows knowledge of the fork/exec threading issue."
+  },
+  {
+    "id": "os-threads-32",
+    "type": "demo",
+    "level": 2,
+    "q": "**Teaching demo (5 min):** explain Amdahl's law to a class with an everyday analogy and one calculation.",
+    "answer": "1. Analogy: cooking biryani. Chopping (75 %) can be shared among friends; the final dum (25 %) cannot be sped up.\n2. Ask: \"With 2 helpers, how much faster? With 100?\"\n3. Board: speed-up = 1/(S + (1−S)/N); S = 0.25.\n4. Compute together: N = 2 → 1.6; N = 4 → 2.29; N = ∞ → 4.\n5. Conclusion: the part that cannot be shared limits everything; reducing S matters more than adding cores.",
+    "explain": "Examiners reward a relatable analogy, student participation, a correct worked number and a crisp takeaway."
+  }
+]

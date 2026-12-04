@@ -1,0 +1,303 @@
+[
+  {
+    "id": "os-intr-01",
+    "type": "mcq",
+    "level": 1,
+    "q": "Which of the following is an OS service that mainly ensures the **efficient operation of the system itself** rather than user convenience?",
+    "options": [
+      "User interface",
+      "File-system manipulation",
+      "Resource allocation",
+      "Program execution"
+    ],
+    "answer": 2,
+    "explain": "Silberschatz splits services into user-helpful (UI, program execution, I/O, files, communications, error detection) and system-efficiency ones (resource allocation, accounting, protection and security)."
+  },
+  {
+    "id": "os-intr-02",
+    "type": "mcq",
+    "level": 1,
+    "q": "Keeping track of which users use how much and what kinds of computer resources is the OS service called:",
+    "options": [
+      "Protection",
+      "Accounting (logging)",
+      "Error detection",
+      "Resource allocation"
+    ],
+    "answer": 1,
+    "explain": "**Accounting/logging** records usage for billing or statistics. Resource allocation decides who gets resources; accounting records who used them."
+  },
+  {
+    "id": "os-intr-03",
+    "type": "mcq",
+    "level": 2,
+    "q": "Defending a system from external attacks through user authentication is the service of:",
+    "options": [
+      "Protection",
+      "Security",
+      "Error detection",
+      "Communication"
+    ],
+    "answer": 1,
+    "explain": "**Security** defends against outsiders (authentication, network defence). **Protection** controls access among processes and users already inside the system."
+  },
+  {
+    "id": "os-intr-04",
+    "type": "mcq",
+    "level": 1,
+    "q": "A **trap** is:",
+    "options": [
+      "An asynchronous signal from an I/O device",
+      "A software-generated interrupt caused by an error or a user request for an OS service",
+      "A hardware timer",
+      "A DMA transfer"
+    ],
+    "answer": 1,
+    "explain": "Silberschatz: a trap (or exception) is a software-generated interrupt caused by an error or by a system call. Device signals are hardware interrupts."
+  },
+  {
+    "id": "os-intr-05",
+    "type": "mcq",
+    "level": 2,
+    "q": "A **page fault** is best classified as:",
+    "options": [
+      "An asynchronous hardware interrupt from the disk",
+      "A synchronous exception (fault) after which the instruction is restarted",
+      "A non-maskable interrupt",
+      "A system call"
+    ],
+    "answer": 1,
+    "explain": "The MMU raises it for the current instruction (synchronous). The OS loads the page and **re-executes** the faulting instruction. The disk interrupt that comes later is a separate event."
+  },
+  {
+    "id": "os-intr-06",
+    "type": "mcq",
+    "level": 2,
+    "q": "In the Intel x86 event-vector table, vectors **32–255** are used for:",
+    "options": [
+      "Non-maskable interrupts",
+      "Reserved exceptions",
+      "Maskable interrupts",
+      "Page faults only"
+    ],
+    "answer": 2,
+    "explain": "Vectors 0–31 are exceptions and non-maskable events (0 divide error, 2 NMI, 14 page fault); 32–255 are maskable device interrupts."
+  },
+  {
+    "id": "os-intr-07",
+    "type": "mcq",
+    "level": 2,
+    "q": "When devices outnumber the entries in the interrupt vector, each vector entry can point to a list of handlers that are called one by one. This is called:",
+    "options": [
+      "Daisy chaining",
+      "Interrupt chaining",
+      "Cycle stealing",
+      "Polling"
+    ],
+    "answer": 1,
+    "explain": "**Interrupt chaining** is the compromise between a huge vector table and polling every device. Daisy chaining is a hardware priority method on the acknowledge line."
+  },
+  {
+    "id": "os-intr-08",
+    "type": "mcq",
+    "level": 2,
+    "q": "The CPU checks the interrupt-request line:",
+    "options": [
+      "Continuously, even in the middle of an instruction",
+      "After executing every instruction",
+      "Only when the OS calls poll()",
+      "Only during a system call"
+    ],
+    "answer": 1,
+    "explain": "Interrupts are recognised **between instructions**; the current instruction completes first so that state is consistent."
+  },
+  {
+    "id": "os-intr-09",
+    "type": "mcq",
+    "level": 3,
+    "q": "A 500 MHz CPU polls a disk that transfers 4,000,000 bytes/s in 16-byte units; each poll costs 400 cycles. What fraction of CPU time is spent polling?",
+    "options": [
+      "2 %",
+      "5 %",
+      "20 %",
+      "25 %"
+    ],
+    "answer": 2,
+    "explain": "Polls/s = 4,000,000/16 = 250,000; cycles = 250,000 × 400 = 10⁸; 10⁸ / (5 × 10⁸) = **20 %**. 25 % is the interrupt-driven figure with 500 cycles per interrupt. Verified by script."
+  },
+  {
+    "id": "os-intr-10",
+    "type": "mcq",
+    "level": 3,
+    "q": "Which I/O technique gives the **lowest** CPU overhead for transferring large blocks from a fast disk?",
+    "options": [
+      "Programmed I/O (polling)",
+      "Interrupt-driven I/O, one interrupt per word",
+      "DMA, one interrupt per block",
+      "Busy waiting with a spin lock"
+    ],
+    "answer": 2,
+    "explain": "DMA moves the whole block without the CPU; only setup and one completion interrupt cost CPU time (0.15 % in the lecture example vs 20–25 %)."
+  },
+  {
+    "id": "os-intr-11",
+    "type": "truefalse",
+    "level": 1,
+    "q": "A modern operating system is interrupt driven.",
+    "answer": true,
+    "explain": "Silberschatz: events are almost always signalled by an interrupt or a trap; with nothing to do the OS waits for one."
+  },
+  {
+    "id": "os-intr-12",
+    "type": "truefalse",
+    "level": 1,
+    "q": "Protection and security mean exactly the same thing.",
+    "answer": false,
+    "explain": "Protection controls access by processes/users inside the system; security defends against external attacks."
+  },
+  {
+    "id": "os-intr-13",
+    "type": "truefalse",
+    "level": 2,
+    "q": "Non-maskable interrupts can be disabled by the CPU during critical sections.",
+    "answer": false,
+    "explain": "By definition an NMI cannot be masked; it is reserved for events such as unrecoverable memory errors or power failure."
+  },
+  {
+    "id": "os-intr-14",
+    "type": "truefalse",
+    "level": 2,
+    "q": "Interrupt-driven I/O always uses less CPU time than polling.",
+    "answer": false,
+    "explain": "For a fast, constantly busy device, interrupt cost per transfer can exceed polling cost (25 % vs 20 % in the disk example). Interrupts win because idle time costs nothing."
+  },
+  {
+    "id": "os-intr-15",
+    "type": "truefalse",
+    "level": 3,
+    "q": "Setting the value of the hardware timer must be a privileged instruction.",
+    "answer": true,
+    "explain": "Otherwise a user program could disable or extend the timer and never give the CPU back to the OS."
+  },
+  {
+    "id": "os-intr-16",
+    "type": "short",
+    "level": 1,
+    "marks": 2,
+    "q": "What is an **interrupt vector**? Why is it used?",
+    "answer": "A table of addresses of interrupt service routines, indexed by interrupt number and kept in low memory (or located by a CPU register such as the IDTR). The CPU uses the number to jump **directly** to the correct handler without searching, which keeps interrupt handling fast.",
+    "explain": "Two points: *table of ISR addresses* and *indexed for speed*."
+  },
+  {
+    "id": "os-intr-17",
+    "type": "short",
+    "level": 2,
+    "marks": 3,
+    "q": "Differentiate between a hardware interrupt, a trap and an exception with one example each.",
+    "answer": "| | Hardware interrupt | Trap | Exception |\n|---|---|---|---|\n| Source | device | deliberate instruction | error in current instruction |\n| Timing | asynchronous | synchronous | synchronous |\n| Example | disk read complete | `read()` system call | divide by zero, page fault |",
+    "explain": "One mark per correct column. Mention that textbooks sometimes use *trap* for both."
+  },
+  {
+    "id": "os-intr-18",
+    "type": "short",
+    "level": 2,
+    "marks": 3,
+    "q": "Why is a timer interrupt essential in a time-sharing operating system?",
+    "answer": "Without a timer, a user program in an infinite loop (or that never makes a system call) would keep the CPU forever. The timer interrupts after a time slice, returning control to the OS, which can then schedule another process. It makes **preemptive scheduling** possible. Loading the timer is privileged.",
+    "explain": "Key words: *regain control*, *time slice*, *preemption*, *privileged*."
+  },
+  {
+    "id": "os-intr-19",
+    "type": "written",
+    "level": 2,
+    "marks": 10,
+    "q": "List and explain the services provided by an operating system. Draw the figure showing the view of OS services.",
+    "answer": "**Figure** (layers top to bottom): user and other system programs → user interfaces (GUI, touch screen, command line) → system calls → services (program execution, I/O operations, file systems, communication, resource allocation, accounting, error detection, protection and security) → operating system → hardware.\n\n**Services helping the user**\n1. **User interface:** CLI, GUI, touch, batch.\n2. **Program execution:** load, run, terminate normally or abnormally.\n3. **I/O operations:** users cannot control devices directly; OS provides I/O.\n4. **File-system manipulation:** create, delete, read, write, search, permissions.\n5. **Communications:** between processes on one machine or across a network, via shared memory or message passing.\n6. **Error detection:** in CPU/memory, I/O devices and user programs; take appropriate action.\n\n**Services for efficient operation**\n7. **Resource allocation:** CPU, memory, storage, devices among many jobs.\n8. **Accounting:** record usage for billing/statistics.\n9. **Protection:** all access to resources is controlled.\n10. **Security:** authentication, defence against outsiders.",
+    "explain": "Marks: figure 2, ten services with a line each 7, the two-group classification 1."
+  },
+  {
+    "id": "os-intr-20",
+    "type": "written",
+    "level": 2,
+    "marks": 10,
+    "q": "What is an interrupt? Describe in detail how an interrupt is handled by the CPU and the operating system. Explain vectored interrupts and interrupt chaining.",
+    "answer": "**Interrupt:** a hardware or software signal that makes the CPU suspend the current execution, transfer control to an interrupt service routine, and resume afterwards.\n\n**Handling steps**\n1. Device raises the interrupt-request line.\n2. CPU finishes the current instruction.\n3. CPU saves PC and status word (PSW) on the kernel stack, switches to kernel mode, masks interrupts of equal/lower priority.\n4. CPU obtains the interrupt number from the controller.\n5. CPU indexes the **interrupt vector** and jumps to the ISR.\n6. ISR saves extra registers, services the device (copy data, wake waiting process, acknowledge controller), restores registers.\n7. Return-from-interrupt restores PC/PSW and re-enables interrupts; execution resumes (possibly another process if the scheduler decides).\n\n**Interrupt-driven I/O cycle figure:** driver starts I/O → controller starts I/O → CPU does other work, checking interrupts between instructions → controller signals completion → CPU jumps to handler → handler processes data, returns → CPU resumes.\n\n**Vectored interrupt:** the device/controller supplies a vector number, so the CPU jumps directly to the handler without polling devices.\n\n**Interrupt chaining:** when there are more devices than vector entries, each entry points to a list of handlers called in turn until one services the request.",
+    "explain": "Examiners look for: save PC/PSW, kernel mode, interrupt vector, ISR, iret, the cycle figure, and correct definitions of vectored and chaining."
+  },
+  {
+    "id": "os-intr-21",
+    "type": "numerical",
+    "level": 2,
+    "marks": 4,
+    "q": "A 500 MHz processor polls I/O devices; one poll costs 400 clock cycles. Find the percentage of CPU time spent polling for: (a) a mouse polled 30 times per second; (b) a floppy disk transferring 50,000 bytes/s in 2-byte units.",
+    "answer": "(a) 30 × 400 = 12,000 cycles/s → 12,000 / 500,000,000 = **0.0024 %**\n\n(b) polls/s = 50,000 / 2 = 25,000; cycles = 25,000 × 400 = 10,000,000 → 10⁷ / 5×10⁸ = **2 %**",
+    "explain": "Formula: events/s × cycles/event ÷ clock rate. Checked by script."
+  },
+  {
+    "id": "os-intr-22",
+    "type": "numerical",
+    "level": 3,
+    "marks": 6,
+    "q": "A disk transfers 4,000,000 bytes/s on a 500 MHz CPU. Compare CPU overhead for: (a) interrupt-driven I/O, 16 bytes per interrupt, 500 cycles per interrupt, disk busy 100 % of the time; (b) the same with the disk busy only 10 % of the time; (c) DMA with 8,000-byte blocks, 1,000 cycles to set up plus 500 cycles for the completion interrupt.",
+    "answer": "(a) interrupts/s = 4,000,000/16 = 250,000; × 500 = 125,000,000 cycles → **25 %**\n\n(b) 25 % × 0.10 = **2.5 %**\n\n(c) blocks/s = 4,000,000/8,000 = 500; × (1,000 + 500) = 750,000 cycles → **0.15 %**",
+    "explain": "DMA reduces overhead by more than 100× because the CPU pays once per block, not once per 16 bytes. All values verified by script."
+  },
+  {
+    "id": "os-intr-23",
+    "type": "numerical",
+    "level": 2,
+    "marks": 3,
+    "q": "A device generates **2,000 interrupts per second** and each ISR runs for **50 µs**. What fraction of CPU time is spent handling these interrupts?",
+    "answer": "2,000 × 50 µs = 100,000 µs = 0.1 s per second → **10 %**.",
+    "explain": "Same formula in time units: rate × time per event. (A 1,000 Hz timer with a 20 µs handler would cost 2 %.)"
+  },
+  {
+    "id": "os-intr-24",
+    "type": "numerical",
+    "level": 3,
+    "marks": 3,
+    "q": "A network card receives 10,000,000 bytes/s in 1,500-byte packets, with one interrupt per packet costing 2,000 cycles on a 1 GHz CPU. What percentage of CPU time is used?",
+    "answer": "Packets/s = 10,000,000 / 1,500 ≈ 6,666.7; cycles = 6,666.7 × 2,000 ≈ 13,333,333 → 13.33 × 10⁶ / 10⁹ ≈ **1.33 %**.",
+    "explain": "Non-integer packet rate is fine; keep the clock in cycles/s (1 GHz = 10⁹). Verified by script."
+  },
+  {
+    "id": "os-intr-25",
+    "type": "viva",
+    "level": 1,
+    "q": "What happens to the currently executing instruction when an interrupt arrives?",
+    "answer": "It is completed first. The CPU recognises interrupts only between instructions, then saves the PC and status so the program can resume exactly where it stopped.",
+    "explain": "Follow-up: page faults are an exception to this rule; the faulting instruction is restarted, not completed."
+  },
+  {
+    "id": "os-intr-26",
+    "type": "viva",
+    "level": 2,
+    "q": "What is DMA and why does it reduce CPU load?",
+    "answer": "Direct Memory Access: a DMA controller transfers a whole block between a device and memory over the bus without the CPU moving each word. The CPU only programs the transfer (source, destination, count) and handles one completion interrupt per block.",
+    "explain": "Bonus: mention cycle stealing."
+  },
+  {
+    "id": "os-intr-27",
+    "type": "viva",
+    "level": 2,
+    "q": "What is the difference between maskable and non-maskable interrupts? Give an example of each.",
+    "answer": "Maskable interrupts can be temporarily disabled by the CPU (e.g. keyboard, disk, network interrupts). Non-maskable interrupts cannot be disabled and signal critical events (e.g. unrecoverable memory error, power failure, watchdog).",
+    "explain": "Mention x86 vector 2 = NMI and 32–255 = maskable for extra credit."
+  },
+  {
+    "id": "os-intr-28",
+    "type": "viva",
+    "level": 3,
+    "q": "Why do operating systems split interrupt handling into a top half and a bottom half?",
+    "answer": "While the top half runs, interrupts are usually masked, so a long ISR increases interrupt latency for other devices. The top half does only urgent work (acknowledge, copy data) and schedules the rest; the bottom half (softirq/tasklet in Linux, DPC in Windows) runs later with interrupts enabled.",
+    "explain": "Shows understanding of interrupt latency, important for real-time systems."
+  },
+  {
+    "id": "os-intr-29",
+    "type": "demo",
+    "level": 2,
+    "q": "**Teaching demo (5 min):** teach the interrupt-handling steps to a class using an everyday analogy.",
+    "answer": "1. Analogy: a teacher (CPU) writing on the board; a student (device) raises a hand (interrupt line).\n2. The teacher finishes the sentence (completes the instruction) and marks the line in the book (saves PC + status).\n3. Looks at the seating chart to see who it is (interrupt vector) and answers that student (ISR).\n4. Returns to the marked line (iret) and continues.\n5. Map each step to the technical term in a two-column table on the board, then ask: \"what if the teacher forgot the marked line?\" (state not saved → cannot resume).",
+    "explain": "Examiners reward a clear analogy mapped explicitly to the technical steps, plus one check-for-understanding question."
+  }
+]

@@ -1,0 +1,689 @@
+<!-- 1 TITLE -->
+<section class="slide dark" data-t="Start">
+  <span class="blob" style="width:420px;height:420px;background:var(--accent);top:-140px;right:-90px;opacity:.35"></span>
+  <span class="blob" style="width:360px;height:360px;background:var(--primary);bottom:-170px;left:-110px;animation-delay:-4s;opacity:.5"></span>
+  <div class="inner"><div class="hero">
+    <div>
+      <span class="chip rv"><i></i><span class="inl"><span class="bn">অপারেটিং সিস্টেম · Memory</span><span class="en">Operating Systems · Memory</span></span></span>
+      <h1 style="margin-top:22px"><span class="bn words">Contiguous<br><em>Allocation</em></span><span class="en words">Contiguous<br><em>Allocation</em></span></h1>
+      <p class="lead rv d4" style="margin-top:18px"><span class="bn">Process RAM-এর কোথায় বসে, MMU কীভাবে address বানায়, আর first/best/worst fit কতটা জায়গা <b>নষ্ট</b> করে।</span><span class="en">Where a process lives in RAM, how the MMU builds addresses, and how much first/best/worst fit <b>wastes</b>.</span></p>
+      <div class="rv d5" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+        <button class="btn b-sun" data-go="1"><span class="bn">ক্লাস শুরু করি</span><span class="en">Start the class</span></button>
+        <button class="btn b-ghost" data-go="simslide"><span class="bn">সিমুলেটর</span><span class="en">Simulator</span></button>
+        <button class="btn b-ghost" data-go="path"><span class="bn">সোজা চর্চায়</span><span class="en">Jump to practice</span></button>
+      </div>
+    </div>
+    <div class="orbitwrap rv-s d3" aria-hidden="true">
+      <div class="ring"><b style="left:50%;top:0">+</b><b style="left:100%;top:50%">&lt;</b><b style="left:50%;top:100%">KB</b><b style="left:0;top:50%">⅓</b></div>
+      <div class="ring r2"><b style="left:15%;top:15%;color:#fff">Base</b><b style="left:85%;top:85%;color:var(--accent)">Hole</b><b style="left:85%;top:15%;color:#fff">MMU</b><b style="left:15%;top:85%;color:var(--accent)">Fit</b></div>
+      <div class="core"><img data-icon alt=""></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>{{BRAND}} · Operating Systems</span><span class="sn"></span></div>
+</section>
+
+<!-- 2 AGENDA -->
+<section class="slide warm" data-t="Today">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">আজকের ক্লাস</span><span class="en">Today's class</span></span></span>
+    <h2 class="rv d1"><span class="bn">চারটি ভাগ, ৪৫ মিনিট</span><span class="en">Four parts, 45 minutes</span></h2>
+    <div class="agenda">
+      <button class="ag rv d1 bg-primary" data-go="s1"><span class="n">1</span><span><b><span class="bn">Hardware ও address</span><span class="en">Hardware and addresses</span></b><br><small><span class="bn">Base/limit, binding, MMU</span><span class="en">Base/limit, binding, MMU</span></small></span></button>
+      <button class="ag rv d2 bg-hot" data-go="s2"><span class="n">2</span><span><b><span class="bn">Swapping ও partition</span><span class="en">Swapping and partitions</span></b><br><small><span class="bn">Swap time, fixed বনাম variable</span><span class="en">Swap time, fixed vs variable</span></small></span></button>
+      <button class="ag rv d3 bg-deep" data-go="s3"><span class="n">3</span><span><b><span class="bn">Fit algorithm হাতে-কলমে</span><span class="en">Fit algorithms by hand</span></b><br><small><span class="bn">তিনটি সম্পূর্ণ উদাহরণ + simulator</span><span class="en">Three full examples + simulator</span></small></span></button>
+      <button class="ag rv d4 bg-accent" data-go="s4"><span class="n">4</span><span><b><span class="bn">Fragmentation ও পরীক্ষা</span><span class="en">Fragmentation and exams</span></b><br><small><span class="bn">50% rule, compaction, viva</span><span class="en">50% rule, compaction, viva</span></small></span></button>
+    </div>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 3 OBJECTIVES -->
+<section class="slide white" data-t="Objectives">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">ক্লাস শেষে তুমি পারবে</span><span class="en">By the end you can</span></span></span>
+    <h2 class="rv d1"><span class="bn">শেখার লক্ষ্য</span><span class="en">Learning objectives</span></h2>
+    <div class="steps4 rv d2">
+      <div class="st"><b><span class="bn">যাচাই</span><span class="en">Check</span></b><p><span class="bn">base/limit দিয়ে address legal কিনা; MMU দিয়ে logical → physical</span><span class="en">legality with base/limit; logical → physical through the MMU</span></p></div>
+      <div class="st"><b><span class="bn">তুলনা</span><span class="en">Compare</span></b><p><span class="bn">compile, load ও execution-time binding; swap time হিসাব</span><span class="en">compile, load and execution-time binding; compute swap time</span></p></div>
+      <div class="st"><b><span class="bn">চালানো</span><span class="en">Run</span></b><p><span class="bn">first, next, best, worst fit: fixed ও variable দুইভাবেই, প্রতিটি hole দেখিয়ে</span><span class="en">first, next, best, worst fit for fixed and variable partitions, every hole shown</span></p></div>
+      <div class="st"><b><span class="bn">হিসাব</span><span class="en">Compute</span></b><p><span class="bn">internal/external fragmentation, 50% rule, compaction-এ কত কপি</span><span class="en">internal/external fragmentation, the 50% rule, data moved by compaction</span></p></div>
+    </div>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 4 DIVIDER 1 -->
+<section class="slide dark divider" id="s1" data-t="1 Hardware">
+  <div class="inner"><div class="dv"><span class="big rv-s">1</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">প্রথম ভাগ</span><span class="en">Part one</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">এক process কি আরেকটার memory ছুঁতে পারে?</span><span class="en words">Can one process touch another's memory?</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 5 BASE & LIMIT -->
+<section class="slide white" data-t="Base and limit">
+  <div class="inner"><div class="split">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">সবচেয়ে সহজ সুরক্ষা</span><span class="en">The simplest protection</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">Base ও limit register</span><span class="en">Base and limit registers</span></h2>
+      <ul class="rv d2" style="margin-top:10px;line-height:1.7">
+        <li><span class="bn"><b>Base:</b> process-এর সবচেয়ে ছোট legal physical address</span><span class="en"><b>Base:</b> smallest legal physical address of the process</span></li>
+        <li><span class="bn"><b>Limit:</b> range-এর আকার</span><span class="en"><b>Limit:</b> size of the range</span></li>
+        <li><span class="bn">CPU শুধু register ও main memory সরাসরি পড়ে</span><span class="en">The CPU directly accesses only registers and main memory</span></li>
+        <li><span class="bn">OS privileged instruction দিয়ে প্রতিটি context switch-এ load করে</span><span class="en">Loaded by the OS with privileged instructions at every context switch</span></li>
+      </ul>
+      <div class="rulebig rv d3" style="margin-top:10px"><span class="k">✓</span><p class="defn"><mark>base ≤ a &lt; base + limit</mark></p></div>
+    </div>
+    <div class="card rv-s d2">
+      <svg class="memmap" viewBox="0 0 380 330" role="img" aria-label="Memory map with OS, process range between base and base plus limit">
+        <rect x="120" y="10" width="140" height="60" rx="8" fill="var(--soft)" stroke="var(--line-2)"/><text x="190" y="46" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">OS</text>
+        <rect x="120" y="70" width="140" height="50" fill="var(--paper)" stroke="var(--line-2)"/><text x="190" y="100" text-anchor="middle" font-size="14" fill="var(--mut)">P1</text>
+        <rect x="120" y="120" width="140" height="110" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="3"/><text x="190" y="180" text-anchor="middle" font-size="18" font-weight="800" fill="var(--accent-ink)">P2</text>
+        <rect x="120" y="230" width="140" height="90" rx="8" fill="var(--paper)" stroke="var(--line-2)"/><text x="190" y="280" text-anchor="middle" font-size="14" fill="var(--mut)">P3</text>
+        <text x="112" y="125" text-anchor="end" font-size="14" font-weight="800" fill="var(--primary)">300040</text>
+        <text x="112" y="142" text-anchor="end" font-size="12" fill="var(--primary)">base</text>
+        <text x="112" y="235" text-anchor="end" font-size="14" font-weight="800" fill="var(--hot)">420940</text>
+        <text x="112" y="252" text-anchor="end" font-size="12" fill="var(--hot)">base + limit</text>
+        <line x1="290" y1="122" x2="290" y2="228" stroke="var(--primary)" stroke-width="3"/>
+        <path d="M284 130 L290 120 L296 130 M284 220 L290 230 L296 220" fill="none" stroke="var(--primary)" stroke-width="3"/>
+        <text x="300" y="172" font-size="14" font-weight="800" fill="var(--primary)">limit</text>
+        <text x="300" y="190" font-size="14" fill="var(--primary)">120900</text>
+      </svg>
+      <p class="mut" style="text-align:center"><span class="bn">বাইরে গেলে → trap (addressing error)</span><span class="en">Outside → trap (addressing error)</span></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>1 · Hardware</span><span class="sn"></span></div>
+</section>
+
+<!-- 6 LEGAL TAP QUIZ + WORKED -->
+<section class="slide lilac" data-t="Legal or trap">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">উদাহরণ ১ · ধাপে ধাপে</span><span class="en">Worked example 1</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">Base 300040, limit 120900</span><span class="en">Base 300040, limit 120900</span></h2>
+      <p class="eqline step">base + limit = 300040 + 120900 = 420940</p>
+      <p class="eqline step"><span class="bn">Legal range: 300040 … <b>420939</b></span><span class="en">Legal range: 300040 … <b>420939</b></span></p>
+      <p class="eqline step">a = 420940 → <span class="pill-no">trap</span> <span class="bn">(সমান হলেও না)</span><span class="en">(equal is not allowed)</span></p>
+      <p class="note sun step"><span class="bn">Upper bound <b>strict</b>: "≤ base + limit" লিখলে নম্বর কাটা।</span><span class="en">The upper bound is <b>strict</b>: writing "≤ base + limit" loses marks.</span></p>
+    </div>
+    <div class="rv d2"><h3><span class="bn">চাপ দিয়ে উত্তর দাও</span><span class="en">Tap your answer</span></h3><div data-set="legal"></div></div>
+  </div></div>
+  <div class="sf"><span>1 · Hardware</span><span class="sn"></span></div>
+</section>
+
+<!-- 7 BINDING -->
+<section class="slide warm" data-t="Address binding">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">count → "module-এর শুরু থেকে 14 byte" → absolute</span><span class="en">count → "14 bytes from module start" → absolute</span></span></span>
+    <h2 class="rv d1"><span class="bn">Address binding কখন হয়?</span><span class="en">When does address binding happen?</span></h2>
+    <table class="mx rv d2" style="margin-top:8px;width:100%">
+      <tr><th><span class="bn">কখন</span><span class="en">When</span></th><th style="text-align:left"><span class="bn">কীভাবে</span><span class="en">How</span></th><th><span class="bn">Logical = physical?</span><span class="en">Logical = physical?</span></th><th><span class="bn">সরানো যায়?</span><span class="en">Can move?</span></th></tr>
+      <tr><td>Compile time</td><td style="text-align:left;letter-spacing:0"><span class="bn">Absolute code (MS-DOS .COM)</span><span class="en">Absolute code (MS-DOS .COM)</span></td><td style="letter-spacing:0"><span class="pill-ok">Yes</span></td><td style="letter-spacing:0"><span class="bn">না, recompile</span><span class="en">No: recompile</span></td></tr>
+      <tr><td>Load time</td><td style="text-align:left;letter-spacing:0"><span class="bn">Relocatable code; loader শুরু-address যোগ করে</span><span class="en">Relocatable code; loader adds the start address</span></td><td style="letter-spacing:0"><span class="pill-ok">Yes</span></td><td style="letter-spacing:0"><span class="bn">load-এর পর না</span><span class="en">Not after loading</span></td></tr>
+      <tr class="ok"><td>Execution time</td><td style="text-align:left;letter-spacing:0"><span class="bn">MMU প্রতিটি access map করে</span><span class="en">The MMU maps every access</span></td><td style="letter-spacing:0"><span class="pill-no">No</span></td><td style="letter-spacing:0"><span class="bn">হ্যাঁ: swapping, compaction</span><span class="en">Yes: swapping, compaction</span></td></tr>
+    </table>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="note rv d3"><span class="bn"><b>Logical (virtual):</b> CPU যা তৈরি করে। <b>Physical:</b> memory unit যা দেখে (MAR-এ যায়)।</span><span class="en"><b>Logical (virtual):</b> generated by the CPU. <b>Physical:</b> seen by the memory unit (loaded into the MAR).</span></div>
+      <div class="note mint rv d4"><span class="bn">Logical address space = সব logical address; physical address space = সংশ্লিষ্ট physical address।</span><span class="en">Logical address space = all logical addresses; physical address space = the corresponding physical ones.</span></div>
+    </div>
+  </div>
+  <div class="sf"><span>1 · Hardware</span><span class="sn"></span></div>
+</section>
+
+<!-- 8 MMU -->
+<section class="slide white" data-t="MMU">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">Memory-management unit</span><span class="en">Memory-management unit</span></span></span>
+    <h2 class="rv d1"><span class="bn">আগে limit যাচাই, তারপর relocation যোগ</span><span class="en">Check the limit first, then add relocation</span></h2>
+    <div class="card rv-s d2" style="margin-top:8px">
+      <svg viewBox="0 0 900 230" style="width:100%;max-height:34vh" role="img" aria-label="MMU: CPU logical address compared with limit, then relocation added, then memory; trap if not less than limit">
+        <defs><marker id="mmuA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+        <rect x="10" y="60" width="110" height="70" rx="14" fill="var(--primary)"/><text x="65" y="102" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">CPU</text>
+        <line x1="120" y1="95" x2="248" y2="95" stroke="var(--ink)" stroke-width="2.5" marker-end="url(#mmuA)"/><text x="184" y="85" text-anchor="middle" font-size="15" fill="var(--mut)">logical</text>
+        <path d="M330 30 L410 95 L330 160 L250 95 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="3"/><text x="330" y="92" text-anchor="middle" font-size="16" font-weight="800" fill="var(--accent-ink)">&lt; limit ?</text><text x="330" y="112" text-anchor="middle" font-size="13" fill="var(--accent-ink)">1200</text>
+        <line x1="410" y1="95" x2="518" y2="95" stroke="var(--ok)" stroke-width="2.5" marker-end="url(#mmuA)"/><text x="462" y="85" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ok)">yes</text>
+        <circle cx="550" cy="95" r="32" fill="var(--paper)" stroke="var(--primary)" stroke-width="3"/><text x="550" y="104" text-anchor="middle" font-size="28" font-weight="800" fill="var(--primary)">+</text>
+        <text x="550" y="40" text-anchor="middle" font-size="14" fill="var(--primary)">relocation 5000</text>
+        <line x1="582" y1="95" x2="738" y2="95" stroke="var(--ink)" stroke-width="2.5" marker-end="url(#mmuA)"/><text x="660" y="85" text-anchor="middle" font-size="15" fill="var(--mut)">physical</text>
+        <rect x="742" y="50" width="140" height="90" rx="14" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="3"/><text x="812" y="102" text-anchor="middle" font-size="20" font-weight="800" fill="var(--ok)">memory</text>
+        <line x1="330" y1="160" x2="330" y2="200" stroke="var(--no)" stroke-width="2.5" marker-end="url(#mmuA)"/><text x="345" y="185" font-size="15" font-weight="800" fill="var(--no)">no</text>
+        <text x="330" y="222" text-anchor="middle" font-size="16" font-weight="800" fill="var(--no)">trap: addressing error</text>
+      </svg>
+    </div>
+    <div class="grid g2" style="margin-top:10px">
+      <div class="rulebig rv d3"><span class="k">+</span><p class="defn"><mark>physical = relocation + logical</mark>, <span class="bn">যদি logical &lt; limit</span><span class="en">if logical &lt; limit</span></p></div>
+      <div class="note sun rv d4"><span class="bn">User program কখনো physical address দেখে না। Limit যাচাই হয় <b>logical</b> address-এ (0 … limit − 1)।</span><span class="en">The user program never sees physical addresses. The limit check is on the <b>logical</b> address (0 … limit − 1).</span></div>
+    </div>
+  </div>
+  <div class="sf"><span>1 · Hardware</span><span class="sn"></span></div>
+</section>
+
+<!-- 9 MMU WORKED -->
+<section class="slide lilac" data-t="Translate">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">উদাহরণ ২ · ধাপে ধাপে</span><span class="en">Worked example 2</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">Relocation 5000, limit 1200</span><span class="en">Relocation 5000, limit 1200</span></h2>
+      <table class="mx rv d2" style="margin-top:12px">
+        <tr><th>Logical</th><th>&lt; 1200?</th><th>Physical</th></tr>
+        <tr class="step"><td>0</td><td>✓</td><td>5000</td></tr>
+        <tr class="step"><td>1000</td><td>✓</td><td>6000</td></tr>
+        <tr class="step"><td>1199</td><td>✓</td><td>6199</td></tr>
+        <tr class="step"><td>1200</td><td style="color:var(--no)">✗</td><td><span class="pill-no">trap</span></td></tr>
+        <tr class="step"><td>1300</td><td style="color:var(--no)">✗</td><td><span class="pill-no">trap</span></td></tr>
+      </table>
+    </div>
+    <div style="display:grid;gap:12px">
+      <div class="card rv d3"><h3><span class="bn">নিজে করো · Try it 1</span><span class="en">Try it 1</span></h3>
+        <p><span class="bn">Relocation 14000। Logical 346-এর physical address?</span><span class="en">Relocation 14000. Physical address of logical 346?</span></p>
+        <button class="sm" data-reveal="#t1ans" data-fx="20"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answer</span></button>
+        <div id="t1ans" hidden class="note mint" style="margin-top:8px">14000 + 346 = <b>14346</b> <span class="bn">(Silberschatz-এর চিত্র)</span><span class="en">(the Silberschatz figure)</span></div></div>
+      <div class="note rv d4"><span class="bn"><b>Dynamic loading:</b> routine ডাকলে তবেই load। <b>Dynamic linking:</b> stub দিয়ে run time-এ shared library link, memory-তে এক কপি।</span><span class="en"><b>Dynamic loading:</b> a routine loads only when called. <b>Dynamic linking:</b> a stub links shared libraries at run time; one copy in memory.</span></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>1 · Hardware</span><span class="sn"></span></div>
+</section>
+
+<!-- 10 DIVIDER 2 -->
+<section class="slide dark divider" id="s2" data-t="2 Swapping">
+  <div class="inner"><div class="dv"><span class="big rv-s">2</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">দ্বিতীয় ভাগ</span><span class="en">Part two</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">Disk-এ সরাও, একটানা জায়গায় বসাও</span><span class="en words">Swap out, place contiguously</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 11 SWAPPING -->
+<section class="slide white" data-t="Swapping">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">Backing store</span><span class="en">Backing store</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">Swapping</span><span class="en">Swapping</span></h2>
+      <ul class="rv d2" style="margin-top:10px;line-height:1.7">
+        <li><span class="bn">Process কে সাময়িক fast disk-এ সরিয়ে পরে ফিরিয়ে আনা</span><span class="en">Move a process to a fast disk for a while, bring it back later</span></li>
+        <li><span class="bn"><b>Standard swapping</b> পুরো process সরায়: আধুনিক system-এ খুব ধীর</span><span class="en"><b>Standard swapping</b> moves whole processes: too slow today</span></li>
+        <li><span class="bn">Linux, Windows <b>page</b> swap করে; mobile app বন্ধ করে দেয়</span><span class="en">Linux and Windows swap <b>pages</b>; mobile OSs terminate apps</span></li>
+        <li><span class="bn">অন্য জায়গায় ফিরলে execution-time binding লাগে</span><span class="en">Returning elsewhere needs execution-time binding</span></li>
+        <li><span class="bn">Pending I/O থাকলে swap নয় (বা OS buffer দিয়ে I/O)</span><span class="en">Not with pending I/O into its memory (or use OS buffers)</span></li>
+      </ul>
+    </div>
+    <div class="card rv-s d2">
+      <h3><span class="bn">উদাহরণ ৩ · Swap time</span><span class="en">Worked example 3 · Swap time</span></h3>
+      <p class="mut"><span class="bn">100 MB process, 50 MB/s, latency বাদ</span><span class="en">100 MB process, 50 MB/s, ignore latency</span></p>
+      <p class="eqline step"><span class="bn">এক দিক</span><span class="en">One way</span> = 100 ÷ 50 = 2 s</p>
+      <p class="eqline step">= 2000 ms</p>
+      <p class="eqline step">swap out + swap in = 2 × 2000</p>
+      <p class="eqline step zoom"><b>= 4000 ms</b></p>
+      <p class="note coral step"><span class="bn">দ্বিগুণ করতে ভুলো না! Latency থাকলে <b>প্রতিটি</b> transfer-এ যোগ।</span><span class="en">Do not forget to double! Add any latency to <b>each</b> transfer.</span></p>
+    </div>
+  </div></div>
+  <div class="sf"><span>2 · Swapping and partitions</span><span class="sn"></span></div>
+</section>
+
+<!-- 12 TRY IT SWAP -->
+<section class="slide warm" data-t="Try it: swap">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে করো · Try it 2</span><span class="en">Try it 2</span></span></span>
+    <p class="bigq rv d1" style="max-width:46ch"><span class="bn">একই 100 MB swap out + swap in, 50 MB/s, কিন্তু প্রতিটি transfer-এ 8 ms disk latency। মোট সময়?</span><span class="en">The same 100 MB swap out + swap in at 50 MB/s, but each transfer has 8 ms disk latency. Total time?</span></p>
+    <div class="row rv d2"><button class="sm" data-reveal="#t2ans" data-fx="20"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answer</span></button></div>
+    <div id="t2ans" hidden class="note mint"><span class="bn">এক দিক = 2000 + 8 = 2008 ms → দুই দিক = <b>4016 ms</b>। (8 ms একবার যোগ করলে 4008: ভুল।)</span><span class="en">One way = 2000 + 8 = 2008 ms → both ways = <b>4016 ms</b>. (Adding 8 ms only once gives 4008: wrong.)</span></div>
+    <div class="workspace rv d3"><span class="inl"><span class="bn"><kbd>D</kbd> চেপে এখানে হিসাব করো</span><span class="en">Press D and work here</span></span></div>
+  </div>
+  <div class="sf"><span>2 · Swapping and partitions</span><span class="sn"></span></div>
+</section>
+
+<!-- 13 FIXED VS VARIABLE -->
+<section class="slide white" data-t="Fixed vs variable">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">প্রতিটি process এক টুকরো (contiguous)</span><span class="en">Each process in one block (contiguous)</span></span></span>
+    <h2 class="rv d1"><span class="bn">Fixed বনাম variable partition</span><span class="en">Fixed vs variable partitions</span></h2>
+    <div class="grid g2" style="margin-top:8px;align-items:start">
+      <div class="card rv d1">
+        <h3><span class="bn">Fixed (static) · IBM OS/360 MFT</span><span class="en">Fixed (static) · IBM OS/360 MFT</span></h3>
+        <svg viewBox="0 0 400 70" style="width:100%" role="img" aria-label="Fixed partitions with wasted space inside">
+          <rect x="0" y="10" width="60" height="50" fill="var(--soft)" stroke="var(--line-2)"/><text x="30" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">OS</text>
+          <rect x="60" y="10" width="110" height="50" fill="var(--no-soft)" stroke="var(--line-2)"/><rect x="60" y="10" width="80" height="50" fill="var(--primary)"/><text x="100" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">P1</text>
+          <rect x="170" y="10" width="110" height="50" fill="var(--no-soft)" stroke="var(--line-2)"/><rect x="170" y="10" width="60" height="50" fill="var(--primary)"/><text x="200" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">P2</text>
+          <rect x="280" y="10" width="118" height="50" fill="var(--ok-soft)" stroke="var(--line-2)"/><text x="339" y="40" text-anchor="middle" font-size="12" fill="var(--ok)">free</text>
+        </svg>
+        <p><span class="bn">আগে থেকে ভাগ করা; এক partition-এ এক process। বাকি অংশ নষ্ট → <b>internal</b> fragmentation</span><span class="en">Pre-divided; one process per partition. The unused part is wasted → <b>internal</b> fragmentation</span></p>
+      </div>
+      <div class="card rv d2">
+        <h3><span class="bn">Variable (dynamic) · MVT</span><span class="en">Variable (dynamic) · MVT</span></h3>
+        <svg viewBox="0 0 400 70" style="width:100%" role="img" aria-label="Variable partitions with holes between processes">
+          <rect x="0" y="10" width="60" height="50" fill="var(--soft)" stroke="var(--line-2)"/><text x="30" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">OS</text>
+          <rect x="60" y="10" width="80" height="50" fill="var(--primary)"/><text x="100" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">P1</text>
+          <rect x="140" y="10" width="40" height="50" fill="var(--ok-soft)" stroke="var(--ok)"/><text x="160" y="40" text-anchor="middle" font-size="11" fill="var(--ok)">hole</text>
+          <rect x="180" y="10" width="100" height="50" fill="var(--primary)"/><text x="230" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">P2</text>
+          <rect x="280" y="10" width="50" height="50" fill="var(--ok-soft)" stroke="var(--ok)"/><text x="305" y="40" text-anchor="middle" font-size="11" fill="var(--ok)">hole</text>
+          <rect x="330" y="10" width="68" height="50" fill="var(--primary)"/><text x="364" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">P3</text>
+        </svg>
+        <p><span class="bn">OS <b>hole</b>-এর list রাখে; process ঠিক যতটা চায় ততটা পায়। ছোট ছোট hole → <b>external</b> fragmentation</span><span class="en">The OS keeps a list of <b>holes</b>; a process gets exactly what it asks for. Scattered holes → <b>external</b> fragmentation</span></p>
+      </div>
+    </div>
+    <div class="note mint rv d3"><span class="bn">Process শেষ হলে তার block hole হয়ে <b>পাশের hole-এর সাথে জুড়ে যায়</b>। OS সাধারণত low memory-তে (interrupt vector-এর কাছে)।</span><span class="en">When a process ends, its block becomes a hole and <b>merges with adjacent holes</b>. The OS usually sits in low memory (near the interrupt vector).</span></div>
+  </div>
+  <div class="sf"><span>2 · Swapping and partitions</span><span class="sn"></span></div>
+</section>
+
+<!-- 14 STRATEGIES -->
+<section class="slide lilac" data-t="Four strategies">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">Dynamic storage allocation</span><span class="en">Dynamic storage allocation</span></span></span>
+    <h2 class="rv d1"><span class="bn">কোন hole-এ বসাবো?</span><span class="en">Which hole do we use?</span></h2>
+    <div class="grid g4" style="margin-top:8px">
+      <div class="card rv d1"><h3>First fit</h3><p><span class="bn">শুরু থেকে খুঁজে <b>প্রথম</b> যেটায় ধরে</span><span class="en">The <b>first</b> hole big enough, scanning from the start</span></p><p class="mut"><span class="bn">দ্রুত; utilisation ভালো</span><span class="en">Fast; good utilisation</span></p></div>
+      <div class="card rv d2"><h3>Next fit</h3><p><span class="bn">First fit, কিন্তু খোঁজা শুরু <b>আগেরবার যেখানে থেমেছিল</b></span><span class="en">First fit, but start where the <b>last search ended</b></span></p><p class="mut"><span class="bn">ছড়িয়ে দেয়; সামান্য খারাপ</span><span class="en">Spreads use; slightly worse</span></p></div>
+      <div class="card rv d3"><h3>Best fit</h3><p><span class="bn">ধরে এমন <b>সবচেয়ে ছোট</b> hole</span><span class="en">The <b>smallest</b> hole that is big enough</span></p><p class="mut"><span class="bn">পুরো list খোঁজে; ক্ষুদ্র hole রাখে</span><span class="en">Full search; leaves tiny holes</span></p></div>
+      <div class="card rv d4"><h3>Worst fit</h3><p><span class="bn"><b>সবচেয়ে বড়</b> hole</span><span class="en">The <b>largest</b> hole</span></p><p class="mut"><span class="bn">বড় অবশিষ্ট; simulation-এ সাধারণত খারাপতম</span><span class="en">Big leftovers; usually worst in simulations</span></p></div>
+    </div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="note sun rv d4"><span class="bn"><b>Silberschatz:</b> simulation-এ first ও best fit, worst fit-এর চেয়ে সময় ও storage দুই দিকেই ভালো; first fit সাধারণত দ্রুততম।</span><span class="en"><b>Silberschatz:</b> in simulations first and best fit beat worst fit in time and storage; first fit is generally fastest.</span></div>
+      <div class="note rv d5"><span class="bn"><b>Tie rule:</b> দুটি hole সমান ভালো হলে <b>নিচের address</b>-এরটা।</span><span class="en"><b>Tie rule:</b> if two holes are equally good, take the <b>lower address</b>.</span></div>
+    </div>
+  </div>
+  <div class="sf"><span>2 · Swapping and partitions</span><span class="sn"></span></div>
+</section>
+
+<!-- 15 FIT TAP QUIZ -->
+<section class="slide white" data-t="Which fit?">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">যাচাই করো</span><span class="en">Quick check</span></span></span>
+    <h2 class="rv d1"><span class="bn">কোন algorithm?</span><span class="en">Which algorithm?</span></h2>
+    <div class="rv d2" data-set="fit"></div>
+  </div>
+  <div class="sf"><span>2 · Swapping and partitions</span><span class="sn"></span></div>
+</section>
+
+<!-- 16 DIVIDER 3 -->
+<section class="slide dark divider" id="s3" data-t="3 Fit by hand">
+  <div class="inner"><div class="dv"><span class="big rv-s">3</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">তৃতীয় ভাগ</span><span class="en">Part three</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">ক্লাসিক প্রশ্ন: 100, 500, 200, 300, 600</span><span class="en words">The classic: 100, 500, 200, 300, 600</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 17 FIRST FIT -->
+<section class="slide white" data-t="First fit">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">উদাহরণ ৪ · Variable · First fit</span><span class="en">Worked example 4 · Variable · First fit</span></span></span>
+      <p class="rv d1" style="margin-top:8px"><span class="bn"><b>Hole (address ক্রমে):</b> H1 100, H2 500, H3 200, H4 300, H5 600<br><b>Process:</b> P1 212, P2 417, P3 112, P4 426</span><span class="en"><b>Holes (address order):</b> H1 100, H2 500, H3 200, H4 300, H5 600<br><b>Processes:</b> P1 212, P2 417, P3 112, P4 426</span></p>
+      <table class="mx sm rv d2" style="margin-top:12px">
+        <tr><th>Process</th><th><span class="bn">বাছাই</span><span class="en">Hole</span></th><th><span class="bn">পরে hole (H1…H5)</span><span class="en">Holes after (H1…H5)</span></th></tr>
+        <tr class="step"><td>P1 212</td><td style="letter-spacing:0">H2 500 → 288</td><td>100, 288, 200, 300, 600</td></tr>
+        <tr class="step"><td>P2 417</td><td style="letter-spacing:0">H5 600 → 183</td><td>100, 288, 200, 300, 183</td></tr>
+        <tr class="step"><td>P3 112</td><td style="letter-spacing:0">H2 288 → 176</td><td>100, 176, 200, 300, 183</td></tr>
+        <tr class="step"><td>P4 426</td><td style="letter-spacing:0"><span class="pill-no">waits</span></td><td>100, 176, 200, 300, 183</td></tr>
+      </table>
+    </div>
+    <div style="display:grid;gap:12px">
+      <div class="card rv d3"><h3><span class="bn">কেন P4 অপেক্ষা করে?</span><span class="en">Why does P4 wait?</span></h3>
+        <p class="eqline step"><span class="bn">মোট free</span><span class="en">Total free</span> = 100 + 176 + 200 + 300 + 183 = <b>959 KB</b></p>
+        <p class="eqline step"><span class="bn">সবচেয়ে বড় hole</span><span class="en">Largest hole</span> = <b>300 KB</b> &lt; 426</p>
+        <p class="note coral step"><span class="bn">যথেষ্ট আছে, কিন্তু একটানা নয় → <b>external fragmentation</b></span><span class="en">Enough in total, but not contiguous → <b>external fragmentation</b></span></p></div>
+      <div class="note sun rv d4"><span class="bn">P3-এর জন্য আবার <b>শুরু থেকে</b> খুঁজি (H1 → H2)। আগের জায়গা থেকে খুঁজলে সেটা next fit।</span><span class="en">For P3 we scan again <b>from the start</b> (H1 → H2). Resuming from the last spot would be next fit.</span></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>3 · Fit algorithms</span><span class="sn"></span></div>
+</section>
+
+<!-- 18 BEST FIT -->
+<section class="slide lilac" data-t="Best fit">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">উদাহরণ ৪ (চলছে) · Best fit</span><span class="en">Worked example 4 (cont.) · Best fit</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">সবচেয়ে ছোট যেটায় ধরে</span><span class="en">Smallest hole that fits</span></h2>
+      <table class="mx sm rv d2" style="margin-top:12px">
+        <tr><th>Process</th><th><span class="bn">বাছাই</span><span class="en">Hole</span></th><th><span class="bn">পরে hole</span><span class="en">Holes after</span></th></tr>
+        <tr class="step"><td>P1 212</td><td style="letter-spacing:0">H4 300 → 88</td><td>100, 500, 200, 88, 600</td></tr>
+        <tr class="step"><td>P2 417</td><td style="letter-spacing:0">H2 500 → 83</td><td>100, 83, 200, 88, 600</td></tr>
+        <tr class="step"><td>P3 112</td><td style="letter-spacing:0">H3 200 → 88</td><td>100, 83, 88, 88, 600</td></tr>
+        <tr class="step ok"><td>P4 426</td><td style="letter-spacing:0">H5 600 → 174</td><td>100, 83, 88, 88, 174</td></tr>
+      </table>
+    </div>
+    <div style="display:grid;gap:12px">
+      <div class="card rv d3"><h3><span class="bn">P1 (212)-এর জন্য বাছাই</span><span class="en">Choosing for P1 (212)</span></h3>
+        <p><span class="bn">যেগুলোয় ধরে: 500 (288 বাকি), 300 (<b>88</b>), 600 (388) → সবচেয়ে কম বাকি = H4</span><span class="en">Holes that fit: 500 (288 left), 300 (<b>88</b>), 600 (388) → least left over = H4</span></p></div>
+      <div class="card rv d4"><h3><span class="bn">স্ব-পরীক্ষা</span><span class="en">Self-check</span></h3>
+        <p class="eqline step"><span class="bn">ব্যবহৃত</span><span class="en">Used</span> 212 + 417 + 112 + 426 = 1167</p>
+        <p class="eqline step"><span class="bn">বাকি hole</span><span class="en">Holes left</span> 100 + 83 + 88 + 88 + 174 = 533</p>
+        <p class="eqline step zoom">1167 + 533 = <b>1700</b> = <span class="bn">মোট</span><span class="en">total</span> ✓</p></div>
+    </div>
+  </div></div>
+  <div class="sf"><span>3 · Fit algorithms</span><span class="sn"></span></div>
+</section>
+
+<!-- 19 WORST & NEXT -->
+<section class="slide white" data-t="Worst and next fit">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">উদাহরণ ৪ (চলছে)</span><span class="en">Worked example 4 (cont.)</span></span></span>
+    <h2 class="rv d1"><span class="bn">Worst fit ও next fit</span><span class="en">Worst fit and next fit</span></h2>
+    <div class="grid g2" style="align-items:start;margin-top:8px">
+      <div class="card rv d1"><h3>Worst fit <span class="mut" style="font-size:.7em"><span class="bn">সবচেয়ে বড়</span><span class="en">largest</span></span></h3>
+        <table class="mx sm" style="margin-top:6px">
+          <tr class="step"><td>P1 212</td><td style="letter-spacing:0">H5 600 → 388</td></tr>
+          <tr class="step"><td>P2 417</td><td style="letter-spacing:0">H2 500 → 83</td></tr>
+          <tr class="step"><td>P3 112</td><td style="letter-spacing:0">H5 388 → 276</td></tr>
+          <tr class="step"><td>P4 426</td><td style="letter-spacing:0"><span class="pill-no">waits</span></td></tr>
+        </table>
+        <p class="mut step"><span class="bn">শেষে</span><span class="en">End</span>: 100, 83, 200, 300, 276</p></div>
+      <div class="card rv d2"><h3>Next fit <span class="mut" style="font-size:.7em"><span class="bn">pointer H1 থেকে</span><span class="en">pointer starts at H1</span></span></h3>
+        <table class="mx sm" style="margin-top:6px">
+          <tr class="step"><td>P1 212</td><td style="letter-spacing:0">H2 500 → 288 · ptr H2</td></tr>
+          <tr class="step"><td>P2 417</td><td style="letter-spacing:0">H5 600 → 183 · ptr H5</td></tr>
+          <tr class="step"><td>P3 112</td><td style="letter-spacing:0">H5 183 → 71</td></tr>
+          <tr class="step"><td>P4 426</td><td style="letter-spacing:0"><span class="pill-no">waits</span></td></tr>
+        </table>
+        <p class="mut step"><span class="bn">শেষে</span><span class="en">End</span>: 100, 288, 200, 300, 71</p></div>
+    </div>
+    <div class="note mint step zoom"><span class="bn"><b>উপসংহার:</b> শুধু <b>best fit</b> চারটিকেই বসায়; first, next, worst-এ 426 অপেক্ষা করে।</span><span class="en"><b>Conclusion:</b> only <b>best fit</b> places all four; first, next and worst leave 426 waiting.</span></div>
+  </div>
+  <div class="sf"><span>3 · Fit algorithms</span><span class="sn"></span></div>
+</section>
+
+<!-- 20 SIMULATOR -->
+<section class="slide white" id="simslide" data-t="Simulator">
+  <div class="inner" style="justify-content:flex-start">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে চালাও</span><span class="en">Run it yourself</span></span></span>
+    <h2 class="rv d1" style="font-size:clamp(1.5rem,2.4vw,2.2rem)"><span class="bn">Fit allocator: hole কীভাবে ছোট হয় দেখো</span><span class="en">Fit allocator: watch the holes shrink</span></h2>
+    <div id="fitsim" class="fit rv d2"></div>
+  </div>
+  <div class="sf"><span>3 · Fit algorithms</span><span class="sn"></span></div>
+</section>
+
+<!-- 21 FIXED PARTITIONS -->
+<section class="slide warm" data-t="Fixed partitions">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">উদাহরণ ৫ · একই ডেটা, fixed partition</span><span class="en">Worked example 5 · same data, fixed partitions</span></span></span>
+    <h2 class="rv d1"><span class="bn">ব্যবহৃত partition-এ দ্বিতীয় process বসে না</span><span class="en">A used partition cannot take a second process</span></h2>
+    <table class="mx rv d2" style="margin-top:8px">
+      <tr><th>Strategy</th><th>P1 212</th><th>P2 417</th><th>P3 112</th><th>P4 426</th><th>Internal frag</th></tr>
+      <tr class="step"><td>First</td><td>500 (288)</td><td>600 (183)</td><td>200 (88)</td><td><span class="pill-no">waits</span></td><td><b>559</b></td></tr>
+      <tr class="step"><td>Next</td><td>500 (288)</td><td>600 (183)</td><td>200 (88)</td><td><span class="pill-no">waits</span></td><td><b>559</b></td></tr>
+      <tr class="step ok"><td>Best</td><td>300 (88)</td><td>500 (83)</td><td>200 (88)</td><td>600 (174)</td><td><b>433</b></td></tr>
+      <tr class="step"><td>Worst</td><td>600 (388)</td><td>500 (83)</td><td>300 (188)</td><td><span class="pill-no">waits</span></td><td><b>659</b></td></tr>
+    </table>
+    <div class="grid g2" style="margin-top:10px">
+      <div class="note rv d3"><span class="bn">বন্ধনীতে partition-এর ভেতরের নষ্ট অংশ। Next fit-এ P3 শুরু করে 600-তে (ব্যবহৃত), ঘুরে 200-তে → first fit-এর মতো।</span><span class="en">Brackets = waste inside the partition. In next fit P3 starts at 600 (taken), wraps around to 200 → same as first fit.</span></div>
+      <div class="note coral rv d4"><span class="bn">First/next-এ 100 ও 300, worst-এ 100 ও 200 খালি, তবু 426 অপেক্ষা: দুইভাবেই নষ্ট।</span><span class="en">First/next leave 100 and 300 free, worst leaves 100 and 200, yet 426 waits: waste both ways.</span></div>
+    </div>
+  </div>
+  <div class="sf"><span>3 · Fit algorithms</span><span class="sn"></span></div>
+</section>
+
+<!-- 22 BOARD PROBLEM 1 -->
+<section class="slide white" data-t="Board problem 1">
+  <div class="inner" style="justify-content:flex-start">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">বোর্ডে করি · ১</span><span class="en">Board problem 1</span></span></span>
+    <p class="bigq rv d1" style="max-width:52ch"><span class="bn">Hole 200, 400, 600, 500, 300, 250 KB; request 357, 210, 468, 491 KB (variable)। First, best, worst fit চালাও। কোনটি সেরা?</span><span class="en">Holes 200, 400, 600, 500, 300, 250 KB; requests 357, 210, 468, 491 KB (variable). Run first, best and worst fit. Which is best?</span></p>
+    <div class="row rv d2"><button class="sm" data-reveal="#b1ans" data-fx="30"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answer</span></button></div>
+    <div id="b1ans" hidden>
+      <table class="mx sm">
+        <tr><th></th><th>357</th><th>210</th><th>468</th><th>491</th><th><span class="bn">শেষে</span><span class="en">Holes at end</span></th></tr>
+        <tr><td>First</td><td>400 → 43</td><td>600 → 390</td><td>500 → 32</td><td><span class="pill-no">waits</span></td><td>200, 43, 390, 32, 300, 250</td></tr>
+        <tr class="ok"><td>Best</td><td>400 → 43</td><td>250 → 40</td><td>500 → 32</td><td>600 → 109</td><td>200, 43, 109, 32, 300, 40</td></tr>
+        <tr><td>Worst</td><td>600 → 243</td><td>500 → 290</td><td><span class="pill-no">waits</span></td><td><span class="pill-no">waits</span></td><td>200, 400, 243, 290, 300, 250</td></tr>
+      </table>
+      <p class="mut" style="margin-top:6px"><span class="bn">Best fit সবাইকে বসায়; worst fit শুরুতেই দুটি বড় hole নষ্ট করে। Next fit = first fit এখানে।</span><span class="en">Best fit places all; worst fit destroys both big holes early. Next fit = first fit here.</span></p>
+    </div>
+    <div class="workspace grid-bg rv d3"><span class="inl"><span class="bn"><kbd>D</kbd> চেপে এখানে সমাধান করো</span><span class="en">Press D and solve here</span></span></div>
+  </div>
+  <div class="sf"><span>3 · Fit algorithms</span><span class="sn"></span></div>
+</section>
+
+<!-- 23 EXAMPLE 3 NEXT FIT -->
+<section class="slide lilac" data-t="Next fit differs">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">উদাহরণ ৬ · যেখানে next fit আলাদা</span><span class="en">Worked example 6 · where next fit differs</span></span></span>
+    <h2 class="rv d1"><span class="bn">Hole 50, 150, 300, 350, 600; request 300, 25, 125, 50</span><span class="en">Holes 50, 150, 300, 350, 600; requests 300, 25, 125, 50</span></h2>
+    <table class="mx sm rv d2" style="margin-top:8px">
+      <tr><th></th><th>300</th><th>25</th><th>125</th><th>50</th><th><span class="bn">শেষে</span><span class="en">Holes at end</span></th></tr>
+      <tr class="step"><td>First</td><td>300 → 0</td><td>50 → 25</td><td>150 → 25</td><td>350 → 300</td><td>25, 25, 0, 300, 600</td></tr>
+      <tr class="step"><td>Next</td><td>300 → 0</td><td>350 → 325</td><td>325 → 200</td><td>200 → 150</td><td>50, 150, 0, 150, 600</td></tr>
+      <tr class="step"><td>Best</td><td>300 → 0</td><td>50 → 25</td><td>150 → 25</td><td>350 → 300</td><td>25, 25, 0, 300, 600</td></tr>
+      <tr class="step"><td>Worst</td><td>600 → 300</td><td>350 → 325</td><td>325 → 200</td><td>300 → 250</td><td>50, 150, 250, 200, 300</td></tr>
+    </table>
+    <div class="grid g2" style="margin-top:10px">
+      <div class="note sun step"><span class="bn"><b>Next fit</b> শুরুর ছোট hole ছোঁয়ই না; 350-টাই খেয়ে ফেলে।</span><span class="en"><b>Next fit</b> never returns to the small holes at the start; it eats the 350 hole.</span></div>
+      <div class="note step"><span class="bn">Worst fit-এ 50-এর সময় H3 (300) ও H5 (300) সমান → নিচের address <b>H3</b>। সবাই বসে; পার্থক্য <b>পরের</b> request-এর জন্য hole-এর ধরনে।</span><span class="en">Worst fit for 50: tie H3 (300) vs H5 (300) → lower address <b>H3</b>. All place everything; what differs is the hole pattern for the <b>next</b> request.</span></div>
+    </div>
+  </div>
+  <div class="sf"><span>3 · Fit algorithms</span><span class="sn"></span></div>
+</section>
+
+<!-- 24 TRY IT 3 -->
+<section class="slide warm" data-t="Try it: fixed">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে করো · Try it 3</span><span class="en">Try it 3</span></span></span>
+    <p class="bigq rv d1" style="max-width:50ch"><span class="bn">বোর্ড প্রশ্ন ১-এর 200, 400, 600, 500, 300, 250 কে এবার <b>fixed</b> partition ধরো। Best fit-এ মোট internal fragmentation কত?</span><span class="en">Now treat Board problem 1's 200, 400, 600, 500, 300, 250 as <b>fixed</b> partitions. Total internal fragmentation with best fit?</span></p>
+    <div class="row rv d2"><button class="sm" data-reveal="#t3ans" data-fx="20"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answer</span></button></div>
+    <div id="t3ans" hidden class="note mint"><span class="bn">357→400 (43), 210→250 (40), 468→500 (32), 491→600 (109) → 43 + 40 + 32 + 109 = <b>224 KB</b>। সবাই বসে।</span><span class="en">357→400 (43), 210→250 (40), 468→500 (32), 491→600 (109) → 43 + 40 + 32 + 109 = <b>224 KB</b>. All four placed.</span></div>
+    <div class="workspace rv d3"><span class="inl"><span class="bn"><kbd>D</kbd> চেপে এখানে হিসাব করো</span><span class="en">Press D and work here</span></span></div>
+  </div>
+  <div class="sf"><span>3 · Fit algorithms</span><span class="sn"></span></div>
+</section>
+
+<!-- 25 DIVIDER 4 -->
+<section class="slide dark divider" id="s4" data-t="4 Fragmentation">
+  <div class="inner"><div class="dv"><span class="big rv-s">4</span><div>
+    <span class="label rv"><i></i><span class="inl"><span class="bn">চতুর্থ ভাগ</span><span class="en">Part four</span></span></span>
+    <h2 style="margin-top:12px"><span class="bn words">নষ্ট জায়গা, জোড়া লাগানো, পরীক্ষা</span><span class="en words">Wasted space, compaction, exams</span></h2>
+  </div></div></div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 26 FRAGMENTATION -->
+<section class="slide white" data-t="Fragmentation">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">দুই ধরনের অপচয়</span><span class="en">Two kinds of waste</span></span></span>
+    <h2 class="rv d1"><span class="bn">Internal বনাম external fragmentation</span><span class="en">Internal vs external fragmentation</span></h2>
+    <table class="mx rv d2" style="margin-top:8px;width:100%">
+      <tr><th></th><th style="text-align:left">Internal</th><th style="text-align:left">External</th></tr>
+      <tr><td><span class="bn">সংজ্ঞা</span><span class="en">What</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">দেওয়া জায়গা চাওয়ার চেয়ে বড়; partition-এর <b>ভেতরে</b> নষ্ট</span><span class="en">Allocation slightly larger than asked; waste <b>inside</b> it</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">মোট free যথেষ্ট, কিন্তু <b>একটানা নয়</b></span><span class="en">Enough total free, but <b>not contiguous</b></span></td></tr>
+      <tr><td><span class="bn">কোথায়</span><span class="en">Where</span></td><td style="text-align:left;letter-spacing:0">Fixed partitions, <b>paging</b> (last page), rounding</td><td style="text-align:left;letter-spacing:0">Variable partitions, <b>segmentation</b></td></tr>
+      <tr><td><span class="bn">প্রতিকার</span><span class="en">Fix</span></td><td style="text-align:left;letter-spacing:0"><span class="bn">ছোট partition/page</span><span class="en">Smaller partitions/pages</span></td><td style="text-align:left;letter-spacing:0"><b>Compaction</b>, <span class="bn">বা paging</span><span class="en">or paging</span></td></tr>
+    </table>
+    <div class="note sun rv d3" style="margin-top:12px"><span class="bn"><b>Rounding উদাহরণ:</b> 4-byte এককে allocation; 18,464 B hole-এ 18,462 B চাওয়া → পুরো 18,464 দেওয়া; 2 B internal fragmentation (2 B hole track করার খরচ বেশি)।</span><span class="en"><b>Rounding example:</b> allocation in 4-byte units; asking 18,462 B from an 18,464 B hole → all 18,464 given; 2 B internal fragmentation (tracking a 2 B hole costs more).</span></div>
+  </div>
+  <div class="sf"><span>4 · Fragmentation</span><span class="sn"></span></div>
+</section>
+
+<!-- 27 FRAG TAP + 50% RULE -->
+<section class="slide lilac" data-t="50-percent rule">
+  <div class="inner"><div class="split" style="align-items:start">
+    <div>
+      <span class="label rv"><i></i><span class="inl"><span class="bn">উদাহরণ ৭ · Knuth, first fit</span><span class="en">Worked example 7 · Knuth, first fit</span></span></span>
+      <h2 class="rv d1" style="margin-top:8px"><span class="bn">50-percent rule</span><span class="en">The 50-percent rule</span></h2>
+      <p class="eqline step"><span class="bn">N টি block allocated</span><span class="en">N blocks allocated</span></p>
+      <p class="eqline step"><span class="bn">≈ 0.5N block fragmentation-এ হারায়</span><span class="en">≈ 0.5N blocks lost to fragmentation</span></p>
+      <p class="eqline step"><span class="frac"><i>0.5N</i><i>N + 0.5N</i></span> = <span class="frac"><i>0.5</i><i>1.5</i></span></p>
+      <p class="eqline step zoom">= <b>1/3</b> <span class="bn">memory অব্যবহারযোগ্য</span><span class="en">of memory unusable</span></p>
+      <p class="note coral step"><span class="bn">ফাঁদ: নাম "50%" দেখে 1/2 লিখো না।</span><span class="en">Trap: do not answer 1/2 because of the name.</span></p>
+    </div>
+    <div class="rv d2"><h3><span class="bn">Internal না external?</span><span class="en">Internal or external?</span></h3><div data-set="frag"></div></div>
+  </div></div>
+  <div class="sf"><span>4 · Fragmentation</span><span class="sn"></span></div>
+</section>
+
+<!-- 28 COMPACTION -->
+<section class="slide white" data-t="Compaction">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">উদাহরণ ৮ · Memory 1000 KB</span><span class="en">Worked example 8 · Memory 1000 KB</span></span></span>
+    <h2 class="rv d1"><span class="bn">Compaction: সব free জায়গা এক জায়গায়</span><span class="en">Compaction: gather all free memory together</span></h2>
+    <div class="card rv-s d2" style="margin-top:6px">
+      <svg viewBox="0 0 920 170" style="width:100%;max-height:28vh" role="img" aria-label="Memory before and after full compaction">
+        <text x="0" y="40" font-size="14" font-weight="800" fill="var(--mut)">Before</text>
+        <g transform="translate(70,15)">
+          <rect x="0" y="0" width="84" height="40" fill="var(--soft)" stroke="var(--line-2)"/><text x="42" y="25" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">OS</text>
+          <rect x="84" y="0" width="168" height="40" fill="var(--primary)"/><text x="168" y="25" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">P1 200</text>
+          <rect x="252" y="0" width="84" height="40" fill="var(--ok-soft)" stroke="var(--ok)"/><text x="294" y="25" text-anchor="middle" font-size="12" fill="var(--ok)">100</text>
+          <rect x="336" y="0" width="126" height="40" fill="var(--hot)"/><text x="399" y="25" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">P2 150</text>
+          <rect x="462" y="0" width="126" height="40" fill="var(--ok-soft)" stroke="var(--ok)"/><text x="525" y="25" text-anchor="middle" font-size="12" fill="var(--ok)">150</text>
+          <rect x="588" y="0" width="168" height="40" fill="var(--accent)"/><text x="672" y="25" text-anchor="middle" font-size="13" font-weight="800" fill="var(--on-accent)">P3 200</text>
+          <rect x="756" y="0" width="84" height="40" fill="var(--ok-soft)" stroke="var(--ok)"/><text x="798" y="25" text-anchor="middle" font-size="12" fill="var(--ok)">100</text>
+          <text x="0" y="58" font-size="11" fill="var(--mut)">0</text><text x="84" y="58" font-size="11" fill="var(--mut)">100</text><text x="252" y="58" font-size="11" fill="var(--mut)">300</text><text x="336" y="58" font-size="11" fill="var(--mut)">400</text><text x="462" y="58" font-size="11" fill="var(--mut)">550</text><text x="588" y="58" font-size="11" fill="var(--mut)">700</text><text x="756" y="58" font-size="11" fill="var(--mut)">900</text><text x="820" y="58" font-size="11" fill="var(--mut)">1000</text>
+        </g>
+        <text x="0" y="130" font-size="14" font-weight="800" fill="var(--mut)">After</text>
+        <g transform="translate(70,105)">
+          <rect x="0" y="0" width="84" height="40" fill="var(--soft)" stroke="var(--line-2)"/><text x="42" y="25" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">OS</text>
+          <rect x="84" y="0" width="168" height="40" fill="var(--primary)"/><text x="168" y="25" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">P1</text>
+          <rect x="252" y="0" width="126" height="40" fill="var(--hot)"/><text x="315" y="25" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">P2</text>
+          <rect x="378" y="0" width="168" height="40" fill="var(--accent)"/><text x="462" y="25" text-anchor="middle" font-size="13" font-weight="800" fill="var(--on-accent)">P3</text>
+          <rect x="546" y="0" width="294" height="40" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/><text x="693" y="25" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ok)">hole 350</text>
+          <text x="252" y="58" font-size="11" fill="var(--mut)">300</text><text x="378" y="58" font-size="11" fill="var(--mut)">450</text><text x="546" y="58" font-size="11" fill="var(--mut)">650</text>
+        </g>
+      </svg>
+    </div>
+    <div class="grid g2" style="margin-top:8px">
+      <div>
+        <p class="eqline step"><span class="bn">Free</span><span class="en">Free</span> = 100 + 150 + 100 = <b>350</b>; <span class="bn">বড় hole</span><span class="en">largest</span> <b>150</b></p>
+        <p class="eqline step"><span class="bn">P4 (250) বসে না → external fragmentation</span><span class="en">P4 (250) does not fit → external fragmentation</span></p>
+        <p class="eqline step"><span class="bn">Full compaction: P2 + P3 সরাও = <b>350 KB কপি</b></span><span class="en">Full compaction: move P2 + P3 = <b>350 KB copied</b></span></p>
+      </div>
+      <div class="note sun rv d3"><span class="bn">শর্ত: <b>dynamic (execution-time) relocation</b>; তখন শুধু base register বদলায়। খরচ বেশি: পুরো process কপি। স্থায়ী সমাধান: <b>paging, segmentation</b>।</span><span class="en">Requires <b>dynamic (execution-time) relocation</b>; then only base registers change. Expensive: whole processes are copied. Permanent fix: <b>paging, segmentation</b>.</span></div>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Fragmentation</span><span class="sn"></span></div>
+</section>
+
+<!-- 29 BOARD PROBLEM 2 -->
+<section class="slide white" data-t="Board problem 2">
+  <div class="inner" style="justify-content:flex-start">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">বোর্ডে করি · ২</span><span class="en">Board problem 2</span></span></span>
+    <p class="bigq rv d1" style="max-width:52ch"><span class="bn">একই memory-তে কি 350 KB-এর চেয়ে কম কপি করে 250 KB-এর P4 আনা যায়? কোন process সরাবে, কত KB কপি?</span><span class="en">In the same memory, can you fit the 250 KB P4 while copying less than 350 KB? Which process moves, and how many KB are copied?</span></p>
+    <div class="row rv d2"><button class="sm" data-reveal="#b2ans" data-fx="30"><span class="bn">উত্তর দেখাও</span><span class="en">Show the answer</span></button></div>
+    <div id="b2ans" hidden class="note mint"><span class="bn">শুধু P2 নিচে সরাও: 400–550 → 300–450। তখন 450–550 ও 550–700 জুড়ে <b>250 KB</b> hole → P4 বসে। কপি মাত্র <b>150 KB</b>। সবচেয়ে সস্তা compaction বাছাই নিজেই কঠিন optimisation সমস্যা।</span><span class="en">Move only P2: 400–550 → 300–450. Then 450–550 and 550–700 merge into a <b>250 KB</b> hole → P4 fits. Only <b>150 KB</b> copied. Choosing the cheapest compaction is itself a hard optimisation problem.</span></div>
+    <div class="workspace grid-bg rv d3"><span class="inl"><span class="bn"><kbd>D</kbd> চেপে memory map আঁকো</span><span class="en">Press D and draw the memory map</span></span></div>
+  </div>
+  <div class="sf"><span>4 · Fragmentation</span><span class="sn"></span></div>
+</section>
+
+<!-- 30 EXAM PATTERNS -->
+<section class="slide warm" data-t="Exam patterns">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">লেকচারার, M.Sc., BCS, ব্যাংক IT</span><span class="en">Lecturer, M.Sc., BCS, bank IT</span></span></span>
+    <h2 class="rv d1"><span class="bn">যেসব প্রশ্ন আসে, যা করবে</span><span class="en">What is asked, what to do</span></h2>
+    <table class="mx sm rv d2" style="margin-top:6px;width:100%">
+      <tr><th style="text-align:left"><span class="bn">প্রশ্ন</span><span class="en">Asked</span></th><th style="text-align:left"><span class="bn">করণীয়</span><span class="en">Do this</span></th></tr>
+      <tr><td style="text-align:left">Address a legal?</td><td style="text-align:left;letter-spacing:0">base ≤ a &lt; base + limit</td></tr>
+      <tr><td style="text-align:left">Translate logical</td><td style="text-align:left;letter-spacing:0"><span class="bn">logical &lt; limit হলে relocation + logical; নইলে trap</span><span class="en">if logical &lt; limit: relocation + logical; else trap</span></td></tr>
+      <tr><td style="text-align:left">Swap time</td><td style="text-align:left;letter-spacing:0"><span class="bn">size ÷ rate (+ latency) প্রতি দিক; × 2</span><span class="en">size ÷ rate (+ latency) per direction; × 2</span></td></tr>
+      <tr><td style="text-align:left">Apply first/best/worst/next</td><td style="text-align:left;letter-spacing:0"><span class="bn">টেবিল: process, hole, পরে সব hole; কে অপেক্ষা</span><span class="en">Table: process, hole, holes after; who waits</span></td></tr>
+      <tr><td style="text-align:left">Best use of memory?</td><td style="text-align:left;letter-spacing:0"><span class="bn">কে সবাইকে বসায়; leftover তুলনা</span><span class="en">Who places all; compare leftovers</span></td></tr>
+      <tr><td style="text-align:left">Internal frag (fixed)</td><td style="text-align:left;letter-spacing:0">Σ (partition − process)</td></tr>
+      <tr><td style="text-align:left">Wait though free ≥ size?</td><td style="text-align:left;letter-spacing:0"><span class="bn">External fragmentation: কোনো একক hole যথেষ্ট নয়</span><span class="en">External fragmentation: no single hole is big enough</span></td></tr>
+      <tr><td style="text-align:left">Compaction cost</td><td style="text-align:left;letter-spacing:0"><span class="bn">সরানো process-গুলোর আকারের যোগফল</span><span class="en">Sum of the sizes you relocate</span></td></tr>
+    </table>
+    <div class="note sun rv d3" style="margin-top:8px"><span class="bn">সবসময় লিখো partition <b>fixed</b> নাকি <b>variable</b> ধরেছ।</span><span class="en">Always state whether you assume <b>fixed</b> or <b>variable</b> partitions.</span></div>
+  </div>
+  <div class="sf"><span>4 · Exams</span><span class="sn"></span></div>
+</section>
+
+<!-- 31 MISTAKES -->
+<section class="slide lilac" data-t="Common mistakes">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নম্বর কাটা যায় যেখানে</span><span class="en">Where marks are lost</span></span></span>
+    <h2 class="rv d1"><span class="bn">সাধারণ ভুল</span><span class="en">Common mistakes</span></h2>
+    <div class="grid g2" style="margin-top:6px">
+      <div class="note coral rv d1"><span class="bn">Relocation থাকলে limit-কে physical address-এর সাথে তুলনা (হবে logical-এর সাথে)</span><span class="en">Comparing the limit with the physical address (it is the logical one)</span></div>
+      <div class="note coral rv d2"><span class="bn">"base ≤ a ≤ base + limit": upper bound strict</span><span class="en">"base ≤ a ≤ base + limit": the upper bound is strict</span></div>
+      <div class="note coral rv d3"><span class="bn">First fit-এ আগের hole থেকে খোঁজা (সেটা next fit)</span><span class="en">Resuming first fit from the last hole (that is next fit)</span></div>
+      <div class="note coral rv d3"><span class="bn">Variable-এ hole ছোট না করা, বা fixed-এ ছোট করা</span><span class="en">Not shrinking the hole in variable, or shrinking it in fixed partitions</span></div>
+      <div class="note coral rv d4"><span class="bn">Fixed partition-এর অব্যবহৃত অংশকে "external" বলা; swap time দ্বিগুণ না করা</span><span class="en">Calling unused space in a fixed partition "external"; not doubling swap time</span></div>
+      <div class="note coral rv d5"><span class="bn">Load-time binding-এ compaction সম্ভব বলা</span><span class="en">Saying compaction works with load-time binding</span></div>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Exams</span><span class="sn"></span></div>
+</section>
+
+<!-- 32 VIVA -->
+<section class="slide white" data-t="Viva">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">ভাইভা বোর্ড</span><span class="en">Viva board</span></span></span>
+    <h2 class="rv d1"><span class="bn">কার্ডে চাপ দিয়ে উত্তর দেখো</span><span class="en">Tap a card for the answer</span></h2>
+    <div class="reasons rv d2">
+      <button class="rs"><div class="in"><div class="f bg-primary"><span class="no">1</span><b><span class="bn">Logical বনাম physical?</span><span class="en">Logical vs physical?</span></b></div><div class="b"><span class="bn">CPU তৈরি করে বনাম memory দেখে; execution-time binding-এ আলাদা।</span><span class="en">CPU-generated vs seen by memory; they differ under execution-time binding.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-hot"><span class="no">2</span><b><span class="bn">User কি base register load করতে পারে?</span><span class="en">Can a user load the base register?</span></b></div><div class="b"><span class="bn">না, privileged instruction; নইলে যেকোনো memory, OS-ও ছোঁয়া যেত।</span><span class="en">No, it is privileged; otherwise it could reach any memory, even the OS.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-deep"><span class="no">3</span><b><span class="bn">কোন fit দ্রুততম?</span><span class="en">Fastest fit?</span></b></div><div class="b"><span class="bn">First fit: প্রথম মিলেই থামে; best/worst পুরো list খোঁজে (sorted না হলে)।</span><span class="en">First fit: it stops at the first match; best/worst search the whole list (unless sorted).</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-accent"><span class="no">4</span><b><span class="bn">সবচেয়ে ছোট leftover?</span><span class="en">Smallest leftover holes?</span></b></div><div class="b"><span class="bn">Best fit।</span><span class="en">Best fit.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-primary"><span class="no">5</span><b><span class="bn">Free যথেষ্ট, তবু অপেক্ষা কেন?</span><span class="en">Enough free, why wait?</span></b></div><div class="b"><span class="bn">External fragmentation: কোনো একটি contiguous hole যথেষ্ট বড় নয়।</span><span class="en">External fragmentation: no single contiguous hole is big enough.</span></div></div></button>
+      <button class="rs"><div class="in"><div class="f bg-hot"><span class="no">6</span><b><span class="bn">Paging-এ fragmentation?</span><span class="en">Fragmentation in paging?</span></b></div><div class="b"><span class="bn">শুধু internal (শেষ page)। Compaction ছাড়া external-এর সমাধান: paging/segmentation।</span><span class="en">Internal only (last page). Besides compaction, paging/segmentation fix external fragmentation.</span></div></div></button>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Exams</span><span class="sn"></span></div>
+</section>
+
+<!-- 33 ANSWER CARDS 1 -->
+<section class="slide warm" data-t="Answer cards 1">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">নিজে করো</span><span class="en">Try it yourself</span></span></span>
+    <h2 class="rv d1"><span class="bn">উত্তর লিখে যাচাই করো</span><span class="en">Type and check</span></h2>
+    <div class="grid g2" style="align-items:start">
+      <div class="qa rv d2" data-q="t1199" data-n="1"></div>
+      <div class="qa rv d3" data-q="fxWorst" data-n="2"></div>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Practice</span><span class="sn"></span></div>
+</section>
+
+<!-- 34 ANSWER CARDS 2 -->
+<section class="slide white" data-t="Answer cards 2">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">আরও দুটি</span><span class="en">Two more</span></span></span>
+    <h2 class="rv d1"><span class="bn">Fit ও compaction</span><span class="en">Fit and compaction</span></h2>
+    <div class="grid g2" style="align-items:start">
+      <div class="qa rv d2" data-q="nextH4" data-n="3"></div>
+      <div class="qa rv d3" data-q="move150" data-n="4"></div>
+    </div>
+  </div>
+  <div class="sf"><span>4 · Practice</span><span class="sn"></span></div>
+</section>
+
+<!-- 35 LEARNING PATH -->
+<section class="slide lilac" id="path" data-t="Learning path">
+  <div class="inner" style="justify-content:flex-start;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+      <div><span class="label"><i></i><span class="inl"><span class="bn">লার্নিং পাথ</span><span class="en">Learning path</span></span></span>
+      <h2 style="font-size:clamp(1.5rem,2.6vw,2.3rem);margin-top:6px"><span class="bn">শেখো → উদাহরণ → চর্চা</span><span class="en">Learn → Example → Practice</span></h2></div>
+      <div class="row"><button class="sm" id="unlockAll"><span class="bn">শিক্ষক মোড: সব খোলো</span><span class="en">Teacher: unlock all</span></button><button class="sm" id="reset"><span class="bn">রিসেট</span><span class="en">Reset</span></button></div>
+    </div>
+    <div class="ws"><nav class="levels" id="levels" data-scroll aria-label="Levels"></nav><div class="panel" id="panel"></div></div>
+  </div>
+</section>
+
+<!-- 36 TIMED CHALLENGE -->
+<section class="slide dark" data-t="Challenge">
+  <div class="inner" id="mockbox"></div>
+  <div class="sf"><span>4 · Practice</span><span class="sn"></span></div>
+</section>
+
+<!-- 37 SUMMARY -->
+<section class="slide white" data-t="Summary">
+  <div class="inner">
+    <span class="label rv"><i></i><span class="inl"><span class="bn">এক নজরে</span><span class="en">At a glance</span></span></span>
+    <h2 class="rv d1"><span class="bn">সারাংশ</span><span class="en">Summary</span></h2>
+    <div class="recap rv d2">
+      <div class="bg-primary"><i>✓</i><b>base ≤ a &lt; base + limit</b></div>
+      <div class="bg-hot"><i>+</i><b><span class="bn">physical = relocation + logical (logical &lt; limit হলে)</span><span class="en">physical = relocation + logical (if logical &lt; limit)</span></b></div>
+      <div class="bg-deep"><i>⇄</i><b><span class="bn">Swap = 2 × size/rate; শুধু execution-time binding সরাতে দেয়</span><span class="en">Swap = 2 × size/rate; only execution-time binding allows moving</span></b></div>
+      <div class="bg-accent"><i>▤</i><b><span class="bn">First · Next · Best · Worst; ক্লাসিকে শুধু best fit সবাইকে বসায়</span><span class="en">First · Next · Best · Worst; in the classic only best fit places all</span></b></div>
+      <div class="bg-primary"><i>⅓</i><b><span class="bn">Internal: fixed, paging · External: variable, segmentation · 50% rule → 1/3</span><span class="en">Internal: fixed, paging · External: variable, segmentation · 50% rule → 1/3</span></b></div>
+      <div class="bg-hot"><i>⇤</i><b><span class="bn">Compaction: dynamic relocation লাগে, খরচ = কপি করা KB</span><span class="en">Compaction needs dynamic relocation; cost = KB copied</span></b></div>
+    </div>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>
+
+<!-- 38 CLOSE -->
+<section class="slide dark" data-t="Thanks">
+  <span class="blob" style="width:480px;height:480px;background:var(--accent);top:-170px;left:30%;opacity:.25"></span>
+  <div class="inner" style="align-items:center;text-align:center">
+    <div class="close-logo rv-s"><img data-logo alt=""></div>
+    <h2 style="margin-top:24px"><span class="bn words">কোনো প্রশ্ন? ধন্যবাদ!</span><span class="en words">Any questions? Thank you!</span></h2>
+    <p class="lead rv d4" style="margin:0 auto"><span class="bn">পরের ক্লাস: Paging math (non-contiguous allocation)</span><span class="en">Next class: paging math (non-contiguous allocation)</span></p>
+  </div>
+  <div class="sf"><span>{{BRAND}}</span><span class="sn"></span></div>
+</section>

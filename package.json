@@ -5,16 +5,24 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "content:index": "node scripts/build-content-index.mjs",
+    "predev": "node scripts/build-content-index.mjs",
+    "prebuild": "node scripts/build-content-index.mjs"
   },
   "dependencies": {
+    "katex": "^0.19.1",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.87.0",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-leaflet": "^5.0.0",
-    "recharts": "^3.11.3"
+    "react-markdown": "^10.1.0",
+    "recharts": "^3.11.3",
+    "rehype-katex": "^7.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

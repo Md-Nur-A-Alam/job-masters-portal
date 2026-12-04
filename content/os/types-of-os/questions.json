@@ -1,0 +1,186 @@
+[
+  {
+    "id": "os-types-01", "type": "mcq", "level": 1,
+    "q": "The main objective of a **multiprogramming** operating system is to:",
+    "options": ["Minimise response time", "Maximise CPU utilisation", "Guarantee deadlines", "Provide a graphical interface"],
+    "answer": 1,
+    "explain": "Multiprogramming keeps several jobs in memory so the CPU is switched to another job when one waits for I/O. Minimising response time is the goal of time-sharing."
+  },
+  {
+    "id": "os-types-02", "type": "mcq", "level": 1,
+    "q": "The principal objective of a **time-sharing** system is to:",
+    "options": ["Maximise throughput of batch jobs", "Minimise response time for interactive users", "Eliminate the need for memory management", "Run only one program at a time"],
+    "answer": 1,
+    "explain": "Time-sharing switches frequently (quantum + timer) so every user gets quick responses. Stallings' comparison table uses exactly this wording."
+  },
+  {
+    "id": "os-types-03", "type": "mcq", "level": 1,
+    "q": "An airbag controller in a car requires which type of OS?",
+    "options": ["Batch OS", "Soft real-time OS", "Hard real-time OS", "Network OS"],
+    "answer": 2,
+    "explain": "Missing the deadline would be catastrophic, so it is **hard** real-time. Soft real-time suits video streaming."
+  },
+  {
+    "id": "os-types-04", "type": "mcq", "level": 2,
+    "q": "In a batch system, the program that stays in memory and automatically transfers control from one job to the next is called the:",
+    "options": ["Spooler", "Resident monitor", "Dispatcher", "Loader only"],
+    "answer": 1,
+    "explain": "The resident monitor reads JCL control cards and sequences jobs. The spooler only overlaps I/O; the dispatcher belongs to CPU scheduling."
+  },
+  {
+    "id": "os-types-05", "type": "mcq", "level": 2,
+    "q": "Which of the following correctly distinguishes multiprocessing from multiprogramming?",
+    "options": ["Multiprocessing uses one CPU; multiprogramming uses many", "Multiprocessing uses two or more CPUs executing in parallel; multiprogramming keeps several programs in memory on one CPU", "They are the same thing", "Multiprocessing means several threads in one process"],
+    "answer": 1,
+    "explain": "Multiprocessing = several CPUs, true parallelism. Multiprogramming = several programs resident, interleaved on one CPU. Option D describes multithreading."
+  },
+  {
+    "id": "os-types-06", "type": "mcq", "level": 2,
+    "q": "In a **distributed** operating system, compared with a **network** operating system:",
+    "options": ["Users must log in to each remote machine explicitly", "The collection of machines appears to users as a single system (transparency)", "No communication network is required", "Each node shares one physical memory"],
+    "answer": 1,
+    "explain": "Transparency is the defining feature. Explicit remote login describes a network OS; shared physical memory describes a tightly coupled multiprocessor."
+  },
+  {
+    "id": "os-types-07", "type": "mcq", "level": 2,
+    "q": "The first widely known time-sharing system, developed at MIT in 1961, was:",
+    "options": ["OS/360", "CTSS", "MS-DOS", "THE"],
+    "answer": 1,
+    "explain": "CTSS (Compatible Time-Sharing System, Corbató). OS/360 was a multiprogramming batch system; THE was a layered system."
+  },
+  {
+    "id": "os-types-08", "type": "mcq", "level": 3,
+    "q": "Each program waits for I/O 60% of the time. With 4 programs in memory, the approximate CPU utilisation is:",
+    "options": ["12.96%", "40%", "87.04%", "96%"],
+    "answer": 2,
+    "explain": "U = 1 − 0.6⁴ = 1 − 0.1296 = 0.8704 = **87.04%**. 12.96% is p⁴, the idle probability."
+  },
+  {
+    "id": "os-types-09", "type": "mcq", "level": 3,
+    "q": "In a time-sharing system, making the time quantum very small will most likely:",
+    "options": ["Reduce both response time and overhead", "Improve response time but increase context-switch overhead", "Increase response time and reduce overhead", "Have no effect"],
+    "answer": 1,
+    "explain": "Worst wait (n−1)(q+s) falls, but overhead s/(q+s) rises. With q = 10 ms, s = 1 ms the overhead is 9.09%, versus 1.96% at q = 50 ms."
+  },
+  {
+    "id": "os-types-10", "type": "mcq", "level": 2,
+    "q": "Which is an example of a **soft** real-time application?",
+    "options": ["Pacemaker", "Anti-lock braking system", "Live video streaming", "Nuclear reactor shutdown control"],
+    "answer": 2,
+    "explain": "A late video frame lowers quality but causes no failure. The other three are hard real-time."
+  },
+  {
+    "id": "os-types-11", "type": "truefalse", "level": 1,
+    "q": "In a multiprogramming system with a single CPU, several programs execute at exactly the same instant.",
+    "answer": false,
+    "explain": "Only one runs at any instant; the others wait in memory. True parallelism needs multiprocessing."
+  },
+  {
+    "id": "os-types-12", "type": "truefalse", "level": 1,
+    "q": "Batch operating systems allow the user to interact with a job while it runs.",
+    "answer": false,
+    "explain": "Batch jobs run without interaction; output is collected later. That lack of interaction motivated time-sharing."
+  },
+  {
+    "id": "os-types-13", "type": "truefalse", "level": 2,
+    "q": "A real-time system is defined by being very fast.",
+    "answer": false,
+    "explain": "It is defined by **guaranteed, predictable deadlines**. A slow system that always meets its deadlines is real-time; a fast one with unpredictable delays is not."
+  },
+  {
+    "id": "os-types-14", "type": "truefalse", "level": 3,
+    "q": "If a periodic task set's utilisation exceeds the rate-monotonic bound n(2^{1/n} − 1), the set is definitely not schedulable by RM.",
+    "answer": false,
+    "explain": "The bound is sufficient, not necessary. Above it the test is inconclusive; exact response-time analysis decides. E.g. (1,4),(2,6),(3,12) has U = 0.8333 > 0.7798 but is RM-schedulable (R₃ = 10 ≤ 12)."
+  },
+  {
+    "id": "os-types-15", "type": "short", "level": 1, "marks": 2,
+    "q": "Distinguish hard and soft real-time systems with one example each.",
+    "answer": "**Hard real-time:** every critical deadline must be met; a miss is a system failure. Example: airbag controller, pacemaker.\n\n**Soft real-time:** critical tasks get priority and deadlines are usually met; a miss only degrades quality. Example: video streaming, VoIP.",
+    "explain": "Definition + example for each. \"Fast vs slow\" earns nothing."
+  },
+  {
+    "id": "os-types-16", "type": "short", "level": 2, "marks": 4,
+    "q": "Differentiate multiprogramming, multitasking, multiprocessing and multithreading.",
+    "answer": "| Term | Meaning |\n|---|---|\n| Multiprogramming | Several programs in memory; one CPU switches when the running program waits for I/O |\n| Multitasking | Multiprogramming plus time slices (timer) so tasks appear simultaneous and users interact |\n| Multiprocessing | Two or more CPUs/cores executing processes truly in parallel |\n| Multithreading | One process contains several threads that share its address space |",
+    "explain": "One mark per correct row. The classic confusion is multiprogramming vs multiprocessing."
+  },
+  {
+    "id": "os-types-17", "type": "short", "level": 2, "marks": 3,
+    "q": "Which type of OS would you choose for each, and why? (a) monthly bank-statement printing, (b) a university's shared Linux server, (c) a factory robot arm, (d) a Wi-Fi router.",
+    "answer": "(a) **Batch**: large, repetitive, non-interactive jobs.\n(b) **Time-sharing, multi-user** (with multiprocessing): many interactive users need quick response.\n(c) **Hard real-time**: movements must happen within strict deadlines.\n(d) **Embedded** (often real-time): dedicated function, limited memory and power.",
+    "explain": "Identify the goal first (throughput, response time, deadlines, dedicated function) and name the type."
+  },
+  {
+    "id": "os-types-18", "type": "written", "level": 2, "marks": 10,
+    "q": "Describe batch, multiprogramming, time-sharing, real-time, distributed and embedded operating systems with their advantages, disadvantages and examples.",
+    "answer": "| Type | Idea | Advantage | Disadvantage | Example |\n|---|---|---|---|---|\n| Batch | Similar jobs grouped and run without interaction under a resident monitor | Less set-up time | No interaction; CPU idle during I/O | IBSYS, mainframe JCL |\n| Multiprogramming | Several jobs in memory; CPU switches when one waits | High CPU utilisation (U = 1 − pⁿ) | No interaction; needs memory mgmt and scheduling | OS/360 |\n| Time-sharing | Frequent switching with a quantum and timer; interactive | Fast response, many users | Context-switch overhead, needs protection | CTSS, UNIX, Linux |\n| Real-time | Results must meet fixed deadlines (hard/soft) | Predictable timing | Limited features, complex design | VxWorks, QNX, FreeRTOS |\n| Distributed | Independent networked computers appear as one system | Resource sharing, speed-up, reliability | Complexity, security, network failures | Amoeba, Plan 9 |\n| Embedded | OS inside a dedicated device | Small, efficient, low power | Limited resources and flexibility | Router firmware, car ECU |",
+    "explain": "About 1.5 marks per type: idea, one pro, one con, one example. A table is the clearest format; a short evolution line (batch → multiprogramming → time-sharing) earns the remaining mark."
+  },
+  {
+    "id": "os-types-19", "type": "written", "level": 3, "marks": 8,
+    "q": "Compare multiprogrammed batch systems and time-sharing systems. Why is time-sharing called a logical extension of multiprogramming? Discuss the effect of the time quantum.",
+    "answer": "| | Multiprogrammed batch | Time-sharing |\n|---|---|---|\n| Objective | Maximise processor use | Minimise response time |\n| OS directives | JCL submitted with the job | Commands typed at terminal |\n| Switching | When the job waits for I/O | On I/O wait **and** on timer (quantum expiry) |\n| Interaction | None | Yes |\n\n**Logical extension:** time-sharing keeps many processes in memory exactly like multiprogramming, but adds timer-driven switching so fast that each user can interact with their program.\n\n**Quantum effect:** worst wait ≈ (n−1)(q+s) and overhead = s/(q+s). For 20 users and s = 1 ms: q = 50 ms → 969 ms, 1.96%; q = 10 ms → 209 ms, 9.09%. Too large q behaves like FCFS; too small q wastes the CPU on switching.",
+    "explain": "Table 4 marks, extension 2 marks, quantum discussion with numbers 2 marks."
+  },
+  {
+    "id": "os-types-20", "type": "numerical", "level": 2, "marks": 4,
+    "q": "A computer has 16 GB of RAM. The OS uses 4 GB and each user program needs 3 GB. Programs wait for I/O 90% of the time. (a) What is the CPU utilisation? (b) If 12 GB more RAM is added, what is the new utilisation?",
+    "answer": "(a) Programs = (16 − 4)/3 = **4** → U = 1 − 0.9⁴ = 1 − 0.6561 = **34.39%**.\n\n(b) RAM = 28 GB → programs = (28 − 4)/3 = **8** → U = 1 − 0.9⁸ = 1 − 0.4305 = **56.95%**.",
+    "explain": "First find n from memory, then apply 1 − pⁿ. Heavily I/O-bound programs (p = 0.9) need many programs in memory."
+  },
+  {
+    "id": "os-types-21", "type": "numerical", "level": 2, "marks": 3,
+    "q": "A time-sharing system has 10 users, quantum 20 ms and context-switch time 2 ms. Find the worst-case wait before a user's process gets the CPU again, and the switching overhead.",
+    "answer": "Worst wait = (n − 1)(q + s) = 9 × 22 = **198 ms**.\n\nOverhead = s/(q + s) = 2/22 = **9.09%**.",
+    "explain": "Count the other n − 1 users, each using q plus a switch."
+  },
+  {
+    "id": "os-types-22", "type": "numerical", "level": 2, "marks": 2,
+    "q": "26 interactive users share a time-sharing system with context-switch time 1 ms. What is the largest integer quantum (ms) that keeps the worst-case wait within 1 second?",
+    "answer": "(26 − 1)(q + 1) ≤ 1000 → q + 1 ≤ 40 → **q ≤ 39 ms**.",
+    "explain": "Rearrange the worst-wait formula; check: 25 × 40 = 1000 ms exactly."
+  },
+  {
+    "id": "os-types-23", "type": "numerical", "level": 3, "marks": 5,
+    "q": "Periodic tasks (C, T) with deadline = period: T1 = (3, 6), T2 = (2, 8), T3 = (2, 10). (a) Find U. (b) Is the set EDF-schedulable? (c) Does the RM utilisation bound guarantee it? (d) Use response-time analysis to decide whether RM meets all deadlines.",
+    "answer": "(a) U = 3/6 + 2/8 + 2/10 = 0.5 + 0.25 + 0.2 = **0.95**.\n\n(b) U ≤ 1 → **yes**, EDF-schedulable.\n\n(c) RM bound for n = 3 is 3(2^{1/3} − 1) = 0.7798; 0.95 > 0.7798 → **inconclusive**.\n\n(d) RM priorities: T1 > T2 > T3.\n- R1 = 3 ≤ 6 ✓\n- R2: 2 → 2 + ⌈2/6⌉·3 = 5 → 2 + ⌈5/6⌉·3 = 5 ≤ 8 ✓\n- R3: 2 → 2 + 3 + 2 = 7 → 2 + ⌈7/6⌉·3 + ⌈7/8⌉·2 = 10 → 2 + ⌈10/6⌉·3 + ⌈10/8⌉·2 = 2 + 6 + 4 = **12 > 10** ✗\n\nT3 misses its deadline, so the set is **not RM-schedulable**, although EDF can schedule it.",
+    "explain": "A favourite trap: U ≤ 1 does not imply RM success. Stop the iteration as soon as R exceeds the deadline."
+  },
+  {
+    "id": "os-types-24", "type": "numerical", "level": 2, "marks": 3,
+    "q": "Each node in a distributed system is available 95% of the time, independently. Find the availability of a service that (a) needs both of 2 nodes, (b) is replicated on 2 nodes and needs either one.",
+    "answer": "(a) Series: 0.95² = **0.9025** (90.25%).\n\n(b) Parallel: 1 − 0.05² = 1 − 0.0025 = **0.9975** (99.75%).",
+    "explain": "Series multiplies availabilities; parallel multiplies failure probabilities. Replication is what gives distributed systems their reliability."
+  },
+  {
+    "id": "os-types-25", "type": "numerical", "level": 1, "marks": 2,
+    "q": "Eight jobs each run 6 minutes; each needs 4 minutes of set-up if run alone. They form 2 batches of 4 jobs with identical set-up within each batch. Compare total time without and with batching.",
+    "answer": "Without batching: 8 × (6 + 4) = **80 min**.\n\nWith batching: 2 set-ups × 4 + 8 × 6 = 8 + 48 = **56 min** (saves 24 min).",
+    "explain": "Batching pays the set-up once per batch, which is exactly why batch systems were introduced."
+  },
+  {
+    "id": "os-types-26", "type": "viva", "level": 1,
+    "q": "Why is time-sharing called the logical extension of multiprogramming?",
+    "answer": "It uses the same idea of several programs in memory, but adds timer-driven switching with short time slices so that users can interact with each program while it runs.",
+    "explain": "Key words: same multiprogramming base + timer/quantum + interaction."
+  },
+  {
+    "id": "os-types-27", "type": "viva", "level": 2,
+    "q": "Can Windows or a standard Linux desktop be used as a hard real-time OS?",
+    "answer": "Not normally. They are designed for average-case throughput and fairness; virtual memory paging, disk I/O and non-preemptible sections cause unbounded latencies. They can give **soft** real-time (priority classes, `SCHED_FIFO`); hard real-time needs an RTOS (VxWorks, QNX) or patched kernels (PREEMPT_RT, RTLinux).",
+    "explain": "Mention unbounded latency and give an RTOS example."
+  },
+  {
+    "id": "os-types-28", "type": "viva", "level": 2,
+    "q": "What is the difference between a network OS and a distributed OS?",
+    "answer": "In a network OS each machine runs its own OS and users know about the other machines (remote login, explicit file transfer). A distributed OS hides the machines and presents one system image (transparency of location, migration and replication).",
+    "explain": "The word *transparency* earns the mark."
+  },
+  {
+    "id": "os-types-29", "type": "demo", "level": 2,
+    "q": "**Teaching demo (5 min):** explain batch, multiprogramming and time-sharing to first-year students using one analogy.",
+    "answer": "1. **Analogy: a photocopy shop with one machine (5 min total).**\n   - Batch: customers leave documents; the shopkeeper copies them one by one in groups and customers return later. No talking during copying.\n   - Multiprogramming: while one job waits for the stapler (I/O), the shopkeeper starts the next job, so the copier never idles.\n   - Time-sharing: every customer stands at the counter; the shopkeeper copies 5 pages for each in turn, so everyone sees progress quickly.\n2. **Board:** draw three timelines showing CPU busy/idle.\n3. **Number:** U = 1 − pⁿ: p = 0.8 gives 20% for one job, 59.04% for four.\n4. **Check:** \"Which one would you want for an online exam portal?\" (time-sharing).",
+    "explain": "Judged on a single consistent analogy, timelines on the board, one numerical link and a closing check question."
+  }
+]

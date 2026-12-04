@@ -1,0 +1,305 @@
+[
+  {
+    "id": "os-vm-01",
+    "type": "mcq",
+    "level": 1,
+    "q": "In demand paging, a page is brought into memory:",
+    "options": [
+      "When the process is created",
+      "Only when it is referenced",
+      "When the CPU is idle",
+      "In the order pages appear in the executable"
+    ],
+    "answer": 1,
+    "explain": "Demand paging is *lazy*: a page is loaded only when a reference to it causes a page fault. Loading in advance is *prepaging*."
+  },
+  {
+    "id": "os-vm-02",
+    "type": "mcq",
+    "level": 1,
+    "q": "A page fault occurs when:",
+    "options": [
+      "A page is referenced that is in the TLB",
+      "A process references a page marked invalid in its page table",
+      "Two processes share a page",
+      "The page table is full"
+    ],
+    "answer": 1,
+    "explain": "Touching an entry whose valid–invalid bit is *i* traps to the OS. The OS then decides whether the page is on disk (load it) or illegal (terminate)."
+  },
+  {
+    "id": "os-vm-03",
+    "type": "mcq",
+    "level": 1,
+    "q": "Thrashing is best described as:",
+    "options": [
+      "A process spending more time paging than executing",
+      "Excessive context switching between threads",
+      "A deadlock among page-fault handlers",
+      "Fragmentation of the swap space"
+    ],
+    "answer": 0,
+    "explain": "Textbook definition. CPU utilisation drops while the paging disk is saturated."
+  },
+  {
+    "id": "os-vm-04",
+    "type": "mcq",
+    "level": 2,
+    "q": "Memory access time is 200 ns and page-fault service time is 8 ms. If 1 access in 1,000 causes a fault, the effective access time is about:",
+    "options": [
+      "208 ns",
+      "1 µs",
+      "8.2 µs",
+      "8 ms"
+    ],
+    "answer": 2,
+    "explain": "EAT = 0.999 × 200 + 0.001 × 8,000,000 = 199.8 + 8,000 = **8,199.8 ns ≈ 8.2 µs**, a 41× slowdown."
+  },
+  {
+    "id": "os-vm-05",
+    "type": "mcq",
+    "level": 2,
+    "q": "62 free frames are shared by proportional allocation between processes of 10 pages and 127 pages. The frames given are:",
+    "options": [
+      "31 and 31",
+      "4 and 57",
+      "6 and 56",
+      "10 and 52"
+    ],
+    "answer": 1,
+    "explain": "10/137 × 62 = 4.53 → 4 and 127/137 × 62 = 57.47 → 57 (take the floor; the one spare frame stays in the free pool). 31/31 is equal allocation; 10 and 52 wrongly gives the small process its full size."
+  },
+  {
+    "id": "os-vm-06",
+    "type": "mcq",
+    "level": 2,
+    "q": "Under the working-set model, thrashing is expected when (D = sum of working-set sizes, m = available frames):",
+    "options": [
+      "D < m",
+      "D = 0",
+      "D > m",
+      "D = number of processes"
+    ],
+    "answer": 2,
+    "explain": "If total demand exceeds the frames available, some process cannot hold its working set and will fault continuously; the OS should suspend a process."
+  },
+  {
+    "id": "os-vm-07",
+    "type": "mcq",
+    "level": 2,
+    "q": "Which technique lets parent and child share pages after fork() until one of them writes?",
+    "options": [
+      "Demand segmentation",
+      "Copy-on-write",
+      "Prepaging",
+      "Page buffering"
+    ],
+    "answer": 1,
+    "explain": "COW marks shared pages read-only; the first write traps and only that page is copied."
+  },
+  {
+    "id": "os-vm-08",
+    "type": "mcq",
+    "level": 2,
+    "q": "With global page replacement:",
+    "options": [
+      "A process can only replace its own pages",
+      "The number of frames a process has stays fixed",
+      "A process may take a frame from another process",
+      "Thrashing is impossible"
+    ],
+    "answer": 2,
+    "explain": "Global replacement chooses a victim from all frames. It gives better throughput, but a process's fault rate depends on other processes. It does not prevent thrashing."
+  },
+  {
+    "id": "os-vm-09",
+    "type": "mcq",
+    "level": 3,
+    "q": "In page-fault-frequency (PFF) control, if a process's fault rate falls **below the lower bound**, the OS:",
+    "options": [
+      "Gives it another frame",
+      "Takes a frame away from it",
+      "Suspends it",
+      "Increases the working-set window"
+    ],
+    "answer": 1,
+    "explain": "Below the lower bound, the process has more frames than it needs, so one is reclaimed. Above the upper bound it gets a frame; if none is free, a process is suspended."
+  },
+  {
+    "id": "os-vm-10",
+    "type": "mcq",
+    "level": 3,
+    "q": "`int a[128][128];` is stored row-major and each row fills one page. The process has 64 frames and LRU replacement. How many page faults does a loop that zeroes the array column by column (outer loop over columns) cause?",
+    "options": [
+      "128",
+      "64",
+      "8,192",
+      "16,384"
+    ],
+    "answer": 3,
+    "explain": "Each assignment touches a different row (page) and 64 frames cannot hold all 128 rows, so every one of the 128 × 128 assignments faults: **16,384**. Row-by-row needs only 128."
+  },
+  {
+    "id": "os-vm-11",
+    "type": "truefalse",
+    "level": 1,
+    "q": "Every page fault indicates a bug in the program.",
+    "answer": false,
+    "explain": "Page faults are normal in demand paging. Only an access outside the process's address space is an error (segmentation fault)."
+  },
+  {
+    "id": "os-vm-12",
+    "type": "truefalse",
+    "level": 2,
+    "q": "Using local replacement prevents thrashing.",
+    "answer": false,
+    "explain": "Local replacement stops a thrashing process from stealing others' frames, but that process still thrashes and its long queue at the paging device slows everyone."
+  },
+  {
+    "id": "os-vm-13",
+    "type": "truefalse",
+    "level": 2,
+    "q": "Increasing the degree of multiprogramming always increases CPU utilisation.",
+    "answer": false,
+    "explain": "Only up to a point. Beyond it, each process has too few frames, faults rise and utilisation collapses (thrashing)."
+  },
+  {
+    "id": "os-vm-14",
+    "type": "truefalse",
+    "level": 2,
+    "q": "The modify (dirty) bit lets the OS avoid writing a victim page back to disk if the page has not changed.",
+    "answer": true,
+    "explain": "A clean page already has an identical copy on disk, so it can simply be overwritten. This can halve the fault service time."
+  },
+  {
+    "id": "os-vm-15",
+    "type": "numerical",
+    "level": 2,
+    "marks": 4,
+    "q": "Memory access time is 200 ns and the average page-fault service time is 8 ms. What is the maximum page-fault rate if performance may degrade by **at most 10%**?",
+    "answer": "Target EAT ≤ 1.1 × 200 = 220 ns.\n\nEAT = (1 − p)(200) + p(8,000,000) = 200 + 7,999,800p ≤ 220\n\np ≤ 20 / 7,999,800 ≈ **2.5 × 10⁻⁶**, i.e. fewer than **1 fault per 399,990 accesses**.",
+    "explain": "Convert 8 ms to ns first. Self-check: 2.5 × 10⁻⁶ × 8 ms = 20 ns = the 10% budget."
+  },
+  {
+    "id": "os-vm-16",
+    "type": "numerical",
+    "level": 3,
+    "marks": 5,
+    "q": "Memory access takes 100 ns. Servicing a page fault takes 8 ms if a free frame is available or the replaced page is clean, and 20 ms if the replaced page is modified. Modified pages are replaced 70% of the time. What is the maximum acceptable page-fault rate for an effective access time of no more than 200 ns?",
+    "answer": "Average service time = 0.3 × 8 + 0.7 × 20 = **16.4 ms** = 16,400,000 ns.\n\n(1 − p)(100) + p(16,400,000) ≤ 200 → 100 + 16,399,900p ≤ 200\n\np ≤ 100 / 16,399,900 ≈ **6.1 × 10⁻⁶** (about 1 fault in 164,000 accesses).",
+    "explain": "Classic Silberschatz exercise. The trap is averaging two EATs instead of averaging the service times first."
+  },
+  {
+    "id": "os-vm-17",
+    "type": "numerical",
+    "level": 2,
+    "marks": 3,
+    "q": "120 frames are shared by proportional allocation among three processes of sizes 30, 90 and 180 pages. How many frames does each get? How many would each get under equal allocation?",
+    "answer": "S = 300. Proportional: 30/300 × 120 = **12**, 90/300 × 120 = **36**, 180/300 × 120 = **72** (total 120).\n\nEqual: ⌊120/3⌋ = **40** each.",
+    "explain": "Here the shares are whole numbers; when they are not, take the floor and say how the leftover frames are used."
+  },
+  {
+    "id": "os-vm-18",
+    "type": "numerical",
+    "level": 2,
+    "marks": 4,
+    "q": "Reference string (times 1–20): 7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1. With working-set window Δ = 5, find WS(10), WS(15) and WS(20) and their sizes.",
+    "answer": "- t = 10: last five refs (t = 6…10) = 3 0 4 2 3 → **{0, 2, 3, 4}**, WSS = 4\n- t = 15: refs 0 3 2 1 2 → **{0, 1, 2, 3}**, WSS = 4\n- t = 20: refs 0 1 7 0 1 → **{0, 1, 7}**, WSS = 3",
+    "explain": "Count Δ references backwards **including** time t, then list distinct pages. Repeated pages count once."
+  },
+  {
+    "id": "os-vm-19",
+    "type": "numerical",
+    "level": 3,
+    "marks": 4,
+    "q": "TLB lookup = 20 ns, memory access = 100 ns, TLB hit ratio = 90%. On a TLB miss, the page is not in memory with probability 0.0001, and a page fault costs 10 ms in total. Find the EAT. (Hit: TLB + memory. Miss, page present: TLB + 2 memory accesses.)",
+    "answer": "Hit: 20 + 100 = 120 ns. Miss, present: 20 + 200 = 220 ns. Fault: 10,000,000 ns.\n\nEAT = 0.9 × 120 + 0.1 × [0.9999 × 220 + 0.0001 × 10,000,000]\n= 108 + 0.1 × (219.978 + 1,000)\n= 108 + 121.9978 = **≈ 230 ns** (229.9978 ns).",
+    "explain": "Write the convention before the formula; books differ on where the fault probability applies. Marks are given for a clearly stated, consistent model."
+  },
+  {
+    "id": "os-vm-20",
+    "type": "short",
+    "level": 1,
+    "marks": 2,
+    "q": "What is the difference between demand paging and pure demand paging?",
+    "answer": "**Demand paging** loads a page only when it is referenced. **Pure demand paging** is the extreme case in which a process starts with **no** pages in memory, so even its first instruction causes a page fault.",
+    "explain": "Two crisp sentences earn both marks."
+  },
+  {
+    "id": "os-vm-21",
+    "type": "short",
+    "level": 2,
+    "marks": 3,
+    "q": "List the steps the OS takes to handle a page fault.",
+    "answer": "1. The reference finds bit = *i* → trap to the OS.\n2. Check the internal table (PCB): illegal → terminate; legal but on disk → continue.\n3. Find a free frame (run page replacement if none).\n4. Schedule a disk read of the page into the frame; the CPU runs another process meanwhile.\n5. On completion, update the internal table and page table (frame number, bit = *v*).\n6. Restart the instruction that caused the fault.",
+    "explain": "Order matters. Forgetting the legality check or the restart costs marks."
+  },
+  {
+    "id": "os-vm-22",
+    "type": "short",
+    "level": 2,
+    "marks": 3,
+    "q": "Explain copy-on-write and give one benefit.",
+    "answer": "After `fork()`, parent and child share all pages, marked read-only and COW. When either writes to a shared page, a trap occurs, the OS copies only that page, maps the copy writable into the writer's page table and restarts the write. **Benefit:** `fork()` is fast and uses little memory, especially when the child immediately calls `exec()` (zero pages copied).",
+    "explain": "Mention 'only the modified page is copied'."
+  },
+  {
+    "id": "os-vm-23",
+    "type": "written",
+    "level": 2,
+    "marks": 10,
+    "q": "What is thrashing? Explain its cause with a graph of CPU utilisation against the degree of multiprogramming, and describe the working-set model and page-fault-frequency scheme as solutions.",
+    "answer": "**Thrashing:** a process spends more time paging than executing.\n\n**Cause:** as the degree of multiprogramming rises, each process gets fewer frames. When a process has fewer frames than its current locality needs, it faults continuously. Processes queue at the paging disk, CPU utilisation falls, the long-term scheduler admits more processes, and faults increase further.\n\n```text\nCPU util ^      ____\n         |    /     \\\n         |  /         \\___   thrashing\n         +---------------------> degree of multiprogramming\n```\n\n**Working-set model:** WS(t, Δ) = distinct pages in the last Δ references. D = Σ WSSᵢ. If D > m, suspend a process and redistribute its frames; if D < m, another process may be started. Approximated with a timer interrupt and reference bits.\n\n**PFF:** keep each process's fault rate between an upper and lower bound. Above the upper bound → give a frame (suspend a process if none free). Below the lower bound → take a frame away.",
+    "explain": "Marks: definition 1, cause + graph 3, working set 3, PFF 3. Mention locality to link the ideas."
+  },
+  {
+    "id": "os-vm-24",
+    "type": "written",
+    "level": 3,
+    "marks": 8,
+    "q": "Compare equal, proportional and priority frame allocation, and global versus local replacement. Which combination do general-purpose OSs use, and why?",
+    "answer": "| Scheme | Rule | Pros / cons |\n|---|---|---|\n| Equal | ⌊m/n⌋ each | Simple; wastes frames on small processes |\n| Proportional | sᵢ·m/S | Matches size; ignores priority |\n| Priority | by priority (and size) | Favours important work; may starve low priority |\n\n| | Global | Local |\n|---|---|---|\n| Victim | any frame | own frames |\n| Throughput | higher | lower |\n| Predictability | lower | higher |\n\nLinux and Windows use **global replacement** with a free-frame pool kept between low and high thresholds (a reaper such as kswapd reclaims pages), because it adapts frame counts to changing working sets and gives better throughput.",
+    "explain": "Include an example (62 frames, sizes 10 and 127 → 4 and 57) for full marks."
+  },
+  {
+    "id": "os-vm-25",
+    "type": "output",
+    "level": 2,
+    "marks": 3,
+    "q": "A process has 10 frames for the array below and LRU replacement. Each row of `a` is exactly one page. How many page faults do the two loops cause in total (count only accesses to `a`, start with none of `a` in memory)?\n\n```c\nint a[64][1024];          /* 1024 ints = one page */\nfor (int i = 0; i < 64; i++)\n    for (int j = 0; j < 1024; j++)\n        a[i][j] = i + j;\nfor (int i = 0; i < 64; i++)\n    a[i][0]++;\n```",
+    "answer": "First loop (row by row): one fault per row → **64**.\nSecond loop: rows 0–63 again; only the last 10 rows (54–63) are resident, and the loop starts at row 0, so every access faults → **64**.\n\nTotal = **128 page faults**.",
+    "explain": "Rows 54–63 are resident after loop 1. In loop 2, row 0 evicts 54, row 1 evicts 55, …, row 9 evicts 63, so by the time the loop reaches rows 54–63 they are gone and every access faults. Verified by LRU simulation (128)."
+  },
+  {
+    "id": "os-vm-26",
+    "type": "viva",
+    "level": 1,
+    "q": "What is locality of reference and why does demand paging depend on it?",
+    "answer": "Programs tend to use a small set of pages (a locality) for a while, then move to another set. Because of this, a process with enough frames for its current locality faults rarely, so the page-fault rate stays low enough for demand paging to be fast.",
+    "explain": "Mention both temporal and spatial locality for a stronger answer."
+  },
+  {
+    "id": "os-vm-27",
+    "type": "viva",
+    "level": 2,
+    "q": "How would you detect and stop thrashing on a running system?",
+    "answer": "Detect: very high page-fault rate and paging-disk utilisation with low CPU utilisation. Stop: reduce the degree of multiprogramming (suspend or kill a process), give processes frames by working set or PFF, and in the long run add RAM or fix programs with poor locality.",
+    "explain": "Practical answers impress: 'vmstat shows high si/so and low CPU' on Linux."
+  },
+  {
+    "id": "os-vm-28",
+    "type": "viva",
+    "level": 3,
+    "q": "Why must the faulting instruction be restarted, and what problem arises with block-move instructions?",
+    "answer": "The instruction was interrupted before completing, so it must be re-executed from the beginning. A block move whose source or destination spans pages might have modified part of memory before faulting, and if source and destination overlap, restarting would give wrong data. Hardware fixes: touch both ends of both blocks before moving anything, or save overwritten values in temporary registers to undo the partial move.",
+    "explain": "A favourite Silberschatz question that separates strong candidates."
+  },
+  {
+    "id": "os-vm-29",
+    "type": "demo",
+    "level": 2,
+    "q": "**Teaching demo (5 min):** explain thrashing to a first-year class without any formula.",
+    "answer": "1. Analogy: a student with a tiny desk who needs 5 books for an assignment but has room for only 3; she keeps fetching books from the shelf and putting others back, and writes almost nothing.\n2. Map it: desk = frames, shelf = disk, fetching = page fault, writing = CPU work.\n3. Draw the CPU-utilisation curve and ask: 'What if the teacher puts more students at the same desk?'\n4. Cures: fewer students per desk (suspend processes), give each enough desk space for the books they use now (working set), or a bigger desk (more RAM).\n5. Close with the one-line definition.",
+    "explain": "Judged on a clear analogy, mapping to OS terms, one question to the class, and a correct definition."
+  }
+]

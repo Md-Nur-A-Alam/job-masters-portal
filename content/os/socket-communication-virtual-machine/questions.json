@@ -1,0 +1,277 @@
+[
+  {
+    "id": "os-sockvm-01",
+    "type": "mcq",
+    "level": 1,
+    "q": "A socket is identified by:",
+    "options": [
+      "Process ID only",
+      "IP address concatenated with a port number",
+      "MAC address only",
+      "File name and inode"
+    ],
+    "answer": 1,
+    "explain": "Silberschatz: a socket is identified by an **IP address concatenated with a port number**. A connection is a pair of such sockets."
+  },
+  {
+    "id": "os-sockvm-02",
+    "type": "mcq",
+    "level": 1,
+    "q": "Ports below which number are considered **well-known** ports?",
+    "options": [
+      "256",
+      "512",
+      "1024",
+      "65535"
+    ],
+    "answer": 2,
+    "explain": "All ports below 1024 are well known (HTTP 80, FTP 21, SSH 22, Telnet 23). Clients get arbitrary ports greater than 1024."
+  },
+  {
+    "id": "os-sockvm-03",
+    "type": "mcq",
+    "level": 2,
+    "q": "Which socket call on the server **blocks until a client connects** and returns a new socket?",
+    "options": [
+      "bind()",
+      "listen()",
+      "accept()",
+      "connect()"
+    ],
+    "answer": 2,
+    "explain": "`accept()` waits for a connection and returns a **new** connected socket; `listen()` only marks the socket as passive; `connect()` is the client side."
+  },
+  {
+    "id": "os-sockvm-04",
+    "type": "mcq",
+    "level": 2,
+    "q": "Which socket type uses UDP?",
+    "options": [
+      "SOCK_STREAM",
+      "SOCK_DGRAM",
+      "SOCK_SEQPACKET only",
+      "AF_UNIX"
+    ],
+    "answer": 1,
+    "explain": "`SOCK_DGRAM` = datagram socket = UDP, connectionless. `SOCK_STREAM` = TCP. AF_UNIX is an address family, not a type."
+  },
+  {
+    "id": "os-sockvm-05",
+    "type": "mcq",
+    "level": 2,
+    "q": "In RPC, converting parameters into a machine-independent form before sending them is called:",
+    "options": [
+      "Binding",
+      "Marshalling (using XDR)",
+      "Multiplexing",
+      "Paging"
+    ],
+    "answer": 1,
+    "explain": "The stub **marshals** parameters into **external data representation (XDR)** so big- and little-endian machines agree."
+  },
+  {
+    "id": "os-sockvm-06",
+    "type": "mcq",
+    "level": 1,
+    "q": "Which of the following is a **type 2** (hosted) hypervisor?",
+    "options": [
+      "VMware ESXi",
+      "Xen",
+      "Oracle VirtualBox",
+      "Microsoft Hyper-V"
+    ],
+    "answer": 2,
+    "explain": "VirtualBox runs as an application on a host OS. ESXi, Xen and Hyper-V are type 1 (bare metal)."
+  },
+  {
+    "id": "os-sockvm-07",
+    "type": "mcq",
+    "level": 2,
+    "q": "A guest OS that is **modified** to call the hypervisor directly through hypercalls uses:",
+    "options": [
+      "Emulation",
+      "Binary translation",
+      "Paravirtualisation",
+      "Containers"
+    ],
+    "answer": 2,
+    "explain": "Paravirtualisation (classic example Xen) presents a guest with a system similar but not identical to the hardware; the guest cooperates with the VMM."
+  },
+  {
+    "id": "os-sockvm-08",
+    "type": "mcq",
+    "level": 2,
+    "q": "The main difference between a container (e.g. Docker) and a virtual machine is that a container:",
+    "options": [
+      "Runs its own guest kernel",
+      "Shares the host operating-system kernel",
+      "Needs a type 1 hypervisor",
+      "Emulates a different CPU"
+    ],
+    "answer": 1,
+    "explain": "Containers isolate processes, file systems and network but share the host kernel, so they are lighter and start faster than VMs."
+  },
+  {
+    "id": "os-sockvm-09",
+    "type": "mcq",
+    "level": 3,
+    "q": "Older x86 processors could not use pure trap-and-emulate because:",
+    "options": [
+      "They had no user mode",
+      "Some sensitive instructions (e.g. popf) behaved differently in user mode without causing a trap",
+      "They lacked virtual memory",
+      "They could not run more than one process"
+    ],
+    "answer": 1,
+    "explain": "These *special instructions* silently changed behaviour instead of trapping, so VMware used **binary translation** until Intel VT-x / AMD-V added hardware support."
+  },
+  {
+    "id": "os-sockvm-10",
+    "type": "mcq",
+    "level": 3,
+    "q": "IBM LPARs and Oracle LDOMs are examples of which kind of hypervisor?",
+    "options": [
+      "Type 0 (firmware/hardware)",
+      "Type 1",
+      "Type 2",
+      "Programming-environment VM"
+    ],
+    "answer": 0,
+    "explain": "Type 0 hypervisors are implemented in firmware and partition the hardware; Silberschatz names IBM LPARs and Oracle LDOMs."
+  },
+  {
+    "id": "os-sockvm-11",
+    "type": "truefalse",
+    "level": 1,
+    "q": "In a TCP connection the client normally has to call bind() before connect().",
+    "answer": false,
+    "explain": "The OS assigns an ephemeral port during connect(); bind() on the client is optional."
+  },
+  {
+    "id": "os-sockvm-12",
+    "type": "truefalse",
+    "level": 1,
+    "q": "Datagram (UDP) sockets guarantee in-order, reliable delivery.",
+    "answer": false,
+    "explain": "UDP is connectionless and unreliable; datagrams may be lost, duplicated or reordered. TCP stream sockets provide reliability."
+  },
+  {
+    "id": "os-sockvm-13",
+    "type": "truefalse",
+    "level": 2,
+    "q": "In UNIX, a socket descriptor can be used with read() and write() like a file descriptor.",
+    "answer": true,
+    "explain": "Sockets are file descriptors in UNIX, which is why the lecture client and server use read()/write()."
+  },
+  {
+    "id": "os-sockvm-14",
+    "type": "truefalse",
+    "level": 2,
+    "q": "The Java Virtual Machine is an example of a programming-environment virtual machine.",
+    "answer": true,
+    "explain": "It runs bytecode on any OS that has a JVM; it virtualises a language runtime, not hardware."
+  },
+  {
+    "id": "os-sockvm-15",
+    "type": "short",
+    "level": 1,
+    "marks": 2,
+    "q": "Define **host**, **guest** and **virtual machine manager (hypervisor)**.",
+    "answer": "- **Host:** the underlying physical hardware system.\n- **VMM/hypervisor:** software (or firmware) that creates and runs virtual machines, giving each an interface identical to the host.\n- **Guest:** an operating system running inside a VM on a virtual copy of the host.",
+    "explain": "All three terms must appear; examiners usually ask for the figure too."
+  },
+  {
+    "id": "os-sockvm-16",
+    "type": "short",
+    "level": 2,
+    "marks": 3,
+    "q": "Differentiate stream and datagram sockets.",
+    "answer": "| | Stream (SOCK_STREAM) | Datagram (SOCK_DGRAM) |\n|---|---|---|\n| Protocol | TCP | UDP |\n| Connection | connection-oriented (connect/accept) | connectionless (sendto/recvfrom) |\n| Reliability | reliable, ordered | may lose or reorder |\n| Boundaries | byte stream | message boundaries kept |\n| Use | web, SSH, file transfer | DNS, VoIP, games |",
+    "explain": "Three valid differences earn full marks."
+  },
+  {
+    "id": "os-sockvm-17",
+    "type": "short",
+    "level": 2,
+    "marks": 3,
+    "q": "Why are sockets called a low-level form of communication, and how does RPC improve on them?",
+    "answer": "Sockets only carry an **unstructured stream of bytes**; the client and server must impose structure, handle byte order and message boundaries themselves. **RPC** lets a client call a remote procedure like a local one: stubs marshal typed parameters into XDR, the system binds to the right port, and it provides at-most-once/exactly-once semantics.",
+    "explain": "Key words: unstructured bytes, stub, marshalling, XDR."
+  },
+  {
+    "id": "os-sockvm-18",
+    "type": "written",
+    "level": 2,
+    "marks": 10,
+    "q": "What is a socket? Explain socket-based communication between a client and a server with a diagram of the system calls used. Write the core of a simple TCP server in C.",
+    "answer": "**Socket:** an endpoint for communication, identified by IP address + port number. A pair of processes communicating over a network uses a pair of sockets; e.g. client 146.86.5.20:1625 ↔ web server 161.25.19.8:80. Servers listen on well-known ports (< 1024); clients get ports > 1024.\n\n**Sequence:**\n```text\nSERVER: socket -> bind -> listen -> accept (blocks) -> read -> write -> close\nCLIENT: socket -> connect ---------------------------> write -> read -> close\n```\n- socket(): create endpoint; bind(): attach IP and port; listen(): passive + backlog; accept(): wait and return a new connected socket; connect(): TCP handshake.\n\n**Core server code:**\n```c\nint lfd = socket(AF_INET, SOCK_STREAM, 0);\nstruct sockaddr_in a = {0};\na.sin_family = AF_INET;\na.sin_addr.s_addr = htonl(INADDR_ANY);\na.sin_port = htons(5000);\nbind(lfd, (struct sockaddr *)&a, sizeof a);\nlisten(lfd, 5);\nint cfd = accept(lfd, NULL, NULL);\nchar buf[100] = {0};\nread(cfd, buf, sizeof buf - 1);\nwrite(cfd, \"Hello from server\", 17);\nclose(cfd); close(lfd);\n```",
+    "explain": "Marks: definition + identification 2, diagram 3, explanation of calls 2, code 3. Using htons and returning a new socket from accept are the details that separate good answers."
+  },
+  {
+    "id": "os-sockvm-19",
+    "type": "written",
+    "level": 2,
+    "marks": 10,
+    "q": "What is a virtual machine? Draw its structure. Explain the benefits of virtualisation and differentiate type 1 and type 2 hypervisors with examples.",
+    "answer": "**Definition:** a VM abstracts the hardware of one computer (CPU, memory, disks, NICs) into several execution environments, each with the illusion of its own private computer.\n\n**Figure:** guest processes → guest kernels (VM1, VM2, VM3) → virtual machine manager → hardware (compared with processes → kernel → hardware).\n\n**Benefits:** isolation/protection between guests; several OSs on one machine; server consolidation; safe OS development and testing; snapshots and cloning; live migration; basis of cloud computing.\n\n| | Type 1 | Type 2 |\n|---|---|---|\n| Runs on | bare hardware | host OS as an application |\n| Examples | VMware ESXi, Xen, Hyper-V, KVM | VirtualBox, VMware Workstation, Parallels |\n| Performance | higher | lower (I/O through host OS) |\n| Use | data centres | desktops, development |\n\n(Type 0: firmware-based, IBM LPARs, Oracle LDOMs.)",
+    "explain": "Marks: definition 2, labelled figure 2, benefits 3, type 1 vs type 2 with examples 3."
+  },
+  {
+    "id": "os-sockvm-20",
+    "type": "output",
+    "level": 2,
+    "marks": 3,
+    "q": "The lecture's TCP server (port 5000, replies \"Hello from server\") and client (sends \"Hello from client\") are run. What does each print (a) when the server is started first, (b) when only the client is run?",
+    "answer": "(a)\n```text\nserver: server got: Hello from client\nclient: client got: Hello from server\n```\n(b) The client's connect() fails: `connect: Connection refused`, and it exits with status 1.",
+    "explain": "Verified on Linux. With no process listening on port 5000, the kernel answers the SYN with a reset, so connect() returns −1 with ECONNREFUSED."
+  },
+  {
+    "id": "os-sockvm-21",
+    "type": "code",
+    "level": 3,
+    "marks": 6,
+    "q": "Write the core of a TCP client in C that connects to 127.0.0.1 port 5000, sends \"hi\", prints the reply and closes. Explain htons().",
+    "answer": "```c\nint fd = socket(AF_INET, SOCK_STREAM, 0);\nstruct sockaddr_in s = {0};\ns.sin_family = AF_INET;\ns.sin_port = htons(5000);\ninet_pton(AF_INET, \"127.0.0.1\", &s.sin_addr);\nif (connect(fd, (struct sockaddr *)&s, sizeof s) < 0) { perror(\"connect\"); return 1; }\nwrite(fd, \"hi\", 2);\nchar buf[100] = {0};\nread(fd, buf, sizeof buf - 1);\nprintf(\"reply: %s\\n\", buf);\nclose(fd);\n```\n`htons()` (host-to-network short) converts the 16-bit port to network byte order (big-endian); on little-endian x86 forgetting it would connect to port 34835 instead of 5000.",
+    "explain": "Checks: socket type SOCK_STREAM, correct address setup, connect error handling, close. 5000 = 0x1388; byte-swapped 0x8813 = 34835."
+  },
+  {
+    "id": "os-sockvm-22",
+    "type": "viva",
+    "level": 1,
+    "q": "What is the loopback address and why is it useful when testing socket programs?",
+    "answer": "127.0.0.1 (or the name localhost) refers to the local machine. Client and server can run on the same computer and communicate through the network stack without a physical network.",
+    "explain": "Simple but frequently asked in practical vivas."
+  },
+  {
+    "id": "os-sockvm-23",
+    "type": "viva",
+    "level": 2,
+    "q": "Why does accept() return a new socket instead of using the listening socket?",
+    "answer": "The listening socket must stay available to accept further clients. Each accepted connection gets its own socket, identified by the full pair of endpoints, so a server can handle many clients at once (often one thread or child process per connection).",
+    "explain": "Link to threads: a multithreaded server creates a thread per accepted socket."
+  },
+  {
+    "id": "os-sockvm-24",
+    "type": "viva",
+    "level": 2,
+    "q": "Type 1 or type 2: which would you choose for a cloud data centre, and why?",
+    "answer": "Type 1 (bare metal, e.g. ESXi, Xen, KVM, Hyper-V): it runs directly on the hardware, so it has lower overhead, better I/O performance, stronger isolation and features such as live migration and resource management. Type 2 adds a host OS layer and suits desktops.",
+    "explain": "Justification (performance + management) matters more than the name."
+  },
+  {
+    "id": "os-sockvm-25",
+    "type": "viva",
+    "level": 3,
+    "q": "How can a guest kernel execute privileged instructions if it runs in user mode on the real CPU?",
+    "answer": "By **trap-and-emulate**: the privileged instruction traps to the VMM, which emulates its effect on the guest's virtual state and returns. Non-trapping sensitive instructions are handled by **binary translation**, and modern CPUs provide **hardware assistance** (Intel VT-x, AMD-V, nested page tables) to make this efficient.",
+    "explain": "Naming all three techniques shows depth."
+  },
+  {
+    "id": "os-sockvm-26",
+    "type": "demo",
+    "level": 2,
+    "q": "**Teaching demo (5 min):** explain the difference between type 1 and type 2 hypervisors to a class with a diagram and an analogy.",
+    "answer": "1. Ask: \"Who has installed VirtualBox?\" Most hands go up.\n2. Draw two stacks side by side: (hardware → hypervisor → guests) and (hardware → host OS → VMM app → guests).\n3. Analogy: type 1 is a building manager who owns the building and rents flats directly; type 2 is a tenant who sublets rooms in his own flat, so every request goes through him.\n4. Fill a table: runs on, examples (ESXi/Xen/Hyper-V vs VirtualBox/Workstation), speed, typical use.\n5. Check: \"Which type is AWS likely to use?\" (type 1).",
+    "explain": "Examiners look for a question to engage, a clean two-stack figure, a correct analogy, examples, and a check-for-understanding at the end."
+  }
+]

@@ -1,0 +1,318 @@
+[
+  {
+    "id": "os-sched-01",
+    "type": "mcq",
+    "level": 1,
+    "q": "Which CPU scheduling algorithm gives the **minimum average waiting time** for a given set of processes that all arrive at time 0?",
+    "options": [
+      "FCFS",
+      "Round Robin",
+      "SJF",
+      "Priority"
+    ],
+    "answer": 2,
+    "explain": "SJF is provably optimal for average WT when all processes are available together (exchange argument). With varying arrivals the preemptive version, SRTF, is optimal."
+  },
+  {
+    "id": "os-sched-02",
+    "type": "mcq",
+    "level": 1,
+    "q": "The **convoy effect** is associated with:",
+    "options": [
+      "Round Robin",
+      "FCFS",
+      "SRTF",
+      "Multilevel feedback queue"
+    ],
+    "answer": 1,
+    "explain": "In FCFS, short (often I/O-bound) processes wait behind one long CPU-bound process, like cars behind a slow truck."
+  },
+  {
+    "id": "os-sched-03",
+    "type": "mcq",
+    "level": 1,
+    "q": "Round Robin scheduling with a **very large** time quantum behaves like:",
+    "options": [
+      "SJF",
+      "Priority",
+      "FCFS",
+      "SRTF"
+    ],
+    "answer": 2,
+    "explain": "If q is larger than every burst, no process is ever preempted by the timer, so processes simply run in arrival order: FCFS."
+  },
+  {
+    "id": "os-sched-04",
+    "type": "mcq",
+    "level": 2,
+    "q": "Processes P1, P2, P3 with bursts 24, 3, 3 ms all arrive at time 0 in that order. Average waiting time under FCFS is:",
+    "options": [
+      "3 ms",
+      "5.67 ms",
+      "17 ms",
+      "27 ms"
+    ],
+    "answer": 2,
+    "explain": "Gantt P1 0–24, P2 24–27, P3 27–30 → WT 0, 24, 27 → 51/3 = 17. 3 ms is the answer if the order were P2, P3, P1; 5.67 ms is Round Robin with q = 4."
+  },
+  {
+    "id": "os-sched-05",
+    "type": "mcq",
+    "level": 2,
+    "q": "Same processes (24, 3, 3, all at t = 0) under **Round Robin with q = 4**. Average waiting time is closest to:",
+    "options": [
+      "17 ms",
+      "5.67 ms",
+      "4 ms",
+      "7 ms"
+    ],
+    "answer": 1,
+    "explain": "Gantt P1 0–4, P2 4–7, P3 7–10, P1 10–30. WT: P1 = 30 − 24 = 6, P2 = 4, P3 = 7 → 17/3 ≈ 5.67 ms. 7 ms is only P3's WT."
+  },
+  {
+    "id": "os-sched-06",
+    "type": "mcq",
+    "level": 2,
+    "q": "P1 (AT 0, BT 8), P2 (1, 4), P3 (2, 9), P4 (3, 5). Average waiting time under **SRTF** is:",
+    "options": [
+      "6.5",
+      "7.75",
+      "8.75",
+      "6.0"
+    ],
+    "answer": 0,
+    "explain": "Gantt P1 0–1, P2 1–5, P4 5–10, P1 10–17, P3 17–26. WT = 9, 0, 15, 2 → 26/4 = 6.5. Non-preemptive SJF gives 7.75 and FCFS gives 8.75 (distractors)."
+  },
+  {
+    "id": "os-sched-07",
+    "type": "mcq",
+    "level": 2,
+    "q": "Which of these algorithms can cause **starvation**?",
+    "options": [
+      "FCFS and Round Robin",
+      "SJF and Priority",
+      "Round Robin only",
+      "FCFS only"
+    ],
+    "answer": 1,
+    "explain": "SJF/SRTF can starve long jobs, priority can starve low-priority jobs. FCFS and RR always serve everyone eventually."
+  },
+  {
+    "id": "os-sched-08",
+    "type": "mcq",
+    "level": 1,
+    "q": "**Aging** is a technique used to:",
+    "options": [
+      "Reduce context-switch time",
+      "Prevent starvation by gradually increasing the priority of waiting processes",
+      "Predict the next CPU burst",
+      "Move CPU-bound processes to lower queues"
+    ],
+    "answer": 1,
+    "explain": "Aging raises a process's priority the longer it waits. Predicting the burst is exponential averaging; demotion is the MLFQ rule."
+  },
+  {
+    "id": "os-sched-09",
+    "type": "mcq",
+    "level": 2,
+    "q": "For a **non-preemptive** scheduling algorithm, which is always true for every process?",
+    "options": [
+      "TAT = WT",
+      "WT = RT",
+      "RT = 0",
+      "CT = BT"
+    ],
+    "answer": 1,
+    "explain": "A non-preemptive process waits once and then runs to completion, so the time until it first runs (RT) is its total waiting time (WT)."
+  },
+  {
+    "id": "os-sched-10",
+    "type": "mcq",
+    "level": 3,
+    "q": "Exponential averaging with α = 0.5, τ₀ = 10 and actual bursts 6, 4, 6. The prediction τ₃ is:",
+    "options": [
+      "6",
+      "8",
+      "5",
+      "7"
+    ],
+    "answer": 0,
+    "explain": "τ₁ = 0.5·6 + 0.5·10 = 8; τ₂ = 0.5·4 + 0.5·8 = 6; τ₃ = 0.5·6 + 0.5·6 = 6."
+  },
+  {
+    "id": "os-sched-11",
+    "type": "truefalse",
+    "level": 1,
+    "q": "Waiting time = Turnaround time − Burst time.",
+    "answer": true,
+    "explain": "TAT is the total time in the system; subtracting the time actually spent running leaves the time spent waiting in the ready queue."
+  },
+  {
+    "id": "os-sched-12",
+    "type": "truefalse",
+    "level": 2,
+    "q": "In Round Robin, decreasing the time quantum always decreases the average turnaround time.",
+    "answer": false,
+    "explain": "Not monotonic. For the common set (P1 0/8, P2 1/4, P3 2/9, P4 3/5, P5 4/2) avg TAT is 18.6 at q = 2, 20.2 at q = 3 and 18.6 at q = 4. Very small q also adds context-switch overhead."
+  },
+  {
+    "id": "os-sched-13",
+    "type": "truefalse",
+    "level": 2,
+    "q": "SRTF is the preemptive version of SJF.",
+    "answer": true,
+    "explain": "SRTF re-evaluates on every arrival and preempts if the newcomer's burst is shorter than the running process's remaining time."
+  },
+  {
+    "id": "os-sched-14",
+    "type": "truefalse",
+    "level": 1,
+    "q": "In a multilevel queue (not feedback) scheduler, a process can move from the batch queue to the interactive queue.",
+    "answer": false,
+    "explain": "In a plain multilevel queue, assignment is permanent. Movement between queues is the defining feature of the multilevel **feedback** queue."
+  },
+  {
+    "id": "os-sched-15",
+    "type": "truefalse",
+    "level": 2,
+    "q": "A scheduling algorithm can reduce a process's burst time.",
+    "answer": false,
+    "explain": "The burst is the CPU work the process needs; scheduling only changes when it runs, i.e. its waiting time (context switching can even add overhead)."
+  },
+  {
+    "id": "os-sched-16",
+    "type": "numerical",
+    "level": 2,
+    "marks": 5,
+    "q": "Four processes arrive at time 0 with bursts P1 = 6, P2 = 8, P3 = 7, P4 = 3. Draw the SJF Gantt chart and find the average waiting and turnaround time.",
+    "answer": "```text\n| P4 | P1 | P3 | P2 |\n0    3    9   16   24\n```\n\n| P | BT | CT | TAT | WT |\n|---|---|---|---|---|\n| P1 | 6 | 9 | 9 | 3 |\n| P2 | 8 | 24 | 24 | 16 |\n| P3 | 7 | 16 | 16 | 9 |\n| P4 | 3 | 3 | 3 | 0 |\n\nAvg WT = 28/4 = **7**; avg TAT = 52/4 = **13**.",
+    "explain": "Check: avg TAT − avg WT = 13 − 7 = 6 = avg burst (24/4). FCFS on the same data would give (0+6+14+21)/4 = 10.25."
+  },
+  {
+    "id": "os-sched-17",
+    "type": "numerical",
+    "level": 2,
+    "marks": 8,
+    "q": "P1 (AT 0, BT 8), P2 (1, 4), P3 (2, 9), P4 (3, 5), P5 (4, 2). Using **Round Robin with q = 4**, draw the Gantt chart and find average WT, TAT and RT. (New arrivals join the queue before a preempted process.)",
+    "answer": "```text\n| P1 | P2 | P3 | P4 | P5 | P1 | P3 | P4 | P3 |\n0    4    8   12   16   18   22   26   27   28\n```\n\n| P | CT | TAT | WT | RT |\n|---|---|---|---|---|\n| P1 | 22 | 22 | 14 | 0 |\n| P2 | 8 | 7 | 3 | 3 |\n| P3 | 28 | 26 | 17 | 6 |\n| P4 | 27 | 24 | 19 | 9 |\n| P5 | 18 | 14 | 12 | 12 |\n\nAvg WT = 65/5 = **13.0**, avg TAT = 93/5 = **18.6**, avg RT = 30/5 = **6.0**.",
+    "explain": "P2 finishes exactly at its quantum end (t = 8). Self-check: 18.6 − 13.0 = 5.6 = 28/5."
+  },
+  {
+    "id": "os-sched-18",
+    "type": "numerical",
+    "level": 3,
+    "marks": 10,
+    "q": "| P | AT | BT | Priority |\n|---|---|---|---|\n| P1 | 0 | 5 | 3 |\n| P2 | 2 | 3 | 1 |\n| P3 | 3 | 2 | 4 |\n| P4 | 4 | 4 | 2 |\n| P5 | 6 | 1 | 0 |\n\n(Smaller number = higher priority.) Find average WT and average RT under (a) non-preemptive and (b) preemptive priority scheduling.",
+    "answer": "**(a) Non-preemptive**\n\n```text\n| P1 | P2 | P5 | P4 | P3 |\n0    5    8    9   13   15\n```\n\nWT = RT = 0, 3, 10, 5, 2 → avg WT = avg RT = 20/5 = **4.0**.\n\n**(b) Preemptive**\n\n```text\n| P1 | P2 | P4 | P5 | P4 | P1 | P3 |\n0    2    5    6    7   10   13   15\n```\n\n| P | CT | TAT | WT | RT |\n|---|---|---|---|---|\n| P1 | 13 | 13 | 8 | 0 |\n| P2 | 5 | 3 | 0 | 0 |\n| P3 | 15 | 12 | 10 | 10 |\n| P4 | 10 | 6 | 2 | 1 |\n| P5 | 7 | 1 | 0 | 0 |\n\nAvg WT = 20/5 = **4.0**, avg RT = 11/5 = **2.2**.",
+    "explain": "Trap: the average WT happens to be equal (4.0) in both versions, yet the charts differ and preemption cuts average response time from 4.0 to 2.2. P5 (priority 0) preempts P4 at t = 6."
+  },
+  {
+    "id": "os-sched-19",
+    "type": "numerical",
+    "level": 3,
+    "marks": 6,
+    "q": "P1 (AT 0, BT 5), P2 (1, 3), P3 (2, 1), P4 (3, 2), P5 (4, 3). Round Robin, q = 2; a newly arriving process joins the ready queue before a process whose quantum expires at the same instant. Draw the Gantt chart and find average WT and TAT.",
+    "answer": "```text\n| P1 | P2 | P3 | P1 | P4 | P5 | P2 | P1 | P5 |\n0    2    4    5    7    9   11   12   13   14\n```\n\n| P | CT | TAT | WT |\n|---|---|---|---|\n| P1 | 13 | 13 | 8 |\n| P2 | 12 | 11 | 8 |\n| P3 | 5 | 3 | 2 |\n| P4 | 9 | 6 | 4 |\n| P5 | 14 | 10 | 7 |\n\nAvg WT = 29/5 = **5.8**, avg TAT = 43/5 = **8.6**.",
+    "explain": "Queue trace: t=2 → [P2, P3, P1]; t=4 → [P3, P1, P4, P5, P2]. With the opposite convention the chart changes (P1 runs 4–6, individual WTs become 8, 6, 4, 4, 7) even though the average happens to stay 5.8, so always state your convention."
+  },
+  {
+    "id": "os-sched-20",
+    "type": "numerical",
+    "level": 2,
+    "marks": 4,
+    "q": "P1 (AT 0, BT 3), P2 (AT 5, BT 4), P3 (AT 6, BT 2). Using FCFS, draw the Gantt chart, find average WT and TAT, and the CPU utilisation.",
+    "answer": "```text\n| P1 | idle | P2 | P3 |\n0    3      5    9   11\n```\n\nWT = 0, 0, 3 → avg **1**; TAT = 3, 4, 5 → avg **4**. CPU busy 9 of 11 units → utilisation ≈ **81.8%**.",
+    "explain": "The CPU must idle from 3 to 5 because P2 has not arrived. Starting P2 at 3 gives a negative waiting time: a sure sign of error."
+  },
+  {
+    "id": "os-sched-21",
+    "type": "numerical",
+    "level": 2,
+    "marks": 3,
+    "q": "Using exponential averaging with α = ½ and τ₀ = 10, the actual CPU bursts are 6, 4, 6, 4, 13, 13, 13. List the predictions τ₁ … τ₇.",
+    "answer": "τ₁ = 8, τ₂ = 6, τ₃ = 6, τ₄ = 5, τ₅ = 9, τ₆ = 11, τ₇ = **12**.\n\nFormula: $\\tau_{n+1} = \\alpha t_n + (1-\\alpha)\\tau_n$, e.g. τ₅ = ½·13 + ½·5 = 9.",
+    "explain": "Each prediction is the average of the last actual burst and the last prediction when α = ½. The prediction lags behind the sudden jump to 13."
+  },
+  {
+    "id": "os-sched-22",
+    "type": "short",
+    "level": 1,
+    "q": "Define turnaround time, waiting time and response time, and give the formula for each.",
+    "answer": "- **Turnaround time:** arrival to completion, TAT = CT − AT.\n- **Waiting time:** total time in the ready queue, WT = TAT − BT.\n- **Response time:** arrival to the first time the process gets the CPU, RT = first start − AT.",
+    "explain": "One mark each for definition + formula. Mention that RT matters most in interactive systems."
+  },
+  {
+    "id": "os-sched-23",
+    "type": "short",
+    "level": 2,
+    "q": "Explain the effect of the time quantum on Round Robin scheduling.",
+    "answer": "- **Very large q** (≥ the longest burst): RR degenerates to **FCFS**.\n- **Very small q:** approximates processor sharing but the CPU spends a large fraction of time on **context switches** (efficiency ≈ q/(q+s)).\n- Average TAT is not monotonic in q; it is good when most bursts finish within one quantum.\n- Rule of thumb: ~80% of CPU bursts shorter than q; q ≫ context-switch time (q 10–100 ms vs < 10 µs switch).",
+    "explain": "Examiners want both extremes plus the 80% rule."
+  },
+  {
+    "id": "os-sched-24",
+    "type": "short",
+    "level": 2,
+    "q": "Distinguish multilevel queue from multilevel feedback queue scheduling.",
+    "answer": "| Multilevel queue | Multilevel feedback queue |\n|---|---|\n| Process permanently assigned to one queue (by type) | Process **moves** between queues |\n| Low overhead, inflexible | Flexible, complex to tune |\n| Lower queues can starve | Aging (promotion) prevents starvation |\n| e.g. system / interactive / batch | e.g. Q0 RR 8 → Q1 RR 16 → Q2 FCFS |",
+    "explain": "Key word: movement. MLFQ demotes processes that use the full quantum and can promote long-waiting ones."
+  },
+  {
+    "id": "os-sched-25",
+    "type": "written",
+    "level": 2,
+    "marks": 10,
+    "q": "Consider the processes P1 (AT 0, BT 8, Pri 3), P2 (1, 4, 1), P3 (2, 9, 4), P4 (3, 5, 2), P5 (4, 2, 5) (smaller number = higher priority). Draw Gantt charts for FCFS, SJF, SRTF, non-preemptive priority and Round Robin (q = 3), compute the average waiting time for each, and comment on the results.",
+    "answer": "| Algorithm | Gantt chart | Avg WT | Avg TAT |\n|---|---|---|---|\n| FCFS | P1 P2 P3 P4 P5 · 0 8 12 21 26 28 | 11.4 | 17.0 |\n| SJF | P1 P5 P2 P4 P3 · 0 8 10 14 19 28 | 8.2 | 13.8 |\n| SRTF | P1 P2 P5 P4 P1 P3 · 0 1 5 7 12 19 28 | **6.6** | 12.2 |\n| Priority (NP) | P1 P2 P4 P3 P5 · 0 8 12 17 26 28 | 10.6 | 16.2 |\n| RR q=3 | P1 P2 P3 P4 P1 P5 P2 P3 P4 P1 P3 · 0 3 6 9 12 15 17 18 21 23 25 28 | 14.6 | 20.2 |\n\n**Comments:**\n- SRTF gives the lowest average WT (optimal), at the cost of 5 context switches and P3 waiting 17.\n- SJF is second best; P1 still runs first because it is alone at t = 0.\n- FCFS suffers from the convoy effect behind P1 and P3.\n- Priority lets P5 wait 22 units: starvation risk → aging.\n- RR has the worst average WT but average RT 4.6 vs 11.4 for FCFS: good for interactive use.\n- Self-check: avg TAT − avg WT = 5.6 = 28/5 for every row.",
+    "explain": "Marks: 1 per correct chart (5), 1 per correct average (~3, partial), 2 for comments. Show the CT/TAT/WT table for at least one algorithm in an actual exam."
+  },
+  {
+    "id": "os-sched-26",
+    "type": "written",
+    "level": 3,
+    "marks": 10,
+    "q": "Discuss the advantages and disadvantages of FCFS, SJF, SRTF, Priority and Round Robin scheduling. Explain convoy effect, starvation and aging with examples.",
+    "answer": "| Algorithm | Advantages | Disadvantages |\n|---|---|---|\n| FCFS | Simple, no starvation | Convoy effect, high avg WT, poor for time-sharing |\n| SJF | Optimal avg WT (simultaneous arrival) | Burst unknown (predict by exponential averaging), starves long jobs |\n| SRTF | Optimal avg WT in general, good response for short jobs | Overhead of preemption, starvation, needs prediction |\n| Priority | Expresses importance, flexible | Starvation of low-priority processes |\n| RR | Fair, good response time, no starvation | Higher avg TAT, performance depends on q, overhead |\n\n- **Convoy effect:** bursts 24, 3, 3 in FCFS order → avg WT 17; order 3, 3, 24 → 3.\n- **Starvation:** with steady high-priority arrivals, a low-priority job never runs.\n- **Aging:** e.g. raise priority by one level every 15 minutes, so priority 127 reaches 0 in about 32 hours.",
+    "explain": "A table earns most marks; each phenomenon needs one numeric or concrete example."
+  },
+  {
+    "id": "os-sched-27",
+    "type": "viva",
+    "level": 1,
+    "q": "What is the difference between preemptive and non-preemptive scheduling?",
+    "answer": "Non-preemptive: a process keeps the CPU until it terminates or blocks. Preemptive: the OS can take the CPU away (timer interrupt or a higher-priority / shorter arrival). Examples: FCFS, SJF are non-preemptive; RR, SRTF are preemptive.",
+    "explain": "Mention the four decision points (running→waiting, running→ready, waiting→ready, terminate)."
+  },
+  {
+    "id": "os-sched-28",
+    "type": "viva",
+    "level": 2,
+    "q": "Why is SJF difficult to implement in practice?",
+    "answer": "The OS cannot know the length of the next CPU burst. It predicts it with exponential averaging, τₙ₊₁ = α tₙ + (1 − α) τₙ, so SJF is used approximately (and in long-term batch scheduling where users give time limits).",
+    "explain": "Follow-up is often \"what if α = 0 or 1?\" (ignore history / only last burst)."
+  },
+  {
+    "id": "os-sched-29",
+    "type": "viva",
+    "level": 2,
+    "q": "Which scheduling algorithm does Linux use?",
+    "answer": "Linux (since 2.6.23) uses the **Completely Fair Scheduler (CFS)**: each task accumulates virtual runtime and the task with the smallest vruntime (kept in a red-black tree) runs next. Newer kernels (6.6+) replaced CFS with **EEVDF** (Earliest Eligible Virtual Deadline First). Real-time classes use FIFO and RR.",
+    "explain": "Shows awareness beyond the textbook; the core idea is fair share, close to weighted RR."
+  },
+  {
+    "id": "os-sched-30",
+    "type": "viva",
+    "level": 1,
+    "q": "What is the dispatcher and what is dispatch latency?",
+    "answer": "The dispatcher gives control of the CPU to the process chosen by the short-term scheduler: context switch, switch to user mode, jump to the right location. Dispatch latency is the time it takes to stop one process and start another.",
+    "explain": "Do not confuse scheduler (decides) with dispatcher (performs the switch)."
+  },
+  {
+    "id": "os-sched-31",
+    "type": "demo",
+    "level": 2,
+    "q": "Demo class (5 minutes): teach how to draw an SRTF Gantt chart.",
+    "answer": "1. **Hook (30 s):** \"If a 1-minute job arrives while you are in the middle of a 7-minute job, should you switch?\"\n2. **Rule (1 min):** at every arrival, compare the newcomer's burst with the **remaining** time of the running process.\n3. **Worked example (3 min):** P1 (0, 7), P2 (2, 4), P3 (4, 1), P4 (5, 4). Write a timeline with remaining times: P1 0–2, P2 2–4, P3 4–5, P2 5–7, P4 7–11, P1 11–16. Fill the table: WT 9, 1, 0, 2 → avg 3.\n4. **Contrast (30 s):** SJF gives avg 4 on the same data.\n5. **Check question:** \"At t = 7 why does P4 beat P1?\" (4 < 5 remaining).",
+    "explain": "Assessors look for a clear rule, one example done step by step on the board, a self-check and a question to the class."
+  }
+]

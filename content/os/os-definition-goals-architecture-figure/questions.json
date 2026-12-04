@@ -1,0 +1,180 @@
+[
+  {
+    "id": "os-intro-01", "type": "mcq", "level": 1,
+    "q": "An operating system acts primarily as:",
+    "options": ["A compiler for user programs", "An intermediary between the user and the computer hardware", "A database of system files", "A hardware component of the CPU"],
+    "answer": 1,
+    "explain": "Silberschatz's definition: the OS manages hardware and **acts as an intermediary** between user and hardware. Compilers are system programs, not the OS."
+  },
+  {
+    "id": "os-intro-02", "type": "mcq", "level": 1,
+    "q": "Which of the following is **not** one of the four components of a computer system in the abstract view?",
+    "options": ["Hardware", "Operating system", "Compiler vendor", "Users"],
+    "answer": 2,
+    "explain": "The four components are hardware, operating system, application/system programs, and users. A compiler is an *application/system program*, and its vendor is not a component at all."
+  },
+  {
+    "id": "os-intro-03", "type": "mcq", "level": 1,
+    "q": "The program that runs at all times on the computer is usually called the:",
+    "options": ["Shell", "Kernel", "Bootstrap loader", "Command interpreter"],
+    "answer": 1,
+    "explain": "The **kernel** is \"the one program running at all times\". The bootstrap runs only at power-on; the shell is a user-mode system program."
+  },
+  {
+    "id": "os-intro-04", "type": "mcq", "level": 2,
+    "q": "Stallings lists three objectives of an OS. Which set is correct?",
+    "options": ["Speed, cost, size", "Convenience, efficiency, ability to evolve", "Security, portability, throughput", "Multitasking, multiprocessing, multithreading"],
+    "answer": 1,
+    "explain": "Convenience, efficiency and ability to evolve. Security, portability and throughput are valid goals too, but they are not Stallings' three named objectives."
+  },
+  {
+    "id": "os-intro-05", "type": "mcq", "level": 2,
+    "q": "Viewing the OS as a **control program** emphasises that it:",
+    "options": ["Translates high-level code to machine code", "Manages execution of user programs to prevent errors and improper use of the computer", "Provides a graphical user interface", "Stores files permanently"],
+    "answer": 1,
+    "explain": "Control program = supervise execution and I/O so that programs cannot misuse the system. Resource allocation is the *other* system view."
+  },
+  {
+    "id": "os-intro-06", "type": "mcq", "level": 2,
+    "q": "Main memory being divided among several processes at the same moment is an example of:",
+    "options": ["Time multiplexing", "Space multiplexing", "Spooling", "Thrashing"],
+    "answer": 1,
+    "explain": "Memory is shared in **space** (each process gets a part). The CPU is shared in **time** (slices). Spooling and thrashing are unrelated distractors."
+  },
+  {
+    "id": "os-intro-07", "type": "mcq", "level": 2,
+    "q": "Tanenbaum describes the OS from two views. The **top-down** view sees the OS as:",
+    "options": ["A resource manager", "An extended (abstract) machine", "A control program", "A bootstrap program"],
+    "answer": 1,
+    "explain": "Top-down: hide ugly hardware and offer clean abstractions (extended machine). Bottom-up: resource manager. Students often swap them."
+  },
+  {
+    "id": "os-intro-08", "type": "mcq", "level": 2,
+    "q": "Which statement about a **program** and a **process** is correct?",
+    "options": ["Both are passive entities", "A program is active; a process is passive", "A program is passive; a process is an active program in execution", "They are identical terms"],
+    "answer": 2,
+    "explain": "A program is a file on disk (passive). A process has a program counter, registers, stack and resources (active)."
+  },
+  {
+    "id": "os-intro-09", "type": "mcq", "level": 3,
+    "q": "Each program in memory spends 80% of its time waiting for I/O. Approximately what CPU utilisation is achieved with 4 such programs?",
+    "options": ["20%", "41%", "59%", "80%"],
+    "answer": 2,
+    "explain": "U = 1 − p^n = 1 − 0.8⁴ = 1 − 0.4096 = 0.5904 ≈ **59%**. 41% is p^n (idle probability), a deliberate trap."
+  },
+  {
+    "id": "os-intro-10", "type": "mcq", "level": 3,
+    "q": "Which of the following is **not** usually considered an OS service that helps the *user* directly?",
+    "options": ["Program execution", "File-system manipulation", "Accounting of resource usage", "Error detection"],
+    "answer": 2,
+    "explain": "Accounting (with resource allocation and protection) exists to keep the **system** efficient. The other three serve the user directly."
+  },
+  {
+    "id": "os-intro-11", "type": "truefalse", "level": 1,
+    "q": "The command-line shell is part of the kernel and runs in kernel mode.",
+    "answer": false,
+    "explain": "The shell is a **system program** running in user mode; it requests kernel services through system calls."
+  },
+  {
+    "id": "os-intro-12", "type": "truefalse", "level": 1,
+    "q": "Like a government, the operating system performs no useful function by itself; it provides an environment in which other programs can do useful work.",
+    "answer": true,
+    "explain": "This is Silberschatz's government analogy, the basis of the \"OS as governor\" point in syllabi."
+  },
+  {
+    "id": "os-intro-13", "type": "truefalse", "level": 2,
+    "q": "Convenience and efficiency, two goals of an OS, never conflict with each other.",
+    "answer": false,
+    "explain": "They often conflict: a rich GUI is convenient but consumes CPU and memory. Older mainframe OSs favoured efficiency; phone OSs favour convenience."
+  },
+  {
+    "id": "os-intro-14", "type": "truefalse", "level": 2,
+    "q": "A modern operating system is interrupt-driven: it waits for interrupts or traps to signal that work is needed.",
+    "answer": true,
+    "explain": "Hardware interrupts (device done, timer) and software traps (system calls, exceptions) drive the kernel."
+  },
+  {
+    "id": "os-intro-15", "type": "truefalse", "level": 3,
+    "q": "In the formula U = 1 − pⁿ, the term pⁿ is the probability that the CPU is busy.",
+    "answer": false,
+    "explain": "pⁿ is the probability that **all** n processes are waiting for I/O at once, i.e. the CPU is **idle**."
+  },
+  {
+    "id": "os-intro-16", "type": "short", "level": 1, "marks": 2,
+    "q": "Define an operating system.",
+    "answer": "An operating system is system software that manages a computer's hardware resources (CPU, memory, storage, I/O devices), provides common services and a basis for application programs, and acts as an intermediary between users and the hardware so that programs run conveniently, efficiently and safely. Examples: Linux, Windows, Android.",
+    "explain": "Marks go for three ideas: **manages resources**, **provides services/basis for programs**, **intermediary**. One example is a bonus."
+  },
+  {
+    "id": "os-intro-17", "type": "short", "level": 2, "marks": 3,
+    "q": "Why is an OS called a **resource allocator**? Give two examples.",
+    "answer": "A computer has finite resources (CPU time, memory, disk space, I/O devices) and many programs request them at once, often in conflict. The OS decides which request gets which resource, when and for how long, aiming at efficient and fair use.\n\nExamples: (1) the CPU scheduler gives time slices to ready processes; (2) the memory manager allocates frames/pages to processes and reclaims them when they exit.",
+    "explain": "Need the idea of **conflicting requests** plus **decision by the OS**. Examples must be concrete managers."
+  },
+  {
+    "id": "os-intro-18", "type": "short", "level": 2, "marks": 3,
+    "q": "Distinguish the **kernel**, **system programs** and **application programs** with one example each.",
+    "answer": "| Part | Mode | Example |\n|---|---|---|\n| Kernel | kernel mode; runs at all times | Linux kernel |\n| System programs | user mode; shipped with the OS for system tasks | shell, `ls`, compilers |\n| Application programs | user mode; solve users' problems | web browser, MS Word |\n\nIn the narrow sense the OS is the kernel; in the broad sense it is the kernel plus system programs (and middleware).",
+    "explain": "Mention the execution mode; examiners use this to test whether you know the shell is not the kernel."
+  },
+  {
+    "id": "os-intro-19", "type": "written", "level": 2, "marks": 10,
+    "q": "Define an operating system. Explain it as a resource allocator, a control program and a government. Draw the abstract view of the components of a computer system.",
+    "answer": "**Definition:** system software that manages hardware resources, provides services to programs and acts as an intermediary between users and hardware.\n\n**Resource allocator:** CPU time, memory, storage and I/O devices are finite and requested concurrently; the OS resolves conflicts and allocates them efficiently and fairly (time multiplexing of CPU, space multiplexing of memory).\n\n**Control program:** it manages the execution of user programs to prevent errors and improper use, especially controlling I/O devices (memory protection, timer interrupts, privileged I/O).\n\n**Government:** it performs no useful function by itself; it provides the environment and rules within which other programs do useful work.\n\n**Figure:**\n```text\n user1  user2  ...  usern\n   |      |           |\n [ system & application programs ]\n [       operating system         ]\n [ hardware: CPU, memory, I/O     ]\n```\nFour components: hardware, OS, application/system programs, users.",
+    "explain": "2 marks definition, 2 marks each role (×3), 2 marks for a correctly ordered, labelled figure. Missing the users layer or putting the OS above programs loses the figure marks."
+  },
+  {
+    "id": "os-intro-20", "type": "written", "level": 3, "marks": 10,
+    "q": "Draw the layered architecture of a modern operating system and explain the major OS components and their activities.",
+    "answer": "```text\n Users\n Application programs                     | user\n System programs, shell/GUI, libraries    | mode\n ======== system-call interface ========\n Kernel: process mgmt | memory mgmt | file system\n         I/O subsystem + drivers | protection | networking\n Hardware: CPU, memory, disks, devices\n```\nThe system-call interface is the only entry from user mode into kernel mode.\n\n**Components:**\n- **Process management:** create/delete, suspend/resume, CPU scheduling, synchronisation, IPC, deadlock handling.\n- **Memory management:** track used memory, decide which processes to load, allocate/free, virtual memory.\n- **File management:** create/delete files and directories, map them to storage, access control, backup.\n- **Mass-storage management:** free-space management, allocation, disk scheduling.\n- **I/O system:** device drivers, buffering, caching, spooling.\n- **Protection & security:** access control, authentication, defence against attacks.\n- **Networking:** protocol stack and sockets.\n- **User interface:** CLI, GUI, batch.",
+    "explain": "Figure 3 marks (mode boundary must be shown), components 7 marks (about 1 mark each with activities). Names without activities get half credit."
+  },
+  {
+    "id": "os-intro-21", "type": "numerical", "level": 2, "marks": 4,
+    "q": "Two jobs A and B each execute CPU 4 ms → I/O 6 ms → CPU 4 ms, and each uses its own I/O device. Find total time and CPU utilisation (a) when run one after another, (b) when the OS overlaps one job's CPU burst with the other's I/O.",
+    "answer": "**(a) Serial:** each job = 4 + 6 + 4 = 14 ms; total = **28 ms**; CPU busy = 16 ms; U = 16/28 = **57.14%**.\n\n**(b) Overlapped:**\n```text\nCPU: A 0-4 | B 4-8 | idle 8-10 | A 10-14 | B 14-18\nA I/O 4-10, B I/O 8-14\n```\nTotal = **18 ms**; CPU busy = 16 ms; U = 16/18 = **88.89%**.",
+    "explain": "Draw the timeline: A's I/O ends at 10, B's at 14, so the CPU is idle only from 8 to 10. Self-check: busy time (16 ms) is the same in both cases; only the total shrinks."
+  },
+  {
+    "id": "os-intro-22", "type": "numerical", "level": 2, "marks": 3,
+    "q": "Each process waits for I/O 80% of the time. (a) What CPU utilisation do 10 processes give? (b) What is the minimum number of processes needed for at least 90% utilisation?",
+    "answer": "(a) U = 1 − 0.8¹⁰ = 1 − 0.1074 = **0.8926 ≈ 89.26%**.\n\n(b) Need 0.8ⁿ ≤ 0.1 → n ≥ ln 0.1 / ln 0.8 = 10.32 → **n = 11** (U = 1 − 0.8¹¹ ≈ 91.41%).",
+    "explain": "Round **up** in (b): n = 10 gives only 89.26%. Dividing two negative logarithms gives a positive number."
+  },
+  {
+    "id": "os-intro-23", "type": "numerical", "level": 1, "marks": 2,
+    "q": "A single program computes for 10 ms and then waits 40 ms for I/O, repeatedly. What is the CPU utilisation under uniprogramming? With 3 such programs (assume independence), what does the 1 − pⁿ model predict?",
+    "answer": "Uniprogramming: U = 10 / (10 + 40) = **20%**, so p = 0.8.\n\nWith 3 programs: U = 1 − 0.8³ = 1 − 0.512 = **48.8%**.",
+    "explain": "First derive p = 40/50 = 0.8 from the burst lengths; then apply the formula."
+  },
+  {
+    "id": "os-intro-24", "type": "viva", "level": 1,
+    "q": "Why do we need an operating system at all? Couldn't programs talk to hardware directly?",
+    "answer": "They could (early machines did), but then every program would need its own device code, programs could overwrite each other, and the CPU would sit idle during I/O. The OS gives one shared, protected, efficient set of services: abstractions (files, processes), resource sharing and protection.",
+    "explain": "Mention convenience, efficiency and protection: the three things you lose without an OS."
+  },
+  {
+    "id": "os-intro-25", "type": "viva", "level": 2,
+    "q": "Is a web browser part of the operating system?",
+    "answer": "In the narrow sense no: the OS is the kernel and a browser is a user-mode application. In the broad, commercial sense vendors ship browsers and middleware with the OS (this was argued in the US v. Microsoft case). The safe answer: it is an application bundled with the OS, not part of the kernel.",
+    "explain": "Examiners want to see you distinguish narrow (kernel) and broad (distribution) meanings."
+  },
+  {
+    "id": "os-intro-26", "type": "viva", "level": 2,
+    "q": "What happens between pressing the power button and seeing the login screen?",
+    "answer": "The CPU runs the bootstrap program in firmware (BIOS/UEFI), which tests and initialises hardware, finds the boot loader, which loads the kernel into memory. The kernel initialises its subsystems and drivers, starts the first user process (`init`/`systemd`), which starts system daemons and the login program.",
+    "explain": "Key terms: firmware, bootstrap, boot loader, kernel, init/systemd."
+  },
+  {
+    "id": "os-intro-27", "type": "viva", "level": 3,
+    "q": "Protection and security: are they the same?",
+    "answer": "No. **Protection** is the internal mechanism that controls which processes/users may access which resources (e.g. file permissions, memory bounds). **Security** is defending the system against internal and external attacks (viruses, denial of service, identity theft) and relies on protection plus authentication.",
+    "explain": "A common confusion; Silberschatz treats them in separate chapters."
+  },
+  {
+    "id": "os-intro-28", "type": "demo", "level": 2,
+    "q": "**Teaching demo (5 min):** teach a first-year class what an operating system is, ending with the four-component figure.",
+    "answer": "1. **Hook (1 min):** \"You click Save. Who decides where on the disk the bytes go?\"\n2. **Restaurant analogy (1 min):** customers = users, dishes = programs, kitchen equipment = hardware, manager = OS who allocates stoves and keeps cooks from colliding.\n3. **Definition (1 min):** write the three key words: manages, serves, intermediary.\n4. **Figure (1.5 min):** draw bottom-up: hardware → OS → programs → users; label each.\n5. **Check (0.5 min):** ask \"Where does the shell go?\" (programs layer, user mode).",
+    "explain": "Demo marks: an engaging hook, a correct analogy mapped explicitly, a clean board figure, and one check-for-understanding question."
+  }
+]
