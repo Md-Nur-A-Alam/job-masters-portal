@@ -1,0 +1,151 @@
+{
+ "topics": {
+  "number-systems": {
+   "lecture": true,
+   "questions": 29,
+   "levels": [
+    20,
+    8,
+    1
+   ]
+  },
+  "digital-logic": {
+   "lecture": true,
+   "questions": 29,
+   "levels": [
+    22,
+    6,
+    1
+   ]
+  },
+  "computer-architecture": {
+   "lecture": true,
+   "questions": 29,
+   "levels": [
+    17,
+    10,
+    2
+   ]
+  },
+  "operating-system": {
+   "lecture": true,
+   "questions": 29,
+   "levels": [
+    12,
+    15,
+    2
+   ]
+  },
+  "dbms-sql": {
+   "lecture": true,
+   "questions": 29,
+   "levels": [
+    17,
+    10,
+    2
+   ]
+  },
+  "networking": {
+   "lecture": true,
+   "questions": 30,
+   "levels": [
+    18,
+    10,
+    2
+   ]
+  },
+  "security": {
+   "lecture": true,
+   "questions": 31,
+   "levels": [
+    18,
+    12,
+    1
+   ]
+  },
+  "internet-web": {
+   "lecture": true,
+   "questions": 33,
+   "levels": [
+    29,
+    4,
+    0
+   ]
+  },
+  "programming": {
+   "lecture": true,
+   "questions": 31,
+   "levels": [
+    27,
+    4,
+    0
+   ]
+  },
+  "dsa": {
+   "lecture": true,
+   "questions": 30,
+   "levels": [
+    22,
+    8,
+    0
+   ]
+  },
+  "software-engineering": {
+   "lecture": true,
+   "questions": 31,
+   "levels": [
+    22,
+    9,
+    0
+   ]
+  },
+  "office-apps": {
+   "lecture": true,
+   "questions": 31,
+   "levels": [
+    27,
+    4,
+    0
+   ]
+  },
+  "emerging-tech": {
+   "lecture": true,
+   "questions": 31,
+   "levels": [
+    27,
+    4,
+    0
+   ]
+  },
+  "banking-it": {
+   "lecture": true,
+   "questions": 31,
+   "levels": [
+    23,
+    8,
+    0
+   ]
+  },
+  "bd-ict": {
+   "lecture": true,
+   "questions": 30,
+   "levels": [
+    22,
+    8,
+    0
+   ]
+  }
+ },
+ "archive": {
+  "count": 177,
+  "years": {
+   "2011": 49,
+   "2013": 11,
+   "2016": 32,
+   "2023": 45,
+   "2025": 25,
+   "Undated": 15
+  }
+ },
+ "total": 454
+}

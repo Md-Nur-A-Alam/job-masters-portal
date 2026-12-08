@@ -1,0 +1,22 @@
+{
+  "track": { "id": "ict", "name": "Bank & Govt ICT", "bn": "ব্যাংক ও সরকারি আইসিটি" },
+  "exams": ["Bangladesh Bank AD (ICT)", "Bangladesh Bank Senior Officer (IT)", "Bank IT / Officer (Sonali, Janata, Agrani, Rupali, BKB)", "BCS (ICT) & govt ICT posts", "BTRC / BCC / a2i"],
+  "topics": [
+    { "id": "number-systems", "name": "Number systems & Boolean algebra", "bn": "সংখ্যা পদ্ধতি ও বুলিয়ান বীজগণিত", "weight": 3, "summary": "Binary, octal, hex conversions, complements, Boolean laws." },
+    { "id": "digital-logic", "name": "Digital logic & circuits", "bn": "ডিজিটাল লজিক", "weight": 2, "summary": "Gates, universal gates, adders, flip-flops, K-map." },
+    { "id": "computer-architecture", "name": "Computer fundamentals & architecture", "bn": "কম্পিউটারের মৌলিক বিষয় ও আর্কিটেকচার", "weight": 3, "summary": "Generations, CPU, memory hierarchy, storage, RAID, ports." },
+    { "id": "operating-system", "name": "Operating system", "bn": "অপারেটিং সিস্টেম", "weight": 3, "summary": "Processes, scheduling, deadlock, memory, file systems." },
+    { "id": "dbms-sql", "name": "Database & SQL", "bn": "ডেটাবেজ ও এসকিউএল", "weight": 3, "summary": "ER, normalization, keys, SQL, transactions." },
+    { "id": "networking", "name": "Computer networks", "bn": "কম্পিউটার নেটওয়ার্ক", "weight": 3, "summary": "OSI/TCP-IP, IP addressing, subnetting, protocols, devices." },
+    { "id": "security", "name": "Information & cyber security", "bn": "তথ্য ও সাইবার নিরাপত্তা", "weight": 3, "summary": "Cryptography, attacks, malware, firewall, ICT/Cyber law." },
+    { "id": "internet-web", "name": "Internet, web & cloud", "bn": "ইন্টারনেট, ওয়েব ও ক্লাউড", "weight": 2, "summary": "HTTP, email, HTML/CSS, web tech, cloud models." },
+    { "id": "programming", "name": "Programming & OOP", "bn": "প্রোগ্রামিং ও ওওপি", "weight": 3, "summary": "C, Java/Python basics, OOP concepts, output tracing." },
+    { "id": "dsa", "name": "Data structures & algorithms", "bn": "ডেটা স্ট্রাকচার ও অ্যালগরিদম", "weight": 3, "summary": "Stack, queue, trees, sorting, complexity, graphs." },
+    { "id": "software-engineering", "name": "Software engineering", "bn": "সফটওয়্যার ইঞ্জিনিয়ারিং", "weight": 2, "summary": "SDLC, models, testing, UML, agile." },
+    { "id": "office-apps", "name": "MS Office & everyday ICT", "bn": "এমএস অফিস ও দৈনন্দিন আইসিটি", "weight": 2, "summary": "Word/Excel/PowerPoint features, shortcuts, file types." },
+    { "id": "emerging-tech", "name": "AI & emerging technologies", "bn": "এআই ও উদীয়মান প্রযুক্তি", "weight": 3, "summary": "AI/ML, IoT, blockchain, big data, virtualization, 4IR." },
+    { "id": "banking-it", "name": "Banking technology", "bn": "ব্যাংকিং প্রযুক্তি", "weight": 3, "summary": "Core banking, ATM/POS, BEFTN, RTGS, NPSB, SWIFT, MFS." },
+    { "id": "bd-ict", "name": "ICT in Bangladesh", "bn": "বাংলাদেশে আইসিটি", "weight": 3, "summary": "Digital Bangladesh, BCC, a2i, e-governance, laws, satellites." }
+  ],
+  "nextTracks": ["Bangla", "English", "Mathematics & mental ability", "Bangladesh & international affairs", "General science", "Current affairs"]
+}

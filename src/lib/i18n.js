@@ -19,6 +19,7 @@ export const dict = {
   learn: { en: "Lectures & slides", bn: "লেকচার ও স্লাইড" },
   exam: { en: "Mock exams", bn: "মক পরীক্ষা" },
   archive: { en: "Past questions", bn: "বিগত প্রশ্ন" },
+  bank: { en: "Bank & Govt ICT", bn: "ব্যাংক ও সরকারি আইসিটি" },
   themeScholar: { en: "Scholar theme (colour, high contrast)", bn: "স্কলার থিম (রঙিন, স্পষ্ট)" },
   themeLight: { en: "Light theme", bn: "লাইট থিম" },
   themeDark: { en: "Dark theme", bn: "ডার্ক থিম" },

@@ -1,0 +1,3530 @@
+{
+ "note": "Real past questions that are publicly visible, with answers and explanations written by us (the source shows no answer without login). Year is shown only where the source gives it.",
+ "questions": [
+  {
+   "year": "Undated",
+   "exam": "Bangladesh Bank ICT (Satt Academy list)",
+   "topic": "software-engineering",
+   "q": "Which SDLC model is best suited for changing requirements?",
+   "options": [
+    "Waterfall",
+    "Agile",
+    "V-Model",
+    "Big Bang"
+   ],
+   "answer": 1,
+   "explain": "**Agile** works in short iterations and welcomes changing requirements. Waterfall and V-Model fix requirements early; Big Bang has no planning.",
+   "level": 1,
+   "source": {
+    "name": "Satt Academy: BB ICT MCQ",
+    "url": "https://sattacademy.com/question-bank/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6-%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%82%E0%A6%95/%E0%A6%A4%E0%A6%A5%E0%A7%8D%E0%A6%AF-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AF%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF/mcq"
+   }
+  },
+  {
+   "year": "Undated",
+   "exam": "Bangladesh Bank ICT (Satt Academy list)",
+   "topic": "dbms-sql",
+   "q": "Which normal form removes transitive dependency?",
+   "options": [
+    "2NF",
+    "3NF",
+    "BCNF",
+    "4NF"
+   ],
+   "answer": 1,
+   "explain": "**3NF** removes transitive dependencies (non-key attribute depending on another non-key attribute). 2NF removes partial dependency; BCNF is stricter; 4NF handles multivalued dependency.",
+   "level": 2,
+   "source": {
+    "name": "Satt Academy: BB ICT MCQ",
+    "url": "https://sattacademy.com/question-bank/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6-%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%82%E0%A6%95/%E0%A6%A4%E0%A6%A5%E0%A7%8D%E0%A6%AF-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AF%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF/mcq"
+   }
+  },
+  {
+   "year": "Undated",
+   "exam": "Bangladesh Bank ICT (Satt Academy list)",
+   "topic": "emerging-tech",
+   "q": "Which of the following is an example of Generative AI?",
+   "options": [
+    "ChatGPT",
+    "Image generation models",
+    "Code generation tools",
+    "All of the above"
+   ],
+   "answer": 3,
+   "explain": "All three create new content (text, images, code) from learned patterns, so the answer is **all of the above**.",
+   "level": 1,
+   "source": {
+    "name": "Satt Academy: BB ICT MCQ",
+    "url": "https://sattacademy.com/question-bank/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6-%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%82%E0%A6%95/%E0%A6%A4%E0%A6%A5%E0%A7%8D%E0%A6%AF-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AF%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF/mcq"
+   }
+  },
+  {
+   "year": "Undated",
+   "exam": "Bangladesh Bank ICT (Satt Academy list)",
+   "topic": "networking",
+   "q": "Which protocol translates domain names into IP addresses?",
+   "options": [
+    "HTTP",
+    "DNS",
+    "FTP",
+    "DHCP"
+   ],
+   "answer": 1,
+   "explain": "**DNS** maps names like example.com to IP addresses. DHCP hands out IP addresses to hosts; HTTP and FTP transfer data.",
+   "level": 1,
+   "source": {
+    "name": "Satt Academy: BB ICT MCQ",
+    "url": "https://sattacademy.com/question-bank/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6-%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%82%E0%A6%95/%E0%A6%A4%E0%A6%A5%E0%A7%8D%E0%A6%AF-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AF%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF/mcq"
+   }
+  },
+  {
+   "year": "Undated",
+   "exam": "Bangladesh Bank ICT (Satt Academy list)",
+   "topic": "networking",
+   "q": "Which device operates at the Data Link Layer?",
+   "options": [
+    "Hub",
+    "Switch",
+    "Repeater",
+    "Modem"
+   ],
+   "answer": 1,
+   "explain": "A **switch** forwards frames using MAC addresses (Layer 2). Hubs and repeaters work at Layer 1 (physical).",
+   "level": 1,
+   "source": {
+    "name": "Satt Academy: BB ICT MCQ",
+    "url": "https://sattacademy.com/question-bank/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6-%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%82%E0%A6%95/%E0%A6%A4%E0%A6%A5%E0%A7%8D%E0%A6%AF-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AF%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF/mcq"
+   }
+  },
+  {
+   "year": "Undated",
+   "exam": "Bangladesh Bank ICT (Satt Academy list)",
+   "topic": "software-engineering",
+   "q": "Which testing verifies individual program units?",
+   "options": [
+    "Integration testing",
+    "Unit testing",
+    "System testing",
+    "Acceptance testing"
+   ],
+   "answer": 1,
+   "explain": "**Unit testing** checks the smallest testable parts (functions/classes) in isolation.",
+   "level": 1,
+   "source": {
+    "name": "Satt Academy: BB ICT MCQ",
+    "url": "https://sattacademy.com/question-bank/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6-%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%82%E0%A6%95/%E0%A6%A4%E0%A6%A5%E0%A7%8D%E0%A6%AF-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AF%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF/mcq"
+   }
+  },
+  {
+   "year": "Undated",
+   "exam": "Bangladesh Bank ICT (Satt Academy list)",
+   "topic": "dbms-sql",
+   "q": "Which command permanently removes a table?",
+   "options": [
+    "DELETE",
+    "DROP",
+    "TRUNCATE",
+    "REMOVE"
+   ],
+   "answer": 1,
+   "explain": "**DROP TABLE** removes the table structure and data. DELETE removes rows; TRUNCATE empties all rows but keeps the table; REMOVE is not SQL.",
+   "level": 1,
+   "source": {
+    "name": "Satt Academy: BB ICT MCQ",
+    "url": "https://sattacademy.com/question-bank/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6-%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%82%E0%A6%95/%E0%A6%A4%E0%A6%A5%E0%A7%8D%E0%A6%AF-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AF%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF/mcq"
+   }
+  },
+  {
+   "year": "Undated",
+   "exam": "Bangladesh Bank ICT (Satt Academy list)",
+   "topic": "operating-system",
+   "q": "Which scheduling algorithm follows FIFO?",
+   "options": [
+    "Round Robin",
+    "FCFS",
+    "SJF",
+    "Priority"
+   ],
+   "answer": 1,
+   "explain": "**FCFS** (First Come First Served) runs processes in arrival order, which is FIFO. Round Robin uses time slices.",
+   "level": 1,
+   "source": {
+    "name": "Satt Academy: BB ICT MCQ",
+    "url": "https://sattacademy.com/question-bank/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6-%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%82%E0%A6%95/%E0%A6%A4%E0%A6%A5%E0%A7%8D%E0%A6%AF-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AF%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF/mcq"
+   }
+  },
+  {
+   "year": "Undated",
+   "exam": "Bangladesh Bank ICT (Satt Academy list)",
+   "topic": "computer-architecture",
+   "q": "Which RAID level uses disk mirroring?",
+   "options": [
+    "RAID 0",
+    "RAID 1",
+    "RAID 5",
+    "RAID 10"
+   ],
+   "answer": 1,
+   "explain": "**RAID 1** mirrors data on two disks. (RAID 10 also mirrors but combines it with striping; the plain mirroring level is RAID 1.) RAID 0 stripes with no redundancy; RAID 5 uses distributed parity.",
+   "level": 2,
+   "source": {
+    "name": "Satt Academy: BB ICT MCQ",
+    "url": "https://sattacademy.com/question-bank/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6-%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%82%E0%A6%95/%E0%A6%A4%E0%A6%A5%E0%A7%8D%E0%A6%AF-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AF%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF/mcq"
+   }
+  },
+  {
+   "year": "Undated",
+   "exam": "Bangladesh Bank ICT (Satt Academy list)",
+   "topic": "internet-web",
+   "q": "HTTPS uses which default port?",
+   "options": [
+    "25",
+    "80",
+    "443",
+    "110"
+   ],
+   "answer": 2,
+   "explain": "**443**. Port 80 is HTTP, 25 is SMTP, 110 is POP3.",
+   "level": 1,
+   "source": {
+    "name": "Satt Academy: BB ICT MCQ",
+    "url": "https://sattacademy.com/question-bank/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6-%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%82%E0%A6%95/%E0%A6%A4%E0%A6%A5%E0%A7%8D%E0%A6%AF-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AF%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF/mcq"
+   }
+  },
+  {
+   "year": "Undated",
+   "exam": "Bangladesh Bank ICT (Satt Academy list)",
+   "topic": "emerging-tech",
+   "q": "Which virtualization component creates and manages virtual machines?",
+   "options": [
+    "Hypervisor",
+    "Compiler",
+    "Firewall",
+    "Load balancer"
+   ],
+   "answer": 0,
+   "explain": "A **hypervisor** (VMware ESXi, KVM, Hyper-V) allocates hardware to VMs.",
+   "level": 1,
+   "source": {
+    "name": "Satt Academy: BB ICT MCQ",
+    "url": "https://sattacademy.com/question-bank/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6-%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%82%E0%A6%95/%E0%A6%A4%E0%A6%A5%E0%A7%8D%E0%A6%AF-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AF%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF/mcq"
+   }
+  },
+  {
+   "year": "Undated",
+   "exam": "Bangladesh Bank ICT (Satt Academy list)",
+   "topic": "security",
+   "q": "Which attack floods a server with excessive requests?",
+   "options": [
+    "Phishing",
+    "SQL injection",
+    "DoS (Denial-of-Service)",
+    "Spoofing"
+   ],
+   "answer": 2,
+   "explain": "A **DoS** attack exhausts a server's capacity so legitimate users are denied service (DDoS uses many sources).",
+   "level": 1,
+   "source": {
+    "name": "Satt Academy: BB ICT MCQ",
+    "url": "https://sattacademy.com/question-bank/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6-%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%82%E0%A6%95/%E0%A6%A4%E0%A6%A5%E0%A7%8D%E0%A6%AF-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AF%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF/mcq"
+   }
+  },
+  {
+   "year": "Undated",
+   "exam": "Bangladesh Bank ICT (Satt Academy list)",
+   "topic": "security",
+   "q": "Manipulating user input to run unauthorized database queries during web browsing is known as which attack?",
+   "options": [
+    "Cross-Site Scripting (XSS)",
+    "SQL Injection (SQLi)",
+    "Phishing",
+    "Denial-of-Service (DoS)"
+   ],
+   "answer": 1,
+   "explain": "**SQL injection** inserts SQL into input fields so the database runs attacker-chosen queries. XSS injects scripts into pages viewed by others.",
+   "level": 1,
+   "source": {
+    "name": "Satt Academy: BB ICT MCQ",
+    "url": "https://sattacademy.com/question-bank/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6-%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%82%E0%A6%95/%E0%A6%A4%E0%A6%A5%E0%A7%8D%E0%A6%AF-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AF%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF/mcq"
+   }
+  },
+  {
+   "year": "Undated",
+   "exam": "Bangladesh Bank ICT (Satt Academy list)",
+   "topic": "networking",
+   "q": "Which IP address class provides the maximum number of host addresses per network?",
+   "options": [
+    "Class A",
+    "Class B",
+    "Class C",
+    "Class D"
+   ],
+   "answer": 0,
+   "explain": "**Class A** has 24 host bits (about 16.7 million hosts). B has 16 bits, C has 8. Class D is multicast.",
+   "level": 1,
+   "source": {
+    "name": "Satt Academy: BB ICT MCQ",
+    "url": "https://sattacademy.com/question-bank/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6-%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%82%E0%A6%95/%E0%A6%A4%E0%A6%A5%E0%A7%8D%E0%A6%AF-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AF%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF/mcq"
+   }
+  },
+  {
+   "year": "Undated",
+   "exam": "Bangladesh Bank ICT (Satt Academy list)",
+   "topic": "dsa",
+   "q": "Where is the A* (A-star) search algorithm used?",
+   "options": [
+    "Data compression",
+    "Database management",
+    "Pathfinding and graph traversal",
+    "Image encryption"
+   ],
+   "answer": 2,
+   "explain": "**A\\*** finds the cheapest path in a graph using cost so far plus a heuristic estimate, common in maps and games.",
+   "level": 2,
+   "source": {
+    "name": "Satt Academy: BB ICT MCQ",
+    "url": "https://sattacademy.com/question-bank/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6-%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%82%E0%A6%95/%E0%A6%A4%E0%A6%A5%E0%A7%8D%E0%A6%AF-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AF%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF/mcq"
+   }
+  },
+  {
+   "year": "2025",
+   "exam": "BB AD (ICT) 07.02.2025",
+   "n": 1,
+   "topic": "programming",
+   "q": "Find the output:\n```c\nint fun(int *p) { *p = *p + 10; return *p; }\nint main() { int x = 5; cout << fun(&x); return 0; }\n```",
+   "options": [
+    "15",
+    "10",
+    "25",
+    "5"
+   ],
+   "answer": 0,
+   "explain": "`fun` receives the address of x and adds 10 to the value it points to, so x becomes 15 and 15 is returned. Output **15**.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2025",
+   "exam": "BB AD (ICT) 07.02.2025",
+   "n": 2,
+   "topic": "programming",
+   "q": "Find the output:\n```c\nint x = 3, y = 2;\nif (x == 3) y = 2; else y = 3;\ncout << x << \" \" << y << endl;\n```",
+   "options": [
+    "3 3",
+    "3 2",
+    "2 3",
+    "3 1"
+   ],
+   "answer": 1,
+   "explain": "x == 3 is true, so y = 2 is executed; the else part is skipped. Output **3 2**.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2025",
+   "exam": "BB AD (ICT) 07.02.2025",
+   "n": 3,
+   "topic": "digital-logic",
+   "q": "Which one is a universal logic gate?",
+   "options": [
+    "NAND",
+    "AND",
+    "OR",
+    "NOT"
+   ],
+   "answer": 0,
+   "explain": "**NAND** (and NOR) can build every other gate. AND, OR and NOT alone cannot implement all functions.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2025",
+   "exam": "BB AD (ICT) 07.02.2025",
+   "n": 4,
+   "topic": "dsa",
+   "q": "Which data structure is preferred for a priority queue?",
+   "options": [
+    "Heap tree",
+    "Graph",
+    "Stack",
+    "Table"
+   ],
+   "answer": 0,
+   "explain": "A **heap** gives O(log n) insert and O(log n) extract-min/max, which suits a priority queue.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2025",
+   "exam": "BB AD (ICT) 07.02.2025",
+   "n": 5,
+   "topic": "computer-architecture",
+   "q": "What is the work of a rectifier?",
+   "options": [
+    "Converts DC to AC",
+    "Converts AC to DC",
+    "Stores electrical energy",
+    "Increases voltage"
+   ],
+   "answer": 1,
+   "explain": "A **rectifier** (diodes) converts alternating current to direct current. An inverter does the opposite.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2025",
+   "exam": "BB AD (ICT) 07.02.2025",
+   "n": 6,
+   "topic": "dbms-sql",
+   "q": "A transfers a balance to B but it is not received by B. Which ACID property is responsible?",
+   "options": [
+    "Atomicity",
+    "Consistency",
+    "Isolation",
+    "Durability"
+   ],
+   "answer": 0,
+   "explain": "If the debit happens but the credit does not, the transaction must be rolled back entirely. That all-or-nothing rule is **atomicity**.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2025",
+   "exam": "BB AD (ICT) 07.02.2025",
+   "n": 7,
+   "topic": "number-systems",
+   "q": "What is the 2's complement of (65) in hexadecimal?",
+   "options": [
+    "10011011",
+    "10011010",
+    "00011011",
+    "10011100"
+   ],
+   "answer": 0,
+   "explain": "65 hex = 0110 0101. Flip bits: 1001 1010. Add 1: **1001 1011**.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2025",
+   "exam": "BB AD (ICT) 07.02.2025",
+   "n": 8,
+   "topic": "computer-architecture",
+   "q": "What does inductance depend on?",
+   "options": [
+    "Number of turns in the coil",
+    "Permeability of the core material",
+    "Cross-sectional area of the coil",
+    "All of the above"
+   ],
+   "answer": 3,
+   "explain": "L = (N squared x permeability x area) / length, so it depends on **all** of these.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2025",
+   "exam": "BB AD (ICT) 07.02.2025",
+   "n": 9,
+   "topic": "computer-architecture",
+   "q": "A Zener diode is a ______ conducting device.",
+   "options": [
+    "Unidirectional",
+    "Bidirectional",
+    "Multidirectional",
+    "Tri-directional"
+   ],
+   "answer": 1,
+   "explain": "Unlike an ordinary diode, a Zener also conducts in reverse once the reverse (Zener) voltage is reached, so the source calls it **bidirectional**.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2025",
+   "exam": "BB AD (ICT) 07.02.2025",
+   "n": 10,
+   "topic": "programming",
+   "q": "Which of the following does NOT achieve encapsulation?",
+   "options": [
+    "Using private access specifier",
+    "Using classes in object-oriented programming",
+    "Using getter and setter methods",
+    "Using global variables"
+   ],
+   "answer": 3,
+   "explain": "Encapsulation hides data inside a class. **Global variables** are visible everywhere, so they break it.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2025",
+   "exam": "BB AD (ICT) 07.02.2025",
+   "n": 11,
+   "topic": "security",
+   "q": "Which algorithm is used in email security?",
+   "options": [
+    "AES",
+    "RSA",
+    "SHA",
+    "All of the above"
+   ],
+   "answer": 3,
+   "explain": "Secure email uses AES (encryption), RSA (key exchange/signatures in PGP and S/MIME) and SHA (hashing for integrity): **all of the above**.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2025",
+   "exam": "BB AD (ICT) 07.02.2025",
+   "n": 18,
+   "topic": "dsa",
+   "q": "What is the worst-case time complexity of inserting n elements into an empty linked list, if the list needs to be maintained in sorted order?",
+   "options": [
+    "Theta(n)",
+    "Theta(n log n)",
+    "Theta(n^2)",
+    "Theta(1)"
+   ],
+   "answer": 2,
+   "explain": "Each insertion must walk the list to find the right place, which is O(n) in the worst case, so n insertions cost **Theta(n^2)**.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2025",
+   "exam": "BB AD (ICT) 07.02.2025",
+   "n": 19,
+   "topic": "dsa",
+   "q": "Which one of the following is an application of the stack data structure?",
+   "options": [
+    "Managing function calls",
+    "The stock span problem",
+    "Arithmetic expression evaluation",
+    "All of the above"
+   ],
+   "answer": 3,
+   "explain": "The call stack manages function calls, the stock span problem is solved with a stack, and expression evaluation (postfix/infix) uses a stack: **all of the above**.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2025",
+   "exam": "BB AD (ICT) 07.02.2025",
+   "n": 20,
+   "topic": "dsa",
+   "q": "What is the best way to implement a priority queue?",
+   "options": [
+    "Array",
+    "Linked list",
+    "Heap",
+    "Stack"
+   ],
+   "answer": 2,
+   "explain": "A **heap** gives O(log n) insertion and extraction and O(1) peek of the highest priority.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2025",
+   "exam": "BB AD (ICT) 07.02.2025",
+   "n": 21,
+   "topic": "security",
+   "q": "What kind of encryption is used for securing emails in transit?",
+   "options": [
+    "Symmetric encryption",
+    "Asymmetric encryption",
+    "TLS (Transport Layer Security)",
+    "Hashing"
+   ],
+   "answer": 2,
+   "explain": "**TLS** encrypts the connection between mail servers and clients so messages cannot be read in transit. Symmetric and asymmetric ciphers are used inside TLS.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2025",
+   "exam": "BB AD (ICT) 07.02.2025",
+   "n": 22,
+   "topic": "security",
+   "q": "A digital signature uses which algorithm?",
+   "options": [
+    "AES",
+    "RSA",
+    "DES",
+    "Diffie-Hellman"
+   ],
+   "answer": 1,
+   "explain": "Digital signatures are based on asymmetric cryptography; **RSA** is the classic choice. The private key signs, the public key verifies. AES and DES are symmetric; Diffie-Hellman is key exchange.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2025",
+   "exam": "BB AD (ICT) 07.02.2025",
+   "n": 23,
+   "topic": "internet-web",
+   "q": "What does HTTP status code 500 indicate?",
+   "options": [
+    "Bad Request",
+    "Unauthorized access",
+    "Internal Server Error",
+    "Not Found"
+   ],
+   "answer": 2,
+   "explain": "**500** means the server hit an unexpected condition. 400 is Bad Request, 401 Unauthorized, 404 Not Found.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2025",
+   "exam": "BB AD (ICT) 07.02.2025",
+   "n": 24,
+   "topic": "dbms-sql",
+   "q": "Which one makes data access from a database faster?",
+   "options": [
+    "Indexing",
+    "Normalization",
+    "Denormalization",
+    "All of the above"
+   ],
+   "answer": 0,
+   "explain": "An **index** lets the database find rows without scanning the full table. (Denormalization can also speed reads, but the standard answer is indexing.)",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2025",
+   "exam": "BB AD (ICT) 07.02.2025",
+   "n": 12,
+   "topic": "computer-architecture",
+   "q": "Resistors of 10, 20 and 30 ohm are connected in parallel across a 60 V source. What is the equivalent current flowing from the voltage source?",
+   "options": [
+    "8 A",
+    "9 A",
+    "11 A",
+    "12 A"
+   ],
+   "answer": 2,
+   "explain": "1/R = 1/10 + 1/20 + 1/30 = 11/60, so R = 60/11 ohm. I = V/R = 60 / (60/11) = **11 A**. (Or add branch currents 6 + 3 + 2 = 11 A.)",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2025",
+   "exam": "BB AD (ICT) 07.02.2025",
+   "n": 13,
+   "topic": "operating-system",
+   "q": "A process that needs I/O operations switches to the ____ state.",
+   "options": [
+    "Ready",
+    "Running",
+    "Waiting (blocked)",
+    "Terminated"
+   ],
+   "answer": 2,
+   "explain": "While it waits for I/O the process is moved to the **waiting (blocked)** state and the CPU is given to another process.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2025",
+   "exam": "BB AD (ICT) 07.02.2025",
+   "n": 14,
+   "topic": "internet-web",
+   "q": "Which of the following is NOT a web server?",
+   "options": [
+    "Apache Tomcat",
+    "PHP",
+    "Jetty",
+    "Tornado"
+   ],
+   "answer": 1,
+   "explain": "**PHP** is a server-side scripting language. Tomcat, Jetty and Tornado are servers.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2025",
+   "exam": "BB AD (ICT) 07.02.2025",
+   "n": 15,
+   "topic": "dbms-sql",
+   "q": "Which clause is executed first in an SQL query?",
+   "options": [
+    "WHERE",
+    "SELECT",
+    "FROM",
+    "ORDER BY"
+   ],
+   "answer": 2,
+   "explain": "Logical order: **FROM** (and joins), WHERE, GROUP BY, HAVING, SELECT, ORDER BY.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2025",
+   "exam": "BB AD (ICT) 07.02.2025",
+   "n": 16,
+   "topic": "computer-architecture",
+   "q": "What should be true for a Zener diode?",
+   "options": [
+    "Reverse bias for amplifying",
+    "Operates in forward bias only",
+    "Works in reverse breakdown region",
+    "Used for rectification"
+   ],
+   "answer": 2,
+   "explain": "A Zener diode is designed to work in the **reverse breakdown region**, where it holds a nearly constant voltage (voltage regulation).",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2025",
+   "exam": "BB AD (ICT) 07.02.2025",
+   "n": 17,
+   "topic": "dbms-sql",
+   "q": "Which of the following is a DML (Data Manipulation Language) command?",
+   "options": [
+    "CREATE",
+    "DELETE",
+    "DROP",
+    "ALTER"
+   ],
+   "answer": 1,
+   "explain": "**DELETE** changes data (DML). CREATE, DROP and ALTER change structure (DDL).",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2025",
+   "exam": "BB AD (ICT) 07.02.2025",
+   "n": 25,
+   "topic": "operating-system",
+   "q": "Non-preemptive priority scheduling (lower number = higher priority), all arriving at 0: P1 burst 10 priority 3; P2 burst 1 priority 1; P3 burst 2 priority 4; P4 burst 1 priority 5; P5 burst 5 priority 2. What is the average turnaround time?",
+   "options": [
+    "10",
+    "8.6",
+    "12",
+    "9.2"
+   ],
+   "answer": 2,
+   "explain": "Order by priority: P2 (ends 1), P5 (6), P1 (16), P3 (18), P4 (19). Turnaround times 1, 6, 16, 18, 19 sum to 60; 60 / 5 = **12**.",
+   "level": 3,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Maintenance Engineer 04.02.2023",
+   "n": 1,
+   "topic": "gk",
+   "q": "Which country is known as the 'Rainbow Nation'?",
+   "options": [
+    "China",
+    "South Korea",
+    "Japan",
+    "South Africa"
+   ],
+   "answer": 3,
+   "explain": "**South Africa** was called the Rainbow Nation (a phrase linked to Archbishop Desmond Tutu) because of its diverse cultures and languages.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Maintenance Engineer 04.02.2023",
+   "n": 2,
+   "topic": "internet-web",
+   "q": "Which one of the following is related to the services provided by cloud?",
+   "options": [
+    "Sourcing",
+    "Ownership",
+    "Reliability",
+    "PaaS"
+   ],
+   "answer": 3,
+   "explain": "**PaaS** (Platform as a Service) is a cloud service model, together with IaaS and SaaS.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Maintenance Engineer 04.02.2023",
+   "n": 3,
+   "topic": "software-engineering",
+   "q": "How many steps are there in the waterfall model (as listed in this source)?",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "answer": 2,
+   "explain": "The source lists seven stages: requirements, system design, implementation, testing, deployment, maintenance, retirement, so the key is **7**. Many textbooks list 5 or 6 phases, so check the book your exam follows.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Maintenance Engineer 04.02.2023",
+   "n": 5,
+   "topic": "dbms-sql",
+   "q": "Where is data warehousing used?",
+   "options": [
+    "Transaction system",
+    "Logical system",
+    "Decision support system",
+    "None"
+   ],
+   "answer": 2,
+   "explain": "A data warehouse stores integrated historical data for analysis, so it is used in **decision support systems** and business intelligence.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Maintenance Engineer 04.02.2023",
+   "n": 6,
+   "topic": "bd-ict",
+   "q": "Which of the following is protected by copyright law?",
+   "options": [
+    "Intellectual property",
+    "Original work of authorship",
+    "Software",
+    "All"
+   ],
+   "answer": 1,
+   "explain": "Copyright protects **original works of authorship** (books, music, art, and software as literary works). The source key is (b).",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Maintenance Engineer 04.02.2023",
+   "n": 7,
+   "topic": "digital-logic",
+   "q": "A basic memory storage element in a digital system is:",
+   "options": [
+    "Flip-flop",
+    "Counter",
+    "Multiplexer",
+    "Encoder"
+   ],
+   "answer": 0,
+   "explain": "A **flip-flop** stores one bit. A counter is built from flip-flops; a multiplexer and encoder are combinational.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Maintenance Engineer 04.02.2023",
+   "n": 8,
+   "topic": "dbms-sql",
+   "q": "What is the use of data cleaning?",
+   "options": [
+    "To remove noisy data",
+    "Transformations to correct wrong data",
+    "Correct the inconsistencies in data",
+    "All of the above"
+   ],
+   "answer": 3,
+   "explain": "Data cleaning removes noise, fixes wrong values and resolves inconsistencies: **all of the above**.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Maintenance Engineer 04.02.2023",
+   "n": 9,
+   "topic": "number-systems",
+   "q": "The greatest negative number that can be stored in an 8-bit computer using 2's complement arithmetic is:",
+   "options": [
+    "-256",
+    "-127",
+    "-255",
+    "-128"
+   ],
+   "answer": 3,
+   "explain": "8-bit 2's complement covers -128 to +127, so the most negative value is **-128** (10000000).",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Maintenance Engineer 04.02.2023",
+   "n": 11,
+   "topic": "gk",
+   "q": "Who won the Ballon d'Or in 2022?",
+   "options": [
+    "Lionel Messi",
+    "Kylian Mbappe",
+    "Karim Benzema",
+    "Cristiano Ronaldo"
+   ],
+   "answer": 2,
+   "explain": "**Karim Benzema** won the 2022 Ballon d'Or.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Maintenance Engineer 04.02.2023",
+   "n": 13,
+   "topic": "dbms-sql",
+   "q": "Which process applies intelligent methods to extract data patterns?",
+   "options": [
+    "Warehousing",
+    "Data mining",
+    "Text mining",
+    "Data selection"
+   ],
+   "answer": 1,
+   "explain": "**Data mining** applies intelligent methods (classification, clustering, association rules) to discover patterns in large data sets.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Maintenance Engineer 04.02.2023",
+   "n": 15,
+   "topic": "internet-web",
+   "q": "Which type of computing technology refers to services and applications that typically run on a distributed network through virtualized resources?",
+   "options": [
+    "Distributed computing",
+    "Cloud computing",
+    "Soft computing",
+    "Parallel computing"
+   ],
+   "answer": 1,
+   "explain": "**Cloud computing** delivers services over the network using virtualised resources.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Maintenance Engineer 04.02.2023",
+   "n": 16,
+   "topic": "internet-web",
+   "q": "Cloud computing architecture is a combination of:",
+   "options": [
+    "Service-oriented architecture and grid computing",
+    "Utility computing and event-driven architecture",
+    "Service-oriented architecture and event-driven architecture",
+    "Virtualization and event-driven architecture"
+   ],
+   "answer": 2,
+   "explain": "Cloud architecture is described as a combination of **service-oriented architecture (SOA) and event-driven architecture (EDA)**.",
+   "level": 3,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Maintenance Engineer 04.02.2023",
+   "n": 17,
+   "topic": "internet-web",
+   "q": "Which service model generally focuses on hardware?",
+   "options": [
+    "IaaS",
+    "PaaS",
+    "SaaS",
+    "Both A and B"
+   ],
+   "answer": 0,
+   "explain": "**IaaS** (Infrastructure as a Service) provides virtual machines, storage and networks. PaaS gives a platform; SaaS gives finished software.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Maintenance Engineer 04.02.2023",
+   "n": 18,
+   "topic": "networking",
+   "q": "Which of the following pairs is an example of intra-domain routing protocols?",
+   "options": [
+    "ALOHA, RIP",
+    "OSPF, RIP",
+    "RIP, FTP",
+    "BGP, SMTP"
+   ],
+   "answer": 1,
+   "explain": "**OSPF and RIP** are interior gateway (intra-domain) protocols. BGP is inter-domain; ALOHA is an access protocol; FTP and SMTP are application protocols.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Maintenance Engineer 04.02.2023",
+   "n": 19,
+   "topic": "networking",
+   "q": "Which one of the following cannot be used as a public IP address?",
+   "options": [
+    "17.0.0.1",
+    "168.172.19.34",
+    "172.15.29.63",
+    "192.168.13.18"
+   ],
+   "answer": 3,
+   "explain": "**192.168.13.18** lies in the private range 192.168.0.0/16. Note 172.15.x.x is public because the private block is 172.16.0.0 - 172.31.255.255.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Maintenance Engineer 04.02.2023",
+   "n": 20,
+   "topic": "internet-web",
+   "q": "Which cloud concept is related to sharing and pooling resources?",
+   "options": [
+    "Virtualization",
+    "Polymorphism",
+    "Abstraction",
+    "None of the above"
+   ],
+   "answer": 0,
+   "explain": "**Virtualization** lets many virtual machines share and pool physical resources.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Maintenance Engineer 04.02.2023",
+   "n": 21,
+   "topic": "networking",
+   "q": "Which command loads a new version of the Cisco IOS into a router?",
+   "options": [
+    "copy flash ftp",
+    "copy ftp flash",
+    "copy flash tftp",
+    "copy tftp flash"
+   ],
+   "answer": 3,
+   "explain": "**copy tftp flash** copies an IOS image from a TFTP server into the router's flash memory. 'copy flash tftp' does the reverse (backup).",
+   "level": 3,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Maintenance Engineer 04.02.2023",
+   "n": 22,
+   "topic": "dbms-sql",
+   "q": "Which provides the ability to query information from the database and insert, delete and modify tuples?",
+   "options": [
+    "DML (Data Manipulation Language)",
+    "DDL (Data Definition Language)",
+    "Query",
+    "Relational schema"
+   ],
+   "answer": 0,
+   "explain": "**DML** covers SELECT, INSERT, UPDATE and DELETE. DDL defines structure.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Maintenance Engineer 04.02.2023",
+   "n": 23,
+   "topic": "gk",
+   "q": "Who played the lead character in the film 'The Bandit Queen'?",
+   "options": [
+    "Rupa Ganguly",
+    "Seema Biswas",
+    "Pratiba Sinha",
+    "Shabana Azmi"
+   ],
+   "answer": 1,
+   "explain": "**Seema Biswas** played Phoolan Devi in Bandit Queen (1994).",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Maintenance Engineer 04.02.2023",
+   "n": 24,
+   "topic": "computer-architecture",
+   "q": "A CPU generates 32-bit virtual addresses and the page size is 4 KB. The processor has a TLB that holds 128 page-table entries and is 4-way set associative. The minimum size of the TLB tag is:",
+   "options": [
+    "11 bits",
+    "13 bits",
+    "15 bits",
+    "20 bits"
+   ],
+   "answer": 2,
+   "explain": "Page size 4 KB = 2^12, so the virtual page number has 32 - 12 = 20 bits. 128 entries / 4 ways = 32 sets = 2^5, so 5 index bits. Tag = 20 - 5 = **15 bits**.",
+   "level": 3,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Maintenance Engineer 04.02.2023",
+   "n": 25,
+   "topic": "networking",
+   "q": "When a host on network A sends a message to a host on network B, which address does the router look at?",
+   "options": [
+    "Port",
+    "IP",
+    "Physical",
+    "Subnet mask"
+   ],
+   "answer": 1,
+   "explain": "A router forwards packets using the destination **IP address** (network layer). The physical (MAC) address changes at every hop.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Maintenance Engineer 04.02.2023",
+   "n": 26,
+   "topic": "operating-system",
+   "q": "A page fault occurs when:",
+   "options": [
+    "A requested page is in memory",
+    "A requested page is not in memory",
+    "A page is corrupted",
+    "An exception is thrown"
+   ],
+   "answer": 1,
+   "explain": "A **page fault** is raised when a process references a page that is not currently in main memory; the OS loads it from disk.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Programmer 03.02.2023",
+   "n": 1,
+   "topic": "operating-system",
+   "q": "The ______ system may manage a high degree of interaction between processes and is very useful for high speed and real-time processing.",
+   "options": [
+    "Strongly coupled and loosely cohesive",
+    "Loosely coupled and strongly cohesive",
+    "Loosely coupled and strongly cohesive (alt.)",
+    "Strongly coupled and strongly cohesive"
+   ],
+   "answer": 0,
+   "explain": "The source key is (a): a **strongly (tightly) coupled** system handles high interaction between processes. The option wording in the scan is unclear, so treat this one as source-key based.",
+   "level": 3,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Programmer 03.02.2023",
+   "n": 3,
+   "topic": "dsa",
+   "q": "What is the time complexity of merge sort?",
+   "options": [
+    "O(n^2 log n)",
+    "O(n log n)",
+    "O(n^2)",
+    "O(n)"
+   ],
+   "answer": 1,
+   "explain": "Merge sort divides the array in halves (log n levels) and merges in O(n) per level: best, average and worst case are all **O(n log n)**; space is O(n).",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Programmer 03.02.2023",
+   "n": 4,
+   "topic": "dsa",
+   "q": "Which of the following is NOT a required condition for binary search?",
+   "options": [
+    "The list must be sorted",
+    "There should be direct access to the middle element in any sub-list",
+    "There must be a mechanism to delete and/or insert elements in the list",
+    "Number values should only be present"
+   ],
+   "answer": 2,
+   "explain": "Binary search needs a **sorted list** with direct (random) access to the middle element. It does not need insertion/deletion support.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Programmer 03.02.2023",
+   "n": 5,
+   "topic": "networking",
+   "q": "How many addresses are there in 200.10.10.10/20?",
+   "options": [
+    "4096",
+    "1024",
+    "2048",
+    "1022"
+   ],
+   "answer": 0,
+   "explain": "/20 leaves 32 - 20 = 12 host bits: 2^12 = **4096** addresses (4094 usable hosts).",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Programmer 03.02.2023",
+   "n": 7,
+   "topic": "networking",
+   "q": "Which is a suitable subnet mask for 200 hosts?",
+   "options": [
+    "255.255.0.200",
+    "255.255.255.0",
+    "255.0.0.0",
+    "255.255.200.0"
+   ],
+   "answer": 1,
+   "explain": "200 hosts need 8 host bits (2^8 - 2 = 254). That is **255.255.255.0** (/24). Options (a) and (d) are not valid masks; 255.0.0.0 wastes about 16 million addresses.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Programmer 03.02.2023",
+   "n": 8,
+   "topic": "dsa",
+   "q": "Which of the following is a non-linear data structure?",
+   "options": [
+    "Array",
+    "Graph",
+    "Queue",
+    "Linked list"
+   ],
+   "answer": 1,
+   "explain": "A **graph** (and a tree) is non-linear; array, queue and linked list are linear.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Programmer 03.02.2023",
+   "n": 9,
+   "topic": "dsa",
+   "q": "Which data structure allows insertion and deletion of elements from both ends?",
+   "options": [
+    "Deque",
+    "Queue",
+    "Stack",
+    "Linked list"
+   ],
+   "answer": 0,
+   "explain": "A **deque** (double-ended queue) supports insertion and deletion at both front and rear.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Programmer 03.02.2023",
+   "n": 10,
+   "topic": "programming",
+   "q": "Determine the output:\n```c\nvoid main() { int i = i++, j = j++, k = k++; printf(\"%d %d %d\", i, j, k); }\n```",
+   "options": [
+    "1 1 1",
+    "0 0 0",
+    "Garbage values",
+    "Error"
+   ],
+   "answer": 2,
+   "explain": "i, j and k are uninitialised automatic variables, so reading them gives **indeterminate (garbage) values**. The declarations are valid, so there is no compile error.",
+   "level": 3,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Programmer 03.02.2023",
+   "n": 11,
+   "topic": "software-engineering",
+   "q": "The design pattern for a hierarchical structure is:",
+   "options": [
+    "Structure chart",
+    "DFD",
+    "ERD",
+    "UML"
+   ],
+   "answer": 0,
+   "explain": "A **structure chart** shows the hierarchy of modules and their relationships (derived from the DFD).",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Programmer 03.02.2023",
+   "n": 12,
+   "topic": "dsa",
+   "q": "In a complete k-ary tree, every internal node has exactly k children. The number of leaves in such a tree with n internal nodes is:",
+   "options": [
+    "(n-1)k + 1",
+    "nk",
+    "n(k-1)",
+    "n(k-1) + 1"
+   ],
+   "answer": 3,
+   "explain": "Total nodes = nk + 1 (every node except the root is a child). Leaves = (nk + 1) - n = **n(k-1) + 1**.",
+   "level": 3,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Programmer 03.02.2023",
+   "n": 13,
+   "topic": "gk",
+   "q": "World Environment Day is celebrated on ____ of every year.",
+   "options": [
+    "5th June",
+    "6th June",
+    "2nd June",
+    "1st June"
+   ],
+   "answer": 0,
+   "explain": "**5 June** is World Environment Day (UN).",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Programmer 03.02.2023",
+   "n": 14,
+   "topic": "networking",
+   "q": "The technique in which IPv6 packets are encapsulated inside IPv4 (to cross an IPv4 network) is known as:",
+   "options": [
+    "Tunneling",
+    "Hashing",
+    "NAT",
+    "Traversing"
+   ],
+   "answer": 0,
+   "explain": "**Tunneling** wraps one protocol's packet inside another's. It is the main IPv6-over-IPv4 transition mechanism.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Programmer 03.02.2023",
+   "n": 15,
+   "topic": "programming",
+   "q": "Determine the output:\n```c\nvoid main() {\n  struct xx { int x = 3; char name[] = \"hello\"; };\n  struct xx *s = malloc(sizeof(struct xx));\n  printf(\"%d\", s->x);\n  printf(\"%s\", s->name);\n}\n```",
+   "options": [
+    "3 hello",
+    "Compiler error",
+    "Linking error",
+    "None of these"
+   ],
+   "answer": 1,
+   "explain": "In C, members cannot be initialised inside the structure declaration, so this is a **compile-time error**.",
+   "level": 3,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Programmer 03.02.2023",
+   "n": 16,
+   "topic": "programming",
+   "q": "Which correctly accesses the seventh element stored in arr, an array with 100 elements?",
+   "options": [
+    "arr[6]",
+    "arr[7]",
+    "arr(6)",
+    "arr(7)"
+   ],
+   "answer": 0,
+   "explain": "Array indexes start at 0, so the seventh element is **arr[6]**.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Programmer 03.02.2023",
+   "n": 17,
+   "topic": "programming",
+   "q": "What is the result of compiling and running this Java code?\n```java\npublic class Test { public static void main(String[] args) { int[] a = new int[0]; System.out.print(a.length); } }\n```",
+   "options": [
+    "0",
+    "Compilation error, arrays cannot be initialized to zero size",
+    "None of the above",
+    "Compilation error, it is length() not length"
+   ],
+   "answer": 0,
+   "explain": "A zero-length array is legal, and `length` is a field (no parentheses). It prints **0**.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Programmer 03.02.2023",
+   "n": 18,
+   "topic": "dbms-sql",
+   "q": "Table employee has 10 records. It has a non-NULL SALARY column which is also UNIQUE. What does this print?\n```sql\nSELECT COUNT(*) FROM employee\nWHERE SALARY > ALL (SELECT SALARY FROM EMPLOYEE);\n```",
+   "options": [
+    "10",
+    "9",
+    "5",
+    "0"
+   ],
+   "answer": 3,
+   "explain": "`> ALL` requires a salary greater than every salary in the table, including its own. No row can satisfy that, so the count is **0**.",
+   "level": 3,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Programmer 03.02.2023",
+   "n": 19,
+   "topic": "gk",
+   "q": "If the radius of a circle is increased by 100%, by how much will its area increase (percent)?",
+   "options": [
+    "100",
+    "200",
+    "300",
+    "400"
+   ],
+   "answer": 2,
+   "explain": "New radius = 2r, new area = 4 pi r^2 = 4A. Increase = 3A, which is **300%**.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Programmer 03.02.2023",
+   "n": 20,
+   "topic": "gk",
+   "q": "When was International Mother Language Day declared by UNESCO?",
+   "options": [
+    "November, 1999",
+    "February, 2000",
+    "February, 1999",
+    "November, 2000"
+   ],
+   "answer": 0,
+   "explain": "UNESCO declared 21 February International Mother Language Day on **17 November 1999** (first observed in 2000).",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Programmer 03.02.2023",
+   "n": 21,
+   "topic": "dsa",
+   "q": "Access time of the symbol table will be logarithmic if it is implemented by:",
+   "options": [
+    "Linear list",
+    "Search tree",
+    "Hash table",
+    "Self-organization list"
+   ],
+   "answer": 1,
+   "explain": "A balanced **search tree** gives O(log n) lookup. Linear list is O(n); a hash table is O(1) on average.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Programmer 03.02.2023",
+   "n": 22,
+   "topic": "dsa",
+   "q": "Which algorithm design technique is used in finding all-pairs shortest distances in a graph?",
+   "options": [
+    "Dynamic programming",
+    "Backtracking",
+    "Greedy",
+    "Divide and conquer"
+   ],
+   "answer": 0,
+   "explain": "The **Floyd-Warshall** algorithm uses dynamic programming to find shortest paths between every pair of vertices.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Programmer 03.02.2023",
+   "n": 23,
+   "topic": "programming",
+   "q": "Assume an int is 4 bytes. Predict the output:\n```c\nint i = 12;\nint j = sizeof(i++);\nprintf(\"%d %d\", i, j);\n```",
+   "options": [
+    "12 4",
+    "13 4",
+    "Compiler error",
+    "0 4"
+   ],
+   "answer": 0,
+   "explain": "The operand of `sizeof` is not evaluated, so `i++` does not run. i stays **12** and j = sizeof(int) = **4**.",
+   "level": 3,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Programmer 03.02.2023",
+   "n": 24,
+   "topic": "programming",
+   "q": "Which of the following operators cannot be overloaded in C/C++?",
+   "options": [
+    "Bitwise right shift assignment",
+    "Address of",
+    "Indirection",
+    "Structure reference"
+   ],
+   "answer": 3,
+   "explain": "The member-access operator **. (structure reference)** cannot be overloaded, nor can ::, ?: and sizeof.",
+   "level": 3,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2023",
+   "exam": "BB Assistant Programmer 03.02.2023",
+   "n": 25,
+   "topic": "programming",
+   "q": "What is the output of the Python code `print(9//2)`?",
+   "options": [
+    "4.5",
+    "4.0",
+    "4",
+    "Error"
+   ],
+   "answer": 2,
+   "explain": "`//` is floor division and gives the integer **4** for integer operands.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Director (IT) Preliminary 2016",
+   "n": 2,
+   "topic": "computer-architecture",
+   "q": "How many numbers could ENIAC store in its internal memory?",
+   "options": [
+    "100",
+    "20",
+    "80",
+    "40"
+   ],
+   "answer": 1,
+   "explain": "ENIAC could hold **20** ten-digit decimal numbers in its accumulators.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Director (IT) Preliminary 2016",
+   "n": 3,
+   "topic": "digital-logic",
+   "q": "Binary circuit elements have:",
+   "options": [
+    "One stable state",
+    "Two stable states",
+    "Three stable states",
+    "None of these"
+   ],
+   "answer": 1,
+   "explain": "Binary circuit elements (switches, flip-flops) have **two stable states**: ON/OFF, 1/0.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Director (IT) Preliminary 2016",
+   "n": 4,
+   "topic": "computer-architecture",
+   "q": "Which of the following terms is most closely related to main memory?",
+   "options": [
+    "Non-volatile",
+    "Permanent",
+    "Control unit",
+    "Temporary"
+   ],
+   "answer": 3,
+   "explain": "Main memory (RAM) is **temporary** (volatile): its contents are lost when power is off.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Director (IT) Preliminary 2016",
+   "n": 5,
+   "topic": "computer-architecture",
+   "q": "Which of the following is used for manufacturing chips?",
+   "options": [
+    "Control bus",
+    "Control unit",
+    "Parity unit",
+    "Semiconductor"
+   ],
+   "answer": 3,
+   "explain": "Chips are made from **semiconductor** material, mostly silicon.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Director (IT) Preliminary 2016",
+   "n": 6,
+   "topic": "computer-architecture",
+   "q": "The word length of a computer is measured in:",
+   "options": [
+    "Bytes",
+    "Millimeters",
+    "Meters",
+    "Bits"
+   ],
+   "answer": 3,
+   "explain": "Word length is the number of **bits** the processor handles at once (32-bit, 64-bit).",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Director (IT) Preliminary 2016",
+   "n": 7,
+   "topic": "computer-architecture",
+   "q": "Before a disk can be used to store data, it must be:",
+   "options": [
+    "Formatted",
+    "Reformatted",
+    "Addressed",
+    "None"
+   ],
+   "answer": 0,
+   "explain": "A new disk must be **formatted** (tracks, sectors and a file system created) before use.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Director (IT) Preliminary 2016",
+   "n": 8,
+   "topic": "computer-architecture",
+   "q": "Which unit holds data permanently?",
+   "options": [
+    "Input unit",
+    "Secondary storage unit",
+    "Output unit",
+    "Primary memory unit"
+   ],
+   "answer": 1,
+   "explain": "The **secondary storage unit** (HDD, SSD) keeps data permanently; primary memory is volatile.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Director (IT) Preliminary 2016",
+   "n": 9,
+   "topic": "computer-architecture",
+   "q": "Magnetic tape can serve as —",
+   "options": [
+    "Secondary storage media",
+    "Output media",
+    "Input media",
+    "All of them"
+   ],
+   "answer": 3,
+   "explain": "Magnetic tape can be written (output), read back (input) and kept permanently (secondary storage), so it serves all three roles.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Director (IT) Preliminary 2016",
+   "n": 10,
+   "topic": "computer-architecture",
+   "q": "Which technology is used in compact disks?",
+   "options": [
+    "Mechanical",
+    "Electrical",
+    "Electromagnetic",
+    "Laser"
+   ],
+   "answer": 3,
+   "explain": "A CD is read and written by a **laser** beam that detects pits and lands on the disc surface (optical technology).",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Director (IT) Preliminary 2016",
+   "n": 11,
+   "topic": "computer-architecture",
+   "q": "Which of the following is a storage device?",
+   "options": [
+    "Tape",
+    "Hard Disk",
+    "Floppy Disk",
+    "All of them"
+   ],
+   "answer": 3,
+   "explain": "Tape, hard disk and floppy disk are all secondary storage devices.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Director (IT) Preliminary 2016",
+   "n": 12,
+   "topic": "computer-architecture",
+   "q": "Which of the following is a class of computers based on model?",
+   "options": [
+    "Digital Computers",
+    "Hybrid Computers",
+    "Analog Computers",
+    "AT Computers"
+   ],
+   "answer": 3,
+   "explain": "Digital, analog and hybrid classify by the type of data processed. Classification by *model* is XT, AT and PS/2, so **AT**.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Director (IT) Preliminary 2016",
+   "n": 13,
+   "topic": "computer-architecture",
+   "q": "Which of the following produces the best quality graphics reproduction?",
+   "options": [
+    "Laser printer",
+    "Inkjet printer",
+    "Plotter",
+    "Dot matrix printer"
+   ],
+   "answer": 2,
+   "explain": "Source key gives **Plotter**: pen plotters draw continuous vector lines for engineering drawings. (Debatable: laser printers give better raster quality; this follows the published key.)",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Director (IT) Preliminary 2016",
+   "n": 17,
+   "topic": "computer-architecture",
+   "q": "Which of the following is NOT true about transistors?",
+   "options": [
+    "Transistors are much smaller",
+    "Transistors produce low heat",
+    "Transistors were less reliable",
+    "Transistors were used in radios and other electronic devices"
+   ],
+   "answer": 2,
+   "explain": "Transistors were **more** reliable than vacuum tubes (no filament, shock-resistant). So 'less reliable' is false.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Director (IT) Preliminary 2016",
+   "n": 18,
+   "topic": "networking",
+   "q": "Typical data transfer rates in a LAN are of the order of —",
+   "options": [
+    "Bits per sec",
+    "Kilobits per sec",
+    "Megabits per sec",
+    "None of them"
+   ],
+   "answer": 2,
+   "explain": "LAN standards run at 10/100/1000 **Mbps** (and up to 10 Gbps).",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Director (IT) Preliminary 2016",
+   "n": 19,
+   "topic": "computer-architecture",
+   "q": "Which was the most popular first-generation computer?",
+   "options": [
+    "IBM 1650",
+    "IBM 360",
+    "IBM 1130",
+    "IBM 650"
+   ],
+   "answer": 3,
+   "explain": "The **IBM 650** (1954) was the most widely used first-generation computer. IBM 360 is third generation.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Director (IT) Preliminary 2016",
+   "n": 20,
+   "topic": "number-systems",
+   "q": "The computer code for the interchange of information between terminals is —",
+   "options": [
+    "ASCII",
+    "BCD",
+    "EBCDIC",
+    "All of them"
+   ],
+   "answer": 0,
+   "explain": "ASCII (American Standard Code for Information Interchange) is the standard code for exchanging text between computers and terminals. BCD and EBCDIC are other character/number codes, but the question points to ASCII.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Director (IT) Preliminary 2016",
+   "n": 21,
+   "topic": "computer-architecture",
+   "q": "What type of device is a computer keyboard?",
+   "options": [
+    "Memory",
+    "Output",
+    "Storage",
+    "Input"
+   ],
+   "answer": 3,
+   "explain": "A keyboard sends data and commands **into** the computer, so it is an input device.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Director (IT) Preliminary 2016",
+   "n": 22,
+   "topic": "computer-architecture",
+   "q": "Which of the following is internal memory?",
+   "options": [
+    "Disks",
+    "Pen Drives",
+    "RAM",
+    "CDs"
+   ],
+   "answer": 2,
+   "explain": "**RAM** is internal (primary) memory. Disks, pen drives and CDs are external/secondary storage.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Director (IT) Preliminary 2016",
+   "n": 23,
+   "topic": "computer-architecture",
+   "q": "Which of the following memories needs refreshing?",
+   "options": [
+    "SRAM",
+    "DRAM",
+    "ROM",
+    "All of them"
+   ],
+   "answer": 1,
+   "explain": "**DRAM** stores each bit as charge in a capacitor that leaks, so it must be refreshed periodically. SRAM uses flip-flops and ROM is non-volatile.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Director (IT) Preliminary 2016",
+   "n": 24,
+   "topic": "computer-architecture",
+   "q": "Which of the following is not a form of data?",
+   "options": [
+    "Numbers and characters",
+    "Images",
+    "Sound",
+    "None of this"
+   ],
+   "answer": 3,
+   "explain": "Numbers/characters, images and sound are all forms of data, so 'None of this' (nothing is excluded) is right.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Director (IT) Preliminary 2016",
+   "n": 25,
+   "topic": "computer-architecture",
+   "q": "The control unit of a microprocessor —",
+   "options": [
+    "Stores data in the memory",
+    "Accepts input data from keyboard",
+    "Performs arithmetic/logic function",
+    "None of the above"
+   ],
+   "answer": 3,
+   "explain": "The control unit **directs** the CPU, memory and I/O devices; it does not store data, take keyboard input or do arithmetic. **Caution:** the published key says C, but arithmetic/logic is the ALU's job, so D is correct here.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Programmer Preliminary 2016",
+   "n": 1,
+   "topic": "dsa",
+   "q": "Which is correct for a stack?",
+   "options": [
+    "FIFO",
+    "LIFO",
+    "Both A, B",
+    "None"
+   ],
+   "answer": 1,
+   "explain": "A stack is **LIFO** (last in, first out), equivalent to FILO. FIFO is a queue.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Programmer Preliminary 2016",
+   "n": 2,
+   "topic": "internet-web",
+   "q": "Which is correct?",
+   "options": [
+    "<body color='yello'>",
+    "<body bgcolor='yello'>",
+    "<body background> yellow<body>",
+    "<body background='yellow'>"
+   ],
+   "answer": 1,
+   "explain": "Page colour in old HTML is set with `bgcolor`. `background` expects an image URL and `color` is not a body attribute. (The key follows the paper's spelling 'yello'.)",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Programmer Preliminary 2016",
+   "n": 3,
+   "topic": "internet-web",
+   "q": "Which is correct to open a link in a new window/tab of the browser?",
+   "options": [
+    "<a href=http://www.example.com target=\"_blank\"> new window/tab</a>",
+    "<a href=http://www.example.com target=\"blank\"> new window/tab</a>",
+    "<a href=http://www.example.com target=\"_blank new window\"> new window</a>",
+    "None"
+   ],
+   "answer": 0,
+   "explain": "`target=\"_blank\"` (with the underscore) opens the link in a new tab/window. Options B and C use wrong values.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Programmer Preliminary 2016",
+   "n": 5,
+   "topic": "networking",
+   "q": "Which is NOT a work of the data link layer?",
+   "options": [
+    "Error control",
+    "Adding MAC address",
+    "Cabling",
+    "None"
+   ],
+   "answer": 2,
+   "explain": "The data link layer (layer 2) handles framing, MAC addressing, flow and error control. **Cabling** belongs to the physical layer (layer 1).",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Programmer Preliminary 2016",
+   "n": 6,
+   "topic": "programming",
+   "q": "Which is correct for concatenation in PHP?",
+   "options": [
+    "$add = $add+1",
+    "$add = $add +1",
+    "$add = $add + $add",
+    "$add .= +1;"
+   ],
+   "answer": 3,
+   "explain": "PHP's concatenation operator is `.` and `.=` appends to the left operand. `+` is arithmetic addition.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Programmer Preliminary 2016",
+   "n": 7,
+   "topic": "programming",
+   "q": "Which is used for adding two or more strings in PHP?",
+   "options": [
+    "+",
+    "*",
+    ". (dot)",
+    "|"
+   ],
+   "answer": 2,
+   "explain": "PHP joins strings with the **dot** operator, e.g. `$a . $b`.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Programmer Preliminary 2016",
+   "n": 8,
+   "topic": "dsa",
+   "q": "Which is the slowest algorithm?",
+   "options": [
+    "Bubble Sort",
+    "Quick sort",
+    "Heap sort",
+    "None"
+   ],
+   "answer": 0,
+   "explain": "Bubble sort is O(n^2) on average; quick sort and heap sort are O(n log n) on average.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Programmer Preliminary 2016",
+   "n": 9,
+   "topic": "dsa",
+   "q": "Find the correct arranged data (pop sequence) after the stack operations: push(1), push(2), pop, push(1), push(2), pop, pop, pop, push(2), pop.",
+   "options": [
+    "2 2 1 1 2",
+    "2 2 1 2 1",
+    "2 2 2 2 1",
+    "2 2 2 1 2"
+   ],
+   "answer": 0,
+   "explain": "Trace: push1 [1]; push2 [1,2]; pop→2; push1 [1,1]; push2 [1,1,2]; pop→2; pop→1; pop→1; push2 [2]; pop→2. Pop sequence **2,2,1,1,2**.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Programmer Preliminary 2016",
+   "n": 10,
+   "topic": "dsa",
+   "q": "Stack operations are —",
+   "options": [
+    "delete, insertion",
+    "insertion, delete",
+    "push, pop",
+    "pop, push"
+   ],
+   "answer": 2,
+   "explain": "A stack has two primary operations: **push** (add on top) and **pop** (remove from top).",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Programmer Preliminary 2016",
+   "n": 11,
+   "topic": "networking",
+   "q": "The whole network will break if one node is defective in which network topology?",
+   "options": [
+    "Star",
+    "Bus",
+    "Mesh",
+    "Hybrid"
+   ],
+   "answer": 1,
+   "explain": "In a **bus** topology all nodes share a single backbone cable; a break in the cable (or a faulty tap) can bring down the whole segment. Star isolates a failed node; mesh has redundant paths.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2016",
+   "exam": "BB Assistant Programmer Preliminary 2016",
+   "n": 12,
+   "topic": "networking",
+   "q": "A server machine is connected to —",
+   "options": [
+    "Network",
+    "Client",
+    "Supercomputer",
+    "Host"
+   ],
+   "answer": 1,
+   "explain": "A server accepts and answers requests from **clients** over the network (client–server model).",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2013",
+   "exam": "BB Assistant Maintenance Engineer 2013",
+   "n": 1,
+   "topic": "computer-architecture",
+   "q": "CPU, ______ are the basic components of a computer system.",
+   "options": [
+    "Keyboard and monitor",
+    "Main memory and I/O devices",
+    "Keyboard and I/O devices",
+    "Main memory and monitor"
+   ],
+   "answer": 1,
+   "explain": "A computer system's basic components are the CPU, main memory and input/output devices.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2013",
+   "exam": "BB Assistant Maintenance Engineer 2013",
+   "n": 2,
+   "topic": "computer-architecture",
+   "q": "At the same clock speed compared to CISC, a RISC processor works ______.",
+   "options": [
+    "faster",
+    "slower",
+    "at same speed",
+    "none"
+   ],
+   "answer": 0,
+   "explain": "RISC uses simple, fixed-length instructions that execute in about one cycle each, so at the same clock it is generally faster (more instructions per second).",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2013",
+   "exam": "BB Assistant Maintenance Engineer 2013",
+   "n": 3,
+   "topic": "computer-architecture",
+   "q": "The resolution of a printer is measured in ______.",
+   "options": [
+    "Megabits",
+    "Dots per inch (DPI)",
+    "Inches",
+    "GHz"
+   ],
+   "answer": 1,
+   "explain": "Printer resolution is the number of dots printed per inch, **DPI**.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2013",
+   "exam": "BB Assistant Maintenance Engineer 2013",
+   "n": 4,
+   "topic": "dsa",
+   "q": "For a sorted linear array, which is the fastest algorithm to find a location?",
+   "options": [
+    "Linear search",
+    "Binary search",
+    "Quick search",
+    "Selection search"
+   ],
+   "answer": 1,
+   "explain": "On sorted data **binary search** halves the range each step: O(log n), versus O(n) for linear search. Quick/selection are sorting methods.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2013",
+   "exam": "BB Assistant Maintenance Engineer 2013",
+   "n": 6,
+   "topic": "programming",
+   "q": "What is the name given to the sequence of steps which a computer follows?",
+   "options": [
+    "Instructions",
+    "Algorithms",
+    "Flowcharts",
+    "Debugging"
+   ],
+   "answer": 1,
+   "explain": "A step-by-step procedure to solve a problem is an **algorithm**; a flowchart is only its diagram.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2013",
+   "exam": "BB Assistant Maintenance Engineer 2013",
+   "n": 8,
+   "topic": "digital-logic",
+   "q": "The common collector amplifier is also known as ______.",
+   "options": [
+    "Collector follower",
+    "Base follower",
+    "Emitter follower",
+    "Integrator"
+   ],
+   "answer": 2,
+   "explain": "In a common-collector stage the output is taken from the emitter and follows the input voltage (gain about 1), so it is an **emitter follower**.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2013",
+   "exam": "BB Assistant Maintenance Engineer 2013",
+   "n": 9,
+   "topic": "digital-logic",
+   "q": "Negative feedback in an amplifier ______.",
+   "options": [
+    "Reduces the gain",
+    "Increases the gain",
+    "Is harmful",
+    "Converts the amplifier into an oscillator"
+   ],
+   "answer": 0,
+   "explain": "Negative feedback **reduces gain** but improves stability, bandwidth and distortion. Converting into an oscillator is the effect of positive feedback. (The source key lists D, which looks wrong.)",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2013",
+   "exam": "BB Assistant Maintenance Engineer 2013",
+   "n": 10,
+   "topic": "networking",
+   "q": "The end-to-end delivery of the entire message is the responsibility of the ______ layer.",
+   "options": [
+    "Network",
+    "Transport",
+    "Session",
+    "Presentation"
+   ],
+   "answer": 1,
+   "explain": "The **Transport** layer provides end-to-end (process-to-process) delivery, segmentation and reliability. The network layer handles hop-to-hop routing.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2013",
+   "exam": "BB Assistant Maintenance Engineer 2013",
+   "n": 11,
+   "topic": "networking",
+   "q": "Which of the following is a digital modulation technique?",
+   "options": [
+    "DM",
+    "PCM",
+    "PSK",
+    "All"
+   ],
+   "answer": 2,
+   "explain": "**PSK** (phase-shift keying) is a digital modulation technique. DM and PCM are digital *coding* methods for analog signals. The published key gives PSK.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2013",
+   "exam": "BB Assistant Maintenance Engineer 2013",
+   "n": 12,
+   "topic": "networking",
+   "q": "The three major components of a communication system are ______.",
+   "options": [
+    "Source, data rate and response time",
+    "Source, Link and receiver",
+    "Transmitter, link and receiver",
+    "Source, link and detector"
+   ],
+   "answer": 2,
+   "explain": "A basic communication system consists of a **transmitter, a link (channel) and a receiver**, per the published key.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2013",
+   "exam": "BB Assistant Maintenance Engineer 2013",
+   "n": 13,
+   "topic": "networking",
+   "q": "A frequency range of 1 GHz to 30 GHz is referred to as ______.",
+   "options": [
+    "Medium wave",
+    "Micro wave",
+    "Long wave",
+    "None"
+   ],
+   "answer": 1,
+   "explain": "1–30 GHz lies in the **microwave** band (SHF/UHF region). Medium and long waves are kHz–MHz.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Maintenance Engineer 2011",
+   "n": 1,
+   "topic": "computer-architecture",
+   "q": "Who among the following is associated with the invention of the computer?",
+   "options": [
+    "Edison",
+    "Babbage",
+    "Mac Millen",
+    "Rangabhashyam"
+   ],
+   "answer": 1,
+   "explain": "**Charles Babbage** designed the Analytical Engine and is called the father of the computer.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Maintenance Engineer 2011",
+   "n": 2,
+   "topic": "computer-architecture",
+   "q": "Which is the best choice for specification for a video card?",
+   "options": [
+    "AGP",
+    "SCSI",
+    "PGA",
+    "SCASI"
+   ],
+   "answer": 0,
+   "explain": "**AGP** (Accelerated Graphics Port) was a dedicated video-card interface. SCSI is for storage devices.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Maintenance Engineer 2011",
+   "n": 3,
+   "topic": "computer-architecture",
+   "q": "What are the four key functions of a computer system?",
+   "options": [
+    "input, processing, output & storage",
+    "keyboard, display, memory & disk drive",
+    "bits, bytes, words & OSI",
+    "word processing, spreadsheets & database"
+   ],
+   "answer": 0,
+   "explain": "The four basic functions are **input, processing, output and storage**.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Maintenance Engineer 2011",
+   "n": 4,
+   "topic": "computer-architecture",
+   "q": "IRQ1 is commonly assigned to ______.",
+   "options": [
+    "It's usually open",
+    "System timer",
+    "Real time clock",
+    "Keyboard"
+   ],
+   "answer": 3,
+   "explain": "On PCs IRQ0 is the system timer, **IRQ1 the keyboard**, IRQ8 the real-time clock.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Maintenance Engineer 2011",
+   "n": 5,
+   "topic": "operating-system",
+   "q": "From what location are the first computer instructions available on boot up?",
+   "options": [
+    "ROM BIOS",
+    "CPU",
+    "boot.ini",
+    "CONFIG.SYS"
+   ],
+   "answer": 0,
+   "explain": "At power-on the CPU starts executing code stored in **ROM BIOS**, which then loads the OS.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Maintenance Engineer 2011",
+   "n": 6,
+   "topic": "computer-architecture",
+   "q": "What is the difference between AT & ATX power supplies?",
+   "options": [
+    "They are identical except their shape",
+    "AT supplies use a single P1 power connector while ATX use P8 & P9",
+    "AT supplies use P8 & P9 while ATX use a single P1 power connector",
+    "AT power supplies run 120V AC while ATX run 220V AC"
+   ],
+   "answer": 2,
+   "explain": "AT supplies have two connectors (P8 and P9) on the motherboard; ATX uses one 20/24-pin P1 connector and supports soft power-off.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Maintenance Engineer 2011",
+   "n": 7,
+   "topic": "computer-architecture",
+   "q": "A hard disk is divided into tracks which are further subdivided into ______.",
+   "options": [
+    "Clusters",
+    "Sectors",
+    "Vectors",
+    "Heads"
+   ],
+   "answer": 1,
+   "explain": "Each track is split into **sectors** (the smallest physical unit). Clusters are groups of sectors made by the file system.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Maintenance Engineer 2011",
+   "n": 8,
+   "topic": "computer-architecture",
+   "q": "A CRT monitor produces an image by ______.",
+   "options": [
+    "Laser beam",
+    "Electron beam",
+    "Light beam",
+    "ink jet"
+   ],
+   "answer": 1,
+   "explain": "A CRT fires an **electron beam** at a phosphor-coated screen.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Maintenance Engineer 2011",
+   "n": 9,
+   "topic": "computer-architecture",
+   "q": "A monitor image is refreshed at least ______.",
+   "options": [
+    "1 times/sec",
+    "50 times/sec",
+    "60 times/sec",
+    "100 times/sec"
+   ],
+   "answer": 2,
+   "explain": "The usual minimum refresh rate is **60 Hz** (60 times per second) to avoid visible flicker (per the published key).",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Maintenance Engineer 2011",
+   "n": 10,
+   "topic": "operating-system",
+   "q": "A page fault occurs ______.",
+   "options": [
+    "When the page is not in the memory",
+    "When the page is in the memory",
+    "When the process enters the blocked state",
+    "When the process is in the ready state"
+   ],
+   "answer": 0,
+   "explain": "A page fault happens when a process accesses a page that is **not currently in physical memory**; the OS then loads it from disk.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Maintenance Engineer 2011",
+   "n": 11,
+   "topic": "operating-system",
+   "q": "Multiprogramming systems ______.",
+   "options": [
+    "Are easier to develop than single programming system",
+    "Execute each job faster",
+    "Execute more jobs in the same time",
+    "Are used only on large mainframe computers"
+   ],
+   "answer": 2,
+   "explain": "Multiprogramming keeps the CPU busy by overlapping jobs, so **more jobs finish in the same time**; individual jobs are not faster.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Maintenance Engineer 2011",
+   "n": 12,
+   "topic": "computer-architecture",
+   "q": "DIP stands for ______.",
+   "options": [
+    "Developer Induction Printer",
+    "Dual Inline Package",
+    "Durable Ionic Plastic",
+    "Dual Independent"
+   ],
+   "answer": 1,
+   "explain": "**Dual Inline Package**, a chip package with two parallel rows of pins.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Maintenance Engineer 2011",
+   "n": 13,
+   "topic": "computer-architecture",
+   "q": "What type of interface has the fastest data transfer?",
+   "options": [
+    "Parallel",
+    "Serial",
+    "SCSI",
+    "IDE"
+   ],
+   "answer": 1,
+   "explain": "Modern **serial** interfaces (SATA, USB, PCIe) beat parallel ones because parallel suffers clock skew and crosstalk at high speed (per the published key).",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Maintenance Engineer 2011",
+   "n": 14,
+   "topic": "operating-system",
+   "q": "Which of the following file name extensions suggests that the file is a backup of another file?",
+   "options": [
+    "TXT",
+    "COM",
+    "BAS",
+    "BAK"
+   ],
+   "answer": 3,
+   "explain": "**.BAK** denotes a backup copy.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Maintenance Engineer 2011",
+   "n": 15,
+   "topic": "operating-system",
+   "q": "\"INI\" extension refers usually to what kind of file?",
+   "options": [
+    "Image file",
+    "System file",
+    "Hypertext file",
+    "Image Color Matching Profile file"
+   ],
+   "answer": 1,
+   "explain": "INI files hold initialization/configuration settings, so they are **system (configuration) files**.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Maintenance Engineer 2011",
+   "n": 16,
+   "topic": "security",
+   "q": "A computer virus is a ______.",
+   "options": [
+    "Animal",
+    "Hardware",
+    "Program",
+    "Machine"
+   ],
+   "answer": 2,
+   "explain": "A virus is a malicious **program** that attaches to other files and replicates.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Maintenance Engineer 2011",
+   "n": 17,
+   "topic": "number-systems",
+   "q": "This is the smallest unit of data in a computer ______.",
+   "options": [
+    "Bit",
+    "Byte",
+    "Nibble",
+    "Word"
+   ],
+   "answer": 0,
+   "explain": "The **bit** (binary digit) is the smallest unit; 4 bits = nibble, 8 bits = byte.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Maintenance Engineer 2011",
+   "n": 18,
+   "topic": "programming",
+   "q": "What is the difference between mnemonic codes & machine codes?",
+   "options": [
+    "Machine codes are in shorthand English & Mnemonic codes are high level language",
+    "Machine codes are in Binary & Mnemonic codes are in shorthand English",
+    "Mnemonic codes are in Binary & Machine codes are in shorthand English",
+    "There is no difference"
+   ],
+   "answer": 1,
+   "explain": "Machine code is binary; mnemonics (MOV, ADD) are short English-like symbols used in assembly language.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Maintenance Engineer 2011",
+   "n": 19,
+   "topic": "computer-architecture",
+   "q": "The software used to drive microprocessor-based systems is called ______.",
+   "options": [
+    "Assembly language programs",
+    "Firmware",
+    "BASIC interpreter instructions",
+    "Flowchart instructions"
+   ],
+   "answer": 1,
+   "explain": "Software permanently stored in the device to drive it is **firmware**. (The published key lists A, which looks incorrect.)",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Maintenance Engineer 2011",
+   "n": 20,
+   "topic": "operating-system",
+   "q": "Simplifying the PC configuration means ______.",
+   "options": [
+    "Disabling the keyboard",
+    "Disabling the power supply unit",
+    "Disabling the power system",
+    "Disabling some of driver software"
+   ],
+   "answer": 3,
+   "explain": "Simplifying a PC's configuration means removing/disabling unneeded drivers and services so fewer resources are used (per the published key).",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Maintenance Engineer 2011",
+   "n": 21,
+   "topic": "networking",
+   "q": "What is SMTP?",
+   "options": [
+    "Simple Mail Transport protocol",
+    "Simple Mailer Transport protocol",
+    "Single Mail Transfer Protocol",
+    "None of These"
+   ],
+   "answer": 3,
+   "explain": "SMTP is **Simple Mail Transfer Protocol** (port 25). Its expansion is not listed among A–C, so 'None of these'.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Maintenance Engineer 2011",
+   "n": 22,
+   "topic": "digital-logic",
+   "q": "NAND gates are preferred over other gates because ______.",
+   "options": [
+    "They have lower function area",
+    "They can be used to make any gate",
+    "They consume least electronic power",
+    "They provide maximum density in a chip"
+   ],
+   "answer": 1,
+   "explain": "NAND is a **universal gate**: AND, OR, NOT and every other gate can be built from NAND alone.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Maintenance Engineer 2011",
+   "n": 23,
+   "topic": "networking",
+   "q": "The direct connection made between sender and receiver so data can be transmitted is ______.",
+   "options": [
+    "Packet switching",
+    "Circuit switching",
+    "Message switching",
+    "Data switching"
+   ],
+   "answer": 1,
+   "explain": "**Circuit switching** sets up a dedicated end-to-end path before transmission (like a telephone call).",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Maintenance Engineer 2011",
+   "n": 24,
+   "topic": "networking",
+   "q": "Rules used to establish and maintain communication are called ______.",
+   "options": [
+    "Dialogue",
+    "Protocol",
+    "Agenda",
+    "Constraint"
+   ],
+   "answer": 1,
+   "explain": "A **protocol** is a set of rules governing data communication.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Maintenance Engineer 2011",
+   "n": 25,
+   "topic": "networking",
+   "q": "VOIP stands for ______.",
+   "options": [
+    "Voice Over Internet Protocol",
+    "Voice Over Instant Protocol",
+    "Variable Optical Internet Protocol",
+    "None of these"
+   ],
+   "answer": 0,
+   "explain": "**Voice Over Internet Protocol**, voice calls carried as IP packets.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Maintenance Engineer 2011",
+   "n": 26,
+   "topic": "networking",
+   "q": "Which of the following does not require a computer for transmission?",
+   "options": [
+    "E-mail",
+    "Fax",
+    "Webinar",
+    "Video conferencing"
+   ],
+   "answer": 1,
+   "explain": "A fax machine sends scanned pages over the telephone line without a computer; the others need computers.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Maintenance Engineer 2011",
+   "n": 27,
+   "topic": "networking",
+   "q": "What medium is used to communicate by mobile phones?",
+   "options": [
+    "Optical device",
+    "Laser device",
+    "LED source",
+    "Radio waves"
+   ],
+   "answer": 3,
+   "explain": "Mobile phones talk to base stations with **radio waves**.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Programmer 2011",
+   "n": 1,
+   "topic": "programming",
+   "q": "Find out the error in the following block of code: if (x=100) cout<<\"x is 100\";",
+   "options": [
+    "100 should be enclosed in quotations",
+    "There is no semicolon at the end of the first line",
+    "Equals to operator mistake",
+    "Variable x should not be inside quotation"
+   ],
+   "answer": 2,
+   "explain": "`=` assigns; comparison needs `==`. `if (x=100)` assigns 100 and is always true.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Programmer 2011",
+   "n": 2,
+   "topic": "programming",
+   "q": "Which header file should be included to use functions like malloc() and calloc()?",
+   "options": [
+    "memory.h",
+    "stdlib.h",
+    "string.h",
+    "dos.h"
+   ],
+   "answer": 1,
+   "explain": "malloc() and calloc() are declared in **stdlib.h**.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Programmer 2011",
+   "n": 3,
+   "topic": "programming",
+   "q": "In C, if you pass an array as an argument to a function, what actually gets passed?",
+   "options": [
+    "Value of elements in array",
+    "First element of the array",
+    "Base address of the array",
+    "Address of the last element of the array"
+   ],
+   "answer": 2,
+   "explain": "An array name decays to a pointer to its first element, so the **base address** is passed.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Programmer 2011",
+   "n": 4,
+   "topic": "programming",
+   "q": "Which of the following is not a logical operator?",
+   "options": [
+    "&",
+    "&&",
+    "||",
+    "|"
+   ],
+   "answer": 0,
+   "explain": "`&&`, `||` (and `!`) are logical operators. Single `&` and `|` are bitwise operators. The published key marks A; D `|` is also bitwise, so the question is poorly phrased.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Programmer 2011",
+   "n": 5,
+   "topic": "programming",
+   "q": "Overloaded functions are ______.",
+   "options": [
+    "Very long functions that can hardly run",
+    "One function containing another one or more functions inside it",
+    "Two or more functions with same name but different number of parameter or type",
+    "None of above"
+   ],
+   "answer": 2,
+   "explain": "Function overloading: same name, different parameter lists (count or types).",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Programmer 2011",
+   "n": 6,
+   "topic": "programming",
+   "q": "What will be the output if you compile and execute the following C code?  void main(){ const int i=5; i++; printf(\"%d\", i); }",
+   "options": [
+    "5",
+    "6",
+    "0",
+    "Compiler Error"
+   ],
+   "answer": 3,
+   "explain": "A `const` variable is read-only, so `i++` is a compile-time error.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Programmer 2011",
+   "n": 7,
+   "topic": "programming",
+   "q": "Which of the following is not a derived data type in C?",
+   "options": [
+    "Function",
+    "Pointer",
+    "Enumeration",
+    "Array"
+   ],
+   "answer": 2,
+   "explain": "Derived types are built from basic types: arrays, pointers, functions (and structures/unions). **Enumeration** is a user-defined type.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Programmer 2011",
+   "n": 10,
+   "topic": "programming",
+   "q": "Which method must be defined by a class implementing java.lang.Runnable interface?",
+   "options": [
+    "void run()",
+    "public void run()",
+    "public void start()",
+    "void run(int priority)"
+   ],
+   "answer": 1,
+   "explain": "Runnable declares `public void run()`. Interface methods are implicitly public, so an implementation must be declared **public void run()**.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Programmer 2011",
+   "n": 11,
+   "topic": "programming",
+   "q": "A variable declared inside a method is called ______.",
+   "options": [
+    "Static variable",
+    "Local variable",
+    "Private variable",
+    "Serial variable"
+   ],
+   "answer": 1,
+   "explain": "A variable declared inside a method is a **local variable**, visible only in that method.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Programmer 2011",
+   "n": 12,
+   "topic": "programming",
+   "q": "Which method is used to display the form as modal in the VB.NET platform?",
+   "options": [
+    "showdialog()",
+    "activate()",
+    "loaddialog()",
+    "show()"
+   ],
+   "answer": 0,
+   "explain": "`ShowDialog()` shows a form modally; `Show()` shows it non-modally.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Programmer 2011",
+   "n": 14,
+   "topic": "programming",
+   "q": "Find any errors in the following BankAccount constructor in C#: public int BankAccount(){ balance=0; }",
+   "options": [
+    "Name",
+    "Formal parameters",
+    "Return type",
+    "None"
+   ],
+   "answer": 2,
+   "explain": "A constructor has the class name and **no return type**; `int` before BankAccount makes it an ordinary method.",
+   "level": 2,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Programmer 2011",
+   "n": 16,
+   "topic": "internet-web",
+   "q": "What is the correct JavaScript syntax to write \"Hello World\"?",
+   "options": [
+    "response.write(\"Hello World\");",
+    "document.write(\"Hello World\")",
+    "\"Hello World\"",
+    "echo(\"Hello World\")"
+   ],
+   "answer": 1,
+   "explain": "`document.write(\"Hello World\")` outputs text to the page in JavaScript. echo is PHP.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Programmer 2011",
+   "n": 17,
+   "topic": "programming",
+   "q": "Which of the following functions returns the number of characters in a string variable (PHP)?",
+   "options": [
+    "count($variable)",
+    "len($variable)",
+    "strlen($variable)",
+    "strcount($variable)"
+   ],
+   "answer": 2,
+   "explain": "PHP's `strlen()` returns the string length.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Programmer 2011",
+   "n": 19,
+   "topic": "internet-web",
+   "q": "PHP is widely used ______ scripting language that is especially suited for web development and can be embedded into HTML.",
+   "options": [
+    "Open source general purpose",
+    "Proprietary general purpose",
+    "Open source special purpose",
+    "Proprietary special purpose"
+   ],
+   "answer": 0,
+   "explain": "PHP is an **open-source, general-purpose** scripting language.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Programmer 2011",
+   "n": 20,
+   "topic": "internet-web",
+   "q": "Inside which HTML element do we put the JavaScript?",
+   "options": [
+    "<scripting>",
+    "<javascript>",
+    "<script>",
+    "<js>"
+   ],
+   "answer": 2,
+   "explain": "JavaScript goes inside the `<script>` element.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Programmer 2011",
+   "n": 21,
+   "topic": "internet-web",
+   "q": "Which of the following is NOT true?",
+   "options": [
+    "PHP can be used to develop applications",
+    "PHP makes a website dynamic",
+    "PHP applications cannot be compiled",
+    "PHP cannot be embedded into html"
+   ],
+   "answer": 3,
+   "explain": "PHP **can** be embedded into HTML, so D is the false statement.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Programmer 2011",
+   "n": 22,
+   "topic": "programming",
+   "q": "How do you write a conditional statement for executing some statements only if \"i\" is not equal to 5? (JavaScript)",
+   "options": [
+    "if(i<>5)",
+    "if(i!=5)",
+    "if(i=!5)",
+    "if<>5"
+   ],
+   "answer": 1,
+   "explain": "Not-equal in JavaScript is `!=`.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Programmer 2011",
+   "n": 23,
+   "topic": "dbms-sql",
+   "q": "What is a tuple?",
+   "options": [
+    "Another name for a table in an RDBMS",
+    "A row or record in a database table",
+    "An attribute attached to a record",
+    "Another name for the key linking different tables"
+   ],
+   "answer": 1,
+   "explain": "A tuple is a **row (record)** of a relation.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Programmer 2011",
+   "n": 24,
+   "topic": "dbms-sql",
+   "q": "With SQL, how can you insert \"Olsen\" as the \"LastName\" in the \"Persons\" table?",
+   "options": [
+    "INSERT INTO Persons(LastName) VALUES('Olsen')",
+    "INSERT INTO Persons (Olsen) VALUES('LastName')",
+    "INSERT INTO Person ('Olsen') INTO LastName",
+    "INSERT INTO Persons (LastName='Olsen')"
+   ],
+   "answer": 0,
+   "explain": "Syntax: `INSERT INTO table(column) VALUES(value)`.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Programmer 2011",
+   "n": 25,
+   "topic": "dbms-sql",
+   "q": "The primary key is selected from the ______.",
+   "options": [
+    "Candidate keys",
+    "Composite keys",
+    "Determinants",
+    "Foreign keys"
+   ],
+   "answer": 0,
+   "explain": "A primary key is chosen from the table's **candidate keys**. (The scanned key looks like B, but the accompanying note says candidate keys.)",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Programmer 2011",
+   "n": 26,
+   "topic": "dbms-sql",
+   "q": "Which SQL keyword is used to sort the result set?",
+   "options": [
+    "ORDER",
+    "SORT",
+    "ORDER BY",
+    "SORT BY"
+   ],
+   "answer": 2,
+   "explain": "`ORDER BY` sorts query results.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  },
+  {
+   "year": "2011",
+   "exam": "BB Assistant Programmer 2011",
+   "n": 27,
+   "topic": "dbms-sql",
+   "q": "A transaction for which all committed changes are permanent is called ______.",
+   "options": [
+    "Atomic",
+    "Consistent",
+    "Isolated",
+    "Durable"
+   ],
+   "answer": 3,
+   "explain": "**Durability** in ACID: once committed, changes survive failures.",
+   "level": 1,
+   "source": {
+    "name": "Scribd: Bangladesh Bank AD (ICT) Previous Question 2011-2025 (COMPACT IT Job Solution)",
+    "url": "https://www.scribd.com/document/1061604392/Bangladesh-Bank-AD-ICT-Previous-Question-2011-to-2025"
+   }
+  }
+ ]
+}

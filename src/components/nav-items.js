@@ -1,4 +1,4 @@
-import { Archive, BookOpenCheck, BookOpenText, Briefcase, ClipboardCheck, Building2, GraduationCap, LayoutDashboard, LifeBuoy, ListChecks, MapPinned, Settings2, Sparkles, Target } from "lucide-react";
+import { Landmark, Archive, BookOpenCheck, BookOpenText, Briefcase, ClipboardCheck, Building2, GraduationCap, LayoutDashboard, LifeBuoy, ListChecks, MapPinned, Settings2, Sparkles, Target } from "lucide-react";
 
 // Navigation grouped by what the user is trying to do.
 export const NAV = [
@@ -21,6 +21,7 @@ export const NAV = [
       { href: "/learn", key: "learn", icon: BookOpenText },
       { href: "/exam", key: "exam", icon: ClipboardCheck },
       { href: "/archive", key: "archive", icon: Archive },
+      { href: "/bank", key: "bank", icon: Landmark },
     ],
   },
   {

@@ -68,3 +68,18 @@ How it behaves once deployed:
 - All pages are public. **AI Assistant** and **Settings** ask for `ASSISTANT_PASSWORD` once per browser (a signed, http-only cookie lasts 30 days; **Lock assistant** signs out). Without the variable the assistant stays off remotely. On your own computer (`npm run dev`) no password is asked.
 - Keys stay on the server and are never sent to the browser.
 - Vercel's disk is read-only, so changes made on the Settings page there are temporary, and **Apply** for data updates is refused. Run updates on your computer, apply them, then push; Vercel redeploys with the new data.
+
+## Bank & Govt ICT section (`/bank`)
+
+Preparation for Bangladesh Bank AD (ICT), other bank IT/Officer posts and BCS/govt ICT.
+
+| Part | Where |
+|---|---|
+| Topics list | `content-bank/topics.json` (15 topics) |
+| Lecture + questions | `content-bank/<topic>/lecture.md`, `q1.json` rows `[question, [options], answerIdx, explanation, level(1-3), year?, exam?]` |
+| Real past questions | `content-bank/archive.json` (merge new ones with `node scripts/merge-scribd.mjs <file.jsonl>`) |
+| Build | `npm run bank:build` (also runs on `predev`/`prebuild`); validates answers, duplicates, explanations; writes `public/bank/*.json` and `src/data/bank-index.json` |
+| Pages | `/bank` (index), `/bank/<topic>` (lesson), `/bank/qbank` (3-panel MCQ bank, practice + timed exam), `/bank/exam` (mock exam), `/bank/archive` (by year) |
+
+Answers and explanations are written by us; where a published answer key looks wrong the explanation says so.
+Progress is stored in the browser (`localStorage`, key `qstate`).
