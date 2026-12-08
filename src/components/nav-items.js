@@ -6,9 +6,6 @@ export const NAV = [
     group: "secGeneral",
     items: [
       { href: "/", key: "dashboard", icon: LayoutDashboard, sub: "subHome" },
-      { href: "/assistant", key: "assistant", icon: Sparkles, sub: "subTools" },
-      { href: "/settings", key: "settings", icon: Settings2, sub: "subTools" },
-      { href: "/guide", key: "guide", icon: LifeBuoy, sub: "subHelp" },
     ],
   },
   {
@@ -37,7 +34,14 @@ export const NAV = [
   { group: "secHigher", items: [{ href: "/masters", key: "masters", icon: GraduationCap, sub: "subAdmission" }] },
 ];
 
-const all = NAV.flatMap((g) => g.items.map((i) => i.href));
+// Utility links pinned at the bottom of the sidebar.
+export const NAV_FOOT = [
+  { href: "/assistant", key: "assistant", icon: Sparkles },
+  { href: "/settings", key: "settings", icon: Settings2 },
+  { href: "/guide", key: "guide", icon: LifeBuoy },
+];
+
+const all = [...NAV_FOOT, ...NAV.flatMap((g) => g.items)].map((i) => i.href);
 export const isActive = (path, href) => {
   if (href === "/") return path === "/";
   if (!path?.startsWith(href)) return false;

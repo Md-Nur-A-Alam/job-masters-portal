@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { ArrowUp, BookOpenText, ChevronDown, ChevronsLeft, GraduationCap, Menu, Moon, PanelLeft, Search, Sun, X } from "lucide-react";
 import { useLang } from "./LangProvider";
 import { useTheme } from "./ThemeProvider";
-import { NAV, isActive } from "./nav-items";
+import { NAV, NAV_FOOT, isActive } from "./nav-items";
 import Brand from "./Brand";
 import CommandPalette from "./CommandPalette";
 import { fmt, useToday } from "@/lib/dates";
@@ -59,6 +59,27 @@ function NavList({ collapsed, onNavigate }) {
         );
       })}
     </nav>
+  );
+}
+
+function FootNav({ collapsed, onNavigate }) {
+  const path = usePathname();
+  const { t } = useLang();
+  return (
+    <ul className="mt-2 space-y-0.5 border-t border-slate-200/60 pt-2">
+      {NAV_FOOT.map(({ href, key, icon: Icon }) => {
+        const active = isActive(path, href);
+        return (
+          <li key={href}>
+            <Link href={href} onClick={onNavigate} title={collapsed ? t(key) : undefined} aria-current={active ? "page" : undefined}
+              className={`flex min-h-9 items-center gap-2.5 rounded-lg px-3 text-[13px] font-medium transition-colors ${active ? "brand-gradient text-white shadow-sm" : "text-slate-700 hover:bg-surface/70 hover:text-navy-800 dark:hover:bg-white/5 dark:hover:text-white"}`}>
+              <Icon size={17} className="shrink-0" aria-hidden />
+              <span className={`truncate ${collapsed ? "w-0 opacity-0" : ""}`}>{t(key)}</span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -123,6 +144,7 @@ export default function AppShell({ children }) {
       >
         <Link href="/" className="mb-6 px-1 pt-1" aria-label="CSE Pathway home"><Brand compact={collapsed} tagline={t("tagline")} /></Link>
         <div className="-mx-1 flex-1 overflow-y-auto overflow-x-hidden px-1"><NavList collapsed={collapsed} /></div>
+        <FootNav collapsed={collapsed} />
         <button
           onClick={toggleCollapse}
           className="mt-3 flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-3 text-sm text-slate-500 transition hover:bg-surface/70 hover:text-navy-800 dark:hover:bg-white/5 dark:hover:text-white"
@@ -148,6 +170,7 @@ export default function AppShell({ children }) {
             <IconButton label={t("closeMenu")} onClick={() => setDrawer(false)}><X size={20} /></IconButton>
           </div>
           <div className="flex-1 overflow-y-auto"><NavList onNavigate={() => setDrawer(false)} /></div>
+          <FootNav onNavigate={() => setDrawer(false)} />
         </aside>
       </div>
 

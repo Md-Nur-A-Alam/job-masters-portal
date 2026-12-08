@@ -44,7 +44,7 @@ export default function QBank() {
     let picked;
     if (src === "all") { // even spread over topics so big generated topics do not dominate
       const parts = await Promise.all(BANK.topics.map(async (t) => shuffle((await fetchJson(t.id)).filter(ok))));
-      const take = Math.ceil(count / parts.length);
+      const take = count >= 1e6 ? Infinity : Math.ceil(count / parts.length);
       picked = shuffle(parts.flatMap((a) => a.slice(0, take))).slice(0, count);
     } else {
       const raw = await fetchJson(src);
@@ -104,8 +104,8 @@ export default function QBank() {
             {BANK.topics.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
           </select>
           <select aria-label="Level" className={inputCls} value={level} onChange={(e) => setLevel(e.target.value)}><option value="all">Any level</option><option value="1">Basic</option><option value="2">Exam level</option><option value="3">Hard</option></select>
-          <select aria-label="Questions" className={inputCls} value={count} onChange={(e) => setCount(+e.target.value)}>{[12, 30, 60, 120].map((n) => <option key={n} value={n}>{n} Qs</option>)}</select>
-          <select aria-label="Per page" className={inputCls} value={per} onChange={(e) => { setPer(+e.target.value); setPage(0); }}>{[6, 9, 12, 18].map((n) => <option key={n} value={n}>{n}/page</option>)}</select>
+          <select aria-label="Questions" className={inputCls} value={count} onChange={(e) => setCount(+e.target.value)}>{[[12, "12 Qs"], [30, "30 Qs"], [60, "60 Qs"], [120, "120 Qs"], [250, "250 Qs"], [500, "500 Qs"], [1000, "1,000 Qs"], [2500, "2,500 Qs"], [1e6, "All questions"]].map(([n, l]) => <option key={n} value={n}>{l}</option>)}</select>
+          <select aria-label="Per page" className={inputCls} value={per} onChange={(e) => { setPer(+e.target.value); setPage(0); }}>{[6, 9, 12, 18, 30, 60].map((n) => <option key={n} value={n}>{n}/page</option>)}</select>
         </div>
         <div className="ml-auto flex items-center gap-3 text-sm">
           <span className="inline-flex items-center gap-1 font-bold text-emerald-700" title="Correct"><CheckCircle2 size={16} aria-hidden />{exam && !done ? answered : correct}</span>
@@ -128,7 +128,7 @@ export default function QBank() {
           </button>
           {navOpen && (
             <div className="mt-1.5 flex flex-wrap gap-1">
-              {qs.map((x, i) => (
+              {qs.map((x, i) => (qs.length > 300 && Math.floor(i / per) !== page) ? null : (
                 <button key={x.id} onClick={() => jump(i)} aria-label={`Question ${i + 1}`} aria-current={Math.floor(i / per) === page}
                   className={`relative grid h-6 min-w-6 cursor-pointer place-items-center rounded-md px-1 text-[11px] font-bold ring-1 ${chip(x)} ${Math.floor(i / per) === page ? "outline outline-2 outline-navy-600" : ""}`}>
                   {i + 1}{marked[x.id] && <Flag size={8} className="absolute -right-0.5 -top-0.5 text-orange-600" aria-label="Marked" />}
@@ -186,7 +186,7 @@ export default function QBank() {
           </div>
           <div className="mt-2 flex flex-wrap items-center justify-center gap-1.5">
             <button onClick={() => goPage(page - 1)} disabled={page === 0} aria-label="Previous page" className="grid h-8 w-8 cursor-pointer place-items-center rounded-lg ring-1 ring-slate-300 disabled:opacity-40"><ChevronLeft size={16} /></button>
-            {Array.from({ length: pages }, (_, p) => <button key={p} onClick={() => goPage(p)} aria-current={p === page} className={`h-8 min-w-8 cursor-pointer rounded-lg px-2 text-xs font-bold ring-1 ${p === page ? "bg-navy-800 text-white ring-navy-800" : "text-slate-700 ring-slate-300"}`}>{p + 1}</button>)}
+            {Array.from({ length: pages }, (_, p) => p).filter((p) => p === 0 || p === pages - 1 || Math.abs(p - page) <= 3).map((p) => <button key={p} onClick={() => goPage(p)} aria-current={p === page} className={`h-8 min-w-8 cursor-pointer rounded-lg px-2 text-xs font-bold ring-1 ${p === page ? "bg-navy-800 text-white ring-navy-800" : "text-slate-700 ring-slate-300"}`}>{p + 1}</button>)}
             <button onClick={() => goPage(page + 1)} disabled={page === pages - 1} aria-label="Next page" className="grid h-8 w-8 cursor-pointer place-items-center rounded-lg ring-1 ring-slate-300 disabled:opacity-40"><ChevronRight size={16} /></button>
           </div>
         </div>
