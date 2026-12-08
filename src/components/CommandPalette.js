@@ -6,7 +6,7 @@ import { Building2, CornerDownLeft, FileText, Layers, Search } from "lucide-reac
 import topicData from "@/data/topic-list.json";
 import universities from "@/data/universities.json";
 import { useLang } from "./LangProvider";
-import { NAV, NAV_FOOT } from "./nav-items";
+import { NAV, NAV_FOOT, NAV_TOP } from "./nav-items";
 import { slug } from "@/lib/slug";
 
 export default function CommandPalette({ open, onClose }) {
@@ -17,7 +17,7 @@ export default function CommandPalette({ open, onClose }) {
   const inputRef = useRef(null);
 
   const index = useMemo(() => {
-    const pages = [...NAV.flatMap((g) => g.items), ...NAV_FOOT].map((i) => ({ kind: "page", label: t(i.key), href: i.href, icon: i.icon }));
+    const pages = [...NAV_TOP, ...NAV.flatMap((g) => g.items), ...NAV_FOOT].map((i) => ({ kind: "page", label: t(i.key), href: i.href, icon: i.icon }));
     const subjects = topicData.subjects.map((s) => ({ kind: "subject", label: s.name, sub: s.code, href: `/topics/${s.id}`, icon: Layers }));
     const topics = topicData.subjects.flatMap((s) => s.topics.map((tp) => ({ kind: "topic", label: tp.t, sub: s.name, extra: tp.a.join(" "), href: `/topics/${s.id}#${slug(tp.t)}`, icon: FileText })));
     const unis = universities.filter((u) => u.hasCSE).map((u) => ({ kind: "university", label: u.name, sub: `${u.acronym || ""} · ${u.city || ""}`, href: `/universities?q=${encodeURIComponent(u.acronym || u.name)}`, icon: Building2 }));

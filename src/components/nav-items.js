@@ -1,15 +1,10 @@
-import { Landmark, Archive, BookOpenCheck, BookOpenText, Briefcase, ClipboardCheck, Building2, GraduationCap, LayoutDashboard, LifeBuoy, ListChecks, MapPinned, Settings2, Sparkles, Target } from "lucide-react";
+import { Globe, Library, Presentation, Landmark, Archive, BookOpenCheck, BookOpenText, Briefcase, ClipboardCheck, Building2, GraduationCap, LayoutDashboard, LifeBuoy, ListChecks, MapPinned, Settings2, Sparkles, Target } from "lucide-react";
 
 // Navigation grouped by what the user is trying to do.
 export const NAV = [
   {
-    group: "secGeneral",
-    items: [
-      { href: "/", key: "dashboard", icon: LayoutDashboard, sub: "subHome" },
-    ],
-  },
-  {
     group: "secLecturer",
+    icon: Presentation,
     items: [
       { href: "/jobs", key: "jobs", icon: Briefcase, sub: "subFind" },
       { href: "/universities", key: "universities", icon: Building2, sub: "subFind" },
@@ -24,15 +19,19 @@ export const NAV = [
   },
   {
     group: "secBank",
+    icon: Landmark,
     items: [
-      { href: "/bank", key: "bank", icon: Landmark, sub: "subLearn" },
+      { href: "/bank", key: "bank", icon: Library, sub: "subLearn" },
       { href: "/bank/qbank", key: "qbankNav", icon: ListChecks, sub: "subPractice" },
       { href: "/bank/exam", key: "mockNav", icon: ClipboardCheck, sub: "subPractice" },
       { href: "/bank/archive", key: "pastNav", icon: Archive, sub: "subPractice" },
     ],
   },
-  { group: "secHigher", items: [{ href: "/masters", key: "masters", icon: GraduationCap, sub: "subAdmission" }] },
+  { group: "secHigher", icon: GraduationCap, items: [{ href: "/masters", key: "masters", icon: Globe, sub: "subAdmission" }] },
 ];
+
+// Always-visible home link.
+export const NAV_TOP = [{ href: "/", key: "dashboard", icon: LayoutDashboard }];
 
 // Utility links pinned at the bottom of the sidebar.
 export const NAV_FOOT = [
@@ -41,7 +40,7 @@ export const NAV_FOOT = [
   { href: "/guide", key: "guide", icon: LifeBuoy },
 ];
 
-const all = [...NAV_FOOT, ...NAV.flatMap((g) => g.items)].map((i) => i.href);
+const all = [...NAV_TOP, ...NAV_FOOT, ...NAV.flatMap((g) => g.items)].map((i) => i.href);
 export const isActive = (path, href) => {
   if (href === "/") return path === "/";
   if (!path?.startsWith(href)) return false;
