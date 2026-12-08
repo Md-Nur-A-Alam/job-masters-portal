@@ -113,7 +113,7 @@ export default function AppShell({ children }) {
   const toggleCollapse = () => {
     setCollapsed((c) => { localStorage.setItem("sidebar", c ? "open" : "collapsed"); return !c; });
   };
-  const wide = path.startsWith("/bank/qbank");
+  const wide = /^\/bank\/(qbank|archive|exam)/.test(path);
 
   useEffect(() => setCollapsed(localStorage.getItem("sidebar") === "collapsed"), []);
   useEffect(() => setDrawer(false), [path]);

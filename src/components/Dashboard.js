@@ -8,6 +8,7 @@ import masters from "@/data/masters.json";
 import { useLang } from "./LangProvider";
 import { Badge, Card, ExtLink, Kpi } from "./ui";
 import Image from "next/image";
+import BankProgress from "./bank/BankProgress";
 import { ArrowRight, Briefcase, Building2, CalendarClock, GraduationCap, ListChecks, Wallet } from "lucide-react";
 import { MONTH_LABELS, daysBetween, fmt, parseWindow, taka, toDate, useToday, windowMonths } from "@/lib/dates";
 
@@ -108,6 +109,8 @@ export default function Dashboard() {
         />
         <Kpi icon={Wallet} label="Salary reports" value={cse.filter((u) => u.salary?.reported).length} tone="sky" sub="others estimated" />
       </div>
+
+      <BankProgress />
 
       <div className="grid gap-6 lg:grid-cols-5">
         <Card title="Upcoming timeline" className="lg:col-span-3">
