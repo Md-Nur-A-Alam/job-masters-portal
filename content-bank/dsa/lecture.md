@@ -3,6 +3,9 @@
 Bank IT papers ask the **definitions, complexities and traces** of stacks, queues, trees, sorting and searching.
 (স্ট্যাক, কিউ, ট্রি, সর্টিং ও সার্চিং-এর সংজ্ঞা, জটিলতা এবং ট্রেস প্রশ্ন আসে।)
 
+
+![Animated stack](/bank/img/stack.svg)
+
 ## Linear structures
 
 | Structure | Rule | Operations |

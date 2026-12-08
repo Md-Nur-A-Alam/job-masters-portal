@@ -30,23 +30,31 @@ export default function QBank() {
   const [done, setDone] = useState(false);
   const [startAt, setStartAt] = useState(Date.now());
   const [now, setNow] = useState(Date.now());
+  const [endAt, setEndAt] = useState(null);
   const [navOpen, setNavOpen] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
     let pool;
-    if (src === "archive") pool = (await fetchJson("archive")).questions;
-    else if (src === "all") pool = (await Promise.all(BANK.topics.map((t) => fetchJson(t.id)))).flat();
-    else pool = await fetchJson(src);
-    pool = pool.filter((q) => (q.type ? q.type === "mcq" : true) && (level === "all" || String(q.level) === level));
-    setQs(shuffle(pool).slice(0, count)); setRes({}); setMarked({}); setCur(0); setDone(false);
-    setStartAt(Date.now()); setNow(Date.now()); setLoading(false);
+    const ok = (q) => (q.type ? q.type === "mcq" : true) && (level === "all" || String(q.level) === level);
+    let picked;
+    if (src === "all") { // even spread over topics so large generated topics do not dominate
+      const per = await Promise.all(BANK.topics.map(async (t) => shuffle((await fetchJson(t.id)).filter(ok))));
+      const take = Math.ceil(count / per.length);
+      picked = shuffle(per.flatMap((a) => a.slice(0, take))).slice(0, count);
+    } else {
+      pool = src === "archive" ? (await fetchJson("archive")).questions : await fetchJson(src);
+      picked = shuffle(pool.filter(ok)).slice(0, count);
+    }
+    setQs(picked); setRes({}); setMarked({}); setCur(0); setDone(false);
+    setStartAt(Date.now()); setNow(Date.now()); setEndAt(null); setLoading(false);
   }, [src, level, count]);
 
   useEffect(() => { load(); }, [load]);
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
 
-  const elapsed = Math.floor((now - startAt) / 1000);
+  const clock = done && endAt ? endAt : now;
+  const elapsed = Math.floor((clock - startAt) / 1000);
   const total = qs.length * 45;
   const left = Math.max(0, total - elapsed);
   const exam = mode === "exam";
@@ -62,7 +70,7 @@ export default function QBank() {
 
   function submit() {
     setQstate((s) => ({ ...s, ...Object.fromEntries(qs.map((x) => [x.id, { ok: !!res[x.id]?.correct, at: Date.now() }])) }));
-    setDone(true);
+    setEndAt(Date.now()); setDone(true);
   }
   function pick(i) {
     if (!q || (res[q.id] && !exam) || done) return;

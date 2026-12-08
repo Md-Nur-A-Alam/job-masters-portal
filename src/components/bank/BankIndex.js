@@ -49,7 +49,7 @@ export default function BankIndex() {
           );
         })}
       </div>
-      <p className="flex items-start gap-2 rounded-2xl bg-sky-50 p-4 text-xs text-sky-900 ring-1 ring-sky-200"><Building2 size={14} className="mt-0.5 shrink-0" aria-hidden /> Coming next: {BANK.nextTracks.join(", ")}. Answers and explanations here are written for study; check anything marked "unverified" against official books before relying on it.</p>
+      <p className="flex items-start gap-2 rounded-2xl bg-sky-50 p-4 text-xs text-sky-900 ring-1 ring-sky-200"><Building2 size={14} className="mt-0.5 shrink-0" aria-hidden /> Answers and explanations here are written for study; check anything marked "unverified" against official books before relying on it.</p>
     </div>
   );
 }

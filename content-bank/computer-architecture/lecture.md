@@ -3,6 +3,9 @@
 The classic bank-exam topic: generations, parts of the CPU, memory types, storage and ports.
 (কম্পিউটারের প্রজন্ম, সিপিইউ, মেমোরি, স্টোরেজ ও পোর্ট: ব্যাংক পরীক্ষার ক্লাসিক টপিক।)
 
+
+![Instruction cycle](/bank/img/cpu-cycle.svg)
+
 ## Generations
 
 | Gen | Period | Technology |

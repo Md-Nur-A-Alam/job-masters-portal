@@ -5,6 +5,9 @@ Networking is asked in almost every Bangladesh Bank IT / AD (ICT) paper: layers,
 
 ![OSI model layers](/bank/img/osi.svg)
 
+
+![TCP/IP and OSI layers](/bank/img/tcpip.svg)
+
 ## OSI model: remember "Please Do Not Throw Sausage Pizza Away"
 
 Physical, Data link, Network, Transport, Session, Presentation, Application (layer 1 to 7).

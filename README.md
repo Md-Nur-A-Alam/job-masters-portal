@@ -71,12 +71,13 @@ How it behaves once deployed:
 
 ## Bank & Govt ICT section (`/bank`)
 
-Preparation for Bangladesh Bank AD (ICT), other bank IT/Officer posts and BCS/govt ICT.
+Preparation for Bangladesh Bank AD (ICT), other bank IT/Officer posts and BCS/govt ICT. 19 topics (15 ICT + Math, English, Bangla, General knowledge), about 12,900 practice questions and 177 real past questions.
 
 | Part | Where |
 |---|---|
 | Topics list | `content-bank/topics.json` (15 topics) |
 | Lecture + questions | `content-bank/<topic>/lecture.md`, `q1.json` rows `[question, [options], answerIdx, explanation, level(1-3), year?, exam?]` |
+| Computed questions | `node scripts/gen-questions.mjs` writes `content-bank/<topic>/q-gen.json` (answers computed by code: number systems, logic, subnetting, scheduling, page replacement, SQL results, RSA, math...). Seeds are fixed, so output is reproducible. Raise volume with `GEN_SCALE=5`. |
 | Real past questions | `content-bank/archive.json` (merge new ones with `node scripts/merge-scribd.mjs <file.jsonl>`) |
 | Build | `npm run bank:build` (also runs on `predev`/`prebuild`); validates answers, duplicates, explanations; writes `public/bank/*.json` and `src/data/bank-index.json` |
 | Pages | `/bank` (index), `/bank/<topic>` (lesson), `/bank/qbank` (3-panel MCQ bank, practice + timed exam), `/bank/exam` (mock exam), `/bank/archive` (by year) |

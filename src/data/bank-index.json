@@ -2,65 +2,65 @@
  "topics": {
   "number-systems": {
    "lecture": true,
-   "questions": 29,
+   "questions": 1901,
    "levels": [
-    20,
-    8,
-    1
+    364,
+    1341,
+    196
    ]
   },
   "digital-logic": {
    "lecture": true,
-   "questions": 29,
+   "questions": 250,
    "levels": [
-    22,
-    6,
+    61,
+    188,
     1
    ]
   },
   "computer-architecture": {
    "lecture": true,
-   "questions": 29,
+   "questions": 635,
    "levels": [
-    17,
-    10,
-    2
+    187,
+    170,
+    278
    ]
   },
   "operating-system": {
    "lecture": true,
-   "questions": 29,
+   "questions": 1630,
    "levels": [
     12,
-    15,
-    2
+    315,
+    1303
    ]
   },
   "dbms-sql": {
    "lecture": true,
-   "questions": 29,
+   "questions": 986,
    "levels": [
-    17,
-    10,
-    2
+    639,
+    340,
+    7
    ]
   },
   "networking": {
    "lecture": true,
-   "questions": 30,
+   "questions": 991,
    "levels": [
-    18,
-    10,
-    2
+    408,
+    233,
+    350
    ]
   },
   "security": {
    "lecture": true,
-   "questions": 31,
+   "questions": 1095,
    "levels": [
-    18,
-    12,
-    1
+    198,
+    386,
+    511
    ]
   },
   "internet-web": {
@@ -74,20 +74,20 @@
   },
   "programming": {
    "lecture": true,
-   "questions": 31,
+   "questions": 1353,
    "levels": [
-    27,
-    4,
-    0
+    547,
+    569,
+    237
    ]
   },
   "dsa": {
    "lecture": true,
-   "questions": 30,
+   "questions": 1693,
    "levels": [
-    22,
-    8,
-    0
+    82,
+    832,
+    779
    ]
   },
   "software-engineering": {
@@ -134,6 +134,42 @@
     8,
     0
    ]
+  },
+  "math": {
+   "lecture": true,
+   "questions": 2102,
+   "levels": [
+    1712,
+    370,
+    20
+   ]
+  },
+  "english": {
+   "lecture": true,
+   "questions": 45,
+   "levels": [
+    23,
+    19,
+    3
+   ]
+  },
+  "bangla": {
+   "lecture": true,
+   "questions": 38,
+   "levels": [
+    16,
+    17,
+    5
+   ]
+  },
+  "gk": {
+   "lecture": true,
+   "questions": 39,
+   "levels": [
+    31,
+    8,
+    0
+   ]
   }
  },
  "archive": {
@@ -147,5 +183,5 @@
    "Undated": 15
   }
  },
- "total": 454
+ "total": 12945
 }

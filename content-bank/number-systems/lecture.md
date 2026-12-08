@@ -3,6 +3,9 @@
 Bases: binary (2), octal (8), decimal (10), hexadecimal (16). Expect 2-4 conversion or arithmetic questions in almost every IT paper.
 (বাইনারি, অক্টাল, ডেসিমাল ও হেক্সাডেসিমালের রূপান্তর প্রায় প্রতি পরীক্ষায় আসে।)
 
+
+![Binary place values](/bank/img/binary.svg)
+
 ## Conversions
 
 | Decimal | Binary | Octal | Hex |

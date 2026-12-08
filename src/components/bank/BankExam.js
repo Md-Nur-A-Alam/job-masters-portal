@@ -37,7 +37,7 @@ export default function BankExam() {
     setLoading(true);
     let pool;
     if (source === "archive") { const a = await fetchJson("archive"); pool = a.questions.filter((q) => year === "all" || String(q.year) === year); }
-    else pool = (await Promise.all(sel.map(fetchJson))).flat().filter((q) => level === "all" || String(q.level) === level);
+    else { const per = (await Promise.all(sel.map(fetchJson))).map((a) => shuffle(a.filter((q) => level === "all" || String(q.level) === level))); const take = Math.ceil(count / Math.max(1, per.length)); pool = per.flatMap((a) => a.slice(0, take)); }
     const pick = shuffle(pool).slice(0, count);
     setLoading(false);
     if (!pick.length) return;

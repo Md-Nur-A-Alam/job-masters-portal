@@ -28,7 +28,7 @@ for (const t of topics) {
     const id = `bk-${t.id}-${String(i + 1).padStart(4, "0")}`;
     if (!q || !Array.isArray(options) || options.length < 2 || !Number.isInteger(answer) || answer < 0 || answer >= options.length || !explain) return fail(`${id}: bad row`);
     if (new Set(options.map((o) => String(o).trim().toLowerCase())).size !== options.length) return fail(`${id}: duplicate options`);
-    const key = q.trim().toLowerCase();
+    const key = (q.trim() + "|" + options.map((o) => String(o).trim()).sort().join("|")).toLowerCase();
     if (seen.has(key)) return fail(`${id}: duplicate question`);
     seen.add(key);
     qs.push({ id, type: "mcq", level, q, options, answer, explain, topic: t.id, ...(year ? { year } : {}), ...(exam ? { exam } : {}) });
