@@ -2,14 +2,14 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
-// Three looks: "scholar" (colourful, high contrast, the default), "light" and "dark".
-export const THEMES = ["scholar", "light", "dark"];
+// Four looks: "campus" (e-learning blue and green), "scholar" (colourful, high contrast, the default), "light" and "dark".
+export const THEMES = ["scholar", "campus", "light", "dark"];
 const ThemeContext = createContext({ theme: "scholar", setTheme: () => {} });
 
 // The inline script in layout.js sets the class before paint, so there is no flash.
-export const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(['scholar','light','dark'].indexOf(t)<0)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'scholar';var c=document.documentElement.classList;c.remove('dark','scholar');if(t!=='light')c.add(t);}catch(e){}})();`;
+export const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(['scholar','campus','light','dark'].indexOf(t)<0)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'scholar';var c=document.documentElement.classList;c.remove('dark','scholar','campus');if(t!=='light')c.add(t);}catch(e){}})();`;
 
-const current = () => (document.documentElement.classList.contains("dark") ? "dark" : document.documentElement.classList.contains("scholar") ? "scholar" : "light");
+const current = () => ["dark", "scholar", "campus"].find((c) => document.documentElement.classList.contains(c)) || "light";
 
 export function ThemeProvider({ children }) {
   const [theme, setState] = useState("scholar");
@@ -18,7 +18,7 @@ export function ThemeProvider({ children }) {
     if (!THEMES.includes(next) || next === theme) return;
     const apply = () => {
       const c = document.documentElement.classList;
-      c.remove("dark", "scholar");
+      c.remove("dark", "scholar", "campus");
       if (next !== "light") c.add(next);
       setState(next);
       localStorage.setItem("theme", next);

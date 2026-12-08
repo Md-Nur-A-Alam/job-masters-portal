@@ -236,15 +236,74 @@ html[lang="bn"].scholar h1, html[lang="bn"].scholar h2 { font-family: var(--font
 .scholar [data-panel="nav"] button { color: #9fb3cf; }
 .scholar [data-panel="nav"] button:hover { background: rgb(255 255 255 / 0.08); color: #fff; }
 
+/* Campus theme: the familiar e-learning look (Coursera / Duolingo-style) - clean white, learning blue,
+   progress green. Blue = navigation and structure, green = action and success. */
+.campus {
+  --color-surface: #ffffff;
+  --color-slate-50: #f6f8fc;
+  --color-navy-50: #eff6ff;
+  --color-indigo-50: #eff6ff;
+  --color-navy-100: #dbeafe;
+  --color-indigo-100: #dbeafe;
+  --color-navy-200: #bfdbfe;
+  --color-indigo-200: #bfdbfe;
+  --color-navy-300: #93c5fd;
+  --color-indigo-300: #93c5fd;
+  --color-navy-400: #60a5fa;
+  --color-indigo-400: #60a5fa;
+  --color-navy-500: #3b82f6;
+  --color-indigo-500: #3b82f6;
+  --color-navy-600: #2563eb;
+  --color-indigo-600: #2563eb;
+  --color-navy-700: #1d4ed8;
+  --color-indigo-700: #1d4ed8;
+  --color-navy-800: #1e40af;
+  --color-indigo-800: #1e40af;
+  --color-navy-900: #1e3a8a;
+  --color-indigo-900: #1e3a8a;
+  --color-navy-950: #172554;
+  --color-indigo-950: #172554;
+  --color-orange-50: #f0fdf4;
+  --color-brand-50: #f0fdf4;
+  --color-orange-100: #dcfce7;
+  --color-brand-100: #dcfce7;
+  --color-orange-200: #bbf7d0;
+  --color-brand-200: #bbf7d0;
+  --color-orange-300: #86efac;
+  --color-brand-300: #86efac;
+  --color-orange-400: #4ade80;
+  --color-brand-400: #4ade80;
+  --color-orange-500: #22c55e;
+  --color-brand-500: #22c55e;
+  --color-orange-600: #16a34a;
+  --color-brand-600: #16a34a;
+  --color-orange-700: #15803d;
+  --color-brand-700: #15803d;
+  --color-orange-800: #166534;
+  --color-brand-800: #166534;
+  --color-orange-900: #14532d;
+  --color-brand-900: #14532d;
+  --color-orange-950: #052e16;
+  --color-brand-950: #052e16;
+  --bg-glow-1: rgb(37 99 235 / 0.07);
+  --bg-glow-2: rgb(22 163 74 / 0.06);
+  --glass-bg: rgb(255 255 255 / 0.97);
+  --glass-border: #e2e8f0;
+  --glass-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 10px 24px -18px rgb(30 64 175 / 0.4);
+  color-scheme: light;
+}
+.campus .glass { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.campus .brand-gradient { background-image: linear-gradient(135deg, #1d4ed8, #2563eb); }
+.campus .accent-gradient { background-image: linear-gradient(135deg, #22c55e, #16a34a); }
+.campus .text-gradient { background: linear-gradient(90deg, #2563eb, #16a34a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.campus [data-panel="nav"] [aria-current="page"] svg { color: #fff; }
+
 html { scroll-behavior: smooth; }
 body {
   background-color: var(--color-slate-50);
   background-image:
     radial-gradient(60rem 40rem at -10% -10%, var(--bg-glow-1), transparent 60%),
-    radial-gradient(50rem 36rem at 110% 110%, var(--bg-glow-2), transparent 60%),
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: auto, auto, 32px 32px, 32px 32px;
+    radial-gradient(50rem 36rem at 110% 110%, var(--bg-glow-2), transparent 60%);
   background-attachment: fixed;
   transition: background-color 300ms ease, color 300ms ease;
 }

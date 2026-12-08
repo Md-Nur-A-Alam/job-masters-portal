@@ -2,36 +2,44 @@ import { Landmark, Archive, BookOpenCheck, BookOpenText, Briefcase, ClipboardChe
 
 // Navigation grouped by what the user is trying to do.
 export const NAV = [
-  { group: "grpOverview", items: [{ href: "/", key: "dashboard", icon: LayoutDashboard }] },
   {
-    group: "grpCareer",
+    group: "secGeneral",
     items: [
-      { href: "/jobs", key: "jobs", icon: Briefcase },
-      { href: "/universities", key: "universities", icon: Building2 },
-      { href: "/map", key: "map", icon: MapPinned },
-      { href: "/fit", key: "fit", icon: Target },
-    ],
-  },
-  { group: "grpStudy", items: [{ href: "/masters", key: "masters", icon: GraduationCap }] },
-  {
-    group: "grpPrep",
-    items: [
-      { href: "/topics", key: "topics", icon: ListChecks },
-      { href: "/prep", key: "prep", icon: BookOpenCheck },
-      { href: "/learn", key: "learn", icon: BookOpenText },
-      { href: "/exam", key: "exam", icon: ClipboardCheck },
-      { href: "/archive", key: "archive", icon: Archive },
-      { href: "/bank", key: "bank", icon: Landmark },
+      { href: "/", key: "dashboard", icon: LayoutDashboard, sub: "subHome" },
+      { href: "/assistant", key: "assistant", icon: Sparkles, sub: "subTools" },
+      { href: "/settings", key: "settings", icon: Settings2, sub: "subTools" },
+      { href: "/guide", key: "guide", icon: LifeBuoy, sub: "subHelp" },
     ],
   },
   {
-    group: "grpTools",
+    group: "secLecturer",
     items: [
-      { href: "/assistant", key: "assistant", icon: Sparkles },
-      { href: "/settings", key: "settings", icon: Settings2 },
+      { href: "/jobs", key: "jobs", icon: Briefcase, sub: "subFind" },
+      { href: "/universities", key: "universities", icon: Building2, sub: "subFind" },
+      { href: "/map", key: "map", icon: MapPinned, sub: "subFind" },
+      { href: "/fit", key: "fit", icon: Target, sub: "subFind" },
+      { href: "/topics", key: "topics", icon: ListChecks, sub: "subPrepare" },
+      { href: "/prep", key: "prep", icon: BookOpenCheck, sub: "subPrepare" },
+      { href: "/learn", key: "learn", icon: BookOpenText, sub: "subPrepare" },
+      { href: "/exam", key: "exam", icon: ClipboardCheck, sub: "subPractice" },
+      { href: "/archive", key: "archive", icon: Archive, sub: "subPractice" },
     ],
   },
-  { group: "grpHelp", items: [{ href: "/guide", key: "guide", icon: LifeBuoy }] },
+  {
+    group: "secBank",
+    items: [
+      { href: "/bank", key: "bank", icon: Landmark, sub: "subLearn" },
+      { href: "/bank/qbank", key: "qbankNav", icon: ListChecks, sub: "subPractice" },
+      { href: "/bank/exam", key: "mockNav", icon: ClipboardCheck, sub: "subPractice" },
+      { href: "/bank/archive", key: "pastNav", icon: Archive, sub: "subPractice" },
+    ],
+  },
+  { group: "secHigher", items: [{ href: "/masters", key: "masters", icon: GraduationCap, sub: "subAdmission" }] },
 ];
 
-export const isActive = (path, href) => (href === "/" ? path === "/" : path?.startsWith(href));
+const all = NAV.flatMap((g) => g.items.map((i) => i.href));
+export const isActive = (path, href) => {
+  if (href === "/") return path === "/";
+  if (!path?.startsWith(href)) return false;
+  return !all.some((h) => h !== href && h.startsWith(href + "/") && path.startsWith(h));
+};

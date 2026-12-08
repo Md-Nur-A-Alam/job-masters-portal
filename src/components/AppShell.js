@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowUp, BookOpenText, ChevronsLeft, Menu, Moon, Search, Sun, X } from "lucide-react";
+import { ArrowUp, BookOpenText, ChevronDown, ChevronsLeft, GraduationCap, Menu, Moon, PanelLeft, Search, Sun, X } from "lucide-react";
 import { useLang } from "./LangProvider";
 import { useTheme } from "./ThemeProvider";
 import { NAV, isActive } from "./nav-items";
@@ -14,37 +14,50 @@ import { fmt, useToday } from "@/lib/dates";
 function NavList({ collapsed, onNavigate }) {
   const path = usePathname();
   const { t } = useLang();
+  const [closed, setClosed] = useState({});
   return (
-    <nav aria-label="Main" className="space-y-5">
-      {NAV.map(({ group, items }) => (
-        <div key={group}>
-          <div className={`mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500 transition-opacity ${collapsed ? "opacity-0" : "opacity-100"}`}>{t(group)}</div>
-          <ul className="space-y-1">
-            {items.map(({ href, key, icon: Icon }) => {
-              const active = isActive(path, href);
-              return (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    onClick={onNavigate}
-                    title={collapsed ? t(key) : undefined}
-                    aria-current={active ? "page" : undefined}
-                    className={`group relative flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-all duration-200 ${
-                      active
-                        ? "brand-gradient text-white shadow-lg shadow-navy-900/20"
-                        : "text-slate-700 hover:bg-surface/70 hover:text-navy-800 dark:hover:bg-white/5 dark:hover:text-white"
-                    }`}
-                  >
-                    {active && <span className="absolute inset-y-2 -left-1 w-1 rounded-full accent-gradient" aria-hidden />}
-                    <Icon size={19} className={`shrink-0 transition-transform duration-200 group-hover:scale-110 ${active ? "text-orange-300" : ""}`} aria-hidden />
-                    <span className={`truncate transition-all duration-200 ${collapsed ? "w-0 opacity-0" : "opacity-100"}`}>{t(key)}</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ))}
+    <nav aria-label="Main" className="space-y-1.5">
+      {NAV.map(({ group, items }) => {
+        const shut = !collapsed && closed[group];
+        let last = null;
+        return (
+          <section key={group}>
+            <button type="button" onClick={() => setClosed((c) => ({ ...c, [group]: !c[group] }))} aria-expanded={!shut}
+              className={`flex w-full cursor-pointer items-center gap-1 rounded-md px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-500 transition-opacity hover:text-navy-800 ${collapsed ? "pointer-events-none opacity-0" : "opacity-100"}`}>
+              <span className="flex-1 text-left">{t(group)}</span>
+              <ChevronDown size={13} className={`transition ${shut ? "-rotate-90" : ""}`} aria-hidden />
+            </button>
+            {!shut && (
+              <ul className="space-y-0.5">
+                {items.map(({ href, key, icon: Icon, sub }) => {
+                  const active = isActive(path, href);
+                  const head = sub && sub !== last; last = sub;
+                  return (
+                    <li key={href}>
+                      {head && !collapsed && <div className="px-3 pb-0.5 pt-1.5 text-[10px] font-semibold text-slate-400">{t(sub)}</div>}
+                      <Link
+                        href={href}
+                        onClick={onNavigate}
+                        title={collapsed ? t(key) : undefined}
+                        aria-current={active ? "page" : undefined}
+                        className={`group relative flex min-h-9 items-center gap-2.5 rounded-lg px-3 text-[13px] font-medium transition-colors duration-150 ${
+                          active
+                            ? "brand-gradient text-white shadow-sm"
+                            : "text-slate-700 hover:bg-surface/70 hover:text-navy-800 dark:hover:bg-white/5 dark:hover:text-white"
+                        }`}
+                      >
+                        {active && <span className="absolute inset-y-1.5 -left-1 w-1 rounded-full accent-gradient" aria-hidden />}
+                        <Icon size={17} className={`shrink-0 ${active ? "text-orange-300" : ""}`} aria-hidden />
+                        <span className={`truncate transition-all duration-200 ${collapsed ? "w-0 opacity-0" : "opacity-100"}`}>{t(key)}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+        );
+      })}
     </nav>
   );
 }
@@ -72,12 +85,17 @@ export default function AppShell({ children }) {
   const [collapsed, setCollapsed] = useState(false);
   const [palette, setPalette] = useState(false);
   const [scroll, setScroll] = useState(0);
+  const toggleCollapse = () => {
+    setCollapsed((c) => { localStorage.setItem("sidebar", c ? "open" : "collapsed"); return !c; });
+  };
+  const wide = path.startsWith("/bank/qbank");
 
   useEffect(() => setCollapsed(localStorage.getItem("sidebar") === "collapsed"), []);
   useEffect(() => setDrawer(false), [path]);
   useEffect(() => {
     const onKey = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPalette((p) => !p); }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "b" && innerWidth >= 1024) { e.preventDefault(); toggleCollapse(); }
       if (e.key === "Escape") setDrawer(false);
     };
     const onScroll = () => {
@@ -90,9 +108,6 @@ export default function AppShell({ children }) {
   }, []);
   useEffect(() => { document.body.style.overflow = drawer ? "hidden" : ""; }, [drawer]);
 
-  const toggleCollapse = () => {
-    setCollapsed((c) => { localStorage.setItem("sidebar", c ? "open" : "collapsed"); return !c; });
-  };
 
   return (
     <div className={`min-h-screen transition-[padding] duration-300 ${collapsed ? "lg:pl-[88px]" : "lg:pl-[272px]"}`}>
@@ -138,8 +153,9 @@ export default function AppShell({ children }) {
 
       {/* Top bar */}
       <header className="sticky top-0 z-[1000] px-3 pt-3 print:hidden">
-        <div className="glass glossy mx-auto flex h-16 max-w-7xl items-center gap-2 rounded-2xl px-3">
+        <div className={`glass glossy mx-auto flex h-16 items-center gap-2 rounded-2xl px-3 ${wide ? "max-w-[1900px]" : "max-w-7xl"}`}>
           <IconButton label={t("menu")} onClick={() => setDrawer(true)} className="lg:hidden"><Menu size={20} /></IconButton>
+          <IconButton label={collapsed ? "Open sidebar (Ctrl+B)" : "Collapse sidebar (Ctrl+B)"} onClick={toggleCollapse} className="max-lg:hidden"><PanelLeft size={20} /></IconButton>
           <Link href="/" className="lg:hidden" aria-label="CSE Pathway home"><Brand compact /></Link>
           <button
             onClick={() => setPalette(true)}
@@ -164,7 +180,7 @@ export default function AppShell({ children }) {
               ))}
             </div>
             <div role="group" aria-label={t("theme")} className="flex rounded-xl bg-slate-100/80 p-1 ring-1 ring-slate-200">
-              {[["scholar", BookOpenText, t("themeScholar")], ["light", Sun, t("themeLight")], ["dark", Moon, t("themeDark")]].map(([id, Icon, label]) => (
+              {[["scholar", BookOpenText, t("themeScholar")], ["campus", GraduationCap, t("themeCampus")], ["light", Sun, t("themeLight")], ["dark", Moon, t("themeDark")]].map(([id, Icon, label]) => (
                 <button key={id} onClick={() => setTheme(id)} aria-pressed={theme === id} aria-label={label} title={label}
                   className={`grid h-8 w-8 cursor-pointer place-items-center rounded-lg transition-all duration-200 ${theme === id ? "brand-gradient text-white shadow" : "text-slate-500 hover:text-navy-800 dark:hover:text-white"}`}>
                   <Icon size={16} aria-hidden />
@@ -175,7 +191,7 @@ export default function AppShell({ children }) {
         </div>
       </header>
 
-      <main key={path} className="animate-page mx-auto w-full max-w-7xl px-4 py-6 sm:px-6">{children}</main>
+      <main key={path} className={`animate-page mx-auto w-full px-4 py-6 sm:px-6 ${wide ? "max-w-[1900px] !py-3" : "max-w-7xl"}`}>{children}</main>
 
       <footer className="mx-auto max-w-7xl px-4 pb-8 pt-2 sm:px-6 print:hidden">
         <div className="glass flex flex-wrap items-center justify-between gap-3 rounded-2xl px-5 py-4 text-xs text-slate-500">
