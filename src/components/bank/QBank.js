@@ -1,199 +1,94 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Clock, Flag, LayoutGrid, Lightbulb, Loader2, RotateCcw, XCircle } from "lucide-react";
+import { CheckCircle2, ChevronLeft, ChevronRight, Flag, Lightbulb, Loader2, RefreshCw, RotateCcw, XCircle } from "lucide-react";
 import { BANK } from "@/lib/bank-meta";
 import index from "@/data/bank-index.json";
 import { useLocal } from "@/lib/useLocal";
 import Md from "@/components/Md";
-import { ProgressRing, inputCls } from "@/components/ui";
+import { inputCls } from "@/components/ui";
 
 const shuffle = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
 const fetchJson = (n) => fetch(`/bank/${n}.json`).then((r) => r.json());
 const LV = { 1: "Basic", 2: "Exam", 3: "Hard" };
 const L = (i) => String.fromCharCode(65 + i);
-const fmt = (s) => `${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 // Short options sit 2 x 2; long options (or code/multi-line) stack 4 x 1.
 const compact = (q) => !/```|\n/.test(q.q + q.options.join("")) && q.options.every((o) => String(o).length <= 22);
+const mix = (lists) => { // round-robin so no big topic dominates the feed
+  const out = []; const max = Math.max(0, ...lists.map((l) => l.length));
+  for (let i = 0; i < max; i++) for (const l of lists) if (i < l.length) out.push(l[i]);
+  return out;
+};
+const readState = () => { try { return JSON.parse(localStorage.getItem("qstate")) || {}; } catch { return {}; } };
 
-export default function QBank() {
-  const sp = useSearchParams();
-  const [, setQstate] = useLocal("qstate", {});
-  const [src, setSrc] = useState(sp.get("topic") || "all");
-  const [level, setLevel] = useState("all");
-  const [count, setCount] = useState(30);
-  const [per, setPer] = useState(12);
-  const [mode, setMode] = useState("practice");
-  const [qs, setQs] = useState([]);
-  const [res, setRes] = useState({});
-  const [marked, setMarked] = useState({});
-  const [page, setPage] = useState(0);
-  const [loading, setLoading] = useState(false);
-  const [done, setDone] = useState(false);
-  const [startAt, setStartAt] = useState(Date.now());
-  const [now, setNow] = useState(Date.now());
-  const [endAt, setEndAt] = useState(null);
-  const [navOpen, setNavOpen] = useState(true);
-  const top = useRef(null);
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    const ok = (q) => (q.type ? q.type === "mcq" : true) && (level === "all" || String(q.level) === level);
-    let picked;
-    if (src === "all") { // even spread over topics so big generated topics do not dominate
-      const parts = await Promise.all(BANK.topics.map(async (t) => shuffle((await fetchJson(t.id)).filter(ok))));
-      const take = count >= 1e6 ? Infinity : Math.ceil(count / parts.length);
-      picked = shuffle(parts.flatMap((a) => a.slice(0, take))).slice(0, count);
-    } else {
-      const raw = await fetchJson(src);
-      const pool = Array.isArray(raw) ? raw : raw.questions;
-      picked = shuffle(pool.filter(ok)).slice(0, count);
-    }
-    setQs(picked); setRes({}); setMarked({}); setPage(0); setDone(false);
-    setStartAt(Date.now()); setNow(Date.now()); setEndAt(null); setLoading(false);
-  }, [src, level, count]);
-
-  useEffect(() => { load(); }, [load]);
-  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
-
-  const exam = mode === "exam";
-  const elapsed = Math.floor(((done && endAt ? endAt : now) - startAt) / 1000);
-  const left = Math.max(0, qs.length * 45 - elapsed);
-  useEffect(() => { if (exam && qs.length && !done && left === 0) submit(); }); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const pages = Math.max(1, Math.ceil(qs.length / per));
-  const shown = qs.slice(page * per, page * per + per);
-  const answered = Object.keys(res).length;
-  const correct = qs.filter((x) => res[x.id]?.correct).length;
-  const wrong = qs.filter((x) => res[x.id] && !res[x.id].correct).length;
-  const reveal = !exam || done;
-  const accuracy = answered ? correct / answered : 0;
-  const topicItem = BANK.topics.find((t) => t.id === src);
-  const topicName = src === "archive" ? "Past questions" : src === "all" ? "Mixed topics" : topicItem?.name;
-
-  function submit() {
-    setQstate((s) => ({ ...s, ...Object.fromEntries(qs.map((x) => [x.id, { ok: !!res[x.id]?.correct, at: Date.now() }])) }));
-    setEndAt(Date.now()); setDone(true);
-  }
-  function pick(q, i) {
-    if (done || (!exam && res[q.id])) return;
-    setRes((r) => ({ ...r, [q.id]: { choice: i, correct: i === q.answer } }));
-    if (!exam) setQstate((s) => ({ ...s, [q.id]: { ok: i === q.answer, at: Date.now() } }));
-  }
-  const goPage = (p) => { setPage(Math.min(pages - 1, Math.max(0, p))); requestAnimationFrame(() => top.current?.scrollIntoView({ behavior: "smooth", block: "start" })); };
-  const jump = (i) => { setPage(Math.floor(i / per)); setTimeout(() => document.getElementById(`q-${i}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 60); };
-  const chip = (x) => { const r = res[x.id]; if (!r) return "bg-surface/80 text-slate-600 ring-slate-200"; if (exam && !done) return "bg-navy-100 text-navy-900 ring-navy-300"; return r.correct ? "bg-emerald-100 text-emerald-900 ring-emerald-300" : "bg-rose-100 text-rose-900 ring-rose-300"; };
-
-  return (
-    <div className="space-y-2" ref={top}>
-      <header className="glass glossy flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl px-3 py-2">
-        <div className="min-w-0">
-          <h1 className="text-base font-extrabold leading-tight text-slate-900">MCQ Question Bank</h1>
-          <p className="truncate text-xs text-slate-600">{topicName || "Mixed"} · {qs.length} questions</p>
-        </div>
-        <div className="flex gap-1 rounded-xl bg-slate-100 p-1" role="group" aria-label="Mode">
-          {[["practice", "Practice"], ["exam", "Exam"]].map(([v, l]) => (
-            <button key={v} onClick={() => { setMode(v); load(); }} aria-pressed={mode === v} className={`min-h-8 cursor-pointer rounded-lg px-3 text-sm font-bold ${mode === v ? "accent-gradient text-white shadow" : "text-slate-700"}`}>{l}</button>
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-1.5">
-          <select aria-label="Source" className={inputCls} value={src} onChange={(e) => setSrc(e.target.value)}>
-            <option value="all">All topics (mixed)</option><option value="archive">Past questions ({index.archive.count})</option>
-            {BANK.topics.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
-          </select>
-          <select aria-label="Level" className={inputCls} value={level} onChange={(e) => setLevel(e.target.value)}><option value="all">Any level</option><option value="1">Basic</option><option value="2">Exam level</option><option value="3">Hard</option></select>
-          <select aria-label="Questions" className={inputCls} value={count} onChange={(e) => setCount(+e.target.value)}>{[[12, "12 Qs"], [30, "30 Qs"], [60, "60 Qs"], [120, "120 Qs"], [250, "250 Qs"], [500, "500 Qs"], [1000, "1,000 Qs"], [2500, "2,500 Qs"], [1e6, "All questions"]].map(([n, l]) => <option key={n} value={n}>{l}</option>)}</select>
-          <select aria-label="Per page" className={inputCls} value={per} onChange={(e) => { setPer(+e.target.value); setPage(0); }}>{[6, 9, 12, 18, 30, 60].map((n) => <option key={n} value={n}>{n}/page</option>)}</select>
-        </div>
-        <div className="ml-auto flex items-center gap-3 text-sm">
-          <span className="inline-flex items-center gap-1 font-bold text-emerald-700" title="Correct"><CheckCircle2 size={16} aria-hidden />{exam && !done ? answered : correct}</span>
-          {!(exam && !done) && <span className="inline-flex items-center gap-1 font-bold text-rose-700" title="Wrong"><XCircle size={16} aria-hidden />{wrong}</span>}
-          <span className="text-xs text-slate-600">{answered}/{qs.length} done</span>
-          <ProgressRing value={accuracy} size={34} stroke={4} label={`Accuracy ${Math.round(accuracy * 100)}%`} />
-          <span className="inline-flex items-center gap-1 text-slate-900"><Clock size={16} aria-hidden /><b className="tabular-nums">{fmt(exam ? left : elapsed)}</b></span>
-          {exam && !done && <button onClick={submit} className="accent-gradient min-h-8 cursor-pointer rounded-lg px-3 text-sm font-bold text-white">Submit</button>}
-          <button onClick={load} aria-label="Reset" title="Reset" className="grid h-8 w-8 cursor-pointer place-items-center rounded-lg ring-1 ring-slate-300"><RotateCcw size={15} /></button>
-        </div>
-      </header>
-
-      {done && <div className="glass rounded-xl px-3 py-2 text-sm font-bold text-navy-900">Final score: {correct} / {qs.length} · {Math.round((correct / Math.max(1, qs.length)) * 100)}%{topicItem && <Link href={`/bank/${topicItem.id}`} className="ml-3 text-xs font-semibold text-orange-700 underline">Read the lesson</Link>}</div>}
-
-      {!!qs.length && (
-        <div className="glass rounded-xl px-3 py-1.5">
-          <button onClick={() => setNavOpen((o) => !o)} aria-expanded={navOpen} className="flex w-full cursor-pointer items-center gap-2 text-xs font-extrabold text-slate-800">
-            <LayoutGrid size={14} aria-hidden /> Question navigator <span className="font-normal text-slate-500">· প্রশ্ন তালিকা</span>
-            <ChevronDown size={14} className={`ml-auto transition ${navOpen ? "rotate-180" : ""}`} aria-hidden />
-          </button>
-          {navOpen && (
-            <div className="mt-1.5 flex flex-wrap gap-1">
-              {qs.map((x, i) => (qs.length > 300 && Math.floor(i / per) !== page) ? null : (
-                <button key={x.id} onClick={() => jump(i)} aria-label={`Question ${i + 1}`} aria-current={Math.floor(i / per) === page}
-                  className={`relative grid h-6 min-w-6 cursor-pointer place-items-center rounded-md px-1 text-[11px] font-bold ring-1 ${chip(x)} ${Math.floor(i / per) === page ? "outline outline-2 outline-navy-600" : ""}`}>
-                  {i + 1}{marked[x.id] && <Flag size={8} className="absolute -right-0.5 -top-0.5 text-orange-600" aria-label="Marked" />}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-
-      {loading ? <div className="glass grid h-72 place-items-center rounded-2xl"><Loader2 className="animate-spin" aria-label="Loading" /></div>
-        : !qs.length ? <div className="glass rounded-2xl p-8 text-center text-slate-700">No questions match this filter. Try another level or source.</div> : (
-        <div className="@container">
-          <div className="grid items-start gap-2 @xl:grid-cols-2 @4xl:grid-cols-3">
-            {shown.map((q, k) => {
-              const i = page * per + k; const r = res[q.id]; const two = compact(q);
-              return (
-                <article key={q.id} id={`q-${i}`} className="glass flex scroll-mt-20 flex-col rounded-xl p-2.5">
-                  <div className="mb-1 flex items-center gap-1.5 text-[11px]">
-                    <span className="grid h-5 min-w-5 place-items-center rounded-md bg-navy-800 px-1 font-extrabold text-white">{i + 1}</span>
-                    <span className="rounded-full bg-amber-100 px-2 py-0.5 font-bold text-amber-900">{LV[q.level] || "Basic"}</span>
-                    {(q.year || q.exam) && <span className="truncate text-slate-500">{[q.year, q.exam].filter(Boolean).join(" · ")}</span>}
-                    <button onClick={() => setMarked((m) => ({ ...m, [q.id]: !m[q.id] }))} aria-pressed={!!marked[q.id]} aria-label="Mark for review" title="Mark for review" className={`ml-auto grid h-6 w-6 cursor-pointer place-items-center rounded-md ${marked[q.id] ? "bg-orange-100 text-orange-700" : "text-slate-400 hover:text-orange-600"}`}><Flag size={13} /></button>
-                  </div>
-                  <Md className="prose-lecture text-[0.9rem] font-semibold leading-snug">{q.q}</Md>
-                  <ul className={`mt-1.5 grid gap-1.5 ${two ? "grid-cols-2" : "grid-cols-1"}`}>
-                    {q.options.map((o, oi) => {
-                      const isPick = r?.choice === oi, isRight = oi === q.answer;
-                      const st = reveal && (r || done) ? (isRight ? "right" : isPick ? "wrong" : "idle") : isPick ? "picked" : "idle";
-                      const cls = { right: "bg-emerald-50 ring-emerald-500 text-emerald-950", wrong: "bg-rose-50 ring-rose-400 text-rose-950", picked: "bg-navy-50 ring-navy-500 text-navy-900", idle: "bg-surface/70 ring-slate-200 text-slate-800 hover:ring-orange-300" }[st];
-                      const bd = { right: "bg-emerald-600 text-white", wrong: "bg-rose-600 text-white", picked: "bg-navy-800 text-white", idle: "bg-slate-200 text-slate-700" }[st];
-                      return (
-                        <li key={oi}>
-                          <button onClick={() => pick(q, oi)} disabled={done || (!exam && !!r)} aria-pressed={isPick}
-                            className={`flex min-h-8 w-full cursor-pointer items-center gap-1.5 rounded-lg px-1.5 py-1 text-left text-[0.85rem] ring-1 transition disabled:cursor-default ${cls}`}>
-                            <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10px] font-extrabold ${bd}`}>{L(oi)}</span>
-                            <span className="min-w-0 flex-1 break-words"><Md className="prose-lecture [&>*]:m-0 [&_p]:leading-tight">{String(o)}</Md></span>
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                  {reveal && (r || done) && (
-                    <div role="status" className={`mt-1.5 rounded-lg px-2 py-1.5 text-[0.8rem] ring-1 ${r?.correct ? "bg-emerald-50 ring-emerald-300" : r ? "bg-rose-50 ring-rose-300" : "bg-slate-100 ring-slate-200"}`}>
-                      <div className="flex flex-wrap items-center gap-x-2 font-bold">
-                        {r?.correct ? <span className="inline-flex items-center gap-1 text-emerald-800"><CheckCircle2 size={14} aria-hidden /> Correct · সঠিক</span> : r ? <span className="inline-flex items-center gap-1 text-rose-800"><XCircle size={14} aria-hidden /> Incorrect · ভুল (you chose {L(r.choice)})</span> : <span className="text-slate-700">Skipped</span>}
-                        <span className="text-slate-800">Answer: {L(q.answer)}. {String(q.options[q.answer])}</span>
-                      </div>
-                      {q.explain && <Why text={q.explain} />}
-                    </div>
-                  )}
-                </article>
-              );
-            })}
-          </div>
-          <div className="mt-2 flex flex-wrap items-center justify-center gap-1.5">
-            <button onClick={() => goPage(page - 1)} disabled={page === 0} aria-label="Previous page" className="grid h-8 w-8 cursor-pointer place-items-center rounded-lg ring-1 ring-slate-300 disabled:opacity-40"><ChevronLeft size={16} /></button>
-            {Array.from({ length: pages }, (_, p) => p).filter((p) => p === 0 || p === pages - 1 || Math.abs(p - page) <= 3).map((p) => <button key={p} onClick={() => goPage(p)} aria-current={p === page} className={`h-8 min-w-8 cursor-pointer rounded-lg px-2 text-xs font-bold ring-1 ${p === page ? "bg-navy-800 text-white ring-navy-800" : "text-slate-700 ring-slate-300"}`}>{p + 1}</button>)}
-            <button onClick={() => goPage(page + 1)} disabled={page === pages - 1} aria-label="Next page" className="grid h-8 w-8 cursor-pointer place-items-center rounded-lg ring-1 ring-slate-300 disabled:opacity-40"><ChevronRight size={16} /></button>
-          </div>
-        </div>
-      )}
-    </div>
-  );
+// One page of cards. Far from the viewport it is replaced by a spacer of the same height, so the DOM stays small.
+function Chunk({ n, est, onCenter, children }) {
+  const ref = useRef(null);
+  const h = useRef(null);
+  const [show, setShow] = useState(n < 2);
+  useEffect(() => {
+    const el = ref.current;
+    const near = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting && el.offsetHeight > 40) h.current = el.offsetHeight;
+      if (e.isIntersecting) requestAnimationFrame(() => { if (el.offsetHeight > 40) el.parentElement?.style.setProperty("--ch", `${el.offsetHeight}px`); }); // real page height becomes the estimate for all spacers
+      setShow(e.isIntersecting);
+    }, { rootMargin: "1400px 0px" });
+    const mid = new IntersectionObserver(([e]) => e.isIntersecting && onCenter(n), { rootMargin: "-40% 0px -55% 0px" });
+    near.observe(el); mid.observe(el);
+    return () => { near.disconnect(); mid.disconnect(); };
+  }, [n, onCenter]);
+  return <div ref={ref} data-chunk={n} style={show ? undefined : { height: h.current ?? `var(--ch, ${est}px)` }}>{show && children}</div>;
 }
+
+const Card = memo(function Card({ q, i, r, solved, tried, picked, onPick, onReset, onSelect, marked, onMark }) {
+  const two = compact(q);
+  const shown = r || (solved ? { choice: q.answer, correct: true, old: true } : null);
+  return (
+    <article className={`glass flex flex-col rounded-xl p-2.5 ${picked ? "ring-2 ring-navy-500" : ""}`}>
+      <div className="mb-1 flex items-center gap-1.5 text-[11px]">
+        <input type="checkbox" checked={picked} onChange={() => onSelect(q.key)} aria-label={`Select question ${i + 1}`} className="h-3.5 w-3.5 cursor-pointer accent-navy-700" />
+        <span className="grid h-5 min-w-5 place-items-center rounded-md bg-navy-800 px-1 font-extrabold text-white">{i + 1}</span>
+        <span className="rounded-full bg-amber-100 px-2 py-0.5 font-bold text-amber-900">{LV[q.level] || "Basic"}</span>
+        {solved && <span className="rounded-full bg-emerald-100 px-2 py-0.5 font-bold text-emerald-800">Solved</span>}
+        {!solved && tried && <span className="rounded-full bg-rose-100 px-2 py-0.5 font-bold text-rose-800">Retry</span>}
+        {(q.year || q.exam) && <span className="truncate text-slate-500">{[q.year, q.exam].filter(Boolean).join(" · ")}</span>}
+        <span className="ml-auto flex items-center gap-0.5">
+          {(r || solved || tried) && <button onClick={() => onReset(q)} aria-label="Reset this question" title="Reset (back to unsolved)" className="grid h-6 w-6 cursor-pointer place-items-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-orange-700"><RotateCcw size={13} /></button>}
+          <button onClick={() => onMark(q.key)} aria-pressed={!!marked} aria-label="Mark for review" title="Mark for review" className={`grid h-6 w-6 cursor-pointer place-items-center rounded-md ${marked ? "bg-orange-100 text-orange-700" : "text-slate-400 hover:text-orange-600"}`}><Flag size={13} /></button>
+        </span>
+      </div>
+      <Md className="prose-lecture text-[0.9rem] font-semibold leading-snug">{q.q}</Md>
+      <ul className={`mt-1.5 grid gap-1.5 ${two ? "grid-cols-2" : "grid-cols-1"}`}>
+        {q.options.map((o, oi) => {
+          const isPick = shown?.choice === oi, isRight = oi === q.answer;
+          const st = shown ? (isRight ? "right" : isPick ? "wrong" : "idle") : "idle";
+          const cls = { right: "bg-emerald-50 ring-emerald-500 text-emerald-950", wrong: "bg-rose-50 ring-rose-400 text-rose-950", idle: "bg-surface/70 ring-slate-200 text-slate-800 hover:ring-orange-300" }[st];
+          const bd = { right: "bg-emerald-600 text-white", wrong: "bg-rose-600 text-white", idle: "bg-slate-200 text-slate-700" }[st];
+          return (
+            <li key={oi}>
+              <button onClick={() => onPick(q, oi)} disabled={!!shown} aria-pressed={isPick}
+                className={`flex min-h-8 w-full cursor-pointer items-center gap-1.5 rounded-lg px-1.5 py-1 text-left text-[0.85rem] ring-1 transition disabled:cursor-default ${cls}`}>
+                <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10px] font-extrabold ${bd}`}>{L(oi)}</span>
+                <span className="min-w-0 flex-1 break-words"><Md className="prose-lecture [&>*]:m-0 [&_p]:leading-tight">{String(o)}</Md></span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      {shown && (
+        <div role="status" className={`mt-1.5 rounded-lg px-2 py-1.5 text-[0.8rem] ring-1 ${shown.correct ? "bg-emerald-50 ring-emerald-300" : "bg-rose-50 ring-rose-300"}`}>
+          <div className="flex flex-wrap items-center gap-x-2 font-bold">
+            {shown.correct ? <span className="inline-flex items-center gap-1 text-emerald-800"><CheckCircle2 size={14} aria-hidden /> {shown.old ? "Solved" : "Correct"} · সঠিক</span> : <span className="inline-flex items-center gap-1 text-rose-800"><XCircle size={14} aria-hidden /> Incorrect · ভুল (you chose {L(shown.choice)}) · returns later</span>}
+            <span className="text-slate-800">Answer: {L(q.answer)}. {String(q.options[q.answer])}</span>
+          </div>
+          {q.explain && <Why text={q.explain} />}
+        </div>
+      )}
+    </article>
+  );
+});
 
 function Why({ text }) {
   const [open, setOpen] = useState(false);
@@ -204,6 +99,168 @@ function Why({ text }) {
         <div className={open ? "" : "line-clamp-2"}><Md className="prose-lecture text-[0.8rem] [&>*]:m-0">{text}</Md></div>
         {text.length > 110 && <button onClick={() => setOpen((o) => !o)} className="cursor-pointer text-[11px] font-semibold text-orange-700 underline">{open ? "Less" : "More"}</button>}
       </div>
+    </div>
+  );
+}
+
+export default function QBank() {
+  const sp = useSearchParams();
+  const [qstate, setQstate] = useLocal("qstate", {});
+  const [src, setSrc] = useState(sp.get("topic") || "all");
+  const [level, setLevel] = useState("all");
+  const [tab, setTab] = useState("unsolved"); // unsolved | solved | all
+  const [per, setPer] = useState(12);
+  const [base, setBase] = useState([]);
+  const [scope, setScope] = useState([]); // every id in the chosen source + level (counts and full reset)
+  const [extra, setExtra] = useState([]); // wrong answers re-queued at the end of the feed
+  const [res, setRes] = useState({});
+  const [marked, setMarked] = useState({});
+  const [sel, setSel] = useState({});
+  const [loading, setLoading] = useState(true);
+  const [page, setPage] = useState(0);
+  const retry = useRef(0);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    const st = readState();
+    const lv = (q) => (q.type ? q.type === "mcq" : true) && (level === "all" || String(q.level) === level);
+    let lists;
+    if (src === "all") lists = await Promise.all(BANK.topics.map((t) => fetchJson(t.id)));
+    else { const raw = await fetchJson(src); lists = [Array.isArray(raw) ? raw : raw.questions]; }
+    lists = lists.map((l) => l.filter(lv));
+    const part = (f) => mix(lists.map((l) => shuffle(l.filter(f))));
+    const fresh = part((q) => !st[q.id]), wrong = part((q) => st[q.id] && !st[q.id].ok), solved = part((q) => st[q.id]?.ok);
+    const order = tab === "solved" ? solved : tab === "all" ? [...fresh, ...wrong, ...solved] : [...fresh, ...wrong]; // wrong ones rotate to the back
+    setBase(order.map((q) => ({ ...q, key: q.id })));
+    setScope(lists.flat().map((q) => q.id));
+    setExtra([]); setRes({}); setSel({}); setPage(0); retry.current = 0;
+    setLoading(false);
+  }, [src, level, tab]);
+  useEffect(() => { load(); }, [load]);
+
+  const list = useMemo(() => base.concat(extra), [base, extra]);
+  const pages = Math.max(1, Math.ceil(list.length / per));
+  const chunks = useMemo(() => Array.from({ length: pages }, (_, p) => list.slice(p * per, p * per + per)), [list, per, pages]);
+  const solvedN = useMemo(() => scope.reduce((n, id) => n + (qstate[id]?.ok ? 1 : 0), 0), [scope, qstate]);
+  const triedN = useMemo(() => scope.reduce((n, id) => n + (qstate[id] && !qstate[id].ok ? 1 : 0), 0), [scope, qstate]);
+  const sessCorrect = Object.values(res).filter((r) => r.correct).length;
+  const sessWrong = Object.values(res).filter((r) => !r.correct).length;
+  const topicItem = BANK.topics.find((t) => t.id === src);
+  const selN = Object.keys(sel).length;
+
+  const pick = useCallback((q, i) => {
+    const correct = i === q.answer;
+    setRes((r) => (r[q.key] ? r : { ...r, [q.key]: { choice: i, correct } }));
+    setQstate((s) => ({ ...s, [q.id]: { ok: correct, at: Date.now() } }));
+    if (!correct && tab !== "solved") setExtra((e) => [...e, { ...q, key: `${q.id}#r${++retry.current}` }]); // rotate back to the end
+  }, [setQstate, tab]);
+  const resetOne = useCallback((q) => {
+    setQstate((s) => { const n = { ...s }; delete n[q.id]; return n; });
+    setRes((r) => { const n = { ...r }; delete n[q.key]; return n; });
+  }, [setQstate]);
+  const toggleSel = useCallback((k) => setSel((s) => { const n = { ...s }; if (n[k]) delete n[k]; else n[k] = 1; return n; }), []);
+  const toggleMark = useCallback((k) => setMarked((m) => ({ ...m, [k]: !m[k] })), []);
+
+  function resetSelected() {
+    const ids = new Set(list.filter((q) => sel[q.key]).map((q) => q.id));
+    setQstate((s) => { const n = { ...s }; ids.forEach((id) => delete n[id]); return n; });
+    setRes((r) => { const n = { ...r }; list.forEach((q) => sel[q.key] && delete n[q.key]); return n; });
+    setSel({});
+  }
+  function resetAll() {
+    if (!window.confirm(`Reset all ${scope.length} questions in this view back to unsolved?`)) return;
+    const ids = new Set(scope);
+    setQstate((s) => { const n = { ...s }; ids.forEach((id) => delete n[id]); localStorage.setItem("qstate", JSON.stringify(n)); return n; });
+    load();
+  }
+  const selectAll = () => setSel(selN === list.length ? {} : Object.fromEntries(list.map((q) => [q.key, 1])));
+  const goPage = (p) => { const t = Math.min(pages - 1, Math.max(0, p)); document.querySelector(`[data-chunk="${t}"]`)?.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  const onCenter = useCallback((n) => setPage(n), []);
+  const est = Math.ceil(per / 3) * 300;
+  const near = Array.from({ length: pages }, (_, p) => p).filter((p) => p === 0 || p === pages - 1 || Math.abs(p - page) <= 2);
+  const tabs = [["unsolved", "Unsolved", scope.length - solvedN], ["solved", "Solved", solvedN], ["all", "All", scope.length]];
+
+  return (
+    <div className="space-y-2">
+      <header className="glass glossy flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl px-3 py-2">
+        <div className="min-w-0">
+          <h1 className="text-base font-extrabold leading-tight text-slate-900">MCQ Question Bank</h1>
+          <p className="truncate text-xs text-slate-600">{src === "archive" ? "Past questions" : src === "all" ? "Mixed topics" : topicItem?.name} · {scope.length.toLocaleString()} questions</p>
+        </div>
+        <div className="flex gap-1 rounded-xl bg-slate-100 p-1" role="tablist" aria-label="Queue">
+          {tabs.map(([v, l, n]) => (
+            <button key={v} role="tab" aria-selected={tab === v} onClick={() => setTab(v)} className={`min-h-8 cursor-pointer rounded-lg px-2.5 text-sm font-bold ${tab === v ? "accent-gradient text-white shadow" : "text-slate-700"}`}>
+              {l} <span className="text-xs font-semibold opacity-80">{n.toLocaleString()}</span>
+            </button>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <select aria-label="Source" className={inputCls} value={src} onChange={(e) => setSrc(e.target.value)}>
+            <option value="all">All topics (mixed)</option><option value="archive">Past questions ({index.archive.count})</option>
+            {BANK.topics.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+          </select>
+          <select aria-label="Level" className={inputCls} value={level} onChange={(e) => setLevel(e.target.value)}><option value="all">Any level</option><option value="1">Basic</option><option value="2">Exam level</option><option value="3">Hard</option></select>
+          <select aria-label="Questions per page" className={inputCls} value={per} onChange={(e) => setPer(+e.target.value)}>{[6, 9, 12, 18, 30].map((n) => <option key={n} value={n}>{n}/page</option>)}</select>
+        </div>
+        <div className="ml-auto flex items-center gap-2 text-sm">
+          <span className="inline-flex items-center gap-1 font-bold text-emerald-700" title="Correct this session"><CheckCircle2 size={16} aria-hidden />{sessCorrect}</span>
+          <span className="inline-flex items-center gap-1 font-bold text-rose-700" title="Wrong this session"><XCircle size={16} aria-hidden />{sessWrong}</span>
+          <span className="hidden text-xs text-slate-600 sm:inline">{solvedN.toLocaleString()} solved · {triedN.toLocaleString()} to retry</span>
+          <button onClick={load} title="Refresh queue (unsolved first, wrong ones rotate back)" aria-label="Refresh queue" className="grid h-8 w-8 cursor-pointer place-items-center rounded-lg ring-1 ring-slate-300"><RefreshCw size={15} /></button>
+          <button onClick={resetAll} className="inline-flex min-h-8 cursor-pointer items-center gap-1 rounded-lg px-2.5 text-xs font-bold text-rose-700 ring-1 ring-rose-300 hover:bg-rose-50"><RotateCcw size={13} aria-hidden /> Reset all</button>
+        </div>
+      </header>
+
+      {!!list.length && (
+        <div className="glass flex flex-wrap items-center gap-2 rounded-xl px-3 py-1.5 text-xs">
+          <label className="inline-flex cursor-pointer items-center gap-1.5 font-semibold text-slate-800">
+            <input type="checkbox" checked={selN > 0 && selN === list.length} onChange={selectAll} className="h-3.5 w-3.5 accent-navy-700" /> Select all ({list.length.toLocaleString()})
+          </label>
+          {selN > 0 && <>
+            <span className="font-bold text-navy-800">{selN} selected</span>
+            <button onClick={resetSelected} className="inline-flex min-h-7 cursor-pointer items-center gap-1 rounded-lg bg-orange-600 px-2.5 font-bold text-white"><RotateCcw size={12} aria-hidden /> Reset selected</button>
+            <button onClick={() => setSel({})} className="cursor-pointer font-semibold text-slate-600 underline">Clear</button>
+          </>}
+          <span className="ml-auto text-slate-500">Wrong answers return to the end of the queue · reset any question to solve it again</span>
+        </div>
+      )}
+
+      {loading ? <div className="glass grid h-72 place-items-center rounded-2xl"><Loader2 className="animate-spin" aria-label="Loading" /></div>
+        : !list.length ? (
+          <div className="glass rounded-2xl p-8 text-center text-slate-700">
+            {tab === "unsolved" ? "Nothing left unsolved here. Great work! Check the Solved tab, or reset questions to practise again." : "No questions here yet."}
+            {topicItem && <div className="mt-2"><Link href={`/bank/${topicItem.id}`} className="text-sm font-semibold text-orange-700 underline">Read the lesson</Link></div>}
+          </div>
+        ) : (
+          <div className="@container">
+            {chunks.map((items, n) => (
+              <Chunk key={n} n={n} est={est} onCenter={onCenter}>
+                <div className="grid items-start gap-2 pb-2 @xl:grid-cols-2 @4xl:grid-cols-3">
+                  {items.map((q, k) => (
+                    <Card key={q.key} q={q} i={n * per + k} r={res[q.key]} solved={!!qstate[q.id]?.ok} tried={!!qstate[q.id] && !qstate[q.id].ok}
+                      picked={!!sel[q.key]} marked={!!marked[q.key]} onPick={pick} onReset={resetOne} onSelect={toggleSel} onMark={toggleMark} />
+                  ))}
+                </div>
+              </Chunk>
+            ))}
+            <div className="sticky bottom-2 z-[800] mt-1 flex justify-center">
+              <div className="glass glossy flex flex-wrap items-center justify-center gap-1.5 rounded-2xl px-2 py-1.5 shadow-lg">
+                <button onClick={() => goPage(page - 1)} disabled={page === 0} aria-label="Previous page" className="grid h-8 w-8 cursor-pointer place-items-center rounded-lg ring-1 ring-slate-300 disabled:opacity-40"><ChevronLeft size={16} /></button>
+                {near.map((p, i) => (
+                  <span key={p} className="flex items-center gap-1.5">
+                    {i > 0 && p - near[i - 1] > 1 && <span className="text-slate-400">…</span>}
+                    <button onClick={() => goPage(p)} aria-current={p === page} className={`h-8 min-w-8 cursor-pointer rounded-lg px-2 text-xs font-bold ring-1 ${p === page ? "bg-navy-800 text-white ring-navy-800" : "text-slate-700 ring-slate-300"}`}>{p + 1}</button>
+                  </span>
+                ))}
+                <button onClick={() => goPage(page + 1)} disabled={page === pages - 1} aria-label="Next page" className="grid h-8 w-8 cursor-pointer place-items-center rounded-lg ring-1 ring-slate-300 disabled:opacity-40"><ChevronRight size={16} /></button>
+                <label className="ml-1 flex items-center gap-1 text-xs text-slate-600">Go to
+                  <input type="number" min={1} max={pages} defaultValue={page + 1} key={page} onKeyDown={(e) => e.key === "Enter" && goPage(+e.currentTarget.value - 1)} className="h-8 w-14 rounded-lg px-1 text-center text-xs ring-1 ring-slate-300" aria-label="Go to page" />
+                  <span>/ {pages.toLocaleString()}</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        )}
     </div>
   );
 }

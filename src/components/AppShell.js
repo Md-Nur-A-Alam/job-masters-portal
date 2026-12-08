@@ -39,20 +39,20 @@ function NavList({ collapsed, onNavigate }) {
         const toggle = () => (collapsed ? setRail((r) => ({ ...r, [group]: !open })) : setWide((w) => ({ ...w, [group]: !open })));
         let last = null;
         return (
-          <section key={group} className={`rounded-xl ${collapsed ? "py-0.5" : "bg-slate-100/50 p-1 ring-1 ring-slate-200/60 dark:bg-white/5"}`}>
+          <section key={group} className={collapsed ? "py-0.5" : ""}>
             <button type="button" onClick={toggle} aria-expanded={open} title={collapsed ? t(group) : undefined} aria-label={t(group)}
               className={`flex w-full cursor-pointer items-center rounded-lg transition-colors hover:bg-surface/70 ${collapsed ? "justify-center py-1.5" : "gap-2 px-2 py-1.5"}`}>
               <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg text-white shadow-sm ${hasActive ? "accent-gradient" : "brand-gradient"}`}><GIcon size={15} aria-hidden /></span>
-              {!collapsed && <span className="flex-1 truncate text-left text-xs font-extrabold uppercase tracking-wide text-slate-800">{t(group)}</span>}
+              {!collapsed && <span className="flex-1 truncate text-left text-xs font-extrabold uppercase tracking-wide text-slate-700">{t(group)}</span>}
               {!collapsed && <ChevronDown size={14} className={`text-slate-500 transition ${open ? "" : "-rotate-90"}`} aria-hidden />}
             </button>
             {open && (
-              <ul className="mt-0.5 space-y-0.5">
+              <ul className={`mt-0.5 space-y-0.5 ${collapsed ? "" : "ml-[22px] border-l border-slate-400/30 pl-2"}`}>
                 {items.map((item) => {
                   const head = item.sub && item.sub !== last; last = item.sub;
                   return (
                     <li key={item.href}>
-                      {head && !collapsed && <div className="px-3 pb-0.5 pt-1.5 text-[10px] font-semibold uppercase tracking-wide text-slate-400">{t(item.sub)}</div>}
+                      {head && !collapsed && <div className="px-2 pb-0.5 pt-1.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500">{t(item.sub)}</div>}
                       <NavLink item={item} collapsed={collapsed} onNavigate={onNavigate} path={path} t={t} />
                     </li>
                   );
