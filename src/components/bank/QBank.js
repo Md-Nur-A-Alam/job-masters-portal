@@ -46,7 +46,7 @@ const Card = memo(function Card({ q, i, r, solved, tried, picked, onPick, onRese
   const two = compact(q);
   const shown = r || (solved ? { choice: q.answer, correct: true, old: true } : null);
   return (
-    <article className={`glass flex flex-col rounded-xl p-2.5 ${picked ? "ring-2 ring-navy-500" : ""}`}>
+    <article className={`glass mb-2 flex break-inside-avoid flex-col rounded-xl p-2.5 ${picked ? "ring-2 ring-navy-500" : ""}`}>
       <div className="mb-1 flex items-center gap-1.5 text-[11px]">
         <input type="checkbox" checked={picked} onChange={() => onSelect(q.key)} aria-label={`Select question ${i + 1}`} className="h-3.5 w-3.5 cursor-pointer accent-navy-700" />
         <span className="grid h-5 min-w-5 place-items-center rounded-md bg-navy-800 px-1 font-extrabold text-white">{i + 1}</span>
@@ -109,7 +109,7 @@ export default function QBank() {
   const [src, setSrc] = useState(sp.get("topic") || "all");
   const [level, setLevel] = useState("all");
   const [tab, setTab] = useState("unsolved"); // unsolved | solved | all
-  const [per, setPer] = useState(12);
+  const [per, setPer] = useState(18);
   const [base, setBase] = useState([]);
   const [scope, setScope] = useState([]); // every id in the chosen source + level (counts and full reset)
   const [extra, setExtra] = useState([]); // wrong answers re-queued at the end of the feed
@@ -235,7 +235,7 @@ export default function QBank() {
           <div className="@container">
             {chunks.map((items, n) => (
               <Chunk key={n} n={n} est={est} onCenter={onCenter}>
-                <div className="grid items-start gap-2 pb-2 @xl:grid-cols-2 @4xl:grid-cols-3">
+                <div className="gap-2 pb-2 [column-gap:0.5rem] @xl:columns-2 @4xl:columns-3">
                   {items.map((q, k) => (
                     <Card key={q.key} q={q} i={n * per + k} r={res[q.key]} solved={!!qstate[q.id]?.ok} tried={!!qstate[q.id] && !qstate[q.id].ok}
                       picked={!!sel[q.key]} marked={!!marked[q.key]} onPick={pick} onReset={resetOne} onSelect={toggleSel} onMark={toggleMark} />
