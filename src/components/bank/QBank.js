@@ -117,7 +117,7 @@ export default function QBank({ variant = "bank" }) {
   const [now, setNow] = useState(Date.now());
   const isExam = variant === "exam";
   const [level, setLevel] = useState("all");
-  const [tab, setTab] = useState("unsolved"); // unsolved | solved | all
+  const [tab, setTab] = useState("unsolved"); // unsolved (not attempted) | correct | incorrect | all
   const [per, setPer] = useState(18);
   const [base, setBase] = useState([]);
   const [scope, setScope] = useState([]); // every id in the chosen source + level (counts and full reset)
@@ -145,7 +145,7 @@ export default function QBank({ variant = "bank" }) {
     }
     const part = (f) => mix(lists.map((l) => shuffle(l.filter(f))));
     const fresh = part((q) => !st[q.id]), wrong = part((q) => st[q.id] && !st[q.id].ok), solved = part((q) => st[q.id]?.ok);
-    const order = tab === "solved" ? solved : tab === "all" ? [...fresh, ...wrong, ...solved] : [...fresh, ...wrong]; // wrong ones rotate to the back
+    const order = tab === "correct" ? solved : tab === "incorrect" ? wrong : tab === "all" ? [...fresh, ...wrong, ...solved] : fresh; // wrong ones rotate to the back
     setBase(order.map((q) => ({ ...q, key: q.id })));
     setScope(lists.flat().map((q) => q.id));
     setExtra([]); setRes({}); setSel({}); setPage(0); retry.current = 0;
@@ -173,7 +173,7 @@ export default function QBank({ variant = "bank" }) {
     setRes((r) => (r[q.key] ? r : { ...r, [q.key]: { choice: i, correct } }));
     setQstate((s) => ({ ...s, [q.id]: { ok: correct, at: Date.now() } }));
     logAnswers(1, correct ? 1 : 0);
-    if (!correct && tab !== "solved") setExtra((e) => [...e, { ...q, key: `${q.id}#r${++retry.current}` }]); // rotate back to the end
+    if (!correct && tab !== "correct" && tab !== "incorrect") setExtra((e) => [...e, { ...q, key: `${q.id}#r${++retry.current}` }]); // rotate back to the end
   }, [setQstate, tab, isExam]);
   const resetOne = useCallback((q) => {
     setQstate((s) => { const n = { ...s }; delete n[q.id]; return n; });
@@ -205,7 +205,7 @@ export default function QBank({ variant = "bank" }) {
   const onCenter = useCallback((n) => setPage(n), []);
   const est = Math.ceil(per / 3) * 300;
   const near = Array.from({ length: pages }, (_, p) => p).filter((p) => p === 0 || p === pages - 1 || Math.abs(p - page) <= 2);
-  const tabs = [["unsolved", "Unsolved", scope.length - solvedN], ["solved", "Solved", solvedN], ["all", "All", scope.length]];
+  const tabs = [["unsolved", "Unsolved", scope.length - solvedN - triedN, "text-slate-800 ring-slate-300"], ["correct", "Correct", solvedN, "text-emerald-800 ring-emerald-300"], ["incorrect", "Incorrect", triedN, "text-rose-800 ring-rose-300"], ["all", "All", scope.length, "text-navy-800 ring-navy-300"]];
 
   return (
     <div className="space-y-2">
@@ -214,10 +214,11 @@ export default function QBank({ variant = "bank" }) {
           <h1 className="text-base font-extrabold leading-tight text-slate-900">{isExam ? "Mock exam" : variant === "archive" ? "Past questions" : "MCQ Question Bank"}</h1>
           <p className="truncate text-xs text-slate-600">{src === "archive" ? "Past questions" : src === "all" ? "Mixed topics" : topicItem?.name} · {isExam ? (phase === "setup" ? "45 s per question" : `${base.length} questions`) : `${scope.length.toLocaleString()} questions`}</p>
         </div>
-        {!isExam && <div className="flex gap-1 rounded-xl bg-slate-100 p-1" role="tablist" aria-label="Queue">
-          {tabs.map(([v, l, n]) => (
-            <button key={v} role="tab" aria-selected={tab === v} onClick={() => setTab(v)} className={`min-h-8 cursor-pointer rounded-lg px-2.5 text-sm font-bold ${tab === v ? "accent-gradient text-white shadow" : "text-slate-700"}`}>
-              {l} <span className="text-xs font-semibold opacity-80">{n.toLocaleString()}</span>
+        {!isExam && <div className="flex gap-1.5" role="tablist" aria-label="Filter by status">
+          {tabs.map(([v, l, n, c]) => (
+            <button key={v} role="tab" aria-selected={tab === v} onClick={() => setTab(v)} className={`cursor-pointer rounded-xl px-3 py-1 text-left ring-1 transition ${tab === v ? "bg-surface shadow-md ring-2" : "bg-surface/50 hover:bg-surface"} ${c}`}>
+              <span className="block text-lg font-extrabold leading-tight tabular-nums">{n.toLocaleString()}</span>
+              <span className="block text-[11px] font-bold uppercase tracking-wide">{l}</span>
             </button>
           ))}
         </div>}
@@ -267,7 +268,7 @@ export default function QBank({ variant = "bank" }) {
       {loading ? <div className="glass grid h-72 place-items-center rounded-2xl"><Loader2 className="animate-spin" aria-label="Loading" /></div>
         : !list.length ? (
           <div className="glass rounded-2xl p-8 text-center text-slate-700">
-            {isExam ? "Choose a source, level and number of questions, then press Start exam. Every wrong answer is explained after you submit." : tab === "unsolved" ? "Nothing left unsolved here. Great work! Check the Solved tab, or reset questions to practise again." : "No questions here yet."}
+            {isExam ? "Choose a source, level and number of questions, then press Start exam. Every wrong answer is explained after you submit." : tab === "unsolved" ? "Nothing left unsolved here. Great work! Check the Incorrect tab, or reset questions to practise again." : tab === "incorrect" ? "No incorrect answers here. Keep it up!" : "No questions here yet."}
             {topicItem && <div className="mt-2"><Link href={`/bank/${topicItem.id}`} className="text-sm font-semibold text-orange-700 underline">Read the lesson</Link></div>}
           </div>
         ) : (
