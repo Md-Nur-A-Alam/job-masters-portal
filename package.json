@@ -7,8 +7,8 @@
     "build": "next build",
     "start": "next start",
     "content:index": "node scripts/build-content-index.mjs",
-    "predev": "node scripts/build-content-index.mjs && node scripts/build-bank.mjs",
-    "prebuild": "node scripts/build-content-index.mjs && node scripts/build-bank.mjs",
+    "predev": "node scripts/build-materials.mjs && node scripts/build-content-index.mjs && node scripts/build-bank.mjs",
+    "prebuild": "node scripts/build-materials.mjs && node scripts/build-content-index.mjs && node scripts/build-bank.mjs",
     "bank:build": "node scripts/build-bank.mjs"
   },
   "dependencies": {

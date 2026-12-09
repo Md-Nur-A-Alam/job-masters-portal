@@ -18,6 +18,10 @@ npm run dev      # http://localhost:3000
 npm run build && npm start
 ```
 
+## Add PDF materials
+
+Drop a PDF into a subject folder under `public/materials/<folder>/` (a new folder is created automatically and appears as a filter). `npm run dev` / `npm run build` run `scripts/build-materials.mjs`, which rebuilds `src/data/materials.json`; the page is `/materials` with in-page preview. Optional nicer titles and Bangla folder names go in `public/materials/_meta.json`. Then `git add . && git commit && git push` and the live site updates.
+
 ## Update the data
 
 Edit the files in `src/data` (`universities.json`, `jobs.json`, `masters.json`, `prep-lecturer.json`, `prep-masters.json`, `profile.json`) and refresh. Update `jobs.json` weekly: set `verifiedOn`, add new posts, and move expired ones to `recentHistory`.
