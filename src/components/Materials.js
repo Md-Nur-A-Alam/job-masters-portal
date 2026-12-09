@@ -1,10 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { Download, ExternalLink, FileText, FolderOpen, Search, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { Download, ExternalLink, FileText, FolderOpen, Search, Sparkles, X } from "lucide-react";
 import data from "@/data/materials.json";
 import { Badge, PageHeader, Segmented, inputCls } from "@/components/ui";
 import { useLang } from "@/components/LangProvider";
+import { dynamicFor } from "@/lib/dynamic-notes";
 
 const mb = (b) => (b / 1048576 >= 1 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
 
@@ -19,12 +21,18 @@ export default function Materials() {
     setOpen(next);
     if (next) setTimeout(() => preview.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
   };
+  useEffect(() => {
+    const k = new URLSearchParams(window.location.search).get("open");
+    const hit = k && data.folders.flatMap((g) => g.files.map((f) => ({ ...f, key: `${g.id}/${f.name}` }))).find((f) => f.key === k);
+    if (hit) { setOpen(hit); setTimeout(() => preview.current?.scrollIntoView({ block: "start" }), 150); }
+  }, []);
   const label = (f) => (lang === "bn" ? f.name.bn : f.name.en);
   const needle = q.trim().toLowerCase();
   const groups = data.folders
     .filter((f) => folder === "all" || f.id === folder)
     .map((f) => ({ ...f, files: f.files.filter((x) => !needle || `${x.title} ${x.name} ${f.name.en} ${f.name.bn}`.toLowerCase().includes(needle)) }))
     .filter((f) => f.files.length);
+  const dyn = (g, f) => dynamicFor(`${g.id}/${f.name}`);
   const shown = groups.reduce((a, g) => a + g.files.length, 0);
 
   return (
@@ -62,6 +70,12 @@ export default function Materials() {
                       <span className="mt-1 block text-xs text-slate-600">{f.source ? (lang === "bn" ? f.source.bn : f.source.en) : ""}</span>
                     </span>
                   </button>
+                  {dyn(g, f) && (
+                    <div className="flex flex-wrap gap-2">
+                      <button onClick={() => toggle(f)} className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-sm font-semibold ring-1 ${on ? "bg-orange-50 text-orange-800 ring-orange-300" : "ring-slate-200 hover:bg-slate-100 hover:text-orange-600"}`}><FileText size={15} aria-hidden />{pick("Show original PDF", "অরিজিনাল পিডিএফ দেখুন")}</button>
+                      <Link href={dyn(g, f).href} className="accent-gradient inline-flex min-h-9 items-center gap-1.5 rounded-xl px-3 text-sm font-semibold text-white shadow"><Sparkles size={15} aria-hidden />{pick("Dynamic version", "ডাইনামিক সেকশন")}</Link>
+                    </div>
+                  )}
                   <div className="mt-auto flex flex-wrap items-center gap-2">
                     <Badge tone="slate">{mb(f.bytes)}</Badge>
                     <Badge tone="sky">PDF</Badge>

@@ -33,6 +33,7 @@ export const dict = {
   theme: { en: "Theme", bn: "থিম" },
   learn: { en: "Lectures & slides", bn: "লেকচার ও স্লাইড" },
   materials: { en: "PDF materials", bn: "পিডিএফ ম্যাটেরিয়াল" },
+  dynamicNotes: { en: "Dynamic notes", bn: "ডাইনামিক নোট" },
   exam: { en: "Mock exams", bn: "মক পরীক্ষা" },
   archive: { en: "Past questions", bn: "বিগত প্রশ্ন" },
   bank: { en: "Bank & Govt ICT", bn: "ব্যাংক ও সরকারি আইসিটি" },
