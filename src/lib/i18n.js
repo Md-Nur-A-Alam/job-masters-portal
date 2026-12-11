@@ -32,6 +32,7 @@ export const dict = {
   collapse: { en: "Collapse sidebar", bn: "সাইডবার ছোট করুন" },
   theme: { en: "Theme", bn: "থিম" },
   learn: { en: "Lectures & slides", bn: "লেকচার ও স্লাইড" },
+  planner: { en: "Study planner", bn: "স্টাডি প্ল্যানার" },
   materials: { en: "PDF materials", bn: "পিডিএফ ম্যাটেরিয়াল" },
   dynamicNotes: { en: "Dynamic notes", bn: "ডাইনামিক নোট" },
   exam: { en: "Mock exams", bn: "মক পরীক্ষা" },

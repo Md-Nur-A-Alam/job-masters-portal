@@ -1,0 +1,5 @@
+{
+  "title": "CSE lecturer written-test planner",
+  "start": "2026-12-12",
+  "note": "Subjects run in file order (01-, 02-, ...). Days per subject come from the '# id | title | days' line. Levels: ! must do, + should do, ~ good to do."
+}
