@@ -73,7 +73,7 @@ export default function Materials() {
                   {dyn(g, f) && (
                     <div className="flex flex-wrap gap-2">
                       <button onClick={() => toggle(f)} className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-sm font-semibold ring-1 ${on ? "bg-orange-50 text-orange-800 ring-orange-300" : "ring-slate-200 hover:bg-slate-100 hover:text-orange-600"}`}><FileText size={15} aria-hidden />{pick("Show original PDF", "অরিজিনাল পিডিএফ দেখুন")}</button>
-                      <Link href={dyn(g, f).href} className="accent-gradient inline-flex min-h-9 items-center gap-1.5 rounded-xl px-3 text-sm font-semibold text-white shadow"><Sparkles size={15} aria-hidden />{pick("Dynamic version", "ডাইনামিক সেকশন")}</Link>
+                      <Link href={dyn(g, f).href} className="accent-gradient inline-flex min-h-9 items-center gap-1.5 rounded-xl px-3 text-sm font-semibold text-white shadow"><Sparkles size={15} aria-hidden />{dyn(g, f).kind === "notes" ? pick("Notes", "নোট") : pick("Dynamic version", "ডাইনামিক সেকশন")}</Link>
                     </div>
                   )}
                   <div className="mt-auto flex flex-wrap items-center gap-2">

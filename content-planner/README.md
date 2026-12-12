@@ -1,6 +1,6 @@
 # Study planner source
 
-One file per subject, run in file-name order. `npm run planner:build` (also run before dev/build) turns them into `src/data/planner.json`. Ticks are stored separately in `src/data/planner-progress.json`, so editing these files never loses progress as long as a topic or question keeps its wording.
+One file per subject, run in file-name order. `npm run planner:build` (also run before dev/build) turns them into `src/data/planner.json`. Ticks are kept in the browser by topic and question id, so keep a topic title or question wording unchanged to keep its tick.
 
 ```
 # id | Subject title | days

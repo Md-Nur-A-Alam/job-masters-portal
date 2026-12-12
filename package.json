@@ -7,13 +7,13 @@
     "build": "next build",
     "start": "next start",
     "content:index": "node scripts/build-content-index.mjs",
-    "predev": "node scripts/build-materials.mjs && node scripts/build-content-index.mjs && node scripts/build-bank.mjs && node scripts/build-planner.mjs",
-    "prebuild": "node scripts/build-materials.mjs && node scripts/build-content-index.mjs && node scripts/build-bank.mjs && node scripts/build-planner.mjs",
+    "predev": "node scripts/build-materials.mjs && node scripts/build-content-index.mjs && node scripts/build-bank.mjs && node scripts/build-planner.mjs && node scripts/build-notes.mjs",
+    "prebuild": "node scripts/build-materials.mjs && node scripts/build-content-index.mjs && node scripts/build-bank.mjs && node scripts/build-planner.mjs && node scripts/build-notes.mjs",
     "bank:build": "node scripts/build-bank.mjs",
     "planner:build": "node scripts/build-planner.mjs"
   },
   "dependencies": {
-    "katex": "^0.19.1",
+    "katex": "^0.16.47",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.87.0",
     "next": "16.5.0",

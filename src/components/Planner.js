@@ -1,23 +1,19 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { createPortal } from "react-dom";
-import { BookOpenCheck, CalendarCheck, Check, ChevronDown, ClipboardCopy, CloudUpload, ExternalLink, HardDrive, Loader2, Lock, RotateCcw, Save, Target } from "lucide-react";
+import { BookOpenCheck, CalendarCheck, Check, ChevronDown, ClipboardCopy, ExternalLink, Target } from "lucide-react";
 import plan from "@/data/planner.json";
-import { Badge, PageHeader, Segmented, inputCls } from "@/components/ui";
+import { Badge, PageHeader, Segmented } from "@/components/ui";
 import { useLang } from "@/components/LangProvider";
 
 const LEVELS = { 1: ["Must do", "অবশ্যই", "rose"], 2: ["Should do", "করা উচিত", "amber"], 3: ["Good to do", "পারলে ভালো", "sky"] };
 const TYPE_TONE = { w: "slate", m: "indigo", c: "emerald", v: "amber", q: "sky" };
-const DRAFT = "planner-draft-v1";
+const STORE = "planner-progress-v1";
 const todayIso = () => new Date().toLocaleDateString("en-CA");
 const fmt = (iso, opts = { day: "numeric", month: "short" }) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { ...opts, timeZone: "UTC" });
-const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const sortObj = (o) => Object.fromEntries(Object.entries(o).sort());
 const norm = (p) => ({ topics: sortObj(p?.topics || {}), questions: sortObj(p?.questions || {}) });
-
-const ALL_TOPICS = plan.subjects.flatMap((s) => s.topics.map((t) => ({ ...t, subject: s })));
 
 function Bar({ value, tone = "accent" }) {
   return (
@@ -39,13 +35,8 @@ function Tick({ on, onClick, label, size = 22 }) {
 
 export default function Planner() {
   const { pick } = useLang();
-  const [server, setServer] = useState(null);
-  const [meta, setMeta] = useState({ mode: "file", canSave: false });
+  // Ticks are kept in this browser (localStorage) and saved automatically on every click.
   const [draft, setDraft] = useState({ topics: {}, questions: {} });
-  const [status, setStatus] = useState({ kind: "loading" });
-  const [restore, setRestore] = useState(null);
-  const [needLogin, setNeedLogin] = useState(false);
-  const [pw, setPw] = useState("");
   // The date is read after mount: the page is prerendered, and "today" must be the visitor's day.
   const [today, setToday] = useState("");
   const todaySubject = today ? plan.subjects.find((s) => today >= s.start && today <= s.end) : null;
@@ -54,77 +45,23 @@ export default function Planner() {
   const [dayF, setDayF] = useState("all");
   const [hideDone, setHideDone] = useState(false);
   const [open, setOpen] = useState({});
-  const loaded = useRef(false);
 
-  const load = useCallback(async () => {
-    try {
-      const r = await fetch("/api/planner", { cache: "no-store" });
-      const j = await r.json();
-      if (!r.ok) throw new Error(j.error || "Could not load progress.");
-      const p = norm(j.progress);
-      setServer({ ...p, updatedAt: j.progress?.updatedAt || null });
-      setMeta({ mode: j.mode, canSave: j.canSave, local: j.local });
-      setDraft(p);
-      try {
-        const d = JSON.parse(localStorage.getItem(DRAFT) || "null");
-        if (d && !same(norm(d), p) && (!j.progress?.updatedAt || d.at > j.progress.updatedAt)) setRestore(d);
-      } catch {}
-      setStatus({ kind: "idle" });
-      loaded.current = true;
-    } catch (e) { setStatus({ kind: "error", text: e.message }); }
-  }, []);
-  useEffect(() => { load(); }, [load]);
   useEffect(() => {
+    try { setDraft(norm(JSON.parse(localStorage.getItem(STORE) || "null"))); } catch {}
     const t = todayIso();
     setToday(t);
     const cur = plan.subjects.find((s) => t >= s.start && t <= s.end);
     if (cur) setSid(cur.id);
   }, []);
 
-  const dirty = server && !same(norm(draft), { topics: server.topics, questions: server.questions });
-  useEffect(() => {
-    if (!loaded.current) return;
-    if (dirty) localStorage.setItem(DRAFT, JSON.stringify({ ...draft, at: new Date().toISOString() }));
-    else localStorage.removeItem(DRAFT);
-  }, [draft, dirty]);
-  useEffect(() => {
-    const warn = (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } };
-    window.addEventListener("beforeunload", warn);
-    return () => window.removeEventListener("beforeunload", warn);
-  }, [dirty]);
-
-  const save = useCallback(async () => {
-    setStatus({ kind: "saving" });
-    const r = await fetch("/api/planner", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(draft) });
-    const j = await r.json().catch(() => ({}));
-    if (r.status === 401) { setNeedLogin(true); setStatus({ kind: "error", text: j.error || "Login needed." }); return; }
-    if (!r.ok) { setStatus({ kind: "error", text: j.error || "Save failed." }); return; }
-    const p = norm(j.progress);
-    setServer({ ...p, updatedAt: j.progress.updatedAt });
-    setDraft(p);
-    localStorage.removeItem(DRAFT);
-    setStatus({ kind: "saved", where: j.saved?.where, path: j.saved?.path, at: j.progress.updatedAt });
-  }, [draft]);
-  useEffect(() => {
-    const onKey = (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); if (dirty) save(); } };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [dirty, save]);
-
-  async function login(e) {
-    e.preventDefault();
-    const r = await fetch("/api/assistant/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password: pw }) });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) { setStatus({ kind: "error", text: j.error || "Wrong password." }); return; }
-    setPw(""); setNeedLogin(false); setMeta((m) => ({ ...m, canSave: true }));
-    save();
-  }
-
-  const toggle = (kind, id) => setDraft((d) => {
-    const next = { ...d[kind] };
+  // Saved on each click (not in an effect, so a mount can never overwrite stored ticks with an empty state).
+  const toggle = (kind, id) => {
+    const next = { ...draft[kind] };
     if (next[id]) delete next[id]; else next[id] = todayIso();
-    return { ...d, [kind]: next };
-  });
+    const d = { ...draft, [kind]: next };
+    setDraft(d);
+    localStorage.setItem(STORE, JSON.stringify(d));
+  };
 
   const stats = useMemo(() => {
     const per = {};
@@ -152,16 +89,7 @@ export default function Planner() {
   return (
     <div className="space-y-6">
       <PageHeader icon={CalendarCheck} eyebrow={pick("Lecturer preparation", "লেকচারার প্রস্তুতি")} title={pick("Study planner & notebook checklist", "স্টাডি প্ল্যানার ও নোট খাতা চেকলিস্ট")}
-        subtitle={pick(`${plan.subjects.length} subjects, ${fmt(plan.start)} – ${fmt(plan.end, { day: "numeric", month: "short", year: "numeric" })}. Tick a topic when it is covered and a question when its answer is written in your notebook, then press Save (Ctrl+S): the ticks are written to the planner JSON file.`, `${plan.subjects.length}টি সাবজেক্ট, ${fmt(plan.start)} – ${fmt(plan.end, { day: "numeric", month: "short", year: "numeric" })}। টপিক শেষ হলে টিক দিন, খাতায় উত্তর লেখা হলে প্রশ্নে টিক দিন, তারপর Save (Ctrl+S) চাপুন: টিকগুলো প্ল্যানারের JSON ফাইলে লেখা হবে।`)} />
-
-      {status.kind === "error" && <p className="rounded-xl bg-rose-50 p-3 text-sm font-semibold text-rose-700 ring-1 ring-rose-200">{status.text}</p>}
-      {restore && (
-        <div className="flex flex-wrap items-center gap-3 rounded-xl bg-orange-50 p-3 text-sm ring-1 ring-orange-200">
-          <span className="font-semibold text-orange-900">{pick(`You have unsaved ticks from ${new Date(restore.at).toLocaleString()}.`, `${new Date(restore.at).toLocaleString()} এর সেভ না করা টিক আছে।`)}</span>
-          <button className="accent-gradient inline-flex min-h-9 cursor-pointer items-center rounded-xl px-3 font-semibold text-white" onClick={() => { setDraft(norm(restore)); setRestore(null); }}>{pick("Restore", "ফিরিয়ে আনুন")}</button>
-          <button className="inline-flex min-h-9 cursor-pointer items-center rounded-xl px-3 font-semibold ring-1 ring-slate-300" onClick={() => { localStorage.removeItem(DRAFT); setRestore(null); }}>{pick("Discard", "বাদ দিন")}</button>
-        </div>
-      )}
+        subtitle={pick(`${plan.subjects.length} subjects, ${fmt(plan.start)} – ${fmt(plan.end, { day: "numeric", month: "short", year: "numeric" })}. Tick a topic when it is covered and a question when its answer is written in your notebook. Ticks are saved in this browser automatically.`, `${plan.subjects.length}টি সাবজেক্ট, ${fmt(plan.start)} – ${fmt(plan.end, { day: "numeric", month: "short", year: "numeric" })}। টপিক শেষ হলে টিক দিন, খাতায় উত্তর লেখা হলে প্রশ্নে টিক দিন। টিক এই ব্রাউজারে নিজে থেকেই সেভ হয়ে যায়।`)} />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[
@@ -306,39 +234,6 @@ export default function Planner() {
         </div>
       </section>
 
-      <div className="sticky bottom-3 z-30 flex justify-center pr-14">
-        <div className="glass flex w-full max-w-3xl flex-wrap items-center gap-3 rounded-2xl p-2.5 pl-4 shadow-xl">
-          <span className="flex min-w-0 flex-1 items-center gap-2 text-sm text-slate-700">
-            {meta.mode === "github" ? <CloudUpload size={16} aria-hidden /> : <HardDrive size={16} aria-hidden />}
-            {status.kind === "loading" ? <><Loader2 size={14} className="animate-spin" aria-hidden />{pick("Loading ticks…", "টিক লোড হচ্ছে…")}</>
-              : status.kind === "saving" ? <><Loader2 size={14} className="animate-spin" aria-hidden />{pick("Saving…", "সেভ হচ্ছে…")}</>
-              : dirty ? <b className="text-orange-700">{pick("Unsaved changes", "সেভ করা হয়নি")}</b>
-              : status.kind === "saved" ? <span>{pick("Saved to", "সেভ হয়েছে:")} <code className="text-xs">{status.path}</code></span>
-              : <span>{server?.updatedAt ? `${pick("Last saved", "শেষ সেভ")} ${new Date(server.updatedAt).toLocaleString()}` : pick("No ticks saved yet", "এখনো কোনো টিক সেভ হয়নি")}</span>}
-            {meta.mode === "readonly" && <Badge tone="rose">{pick("Live site: add GITHUB_TOKEN to save", "লাইভ সাইট: সেভের জন্য GITHUB_TOKEN দিন")}</Badge>}
-          </span>
-          {dirty && <button className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-sm font-semibold ring-1 ring-slate-300 hover:bg-slate-100" onClick={() => setDraft({ topics: server.topics, questions: server.questions })}><RotateCcw size={15} aria-hidden />{pick("Undo", "বাতিল")}</button>}
-          <button onClick={save} disabled={!dirty || status.kind === "saving" || meta.mode === "readonly"}
-            className="accent-gradient inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl px-4 text-sm font-bold text-white shadow disabled:cursor-not-allowed disabled:opacity-50">
-            <Save size={16} aria-hidden />{pick("Save", "সেভ")}
-          </button>
-        </div>
-      </div>
-
-      {needLogin && createPortal(
-        <div className="fixed inset-0 z-50 grid place-items-center bg-slate-900/40 p-4" role="dialog" aria-modal="true" aria-label="Password">
-          <form onSubmit={login} className="glass w-full max-w-sm space-y-3 rounded-2xl p-5">
-            <h2 className="flex items-center gap-2 font-extrabold text-slate-900"><Lock size={18} aria-hidden />{pick("Password needed to save", "সেভ করতে পাসওয়ার্ড লাগবে")}</h2>
-            <p className="text-sm text-slate-600">{pick("Use the same password as the AI Assistant (ASSISTANT_PASSWORD).", "AI Assistant-এর পাসওয়ার্ডই (ASSISTANT_PASSWORD) দিন।")}</p>
-            <input type="password" autoFocus className={`${inputCls} w-full`} value={pw} onChange={(e) => setPw(e.target.value)} aria-label="Password" />
-            <div className="flex justify-end gap-2">
-              <button type="button" className="min-h-10 cursor-pointer rounded-xl px-3 text-sm font-semibold ring-1 ring-slate-300" onClick={() => setNeedLogin(false)}>{pick("Cancel", "বাতিল")}</button>
-              <button className="accent-gradient min-h-10 cursor-pointer rounded-xl px-4 text-sm font-bold text-white">{pick("Unlock & save", "আনলক করে সেভ")}</button>
-            </div>
-          </form>
-        </div>,
-        document.body,
-      )}
     </div>
   );
 }

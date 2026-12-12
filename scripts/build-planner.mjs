@@ -98,7 +98,5 @@ const plan = { title: cfg.title, start: cfg.start, end: last?.end, types: TYPES,
 const tq = subjects.reduce((a, s) => a + s.topics.reduce((b, t) => b + t.questions.length, 0), 0);
 const tt = subjects.reduce((a, s) => a + s.topics.length, 0);
 fs.writeFileSync(path.join(root, "src/data/planner.json"), JSON.stringify(plan, null, 1));
-const progPath = path.join(root, "src/data/planner-progress.json");
-if (!fs.existsSync(progPath)) fs.writeFileSync(progPath, JSON.stringify({ updatedAt: null, topics: {}, questions: {} }, null, 1) + "\n");
 console.log(`planner: ${subjects.length} subjects, ${tt} topics, ${tq} questions, ${cfg.start} → ${last?.end}`);
 if (errors.length) { console.error(errors.join("\n")); process.exitCode = 1; }

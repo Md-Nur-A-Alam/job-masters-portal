@@ -24,16 +24,10 @@ Drop a PDF into a subject folder under `public/materials/<folder>/` (a new folde
 
 ## Study planner (`/planner`)
 
-A topic checklist for lecturer written-test preparation: 12 subjects from 12 Dec 2026 to 24 Jan 2027, each topic marked Must do / Should do / Good to do, with the exam questions to answer in your notebook and links to the site's lectures, practice and MCQ bank.
+A topic checklist for lecturer written-test preparation: 12 subjects from 12 Dec 2026 to 24 Jan 2027, each topic marked Must do / Should do / Good to do, with the exam questions to answer in your notebook, and links to the site's lectures, practice and MCQ bank.
 
 - Topics and questions live in `content-planner/*.md` (format in `content-planner/README.md`). Change the start date in `content-planner/_config.json`. `npm run planner:build` rebuilds `src/data/planner.json` and lists any broken link.
-- Ticks are saved to `src/data/planner-progress.json` when you press **Save** (or Ctrl+S). Unsaved ticks are also kept in the browser until saved.
-- **On this computer** the file is written directly. Commit it when you push.
-- **On the live site** the disk is read-only, so Save commits the file to GitHub. Add these in Vercel → Settings → Environment Variables, then redeploy:
-  - `GITHUB_TOKEN`: a fine-grained token for this repository only, with **Contents: Read and write**.
-  - `ASSISTANT_PASSWORD` (already used by the assistant): the page asks for it before the first save.
-  - Optional: `GITHUB_REPO` (`owner/name`) and `GITHUB_BRANCH`, if Vercel's git variables are not available.
-- `vercel.json` skips a redeploy when a commit only changes `planner-progress.json`. Run `git pull` before working locally so your computer has the ticks made on the live site.
+- Ticks are saved automatically in the browser (localStorage), so they stay on the device and browser where you made them.
 
 ## Update the data
 
